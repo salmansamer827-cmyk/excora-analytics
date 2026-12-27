@@ -1,4 +1,4 @@
-const CACHE_NAME = 'excora-analytics-v2';
+const CACHE_NAME = 'excora-analytics-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -26,7 +26,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for same-origin app shell so GitHub Pages updates apply immediately
   event.respondWith(
     fetch(event.request)
       .then((res) => {
