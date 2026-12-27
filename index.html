@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <title>EXCORA Analytics — تحليل الأسواق العالمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            jet: '#000000',
+            obsidian: '#0A0D14',
+            surface: '#111622',
+            card: '#161C2C',
+            line: '#232C42',
+            skycore: '#3B82F6',
+            emeraldcore: '#10B981',
+            coralcore: '#F43F5E',
+          },
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            num: ['Inter', 'Cairo', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      background-color: #0A0D14;
+      color: #F1F5F9;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-num {
+      font-family: 'Inter', 'Cairo', sans-serif;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+    }
+    .panel {
+      background: #111622;
+      border: 1px solid #232C42;
+    }
+    .nav-active {
+      color: #FFFFFF;
+      background: #2563EB;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #232C42; border-radius: 9999px; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-5 z-50 hidden max-w-sm rounded-xl border border-line bg-card px-4 py-3 text-sm font-semibold text-white shadow-2xl"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-line bg-jet/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3">
+      <div class="flex items-center gap-3">
+        <button id="brandBtn" class="flex items-center gap-2.5 focus:outline-none">
+          <img src="icons/icon-512.png" alt="EXCORA" class="h-9 w-9 rounded-lg border border-line object-cover bg-black" />
+          <div class="hidden sm:block leading-tight text-start">
+            <div class="font-num text-sm font-extrabold tracking-widest text-white">EXCORA</div>
+            <div data-i18n="brand_sub" class="text-[11px] text-slate-400">منصة تحليل الأسواق</div>
+          </div>
+        </button>
+
+        <nav class="hidden md:flex items-center gap-1 mx-2">
+          <button data-tab="overview" class="nav-btn nav-active rounded-lg px-3 py-1.5 text-xs font-bold transition" data-i18n="nav_overview">نظرة عامة</button>
+          <button data-tab="charts" class="nav-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition" data-i18n="nav_charts">الرسوم والتحليل</button>
+          <button data-tab="calc" class="nav-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition" data-i18n="nav_calc">حاسبة المخاطر</button>
+          <button data-tab="journal" class="nav-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition" data-i18n="nav_journal">دفتر الصفقات</button>
+          <button data-tab="ideas" class="nav-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition" data-i18n="nav_ideas">التنبيهات والأفكار</button>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="watchlistCountPill" class="hidden sm:inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-slate-200">
+          <i data-lucide="star" class="h-3.5 w-3.5 text-amber-400"></i>
+          <span class="font-num" id="wlCountNum">4</span>
+        </span>
+        <button id="langBtn" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:border-skycore transition">EN</button>
+        <button id="mobileMenuBtn" class="md:hidden rounded-lg border border-line bg-surface p-2 text-slate-200" aria-label="Menu">
+          <i data-lucide="menu" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="hidden md:hidden border-t border-line bg-surface px-4 py-2">
+      <div class="flex flex-wrap gap-1.5">
+        <button data-tab="overview" class="nav-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-200" data-i18n="nav_overview">نظرة عامة</button>
+        <button data-tab="charts" class="nav-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-200" data-i18n="nav_charts">الرسوم والتحليل</button>
+        <button data-tab="calc" class="nav-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-200" data-i18n="nav_calc">حاسبة المخاطر</button>
+        <button data-tab="journal" class="nav-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-200" data-i18n="nav_journal">دفتر الصفقات</button>
+        <button data-tab="ideas" class="nav-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-200" data-i18n="nav_ideas">التنبيهات والأفكار</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-5 space-y-5">
+
+    <!-- Notice -->
+    <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-xs text-slate-300">
+      <span data-i18n="notice_txt"><strong>EXCORA Analytics:</strong> منصة تحليل وأدوات مساعدة للمتداولين فقط — لا تستقبل إيداعات ولا تنفّذ صفقات. أسعار السوق المعروضة تجريبية للمعاينة.</span>
+      <span class="rounded-full border border-emeraldcore/30 bg-emeraldcore/10 px-2.5 py-0.5 text-[11px] font-bold text-emeraldcore">PWA Ready</span>
+    </div>
+
+    <!-- OVERVIEW TAB -->
+    <section id="tab-overview" class="tab-panel fade-in space-y-6">
+      <div class="panel rounded-2xl p-6 sm:p-8 grid gap-6 lg:grid-cols-12 items-center bg-gradient-to-l from-jet to-obsidian">
+        <div class="lg:col-span-8 space-y-4">
+          <span class="inline-flex items-center gap-2 rounded-full border border-skycore/30 bg-skycore/10 px-3 py-1 text-xs font-semibold text-sky-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-emeraldcore"></span>
+            <span data-i18n="hero_pill">تحليل احترافي بلا تعقيد</span>
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight" data-i18n="hero_title">
+            اقرأ كل الأسواق في <span class="text-skycore">شاشة واحدة</span>
+          </h1>
+          <p class="max-w-2xl text-sm text-slate-300 leading-relaxed" data-i18n="hero_desc">
+            راقب الكريبتو والأسهم والذهب والنفط والفوركس، واحسب حجم اللوت والمخاطرة بدقة، ودوّن صفقاتك وأفكارك التحليلية في منصة واحدة سريعة ومناسبة للهاتف والكمبيوتر.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button id="goChartsBtn" class="rounded-xl bg-skycore px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-500 transition" data-i18n="cta_charts">افتح شاشة التحليل</button>
+            <button id="goCalcBtn" class="rounded-xl border border-line bg-card px-5 py-2.5 text-sm font-semibold text-slate-100 hover:border-skycore transition" data-i18n="cta_calc">حاسبة المخاطر واللوت</button>
+          </div>
+        </div>
+        <div class="lg:col-span-4 flex justify-center">
+          <img src="icons/icon-512.png" alt="EXCORA Logo" class="h-44 w-44 rounded-2xl border border-line bg-black object-cover shadow-2xl" />
+        </div>
+      </div>
+
+      <!-- Watchlist -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold text-white" data-i18n="wl_title">قائمة المراقبة (Watchlist)</h2>
+          <span class="text-xs text-slate-400" data-i18n="wl_hint">اضغط على أي أصل للتحليل أو النجمة للإزالة</span>
+        </div>
+        <div id="watchlistGrid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+
+      <!-- All Markets Table -->
+      <div class="panel rounded-2xl overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
+          <h2 class="text-sm font-bold text-white" data-i18n="all_markets">جميع الأسواق المتاحة</h2>
+          <div id="catFilters" class="flex flex-wrap gap-1.5 text-xs">
+            <button data-cat="all" class="cat-btn rounded-lg bg-skycore px-2.5 py-1 font-bold text-white">الكل</button>
+            <button data-cat="crypto" class="cat-btn rounded-lg border border-line px-2.5 py-1 text-slate-300">كريبتو</button>
+            <button data-cat="commodities" class="cat-btn rounded-lg border border-line px-2.5 py-1 text-slate-300">ذهب وسلع</button>
+            <button data-cat="stocks" class="cat-btn rounded-lg border border-line px-2.5 py-1 text-slate-300">أسهم</button>
+            <button data-cat="forex" class="cat-btn rounded-lg border border-line px-2.5 py-1 text-slate-300">فوركس</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-sm">
+            <thead class="bg-card/60 text-xs text-slate-400 border-b border-line">
+              <tr>
+                <th class="px-4 py-2.5 text-start">الأصل</th>
+                <th class="px-4 py-2.5 text-start">الفئة</th>
+                <th class="px-4 py-2.5 text-end">السعر (تجريبي)</th>
+                <th class="px-4 py-2.5 text-end">التغير 24س</th>
+                <th class="px-4 py-2.5 text-center">مراقبة</th>
+                <th class="px-4 py-2.5 text-center">تحليل</th>
+              </tr>
+            </thead>
+            <tbody id="marketsBody" class="divide-y divide-line/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARTS & ANALYSIS TAB -->
+    <section id="tab-charts" class="tab-panel hidden fade-in space-y-5">
+      <div class="panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <select id="assetSelect" class="rounded-xl border border-line bg-card px-3 py-2 text-sm font-bold text-white focus:border-skycore focus:outline-none"></select>
+          <button id="toggleStarChartBtn" class="rounded-xl border border-line bg-card p-2 text-slate-300 hover:text-amber-400 transition" title="Watchlist">
+            <i data-lucide="star" class="h-4 w-4"></i>
+          </button>
+          <div>
+            <div id="chartAssetPrice" class="font-num text-xl font-bold text-white">--</div>
+            <div id="chartAssetChange" class="font-num text-xs font-semibold">--</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <label class="flex items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 py-1.5 cursor-pointer">
+            <input id="toggleSma10" type="checkbox" checked class="accent-sky-500" />
+            <span class="font-num text-sky-400 font-semibold">SMA 10</span>
+          </label>
+          <label class="flex items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 py-1.5 cursor-pointer">
+            <input id="toggleSma20" type="checkbox" checked class="accent-amber-400" />
+            <span class="font-num text-amber-400 font-semibold">SMA 20</span>
+          </label>
+          <div class="flex gap-1 border border-line rounded-lg bg-card p-0.5">
+            <button data-tf="1H" class="tf-btn rounded px-2 py-1 text-slate-400 hover:text-white">1H</button>
+            <button data-tf="4H" class="tf-btn rounded px-2 py-1 text-slate-400 hover:text-white">4H</button>
+            <button data-tf="1D" class="tf-btn rounded bg-skycore px-2 py-1 font-bold text-white">1D</button>
+            <button data-tf="1W" class="tf-btn rounded px-2 py-1 text-slate-400 hover:text-white">1W</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gap-5 lg:grid-cols-12">
+        <div class="lg:col-span-8 panel rounded-2xl p-4">
+          <div class="relative h-80 w-full">
+            <canvas id="analysisChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-4">
+          <div class="panel rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-bold text-white">ملخص المؤشرات (من الرسم الحالي)</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="rounded-xl bg-card p-3 border border-line/70">
+                <div class="text-slate-400">الاتجاه العام</div>
+                <div id="techTrend" class="mt-1 font-bold text-emeraldcore">--</div>
+              </div>
+              <div class="rounded-xl bg-card p-3 border border-line/70">
+                <div class="text-slate-400 font-num">SMA 10</div>
+                <div id="techSma10" class="mt-1 font-num font-bold text-sky-400">--</div>
+              </div>
+              <div class="rounded-xl bg-card p-3 border border-line/70">
+                <div class="text-slate-400 font-num">SMA 20</div>
+                <div id="techSma20" class="mt-1 font-num font-bold text-amber-400">--</div>
+              </div>
+              <div class="rounded-xl bg-card p-3 border border-line/70">
+                <div class="text-slate-400">نطاق الفترة</div>
+                <div id="techRange" class="mt-1 font-num font-bold text-white">--</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel rounded-2xl p-4 space-y-2.5">
+            <h3 class="text-sm font-bold text-white">ملاحظة المحلّل لهذا الأصل</h3>
+            <textarea id="assetNoteInput" rows="3" placeholder="اكتب مستويات الدعم والمقاومة أو خطة الدخول..." class="w-full rounded-xl border border-line bg-card p-3 text-xs text-white placeholder-slate-500 focus:border-skycore focus:outline-none"></textarea>
+            <button id="saveAssetNoteBtn" class="w-full rounded-xl bg-skycore py-2 text-xs font-bold text-white hover:bg-blue-500 transition">حفظ الملاحظة محلياً</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RISK & LOT CALCULATOR TAB -->
+    <section id="tab-calc" class="tab-panel hidden fade-in">
+      <div class="grid gap-5 lg:grid-cols-12">
+        <div class="lg:col-span-7 panel rounded-2xl p-6 space-y-4">
+          <div>
+            <h2 class="text-xl font-bold text-white">حاسبة إدارة المخاطر وحجم الصفقة</h2>
+            <p class="text-xs text-slate-400">احسب المبلغ المعرّض للخطر وحجم اللوت/الوحدات ونسبة العائد للمخاطرة بدقة</p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2 text-sm">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">نوع السوق</label>
+              <select id="calcType" class="w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none">
+                <option value="crypto_stock">كريبتو / أسهم (وحدات)</option>
+                <option value="gold">ذهب XAU/USD (أونصة / لوت 100)</option>
+                <option value="forex">فوركس (لوت قياسي 100,000)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">رأس المال (USD)</label>
+              <input id="calcBalance" type="number" min="1" step="100" value="5000" class="font-num w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none text-start" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">نسبة المخاطرة في الصفقة (%)</label>
+              <input id="calcRiskPct" type="number" min="0.1" max="50" step="0.1" value="1.5" class="font-num w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none text-start" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">سعر الدخول (Entry)</label>
+              <input id="calcEntry" type="number" step="any" value="2740" class="font-num w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none text-start" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">وقف الخسارة (Stop Loss)</label>
+              <input id="calcStop" type="number" step="any" value="2725" class="font-num w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none text-start" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">جني الأرباح (Take Profit)</label>
+              <input id="calcTarget" type="number" step="any" value="2785" class="font-num w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none text-start" />
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 panel rounded-2xl p-6 space-y-4 flex flex-col justify-center">
+          <h3 class="text-sm font-bold text-slate-300">النتيجة الفورية</h3>
+          <div class="grid gap-3">
+            <div class="rounded-xl border border-line bg-card p-4 flex justify-between items-center">
+              <span class="text-xs text-slate-400">أقصى خسارة مسموحة ($)</span>
+              <span id="resRiskUsd" class="font-num text-xl font-extrabold text-coralcore">$75.00</span>
+            </div>
+            <div class="rounded-xl border border-skycore/40 bg-skycore/10 p-4 flex justify-between items-center">
+              <span class="text-xs text-sky-200">حجم الصفقة المقترح</span>
+              <span id="resPosSize" class="font-num text-xl font-extrabold text-white">--</span>
+            </div>
+            <div class="rounded-xl border border-line bg-card p-4 flex justify-between items-center">
+              <span class="text-xs text-slate-400">الربح المتوقع عند الهدف ($)</span>
+              <span id="resRewardUsd" class="font-num text-xl font-extrabold text-emeraldcore">--</span>
+            </div>
+            <div class="rounded-xl border border-line bg-card p-4 flex justify-between items-center">
+              <span class="text-xs text-slate-400">نسبة العائد للمخاطرة (R:R)</span>
+              <span id="resRR" class="font-num text-xl font-extrabold text-sky-400">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRADING JOURNAL TAB -->
+    <section id="tab-journal" class="tab-panel hidden fade-in space-y-5">
+      <div class="grid gap-3 sm:grid-cols-4">
+        <div class="panel rounded-2xl p-4"><div class="text-xs text-slate-400">عدد الصفقات</div><div id="jTotal" class="font-num mt-1 text-2xl font-bold text-white">0</div></div>
+        <div class="panel rounded-2xl p-4"><div class="text-xs text-slate-400">نسبة النجاح</div><div id="jWinRate" class="font-num mt-1 text-2xl font-bold text-sky-400">0%</div></div>
+        <div class="panel rounded-2xl p-4"><div class="text-xs text-slate-400">صافي النتيجة ($)</div><div id="jNetPnl" class="font-num mt-1 text-2xl font-bold text-emeraldcore">$0.00</div></div>
+        <div class="panel rounded-2xl p-4"><div class="text-xs text-slate-400">أفضل صفقة ($)</div><div id="jBest" class="font-num mt-1 text-2xl font-bold text-white">$0.00</div></div>
+      </div>
+
+      <div class="grid gap-5 lg:grid-cols-12">
+        <div class="lg:col-span-5 panel rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-bold text-white">تسجيل صفقة جديدة في الدفتر</h3>
+          <form id="journalForm" class="space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="jAsset" type="text" required placeholder="الرمز (XAUUSD)" class="font-num rounded-xl border border-line bg-card px-3 py-2 text-white text-start" />
+              <select id="jSide" class="rounded-xl border border-line bg-card px-3 py-2 text-white">
+                <option value="Buy">شراء (Long)</option>
+                <option value="Sell">بيع (Short)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="jPnl" type="number" step="0.01" required placeholder="النتيجة USD (مثال: 120 أو -45)" class="font-num rounded-xl border border-line bg-card px-3 py-2 text-white text-start" />
+              <input id="jDate" type="date" required class="font-num rounded-xl border border-line bg-card px-3 py-2 text-white text-start" />
+            </div>
+            <textarea id="jNote" rows="2" placeholder="سبب الدخول أو الدرس المستفاد..." class="w-full rounded-xl border border-line bg-card px-3 py-2 text-white"></textarea>
+            <button type="submit" class="w-full rounded-xl bg-skycore py-2.5 text-sm font-bold text-white hover:bg-blue-500 transition">إضافة للدفتر</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 panel rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-bold text-white">منحنى الأداء التراكمي</h3>
+          <div class="relative h-56 w-full"><canvas id="equityChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="panel rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-xs">
+            <thead class="bg-card/60 text-slate-400 border-b border-line">
+              <tr>
+                <th class="px-4 py-2.5 text-start">التاريخ</th>
+                <th class="px-4 py-2.5 text-start">الأصل</th>
+                <th class="px-4 py-2.5 text-center">الاتجاه</th>
+                <th class="px-4 py-2.5 text-end">النتيجة ($)</th>
+                <th class="px-4 py-2.5 text-start">ملاحظة</th>
+                <th class="px-4 py-2.5 text-center">حذف</th>
+              </tr>
+            </thead>
+            <tbody id="journalBody" class="divide-y divide-line/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTS & IDEAS TAB -->
+    <section id="tab-ideas" class="tab-panel hidden fade-in grid gap-5 lg:grid-cols-12">
+      <!-- Alerts -->
+      <div class="lg:col-span-5 panel rounded-2xl p-5 space-y-4">
+        <h2 class="text-lg font-bold text-white">تنبيهات الأسعار</h2>
+        <form id="alertForm" class="space-y-3 text-xs">
+          <select id="alertAsset" class="w-full rounded-xl border border-line bg-card px-3 py-2 text-white"></select>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="alertCond" class="rounded-xl border border-line bg-card px-3 py-2 text-white">
+              <option value="above">عند اختراق أعلى من</option>
+              <option value="below">عند كسر أقل من</option>
+            </select>
+            <input id="alertPrice" type="number" step="any" required placeholder="السعر المستهدف" class="font-num rounded-xl border border-line bg-card px-3 py-2 text-white text-start" />
+          </div>
+          <button type="submit" class="w-full rounded-xl bg-skycore py-2.5 text-sm font-bold text-white">إضافة تنبيه</button>
+        </form>
+        <div id="alertsList" class="space-y-2 text-xs"></div>
+      </div>
+
+      <!-- Ideas Feed -->
+      <div class="lg:col-span-7 panel rounded-2xl p-5 space-y-4">
+        <h2 class="text-lg font-bold text-white">الأفكار التحليلية</h2>
+        <form id="ideaForm" class="space-y-2.5 text-xs border-b border-line pb-4">
+          <div class="grid grid-cols-2 gap-2">
+            <input id="ideaSymbol" type="text" required placeholder="الرمز (BTC/USDT)" class="font-num rounded-xl border border-line bg-card px-3 py-2 text-white text-start" />
+            <select id="ideaBias" class="rounded-xl border border-line bg-card px-3 py-2 text-white">
+              <option value="bull">نظرة صعودية (Bullish)</option>
+              <option value="bear">نظرة هبوطية (Bearish)</option>
+              <option value="neutral">محايدة (Neutral)</option>
+            </select>
+          </div>
+          <textarea id="ideaText" rows="2" required placeholder="اكتب فكرتك التحليلية ومستويات الدعم والمقاومة..." class="w-full rounded-xl border border-line bg-card px-3 py-2 text-white"></textarea>
+          <button type="submit" class="rounded-xl bg-emeraldcore px-4 py-2 font-bold text-jet">نشر فكرة تحليلية (محلياً)</button>
+        </form>
+        <div id="ideasFeed" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-8 border-t border-line bg-jet/80 py-4 px-4 text-center text-xs text-slate-400">
+    EXCORA Analytics — منصة تحليل أسواق وملاحظات تداول (ليست نصيحة استثمارية ولا تتضمن إيداعات أو وساطة فعلية).
+  </footer>
+
+  <script>
+    const I18N = {
+      ar: {
+        brand_sub: 'منصة تحليل الأسواق',
+        nav_overview: 'نظرة عامة', nav_charts: 'الرسوم والتحليل', nav_calc: 'حاسبة المخاطر',
+        nav_journal: 'دفتر الصفقات', nav_ideas: 'التنبيهات والأفكار',
+        notice_txt: 'EXCORA Analytics: منصة تحليل وأدوات مساعدة للمتداولين فقط — لا تستقبل إيداعات ولا تنفّذ صفقات. أسعار السوق المعروضة تجريبية للمعاينة.',
+        hero_pill: 'تحليل احترافي بلا تعقيد',
+        hero_desc: 'راقب الكريبتو والأسهم والذهب والنفط والفوركس، واحسب حجم اللوت والمخاطرة بدقة، ودوّن صفقاتك وأفكارك التحليلية في منصة واحدة سريعة ومناسبة للهاتف والكمبيوتر.',
+        cta_charts: 'افتح شاشة التحليل', cta_calc: 'حاسبة المخاطر واللوت',
+        wl_title: 'قائمة المراقبة (Watchlist)', wl_hint: 'اضغط على أي أصل للتحليل أو النجمة للإزالة',
+        all_markets: 'جميع الأسواق المتاحة'
+      },
+      en: {
+        brand_sub: 'Market Analysis Platform',
+        nav_overview: 'Overview', nav_charts: 'Charts & Analysis', nav_calc: 'Risk Calculator',
+        nav_journal: 'Trading Journal', nav_ideas: 'Alerts & Ideas',
+        notice_txt: 'EXCORA Analytics: Market analysis & trader tools only — no deposits, no live brokerage execution. Displayed prices are demo data.',
+        hero_pill: 'Pro analysis without clutter',
+        hero_desc: 'Track crypto, stocks, gold, oil, and forex, calculate exact risk & lot size, and log trades and chart ideas in one fast mobile-ready workspace.',
+        cta_charts: 'Open Analysis Chart', cta_calc: 'Risk & Lot Calculator',
+        wl_title: 'Watchlist', wl_hint: 'Click any asset to analyze or star to unpin',
+        all_markets: 'All Markets'
+      }
+    };
+
+    const CATS = { crypto: 'كريبتو', commodities: 'ذهب وسلع', stocks: 'أسهم', forex: 'فوركس' };
+    const ASSETS = [
+      { id: 'BTC', symbol: 'BTC/USDT', name: 'Bitcoin', cat: 'crypto', price: 96420.5, change: 2.84 },
+      { id: 'ETH', symbol: 'ETH/USDT', name: 'Ethereum', cat: 'crypto', price: 3480.2, change: 1.92 },
+      { id: 'SOL', symbol: 'SOL/USDT', name: 'Solana', cat: 'crypto', price: 214.6, change: -1.14 },
+      { id: 'XAU', symbol: 'XAU/USD', name: 'الذهب', cat: 'commodities', price: 2745.4, change: 0.72 },
+      { id: 'WTI', symbol: 'WTI/USD', name: 'النفط الخام', cat: 'commodities', price: 71.85, change: -0.65 },
+      { id: 'NVDA', symbol: 'NVDA', name: 'NVIDIA Corp.', cat: 'stocks', price: 142.3, change: 3.45 },
+      { id: 'AAPL', symbol: 'AAPL', name: 'Apple Inc.', cat: 'stocks', price: 248.1, change: 0.58 },
+      { id: 'EURUSD', symbol: 'EUR/USD', name: 'يورو / دولار', cat: 'forex', price: 1.0542, change: -0.22 },
+      { id: 'GBPUSD', symbol: 'GBP/USD', name: 'باوند / دولار', cat: 'forex', price: 1.2688, change: 0.31 }
+    ];
+
+    function loadStore(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+    }
+    function saveStore(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    let state = {
+      lang: 'ar',
+      tab: 'overview',
+      cat: 'all',
+      assetId: 'XAU',
+      tf: '1D',
+      watchlist: loadStore('excora_wl', ['BTC', 'XAU', 'NVDA', 'EURUSD']),
+      notes: loadStore('excora_notes', {}),
+      journal: loadStore('excora_journal', []),
+      alerts: loadStore('excora_alerts', []),
+      ideas: loadStore('excora_ideas', [])
+    };
+
+    let analysisChart = null;
+    let equityChart = null;
+
+    const getAsset = id => ASSETS.find(a => a.id === id) || ASSETS[0];
+    const fmtPrice = n => n < 10 ? n.toFixed(4) : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtUsd = n => (n < 0 ? '-' : '') + '$' + Math.abs(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function toast(msg, tone = 'info') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'fixed bottom-5 left-5 z-50 max-w-sm rounded-xl border px-4 py-3 text-sm font-semibold shadow-2xl ' +
+        (tone === 'ok' ? 'border-emeraldcore/50 bg-emerald-950 text-emerald-200' :
+         tone === 'err' ? 'border-coralcore/50 bg-rose-950 text-rose-200' : 'border-skycore/50 bg-card text-white');
+      el.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tab)?.classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        if (b.dataset.tab === tab) { b.classList.add('nav-active'); b.classList.remove('text-slate-300'); }
+        else { b.classList.remove('nav-active'); b.classList.add('text-slate-300'); }
+      });
+      document.getElementById('mobileNav').classList.add('hidden');
+      if (tab === 'charts') renderChartTab();
+      if (tab === 'journal') renderJournal();
+      if (tab === 'ideas') renderIdeasAndAlerts();
+      if (tab === 'calc') calculateRisk();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleWatchlist(id) {
+      if (state.watchlist.includes(id)) state.watchlist = state.watchlist.filter(x => x !== id);
+      else state.watchlist.push(id);
+      saveStore('excora_wl', state.watchlist);
+      document.getElementById('wlCountNum').textContent = state.watchlist.length;
+      renderOverview();
+      updateChartStar();
+    }
+
+    function renderOverview() {
+      document.getElementById('wlCountNum').textContent = state.watchlist.length;
+      const wg = document.getElementById('watchlistGrid');
+      const wlAssets = state.watchlist.map(getAsset);
+      wg.innerHTML = wlAssets.length ? wlAssets.map(a => {
+        const up = a.change >= 0;
+        return `<div class="panel rounded-xl p-4 flex flex-col justify-between gap-2 hover:border-skycore transition">
+          <div class="flex items-center justify-between">
+            <button data-open="${a.id}" class="open-a font-num text-sm font-bold text-white hover:text-skycore">${a.symbol}</button>
+            <button data-star="${a.id}" class="star-a text-amber-400 hover:scale-110 transition">★</button>
+          </div>
+          <div class="flex items-end justify-between">
+            <button data-open="${a.id}" class="open-a font-num text-lg font-bold text-white">${fmtPrice(a.price)}</button>
+            <span class="font-num text-xs font-semibold ${up ? 'text-emeraldcore' : 'text-coralcore'}">${up ? '+' : ''}${a.change}%</span>
+          </div>
+        </div>`;
+      }).join('') : '<div class="panel rounded-xl p-5 text-xs text-slate-400 sm:col-span-4 text-center">قائمة المراقبة فارغة — اضغط النجمة بجانب أي سوق بالأسفل لإضافته.</div>';
+
+      const rows = ASSETS.filter(a => state.cat === 'all' || a.cat === state.cat);
+      document.getElementById('marketsBody').innerHTML = rows.map(a => {
+        const up = a.change >= 0;
+        const starred = state.watchlist.includes(a.id);
+        return `<tr class="hover:bg-card/60 transition">
+          <td class="px-4 py-2.5"><div class="font-num font-bold text-white">${a.symbol}</div><div class="text-xs text-slate-400">${a.name}</div></td>
+          <td class="px-4 py-2.5 text-xs text-slate-300">${CATS[a.cat]}</td>
+          <td class="px-4 py-2.5 text-end font-num font-semibold text-white">${fmtPrice(a.price)}</td>
+          <td class="px-4 py-2.5 text-end font-num font-semibold ${up ? 'text-emeraldcore' : 'text-coralcore'}">${up ? '+' : ''}${a.change}%</td>
+          <td class="px-4 py-2.5 text-center"><button data-star="${a.id}" class="star-a text-base ${starred ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'}">${starred ? '★' : '☆'}</button></td>
+          <td class="px-4 py-2.5 text-center"><button data-open="${a.id}" class="open-a rounded-lg bg-skycore/20 px-3 py-1 text-xs font-bold text-sky-300 hover:bg-skycore hover:text-white transition">تحليل</button></td>
+        </tr>`;
+      }).join('');
+
+      document.querySelectorAll('.open-a').forEach(b => b.addEventListener('click', () => { state.assetId = b.dataset.open; switchTab('charts'); }));
+      document.querySelectorAll('.star-a').forEach(b => b.addEventListener('click', () => toggleWatchlist(b.dataset.star)));
+    }
+
+    function genSeries(base, tf) {
+      const seed = base * (tf === '1H' ? 1.15 : tf === '4H' ? 1.35 : tf === '1W' ? 1.75 : 1.5);
+      const pts = []; let cur = base * 0.985;
+      for (let i = 0; i < 40; i++) {
+        cur = cur * (1 + Math.sin(i * 0.45 + seed) * 0.008 + Math.cos(i * 0.25) * 0.004);
+        pts.push(Number(cur.toFixed(base < 10 ? 4 : 2)));
+      }
+      pts[pts.length - 1] = base;
+      return pts;
+    }
+
+    function calcSMA(arr, period) {
+      return arr.map((_, i) => {
+        if (i < period - 1) return null;
+        const slice = arr.slice(i - period + 1, i + 1);
+        return Number((slice.reduce((a, b) => a + b, 0) / period).toFixed(4));
+      });
+    }
+
+    function updateChartStar() {
+      const btn = document.getElementById('toggleStarChartBtn');
+      const starred = state.watchlist.includes(state.assetId);
+      btn.className = 'rounded-xl border border-line bg-card p-2 transition ' + (starred ? 'text-amber-400' : 'text-slate-400 hover:text-amber-300');
+    }
+
+    function renderChartTab() {
+      const sel = document.getElementById('assetSelect');
+      if (!sel.options.length) sel.innerHTML = ASSETS.map(a => `<option value="${a.id}">${a.symbol} — ${a.name}</option>`).join('');
+      sel.value = state.assetId;
+      updateChartStar();
+
+      const asset = getAsset(state.assetId);
+      document.getElementById('chartAssetPrice').textContent = fmtPrice(asset.price);
+      const ch = document.getElementById('chartAssetChange');
+      ch.textContent = `${asset.change >= 0 ? '+' : ''}${asset.change}%`;
+      ch.className = 'font-num text-xs font-semibold ' + (asset.change >= 0 ? 'text-emeraldcore' : 'text-coralcore');
+
+      const data = genSeries(asset.price, state.tf);
+      const sma10 = calcSMA(data, 10);
+      const sma20 = calcSMA(data, 20);
+      const show10 = document.getElementById('toggleSma10').checked;
+      const show20 = document.getElementById('toggleSma20').checked;
+
+      const last10 = sma10[sma10.length - 1];
+      const last20 = sma20[sma20.length - 1];
+      document.getElementById('techSma10').textContent = last10 ? fmtPrice(last10) : '--';
+      document.getElementById('techSma20').textContent = last20 ? fmtPrice(last20) : '--';
+      const bull = last10 && last20 && last10 >= last20;
+      const tr = document.getElementById('techTrend');
+      tr.textContent = bull ? 'صعودي (Bullish)' : 'هبوطي (Bearish)';
+      tr.className = 'mt-1 font-bold ' + (bull ? 'text-emeraldcore' : 'text-coralcore');
+      document.getElementById('techRange').textContent = `${fmtPrice(Math.min(...data))} - ${fmtPrice(Math.max(...data))}`;
+
+      document.getElementById('assetNoteInput').value = state.notes[asset.id] || '';
+
+      const datasets = [{
+        label: asset.symbol,
+        data,
+        borderColor: asset.change >= 0 ? '#10B981' : '#F43F5E',
+        backgroundColor: asset.change >= 0 ? 'rgba(16,185,129,0.12)' : 'rgba(244,63,94,0.12)',
+        borderWidth: 2, fill: true, tension: 0.28, pointRadius: 0
+      }];
+      if (show10) datasets.push({ label: 'SMA 10', data: sma10, borderColor: '#38BDF8', borderWidth: 1.6, pointRadius: 0, fill: false });
+      if (show20) datasets.push({ label: 'SMA 20', data: sma20, borderColor: '#FBBF24', borderWidth: 1.6, borderDash: [4, 3], pointRadius: 0, fill: false });
+
+      if (analysisChart) analysisChart.destroy();
+      analysisChart = new Chart(document.getElementById('analysisChart').getContext('2d'), {
+        type: 'line',
+        data: { labels: data.map((_, i) => i + 1), datasets },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#CBD5E1', boxWidth: 12 } } },
+          scales: {
+            x: { grid: { color: 'rgba(35,44,66,0.4)' }, ticks: { color: '#64748B', maxTicksLimit: 8 } },
+            y: { position: 'right', grid: { color: 'rgba(35,44,66,0.45)' }, ticks: { color: '#94A3B8' } }
+          }
+        }
+      });
+    }
+
+    function calculateRisk() {
+      const type = document.getElementById('calcType').value;
+      const bal = parseFloat(document.getElementById('calcBalance').value) || 0;
+      const riskPct = parseFloat(document.getElementById('calcRiskPct').value) || 0;
+      const entry = parseFloat(document.getElementById('calcEntry').value) || 0;
+      const stop = parseFloat(document.getElementById('calcStop').value) || 0;
+      const target = parseFloat(document.getElementById('calcTarget').value) || 0;
+
+      const riskUsd = bal * (riskPct / 100);
+      const dist = Math.abs(entry - stop);
+      document.getElementById('resRiskUsd').textContent = fmtUsd(riskUsd);
+
+      if (dist <= 0 || entry <= 0) {
+        document.getElementById('resPosSize').textContent = '--';
+        document.getElementById('resRewardUsd').textContent = '--';
+        document.getElementById('resRR').textContent = '--';
+        return;
+      }
+
+      const units = riskUsd / dist;
+      let sizeLabel = `${units.toFixed(units < 10 ? 3 : 2)} units`;
+      if (type === 'forex') sizeLabel = `${(units / 100000).toFixed(2)} lots`;
+      else if (type === 'gold') sizeLabel = `${units.toFixed(2)} oz (${(units / 100).toFixed(2)} lots)`;
+      document.getElementById('resPosSize').textContent = sizeLabel;
+
+      const rewardDist = target > 0 ? Math.abs(target - entry) : 0;
+      const rr = rewardDist > 0 ? rewardDist / dist : 0;
+      document.getElementById('resRewardUsd').textContent = rewardDist > 0 ? fmtUsd(riskUsd * rr) : '--';
+      document.getElementById('resRR').textContent = rr > 0 ? `1 : ${rr.toFixed(2)}` : '--';
+    }
+
+    function renderJournal() {
+      const j = state.journal;
+      const total = j.length;
+      const wins = j.filter(x => x.pnl > 0).length;
+      const net = j.reduce((a, b) => a + b.pnl, 0);
+      const best = j.length ? Math.max(...j.map(x => x.pnl)) : 0;
+
+      document.getElementById('jTotal').textContent = total;
+      document.getElementById('jWinRate').textContent = total ? ((wins / total) * 100).toFixed(0) + '%' : '0%';
+      const netEl = document.getElementById('jNetPnl');
+      netEl.textContent = fmtUsd(net);
+      netEl.className = 'font-num mt-1 text-2xl font-bold ' + (net >= 0 ? 'text-emeraldcore' : 'text-coralcore');
+      document.getElementById('jBest').textContent = fmtUsd(best);
+
+      document.getElementById('journalBody').innerHTML = j.length ? j.map((r, i) => `
+        <tr>
+          <td class="px-4 py-2.5 font-num text-slate-300">${r.date}</td>
+          <td class="px-4 py-2.5 font-num font-bold text-white">${r.asset}</td>
+          <td class="px-4 py-2.5 text-center"><span class="rounded px-2 py-0.5 font-bold ${r.side === 'Buy' ? 'bg-emeraldcore/20 text-emeraldcore' : 'bg-coralcore/20 text-coralcore'}">${r.side === 'Buy' ? 'شراء' : 'بيع'}</span></td>
+          <td class="px-4 py-2.5 text-end font-num font-bold ${r.pnl >= 0 ? 'text-emeraldcore' : 'text-coralcore'}">${fmtUsd(r.pnl)}</td>
+          <td class="px-4 py-2.5 text-slate-300">${r.note || '—'}</td>
+          <td class="px-4 py-2.5 text-center"><button data-delj="${i}" class="del-j text-slate-400 hover:text-coralcore">✕</button></td>
+        </tr>`).join('') : '<tr><td colspan="6" class="py-6 text-center text-slate-400">لم تُسجَّل صفقات بعد — أضف أول صفقة بالأعلى.</td></tr>';
+
+      document.querySelectorAll('.del-j').forEach(b => b.addEventListener('click', () => {
+        state.journal.splice(parseInt(b.dataset.delj, 10), 1);
+        saveStore('excora_journal', state.journal);
+        renderJournal();
+      }));
+
+      // Equity curve
+      let eq = 0;
+      const pts = j.slice().reverse().map(x => { eq += x.pnl; return Number(eq.toFixed(2)); });
+      if (equityChart) equityChart.destroy();
+      equityChart = new Chart(document.getElementById('equityChart').getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: pts.length ? pts.map((_, i) => `#${i + 1}`) : ['—'],
+          datasets: [{ label: 'Equity ($)', data: pts.length ? pts : [0], borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.14)', fill: true, tension: 0.25 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { ticks: { color: '#64748B' }, grid: { color: 'rgba(35,44,66,0.35)' } }, y: { position: 'right', ticks: { color: '#94A3B8' }, grid: { color: 'rgba(35,44,66,0.4)' } } }
+        }
+      });
+    }
+
+    function renderIdeasAndAlerts() {
+      const sel = document.getElementById('alertAsset');
+      if (!sel.options.length) sel.innerHTML = ASSETS.map(a => `<option value="${a.symbol}">${a.symbol}</option>`).join('');
+
+      document.getElementById('alertsList').innerHTML = state.alerts.length ? state.alerts.map((al, i) => `
+        <div class="flex items-center justify-between rounded-xl border border-line bg-card px-3 py-2">
+          <div><strong class="font-num text-white">${al.asset}</strong> · ${al.cond === 'above' ? 'أعلى من' : 'أقل من'} <span class="font-num text-sky-400 font-bold">${al.price}</span></div>
+          <button data-dela="${i}" class="del-a text-slate-400 hover:text-coralcore">✕</button>
+        </div>`).join('') : '<div class="text-slate-400">لا توجد تنبيهات نشطة بعد.</div>';
+
+      document.querySelectorAll('.del-a').forEach(b => b.addEventListener('click', () => {
+        state.alerts.splice(parseInt(b.dataset.dela, 10), 1);
+        saveStore('excora_alerts', state.alerts);
+        renderIdeasAndAlerts();
+      }));
+
+      document.getElementById('ideasFeed').innerHTML = state.ideas.length ? state.ideas.map(id => `
+        <div class="rounded-xl border border-line bg-card p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-num font-bold text-white">${id.symbol}</span>
+            <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ${id.bias === 'bull' ? 'bg-emeraldcore/20 text-emeraldcore' : id.bias === 'bear' ? 'bg-coralcore/20 text-coralcore' : 'bg-slate-600/40 text-slate-200'}">${id.bias === 'bull' ? 'صعودي' : id.bias === 'bear' ? 'هبوطي' : 'محايد'}</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">${id.text}</p>
+        </div>`).join('') : '<div class="text-xs text-slate-400 text-center py-4">لا توجد أفكار تحليلية منشورة بعد — اكتب أول تحليل لك بالأعلى.</div>';
+    }
+
+    function applyLang() {
+      const d = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = state.lang === 'ar' ? 'EN' : 'AR';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n];
+      });
+    }
+
+    function init() {
+      if (window.lucide) lucide.createIcons();
+      document.getElementById('jDate').value = new Date().toISOString().slice(0, 10);
+
+      document.getElementById('brandBtn').addEventListener('click', () => switchTab('overview'));
+      document.getElementById('goChartsBtn').addEventListener('click', () => switchTab('charts'));
+      document.getElementById('goCalcBtn').addEventListener('click', () => switchTab('calc'));
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileNav').classList.toggle('hidden'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.getElementById('langBtn').addEventListener('click', () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; applyLang(); });
+
+      document.querySelectorAll('.cat-btn').forEach(b => b.addEventListener('click', () => {
+        state.cat = b.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(x => x.className = x === b ? 'cat-btn rounded-lg bg-skycore px-2.5 py-1 font-bold text-white' : 'cat-btn rounded-lg border border-line px-2.5 py-1 text-slate-300');
+        renderOverview();
+      }));
+
+      document.getElementById('assetSelect').addEventListener('change', e => { state.assetId = e.target.value; renderChartTab(); });
+      document.getElementById('toggleStarChartBtn').addEventListener('click', () => toggleWatchlist(state.assetId));
+      document.getElementById('toggleSma10').addEventListener('change', renderChartTab);
+      document.getElementById('toggleSma20').addEventListener('change', renderChartTab);
+      document.querySelectorAll('.tf-btn').forEach(b => b.addEventListener('click', () => {
+        state.tf = b.dataset.tf;
+        document.querySelectorAll('.tf-btn').forEach(x => x.className = x === b ? 'tf-btn rounded bg-skycore px-2 py-1 font-bold text-white' : 'tf-btn rounded px-2 py-1 text-slate-400 hover:text-white');
+        renderChartTab();
+      }));
+      document.getElementById('saveAssetNoteBtn').addEventListener('click', () => {
+        state.notes[state.assetId] = document.getElementById('assetNoteInput').value.trim();
+        saveStore('excora_notes', state.notes);
+        toast('تم حفظ ملاحظة التحليل محلياً.', 'ok');
+      });
+
+      ['calcType', 'calcBalance', 'calcRiskPct', 'calcEntry', 'calcStop', 'calcTarget'].forEach(id => {
+        document.getElementById(id).addEventListener('input', calculateRisk);
+      });
+
+      document.getElementById('journalForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.journal.unshift({
+          asset: document.getElementById('jAsset').value.trim().toUpperCase(),
+          side: document.getElementById('jSide').value,
+          pnl: parseFloat(document.getElementById('jPnl').value) || 0,
+          date: document.getElementById('jDate').value,
+          note: document.getElementById('jNote').value.trim()
+        });
+        saveStore('excora_journal', state.journal);
+        renderJournal();
+        e.target.reset();
+        document.getElementById('jDate').value = new Date().toISOString().slice(0, 10);
+        toast('تمت إضافة الصفقة إلى الدفتر.', 'ok');
+      });
+
+      document.getElementById('alertForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.alerts.unshift({
+          asset: document.getElementById('alertAsset').value,
+          cond: document.getElementById('alertCond').value,
+          price: document.getElementById('alertPrice').value
+        });
+        saveStore('excora_alerts', state.alerts);
+        renderIdeasAndAlerts();
+        e.target.reset();
+        toast('تمت إضافة التنبيه.', 'ok');
+      });
+
+      document.getElementById('ideaForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.ideas.unshift({
+          symbol: document.getElementById('ideaSymbol').value.trim().toUpperCase(),
+          bias: document.getElementById('ideaBias').value,
+          text: document.getElementById('ideaText').value.trim()
+        });
+        saveStore('excora_ideas', state.ideas);
+        renderIdeasAndAlerts();
+        e.target.reset();
+        toast('تم نشر الفكرة التحليلية محلياً.', 'ok');
+      });
+
+      renderOverview();
+      calculateRisk();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
