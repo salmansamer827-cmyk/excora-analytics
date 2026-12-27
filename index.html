@@ -62,6 +62,14 @@
     .custom-scroll::-webkit-scrollbar-thumb { background: #232C42; border-radius: 9999px; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
     .fade-in { animation: fadeIn 0.2s ease-out; }
+    .tv-frame {
+      height: 500px;
+      min-height: 420px;
+      width: 100%;
+    }
+    @media (max-width: 640px) {
+      .tv-frame { height: 420px; min-height: 360px; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -113,12 +121,20 @@
     </div>
   </header>
 
+  <!-- Live TradingView Ticker Tape -->
+  <div class="border-b border-line bg-jet">
+    <div id="tvTickerContainer" class="tradingview-widget-container w-full min-h-[46px]"></div>
+  </div>
+
   <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-5 space-y-5">
 
     <!-- Notice -->
     <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-xs text-slate-300">
-      <span data-i18n="notice_txt"><strong>EXCORA Analytics:</strong> منصة تحليل وأدوات مساعدة للمتداولين فقط — لا تستقبل إيداعات ولا تنفّذ صفقات. أسعار السوق المعروضة تجريبية للمعاينة.</span>
-      <span class="rounded-full border border-emeraldcore/30 bg-emeraldcore/10 px-2.5 py-0.5 text-[11px] font-bold text-emeraldcore">PWA Ready</span>
+      <span data-i18n="notice_txt"><strong>EXCORA Analytics:</strong> منصة تحليل وأدوات مساعدة فقط (بدون إيداعات أو تنفيذ صفقات). الرسوم البيانية وشريط الأسعار من TradingView، وأسعار الكريبتو الحية من Binance API، وأسعار الفوركس مرجعية.</span>
+      <span class="rounded-full border border-emeraldcore/30 bg-emeraldcore/10 px-2.5 py-0.5 text-[11px] font-bold text-emeraldcore flex items-center gap-1.5">
+        <span class="h-1.5 w-1.5 rounded-full bg-emeraldcore animate-pulse"></span>
+        <span>v2 Live</span>
+      </span>
     </div>
 
     <!-- OVERVIEW TAB -->
@@ -127,16 +143,16 @@
         <div class="lg:col-span-8 space-y-4">
           <span class="inline-flex items-center gap-2 rounded-full border border-skycore/30 bg-skycore/10 px-3 py-1 text-xs font-semibold text-sky-300">
             <span class="h-1.5 w-1.5 rounded-full bg-emeraldcore"></span>
-            <span data-i18n="hero_pill">تحليل احترافي بلا تعقيد</span>
+            <span data-i18n="hero_pill">تحليل مباشر مدعوم بـ TradingView</span>
           </span>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight" data-i18n="hero_title">
             اقرأ كل الأسواق في <span class="text-skycore">شاشة واحدة</span>
           </h1>
           <p class="max-w-2xl text-sm text-slate-300 leading-relaxed" data-i18n="hero_desc">
-            راقب الكريبتو والأسهم والذهب والنفط والفوركس، واحسب حجم اللوت والمخاطرة بدقة، ودوّن صفقاتك وأفكارك التحليلية في منصة واحدة سريعة ومناسبة للهاتف والكمبيوتر.
+            راقب الكريبتو والأسهم والذهب والنفط والفوركس برسوم بيانية تفاعلية حية من TradingView، واحسب حجم اللوت والمخاطرة بدقة، ودوّن صفقاتك وأفكارك التحليلية في منصة واحدة سريعة ومناسبة للهاتف.
           </p>
           <div class="flex flex-wrap gap-3 pt-1">
-            <button id="goChartsBtn" class="rounded-xl bg-skycore px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-500 transition" data-i18n="cta_charts">افتح شاشة التحليل</button>
+            <button id="goChartsBtn" class="rounded-xl bg-skycore px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-500 transition" data-i18n="cta_charts">افتح شاشة التحليل المباشر</button>
             <button id="goCalcBtn" class="rounded-xl border border-line bg-card px-5 py-2.5 text-sm font-semibold text-slate-100 hover:border-skycore transition" data-i18n="cta_calc">حاسبة المخاطر واللوت</button>
           </div>
         </div>
@@ -147,9 +163,15 @@
 
       <!-- Watchlist -->
       <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-lg font-bold text-white" data-i18n="wl_title">قائمة المراقبة (Watchlist)</h2>
-          <span class="text-xs text-slate-400" data-i18n="wl_hint">اضغط على أي أصل للتحليل أو النجمة للإزالة</span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-white" data-i18n="wl_title">قائمة المراقبة (Watchlist)</h2>
+            <p class="text-xs text-slate-400" id="lastUpdateText">جارٍ جلب أسعار السوق المباشرة...</p>
+          </div>
+          <button id="refreshPricesBtn" class="inline-flex items-center gap-1.5 rounded-xl border border-line bg-card px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-skycore transition">
+            <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+            <span data-i18n="refresh_btn">تحديث الأسعار</span>
+          </button>
         </div>
         <div id="watchlistGrid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
       </div>
@@ -172,8 +194,9 @@
               <tr>
                 <th class="px-4 py-2.5 text-start">الأصل</th>
                 <th class="px-4 py-2.5 text-start">الفئة</th>
-                <th class="px-4 py-2.5 text-end">السعر (تجريبي)</th>
+                <th class="px-4 py-2.5 text-end">السعر</th>
                 <th class="px-4 py-2.5 text-end">التغير 24س</th>
+                <th class="px-4 py-2.5 text-center">المصدر</th>
                 <th class="px-4 py-2.5 text-center">مراقبة</th>
                 <th class="px-4 py-2.5 text-center">تحليل</th>
               </tr>
@@ -185,71 +208,104 @@
     </section>
 
     <!-- CHARTS & ANALYSIS TAB -->
-    <section id="tab-charts" class="tab-panel hidden fade-in space-y-5">
-      <div class="panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
+    <section id="tab-charts" class="tab-panel hidden fade-in space-y-4">
+      <div class="panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
           <select id="assetSelect" class="rounded-xl border border-line bg-card px-3 py-2 text-sm font-bold text-white focus:border-skycore focus:outline-none"></select>
           <button id="toggleStarChartBtn" class="rounded-xl border border-line bg-card p-2 text-slate-300 hover:text-amber-400 transition" title="Watchlist">
             <i data-lucide="star" class="h-4 w-4"></i>
           </button>
           <div>
-            <div id="chartAssetPrice" class="font-num text-xl font-bold text-white">--</div>
-            <div id="chartAssetChange" class="font-num text-xs font-semibold">--</div>
+            <div id="chartAssetPrice" class="font-num text-lg font-bold text-white">--</div>
+            <div id="chartAssetChange" class="font-num text-xs font-semibold text-slate-400">--</div>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 text-xs">
-          <label class="flex items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 py-1.5 cursor-pointer">
-            <input id="toggleSma10" type="checkbox" checked class="accent-sky-500" />
-            <span class="font-num text-sky-400 font-semibold">SMA 10</span>
-          </label>
-          <label class="flex items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 py-1.5 cursor-pointer">
-            <input id="toggleSma20" type="checkbox" checked class="accent-amber-400" />
-            <span class="font-num text-amber-400 font-semibold">SMA 20</span>
-          </label>
+          <!-- Custom Symbol Search -->
+          <form id="customSymbolForm" class="flex items-center gap-1.5">
+            <input id="customSymbolInput" type="text" placeholder="BINANCE:XRPUSDT" class="font-num w-36 sm:w-44 rounded-lg border border-line bg-card px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:border-skycore focus:outline-none text-start" />
+            <button type="submit" class="rounded-lg border border-skycore/50 bg-skycore/15 px-2.5 py-1.5 font-bold text-sky-300 hover:bg-skycore hover:text-white transition" data-i18n="open_symbol">عرض</button>
+          </form>
+
+          <!-- Mode Switch -->
           <div class="flex gap-1 border border-line rounded-lg bg-card p-0.5">
-            <button data-tf="1H" class="tf-btn rounded px-2 py-1 text-slate-400 hover:text-white">1H</button>
-            <button data-tf="4H" class="tf-btn rounded px-2 py-1 text-slate-400 hover:text-white">4H</button>
-            <button data-tf="1D" class="tf-btn rounded bg-skycore px-2 py-1 font-bold text-white">1D</button>
-            <button data-tf="1W" class="tf-btn rounded px-2 py-1 text-slate-400 hover:text-white">1W</button>
+            <button id="modeTvBtn" class="rounded px-2.5 py-1 font-bold bg-skycore text-white" data-i18n="mode_tv">TradingView</button>
+            <button id="modeLiteBtn" class="rounded px-2.5 py-1 text-slate-400 hover:text-white" data-i18n="mode_lite">SMA سريع</button>
+          </div>
+
+          <!-- Timeframe -->
+          <div class="flex gap-1 border border-line rounded-lg bg-card p-0.5">
+            <button data-tf="60" class="tf-btn rounded px-2 py-1 text-slate-400 hover:text-white">1H</button>
+            <button data-tf="240" class="tf-btn rounded px-2 py-1 text-slate-400 hover:text-white">4H</button>
+            <button data-tf="D" class="tf-btn rounded bg-skycore px-2 py-1 font-bold text-white">1D</button>
+            <button data-tf="W" class="tf-btn rounded px-2 py-1 text-slate-400 hover:text-white">1W</button>
           </div>
         </div>
       </div>
 
-      <div class="grid gap-5 lg:grid-cols-12">
-        <div class="lg:col-span-8 panel rounded-2xl p-4">
-          <div class="relative h-80 w-full">
-            <canvas id="analysisChart"></canvas>
-          </div>
-        </div>
-
-        <div class="lg:col-span-4 space-y-4">
-          <div class="panel rounded-2xl p-4 space-y-3">
-            <h3 class="text-sm font-bold text-white">ملخص المؤشرات (من الرسم الحالي)</h3>
-            <div class="grid grid-cols-2 gap-2 text-xs">
-              <div class="rounded-xl bg-card p-3 border border-line/70">
-                <div class="text-slate-400">الاتجاه العام</div>
-                <div id="techTrend" class="mt-1 font-bold text-emeraldcore">--</div>
-              </div>
-              <div class="rounded-xl bg-card p-3 border border-line/70">
-                <div class="text-slate-400 font-num">SMA 10</div>
-                <div id="techSma10" class="mt-1 font-num font-bold text-sky-400">--</div>
-              </div>
-              <div class="rounded-xl bg-card p-3 border border-line/70">
-                <div class="text-slate-400 font-num">SMA 20</div>
-                <div id="techSma20" class="mt-1 font-num font-bold text-amber-400">--</div>
-              </div>
-              <div class="rounded-xl bg-card p-3 border border-line/70">
-                <div class="text-slate-400">نطاق الفترة</div>
-                <div id="techRange" class="mt-1 font-num font-bold text-white">--</div>
-              </div>
+      <div class="grid gap-4 lg:grid-cols-12">
+        <!-- Main Chart Area -->
+        <div class="lg:col-span-9 panel rounded-2xl p-2 sm:p-3 overflow-hidden">
+          <!-- TradingView Live Widget -->
+          <div id="tvChartWrapper">
+            <div id="tvChartContainer" class="tv-frame rounded-xl overflow-hidden bg-jet"></div>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-slate-400">
+              <span id="tvSymbolLabel" class="font-num text-slate-300">OANDA:XAUUSD</span>
+              <a id="tvExternalLink" href="https://www.tradingview.com/" target="_blank" rel="noopener" class="text-sky-400 hover:underline">الرسوم البيانية بواسطة TradingView</a>
             </div>
           </div>
 
+          <!-- Lightweight Fallback Chart.js SMA View -->
+          <div id="liteChartWrapper" class="hidden p-2 space-y-3">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <label class="flex items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 py-1.5 cursor-pointer">
+                <input id="toggleSma10" type="checkbox" checked class="accent-sky-500" />
+                <span class="font-num text-sky-400 font-semibold">SMA 10</span>
+              </label>
+              <label class="flex items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 py-1.5 cursor-pointer">
+                <input id="toggleSma20" type="checkbox" checked class="accent-amber-400" />
+                <span class="font-num text-amber-400 font-semibold">SMA 20</span>
+              </label>
+              <span id="liteChartNote" class="text-slate-400 text-[11px]">عرض مبسط بدون الحاجة لويدجت خارجي</span>
+            </div>
+            <div class="relative h-80 w-full">
+              <canvas id="analysisChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side Analyst Panel -->
+        <div class="lg:col-span-3 space-y-4">
+          <div class="panel rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-bold text-white" data-i18n="ind_title">معلومات الأصل</h3>
+            <div class="grid grid-cols-2 lg:grid-cols-1 gap-2 text-xs">
+              <div class="rounded-xl bg-card p-3 border border-line/70">
+                <div class="text-slate-400" data-i18n="ind_symbol">رمز TradingView</div>
+                <div id="techSymbol" class="mt-1 font-num font-bold text-sky-400">--</div>
+              </div>
+              <div class="rounded-xl bg-card p-3 border border-line/70">
+                <div class="text-slate-400" data-i18n="ind_source">مصدر السعر</div>
+                <div id="techSource" class="mt-1 font-bold text-white">--</div>
+              </div>
+              <div id="liteStatsBox" class="hidden grid grid-cols-2 gap-2 lg:grid-cols-1">
+                <div class="rounded-xl bg-card p-3 border border-line/70">
+                  <div class="text-slate-400">الاتجاه (SMA)</div>
+                  <div id="techTrend" class="mt-1 font-bold text-emeraldcore">--</div>
+                </div>
+                <div class="rounded-xl bg-card p-3 border border-line/70">
+                  <div class="text-slate-400 font-num">SMA 10 / 20</div>
+                  <div id="techSmaPair" class="mt-1 font-num font-bold text-white">--</div>
+                </div>
+              </div>
+            </div>
+            <button id="sendToCalcBtn" class="w-full rounded-xl border border-line bg-card py-2 text-xs font-semibold text-slate-200 hover:border-skycore transition" data-i18n="use_in_calc">استخدام السعر في حاسبة المخاطر</button>
+          </div>
+
           <div class="panel rounded-2xl p-4 space-y-2.5">
-            <h3 class="text-sm font-bold text-white">ملاحظة المحلّل لهذا الأصل</h3>
-            <textarea id="assetNoteInput" rows="3" placeholder="اكتب مستويات الدعم والمقاومة أو خطة الدخول..." class="w-full rounded-xl border border-line bg-card p-3 text-xs text-white placeholder-slate-500 focus:border-skycore focus:outline-none"></textarea>
-            <button id="saveAssetNoteBtn" class="w-full rounded-xl bg-skycore py-2 text-xs font-bold text-white hover:bg-blue-500 transition">حفظ الملاحظة محلياً</button>
+            <h3 class="text-sm font-bold text-white" data-i18n="note_title">ملاحظة المحلّل</h3>
+            <textarea id="assetNoteInput" rows="4" placeholder="اكتب مستويات الدعم والمقاومة أو خطة الدخول..." class="w-full rounded-xl border border-line bg-card p-3 text-xs text-white placeholder-slate-500 focus:border-skycore focus:outline-none"></textarea>
+            <button id="saveAssetNoteBtn" class="w-full rounded-xl bg-skycore py-2 text-xs font-bold text-white hover:bg-blue-500 transition" data-i18n="save_note">حفظ الملاحظة محلياً</button>
           </div>
         </div>
       </div>
@@ -378,7 +434,10 @@
     <section id="tab-ideas" class="tab-panel hidden fade-in grid gap-5 lg:grid-cols-12">
       <!-- Alerts -->
       <div class="lg:col-span-5 panel rounded-2xl p-5 space-y-4">
-        <h2 class="text-lg font-bold text-white">تنبيهات الأسعار</h2>
+        <div>
+          <h2 class="text-lg font-bold text-white">تنبيهات الأسعار</h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">تُفحَص تلقائياً لأزواج الكريبتو والفوركس عند تحديث الأسعار المباشرة.</p>
+        </div>
         <form id="alertForm" class="space-y-3 text-xs">
           <select id="alertAsset" class="w-full rounded-xl border border-line bg-card px-3 py-2 text-white"></select>
           <div class="grid grid-cols-2 gap-2">
@@ -415,7 +474,7 @@
   </main>
 
   <footer class="mt-8 border-t border-line bg-jet/80 py-4 px-4 text-center text-xs text-slate-400">
-    EXCORA Analytics — منصة تحليل أسواق وملاحظات تداول (ليست نصيحة استثمارية ولا تتضمن إيداعات أو وساطة فعلية).
+    EXCORA Analytics — منصة تحليل أسواق مدعومة برسوم TradingView (ليست نصيحة استثمارية ولا تتضمن إيداعات أو وساطة فعلية).
   </footer>
 
   <script>
@@ -424,37 +483,57 @@
         brand_sub: 'منصة تحليل الأسواق',
         nav_overview: 'نظرة عامة', nav_charts: 'الرسوم والتحليل', nav_calc: 'حاسبة المخاطر',
         nav_journal: 'دفتر الصفقات', nav_ideas: 'التنبيهات والأفكار',
-        notice_txt: 'EXCORA Analytics: منصة تحليل وأدوات مساعدة للمتداولين فقط — لا تستقبل إيداعات ولا تنفّذ صفقات. أسعار السوق المعروضة تجريبية للمعاينة.',
-        hero_pill: 'تحليل احترافي بلا تعقيد',
-        hero_desc: 'راقب الكريبتو والأسهم والذهب والنفط والفوركس، واحسب حجم اللوت والمخاطرة بدقة، ودوّن صفقاتك وأفكارك التحليلية في منصة واحدة سريعة ومناسبة للهاتف والكمبيوتر.',
-        cta_charts: 'افتح شاشة التحليل', cta_calc: 'حاسبة المخاطر واللوت',
-        wl_title: 'قائمة المراقبة (Watchlist)', wl_hint: 'اضغط على أي أصل للتحليل أو النجمة للإزالة',
-        all_markets: 'جميع الأسواق المتاحة'
+        notice_txt: 'EXCORA Analytics: منصة تحليل وأدوات مساعدة فقط (بدون إيداعات أو تنفيذ صفقات). الرسوم البيانية وشريط الأسعار من TradingView، وأسعار الكريبتو الحية من Binance API، وأسعار الفوركس مرجعية.',
+        hero_pill: 'تحليل مباشر مدعوم بـ TradingView',
+        hero_desc: 'راقب الكريبتو والأسهم والذهب والنفط والفوركس برسوم بيانية تفاعلية حية من TradingView، واحسب حجم اللوت والمخاطرة بدقة، ودوّن صفقاتك وأفكارك التحليلية في منصة واحدة سريعة ومناسبة للهاتف.',
+        cta_charts: 'افتح شاشة التحليل المباشر', cta_calc: 'حاسبة المخاطر واللوت',
+        wl_title: 'قائمة المراقبة (Watchlist)',
+        refresh_btn: 'تحديث الأسعار',
+        all_markets: 'جميع الأسواق المتاحة',
+        open_symbol: 'عرض',
+        mode_tv: 'TradingView',
+        mode_lite: 'SMA سريع',
+        ind_title: 'معلومات الأصل',
+        ind_symbol: 'رمز TradingView',
+        ind_source: 'مصدر السعر',
+        use_in_calc: 'استخدام السعر في حاسبة المخاطر',
+        note_title: 'ملاحظة المحلّل',
+        save_note: 'حفظ الملاحظة محلياً'
       },
       en: {
         brand_sub: 'Market Analysis Platform',
         nav_overview: 'Overview', nav_charts: 'Charts & Analysis', nav_calc: 'Risk Calculator',
         nav_journal: 'Trading Journal', nav_ideas: 'Alerts & Ideas',
-        notice_txt: 'EXCORA Analytics: Market analysis & trader tools only — no deposits, no live brokerage execution. Displayed prices are demo data.',
-        hero_pill: 'Pro analysis without clutter',
-        hero_desc: 'Track crypto, stocks, gold, oil, and forex, calculate exact risk & lot size, and log trades and chart ideas in one fast mobile-ready workspace.',
-        cta_charts: 'Open Analysis Chart', cta_calc: 'Risk & Lot Calculator',
-        wl_title: 'Watchlist', wl_hint: 'Click any asset to analyze or star to unpin',
-        all_markets: 'All Markets'
+        notice_txt: 'EXCORA Analytics: Analysis tools only (no deposits or trade execution). Charts & ticker powered by TradingView; crypto live prices via Binance API; FX reference rates.',
+        hero_pill: 'Live charts powered by TradingView',
+        hero_desc: 'Track crypto, stocks, gold, oil, and forex with interactive TradingView charts, calculate exact risk & lot size, and log trades and chart ideas in one fast mobile-ready workspace.',
+        cta_charts: 'Open Live Chart', cta_calc: 'Risk & Lot Calculator',
+        wl_title: 'Watchlist',
+        refresh_btn: 'Refresh Prices',
+        all_markets: 'All Markets',
+        open_symbol: 'Go',
+        mode_tv: 'TradingView',
+        mode_lite: 'Fast SMA',
+        ind_title: 'Asset Info',
+        ind_symbol: 'TradingView Symbol',
+        ind_source: 'Price Source',
+        use_in_calc: 'Use Price in Risk Calc',
+        note_title: 'Analyst Note',
+        save_note: 'Save Note Locally'
       }
     };
 
     const CATS = { crypto: 'كريبتو', commodities: 'ذهب وسلع', stocks: 'أسهم', forex: 'فوركس' };
     const ASSETS = [
-      { id: 'BTC', symbol: 'BTC/USDT', name: 'Bitcoin', cat: 'crypto', price: 96420.5, change: 2.84 },
-      { id: 'ETH', symbol: 'ETH/USDT', name: 'Ethereum', cat: 'crypto', price: 3480.2, change: 1.92 },
-      { id: 'SOL', symbol: 'SOL/USDT', name: 'Solana', cat: 'crypto', price: 214.6, change: -1.14 },
-      { id: 'XAU', symbol: 'XAU/USD', name: 'الذهب', cat: 'commodities', price: 2745.4, change: 0.72 },
-      { id: 'WTI', symbol: 'WTI/USD', name: 'النفط الخام', cat: 'commodities', price: 71.85, change: -0.65 },
-      { id: 'NVDA', symbol: 'NVDA', name: 'NVIDIA Corp.', cat: 'stocks', price: 142.3, change: 3.45 },
-      { id: 'AAPL', symbol: 'AAPL', name: 'Apple Inc.', cat: 'stocks', price: 248.1, change: 0.58 },
-      { id: 'EURUSD', symbol: 'EUR/USD', name: 'يورو / دولار', cat: 'forex', price: 1.0542, change: -0.22 },
-      { id: 'GBPUSD', symbol: 'GBP/USD', name: 'باوند / دولار', cat: 'forex', price: 1.2688, change: 0.31 }
+      { id: 'BTC', symbol: 'BTC/USDT', name: 'Bitcoin', cat: 'crypto', tv: 'BINANCE:BTCUSDT', binance: 'BTCUSDT', price: null, change: null, source: 'loading' },
+      { id: 'ETH', symbol: 'ETH/USDT', name: 'Ethereum', cat: 'crypto', tv: 'BINANCE:ETHUSDT', binance: 'ETHUSDT', price: null, change: null, source: 'loading' },
+      { id: 'SOL', symbol: 'SOL/USDT', name: 'Solana', cat: 'crypto', tv: 'BINANCE:SOLUSDT', binance: 'SOLUSDT', price: null, change: null, source: 'loading' },
+      { id: 'XAU', symbol: 'XAU/USD', name: 'الذهب', cat: 'commodities', tv: 'OANDA:XAUUSD', price: null, change: null, source: 'tv' },
+      { id: 'WTI', symbol: 'WTI/USD', name: 'النفط الخام', cat: 'commodities', tv: 'TVC:USOIL', price: null, change: null, source: 'tv' },
+      { id: 'NVDA', symbol: 'NVDA', name: 'NVIDIA Corp.', cat: 'stocks', tv: 'NASDAQ:NVDA', price: null, change: null, source: 'tv' },
+      { id: 'AAPL', symbol: 'AAPL', name: 'Apple Inc.', cat: 'stocks', tv: 'NASDAQ:AAPL', price: null, change: null, source: 'tv' },
+      { id: 'EURUSD', symbol: 'EUR/USD', name: 'يورو / دولار', cat: 'forex', tv: 'FX:EURUSD', fxCode: 'EUR', price: null, change: null, source: 'loading' },
+      { id: 'GBPUSD', symbol: 'GBP/USD', name: 'باوند / دولار', cat: 'forex', tv: 'FX:GBPUSD', fxCode: 'GBP', price: null, change: null, source: 'loading' }
     ];
 
     function loadStore(key, fallback) {
@@ -469,20 +548,40 @@
       tab: 'overview',
       cat: 'all',
       assetId: 'XAU',
-      tf: '1D',
+      customTv: null,
+      tf: 'D',
+      chartMode: 'tv', // 'tv' | 'lite'
       watchlist: loadStore('excora_wl', ['BTC', 'XAU', 'NVDA', 'EURUSD']),
       notes: loadStore('excora_notes', {}),
       journal: loadStore('excora_journal', []),
       alerts: loadStore('excora_alerts', []),
-      ideas: loadStore('excora_ideas', [])
+      ideas: loadStore('excora_ideas', []),
+      lastUpdated: null
     };
 
     let analysisChart = null;
     let equityChart = null;
+    let refreshTimer = null;
 
     const getAsset = id => ASSETS.find(a => a.id === id) || ASSETS[0];
-    const fmtPrice = n => n < 10 ? n.toFixed(4) : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtPrice = n => (n === null || n === undefined || Number.isNaN(n)) ? '—' : (n < 10 ? n.toFixed(4) : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
     const fmtUsd = n => (n < 0 ? '-' : '') + '$' + Math.abs(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function sourceBadge(src) {
+      if (src === 'live') {
+        return '<span class="inline-flex items-center gap-1 rounded-full border border-emeraldcore/30 bg-emeraldcore/10 px-2 py-0.5 text-[10px] font-bold text-emeraldcore"><span class="h-1.5 w-1.5 rounded-full bg-emeraldcore"></span>مباشر</span>';
+      }
+      if (src === 'ref') {
+        return '<span class="inline-flex items-center gap-1 rounded-full border border-skycore/30 bg-skycore/10 px-2 py-0.5 text-[10px] font-bold text-sky-300">مرجعي</span>';
+      }
+      if (src === 'offline') {
+        return '<span class="inline-flex items-center rounded-full border border-line bg-card px-2 py-0.5 text-[10px] text-slate-400">غير متصل</span>';
+      }
+      if (src === 'loading') {
+        return '<span class="inline-flex items-center rounded-full border border-line bg-card px-2 py-0.5 text-[10px] text-slate-400">جارٍ الجلب...</span>';
+      }
+      return '<span class="inline-flex items-center rounded-full border border-line bg-card px-2 py-0.5 text-[10px] font-semibold text-slate-300 font-num">TradingView</span>';
+    }
 
     function toast(msg, tone = 'info') {
       const el = document.getElementById('toast');
@@ -492,7 +591,166 @@
          tone === 'err' ? 'border-coralcore/50 bg-rose-950 text-rose-200' : 'border-skycore/50 bg-card text-white');
       el.classList.remove('hidden');
       clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.add('hidden'), 2800);
+      window._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    // TradingView Ticker Tape (safe DOM script creation)
+    function mountTickerTape() {
+      const host = document.getElementById('tvTickerContainer');
+      if (!host) return;
+      host.innerHTML = '';
+      const widgetDiv = document.createElement('div');
+      widgetDiv.className = 'tradingview-widget-container__widget';
+      host.appendChild(widgetDiv);
+
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.async = true;
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+      script.text = JSON.stringify({
+        symbols: [
+          { proName: 'BINANCE:BTCUSDT', title: 'BTC/USDT' },
+          { proName: 'BINANCE:ETHUSDT', title: 'ETH/USDT' },
+          { proName: 'BINANCE:SOLUSDT', title: 'SOL/USDT' },
+          { proName: 'OANDA:XAUUSD', title: 'XAU/USD' },
+          { proName: 'TVC:USOIL', title: 'WTI Oil' },
+          { proName: 'NASDAQ:NVDA', title: 'NVDA' },
+          { proName: 'NASDAQ:AAPL', title: 'AAPL' },
+          { proName: 'FX:EURUSD', title: 'EUR/USD' },
+          { proName: 'FX:GBPUSD', title: 'GBP/USD' }
+        ],
+        showSymbolLogo: true,
+        isTransparent: true,
+        displayMode: 'adaptive',
+        colorTheme: 'dark',
+        locale: state.lang === 'ar' ? 'ar_AE' : 'en'
+      });
+      host.appendChild(script);
+    }
+
+    // TradingView Advanced Chart (safe DOM script creation)
+    function mountTradingViewChart(tvSymbol) {
+      const host = document.getElementById('tvChartContainer');
+      if (!host) return;
+      host.innerHTML = '';
+      const inner = document.createElement('div');
+      inner.className = 'tradingview-widget-container';
+      inner.style.height = '100%';
+      inner.style.width = '100%';
+
+      const widgetDiv = document.createElement('div');
+      widgetDiv.className = 'tradingview-widget-container__widget';
+      widgetDiv.style.height = '100%';
+      widgetDiv.style.width = '100%';
+      inner.appendChild(widgetDiv);
+
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.async = true;
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+      script.text = JSON.stringify({
+        autosize: true,
+        symbol: tvSymbol,
+        interval: state.tf,
+        timezone: 'Asia/Baghdad',
+        theme: 'dark',
+        style: '1',
+        locale: state.lang === 'ar' ? 'ar_AE' : 'en',
+        backgroundColor: '#0A0D14',
+        gridColor: 'rgba(35, 44, 66, 0.45)',
+        allow_symbol_change: true,
+        calendar: false,
+        support_host: 'https://www.tradingview.com'
+      });
+      inner.appendChild(script);
+      host.appendChild(inner);
+
+      const label = document.getElementById('tvSymbolLabel');
+      const link = document.getElementById('tvExternalLink');
+      if (label) label.textContent = tvSymbol;
+      if (link) link.href = 'https://www.tradingview.com/symbols/' + encodeURIComponent(tvSymbol.replace(':', '-')) + '/';
+    }
+
+    // Live Public APIs (Binance for Crypto, Open ER-API for Forex)
+    async function fetchLiveMarkets(showToast = false) {
+      let okCount = 0;
+
+      // 1. Binance Crypto live 24h prices
+      try {
+        const res = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22%5D');
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            data.forEach(item => {
+              const a = ASSETS.find(x => x.binance === item.symbol);
+              if (a) {
+                a.price = parseFloat(item.lastPrice);
+                a.change = parseFloat(item.priceChangePercent);
+                a.source = 'live';
+                okCount++;
+              }
+            });
+          }
+        }
+      } catch {
+        ASSETS.filter(a => a.binance).forEach(a => { if (a.price === null) a.source = 'offline'; });
+      }
+
+      // 2. Forex reference rates
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/USD');
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.rates) {
+            ASSETS.filter(a => a.fxCode && data.rates[a.fxCode]).forEach(a => {
+              a.price = 1 / data.rates[a.fxCode];
+              a.source = 'ref';
+              okCount++;
+            });
+          }
+        }
+      } catch {
+        ASSETS.filter(a => a.fxCode).forEach(a => { if (a.price === null) a.source = 'offline'; });
+      }
+
+      if (okCount > 0) {
+        const now = new Date();
+        state.lastUpdated = now.toLocaleTimeString('en-GB', { hour12: false });
+        if (showToast) toast('تم تحديث الأسعار المباشرة بنجاح.', 'ok');
+      } else if (showToast) {
+        toast('تعذر جلب الأسعار الحية حالياً — تحقق من الاتصال.', 'err');
+      }
+
+      const lu = document.getElementById('lastUpdateText');
+      if (lu) {
+        lu.textContent = state.lastUpdated
+          ? `آخر تحديث مباشر: ${state.lastUpdated} · الذهب والنفط والأسهم تُعرض مباشرة عبر TradingView`
+          : 'اضغط على أي أصل لفتح الرسم الحي من TradingView';
+      }
+
+      checkAlerts();
+      if (state.tab === 'overview') renderOverview();
+      if (state.tab === 'charts') updateChartHeaderOnly();
+    }
+
+    function checkAlerts() {
+      let triggered = false;
+      state.alerts.forEach(al => {
+        if (al.triggered) return;
+        const a = ASSETS.find(x => x.symbol === al.asset);
+        if (!a || a.price === null) return;
+        const target = parseFloat(al.price);
+        if (Number.isNaN(target)) return;
+        if ((al.cond === 'above' && a.price >= target) || (al.cond === 'below' && a.price <= target)) {
+          al.triggered = true;
+          triggered = true;
+          toast(`تنبيه سعر: ${al.asset} وصل إلى ${fmtPrice(a.price)}`, 'ok');
+        }
+      });
+      if (triggered) {
+        saveStore('excora_alerts', state.alerts);
+        if (state.tab === 'ideas') renderIdeasAndAlerts();
+      }
     }
 
     function switchTab(tab) {
@@ -525,45 +783,89 @@
       const wg = document.getElementById('watchlistGrid');
       const wlAssets = state.watchlist.map(getAsset);
       wg.innerHTML = wlAssets.length ? wlAssets.map(a => {
-        const up = a.change >= 0;
+        const hasCh = a.change !== null && a.change !== undefined;
+        const up = hasCh && a.change >= 0;
+        const priceHtml = a.price !== null
+          ? `<button data-open="${a.id}" class="open-a font-num text-lg font-bold text-white">${fmtPrice(a.price)}</button>`
+          : `<button data-open="${a.id}" class="open-a text-xs font-bold text-sky-400 hover:underline">افتح الشارت الحي ↗</button>`;
+        const chHtml = hasCh
+          ? `<span class="font-num text-xs font-semibold ${up ? 'text-emeraldcore' : 'text-coralcore'}">${up ? '+' : ''}${a.change.toFixed(2)}%</span>`
+          : sourceBadge(a.source);
         return `<div class="panel rounded-xl p-4 flex flex-col justify-between gap-2 hover:border-skycore transition">
           <div class="flex items-center justify-between">
             <button data-open="${a.id}" class="open-a font-num text-sm font-bold text-white hover:text-skycore">${a.symbol}</button>
             <button data-star="${a.id}" class="star-a text-amber-400 hover:scale-110 transition">★</button>
           </div>
-          <div class="flex items-end justify-between">
-            <button data-open="${a.id}" class="open-a font-num text-lg font-bold text-white">${fmtPrice(a.price)}</button>
-            <span class="font-num text-xs font-semibold ${up ? 'text-emeraldcore' : 'text-coralcore'}">${up ? '+' : ''}${a.change}%</span>
+          <div class="flex items-end justify-between gap-2">
+            ${priceHtml}
+            ${chHtml}
           </div>
         </div>`;
       }).join('') : '<div class="panel rounded-xl p-5 text-xs text-slate-400 sm:col-span-4 text-center">قائمة المراقبة فارغة — اضغط النجمة بجانب أي سوق بالأسفل لإضافته.</div>';
 
       const rows = ASSETS.filter(a => state.cat === 'all' || a.cat === state.cat);
       document.getElementById('marketsBody').innerHTML = rows.map(a => {
-        const up = a.change >= 0;
+        const hasCh = a.change !== null && a.change !== undefined;
+        const up = hasCh && a.change >= 0;
         const starred = state.watchlist.includes(a.id);
         return `<tr class="hover:bg-card/60 transition">
           <td class="px-4 py-2.5"><div class="font-num font-bold text-white">${a.symbol}</div><div class="text-xs text-slate-400">${a.name}</div></td>
           <td class="px-4 py-2.5 text-xs text-slate-300">${CATS[a.cat]}</td>
-          <td class="px-4 py-2.5 text-end font-num font-semibold text-white">${fmtPrice(a.price)}</td>
-          <td class="px-4 py-2.5 text-end font-num font-semibold ${up ? 'text-emeraldcore' : 'text-coralcore'}">${up ? '+' : ''}${a.change}%</td>
+          <td class="px-4 py-2.5 text-end font-num font-semibold text-white">${a.price !== null ? fmtPrice(a.price) : '<span class="text-xs text-slate-400">في الشارت</span>'}</td>
+          <td class="px-4 py-2.5 text-end font-num font-semibold ${hasCh ? (up ? 'text-emeraldcore' : 'text-coralcore') : 'text-slate-500'}">${hasCh ? ((up ? '+' : '') + a.change.toFixed(2) + '%') : '—'}</td>
+          <td class="px-4 py-2.5 text-center">${sourceBadge(a.source)}</td>
           <td class="px-4 py-2.5 text-center"><button data-star="${a.id}" class="star-a text-base ${starred ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'}">${starred ? '★' : '☆'}</button></td>
           <td class="px-4 py-2.5 text-center"><button data-open="${a.id}" class="open-a rounded-lg bg-skycore/20 px-3 py-1 text-xs font-bold text-sky-300 hover:bg-skycore hover:text-white transition">تحليل</button></td>
         </tr>`;
       }).join('');
 
-      document.querySelectorAll('.open-a').forEach(b => b.addEventListener('click', () => { state.assetId = b.dataset.open; switchTab('charts'); }));
+      document.querySelectorAll('.open-a').forEach(b => b.addEventListener('click', () => {
+        state.customTv = null;
+        state.assetId = b.dataset.open;
+        switchTab('charts');
+      }));
       document.querySelectorAll('.star-a').forEach(b => b.addEventListener('click', () => toggleWatchlist(b.dataset.star)));
     }
 
+    function updateChartStar() {
+      const btn = document.getElementById('toggleStarChartBtn');
+      const starred = state.watchlist.includes(state.assetId);
+      btn.className = 'rounded-xl border border-line bg-card p-2 transition ' + (starred ? 'text-amber-400' : 'text-slate-400 hover:text-amber-300');
+    }
+
+    function updateChartHeaderOnly() {
+      const asset = getAsset(state.assetId);
+      const tvSym = state.customTv || asset.tv;
+      document.getElementById('techSymbol').textContent = tvSym;
+      if (state.customTv) {
+        document.getElementById('chartAssetPrice').textContent = state.customTv;
+        document.getElementById('chartAssetChange').textContent = 'TradingView';
+        document.getElementById('chartAssetChange').className = 'font-num text-xs font-semibold text-sky-400';
+        document.getElementById('techSource').textContent = 'TradingView';
+        return;
+      }
+      document.getElementById('chartAssetPrice').textContent = asset.price !== null ? fmtPrice(asset.price) : asset.symbol;
+      const ch = document.getElementById('chartAssetChange');
+      if (asset.change !== null && asset.change !== undefined) {
+        ch.textContent = `${asset.change >= 0 ? '+' : ''}${asset.change.toFixed(2)}%`;
+        ch.className = 'font-num text-xs font-semibold ' + (asset.change >= 0 ? 'text-emeraldcore' : 'text-coralcore');
+      } else {
+        ch.textContent = asset.source === 'ref' ? 'سعر مرجعي (ER-API)' : 'مباشر داخل الشارت';
+        ch.className = 'text-xs font-semibold text-slate-400';
+      }
+      const srcMap = { live: 'Binance API (مباشر)', ref: 'ER-API (مرجعي)', tv: 'TradingView', loading: 'جارٍ الجلب...', offline: 'غير متصل' };
+      document.getElementById('techSource').textContent = srcMap[asset.source] || 'TradingView';
+    }
+
     function genSeries(base, tf) {
-      const seed = base * (tf === '1H' ? 1.15 : tf === '4H' ? 1.35 : tf === '1W' ? 1.75 : 1.5);
-      const pts = []; let cur = base * 0.985;
+      const safeBase = base || 100;
+      const seed = safeBase * (tf === '60' ? 1.15 : tf === '240' ? 1.35 : tf === 'W' ? 1.75 : 1.5);
+      const pts = []; let cur = safeBase * 0.985;
       for (let i = 0; i < 40; i++) {
         cur = cur * (1 + Math.sin(i * 0.45 + seed) * 0.008 + Math.cos(i * 0.25) * 0.004);
-        pts.push(Number(cur.toFixed(base < 10 ? 4 : 2)));
+        pts.push(Number(cur.toFixed(safeBase < 10 ? 4 : 2)));
       }
-      pts[pts.length - 1] = base;
+      pts[pts.length - 1] = safeBase;
       return pts;
     }
 
@@ -575,25 +877,14 @@
       });
     }
 
-    function updateChartStar() {
-      const btn = document.getElementById('toggleStarChartBtn');
-      const starred = state.watchlist.includes(state.assetId);
-      btn.className = 'rounded-xl border border-line bg-card p-2 transition ' + (starred ? 'text-amber-400' : 'text-slate-400 hover:text-amber-300');
-    }
+    function renderLiteChart(asset) {
+      const noteEl = document.getElementById('liteChartNote');
+      const base = asset.price;
+      noteEl.textContent = base !== null
+        ? 'منحنى توضيحي مبني حول آخر سعر مجلوب — للبيانات الحقيقية الكاملة اختر TradingView'
+        : 'بيانات توضيحية للمعاينة — للبيانات الحقيقية المباشرة استخدم وضع TradingView';
 
-    function renderChartTab() {
-      const sel = document.getElementById('assetSelect');
-      if (!sel.options.length) sel.innerHTML = ASSETS.map(a => `<option value="${a.id}">${a.symbol} — ${a.name}</option>`).join('');
-      sel.value = state.assetId;
-      updateChartStar();
-
-      const asset = getAsset(state.assetId);
-      document.getElementById('chartAssetPrice').textContent = fmtPrice(asset.price);
-      const ch = document.getElementById('chartAssetChange');
-      ch.textContent = `${asset.change >= 0 ? '+' : ''}${asset.change}%`;
-      ch.className = 'font-num text-xs font-semibold ' + (asset.change >= 0 ? 'text-emeraldcore' : 'text-coralcore');
-
-      const data = genSeries(asset.price, state.tf);
+      const data = genSeries(base || 100, state.tf);
       const sma10 = calcSMA(data, 10);
       const sma20 = calcSMA(data, 20);
       const show10 = document.getElementById('toggleSma10').checked;
@@ -601,21 +892,17 @@
 
       const last10 = sma10[sma10.length - 1];
       const last20 = sma20[sma20.length - 1];
-      document.getElementById('techSma10').textContent = last10 ? fmtPrice(last10) : '--';
-      document.getElementById('techSma20').textContent = last20 ? fmtPrice(last20) : '--';
       const bull = last10 && last20 && last10 >= last20;
       const tr = document.getElementById('techTrend');
       tr.textContent = bull ? 'صعودي (Bullish)' : 'هبوطي (Bearish)';
       tr.className = 'mt-1 font-bold ' + (bull ? 'text-emeraldcore' : 'text-coralcore');
-      document.getElementById('techRange').textContent = `${fmtPrice(Math.min(...data))} - ${fmtPrice(Math.max(...data))}`;
-
-      document.getElementById('assetNoteInput').value = state.notes[asset.id] || '';
+      document.getElementById('techSmaPair').textContent = `${last10 ? fmtPrice(last10) : '--'} / ${last20 ? fmtPrice(last20) : '--'}`;
 
       const datasets = [{
         label: asset.symbol,
         data,
-        borderColor: asset.change >= 0 ? '#10B981' : '#F43F5E',
-        backgroundColor: asset.change >= 0 ? 'rgba(16,185,129,0.12)' : 'rgba(244,63,94,0.12)',
+        borderColor: '#3B82F6',
+        backgroundColor: 'rgba(59,130,246,0.12)',
         borderWidth: 2, fill: true, tension: 0.28, pointRadius: 0
       }];
       if (show10) datasets.push({ label: 'SMA 10', data: sma10, borderColor: '#38BDF8', borderWidth: 1.6, pointRadius: 0, fill: false });
@@ -634,6 +921,40 @@
           }
         }
       });
+    }
+
+    function renderChartTab() {
+      const sel = document.getElementById('assetSelect');
+      if (!sel.options.length) sel.innerHTML = ASSETS.map(a => `<option value="${a.id}">${a.symbol} — ${a.name}</option>`).join('');
+      sel.value = state.assetId;
+      updateChartStar();
+      updateChartHeaderOnly();
+
+      const asset = getAsset(state.assetId);
+      const tvSym = state.customTv || asset.tv;
+      document.getElementById('assetNoteInput').value = state.notes[state.customTv || asset.id] || '';
+
+      const tvWrap = document.getElementById('tvChartWrapper');
+      const liteWrap = document.getElementById('liteChartWrapper');
+      const liteStats = document.getElementById('liteStatsBox');
+      const modeTvBtn = document.getElementById('modeTvBtn');
+      const modeLiteBtn = document.getElementById('modeLiteBtn');
+
+      if (state.chartMode === 'tv') {
+        tvWrap.classList.remove('hidden');
+        liteWrap.classList.add('hidden');
+        liteStats.classList.add('hidden');
+        modeTvBtn.className = 'rounded px-2.5 py-1 font-bold bg-skycore text-white';
+        modeLiteBtn.className = 'rounded px-2.5 py-1 text-slate-400 hover:text-white';
+        mountTradingViewChart(tvSym);
+      } else {
+        tvWrap.classList.add('hidden');
+        liteWrap.classList.remove('hidden');
+        liteStats.classList.remove('hidden');
+        modeLiteBtn.className = 'rounded px-2.5 py-1 font-bold bg-skycore text-white';
+        modeTvBtn.className = 'rounded px-2.5 py-1 text-slate-400 hover:text-white';
+        renderLiteChart(asset);
+      }
     }
 
     function calculateRisk() {
@@ -697,7 +1018,6 @@
         renderJournal();
       }));
 
-      // Equity curve
       let eq = 0;
       const pts = j.slice().reverse().map(x => { eq += x.pnl; return Number(eq.toFixed(2)); });
       if (equityChart) equityChart.destroy();
@@ -720,8 +1040,8 @@
       if (!sel.options.length) sel.innerHTML = ASSETS.map(a => `<option value="${a.symbol}">${a.symbol}</option>`).join('');
 
       document.getElementById('alertsList').innerHTML = state.alerts.length ? state.alerts.map((al, i) => `
-        <div class="flex items-center justify-between rounded-xl border border-line bg-card px-3 py-2">
-          <div><strong class="font-num text-white">${al.asset}</strong> · ${al.cond === 'above' ? 'أعلى من' : 'أقل من'} <span class="font-num text-sky-400 font-bold">${al.price}</span></div>
+        <div class="flex items-center justify-between rounded-xl border ${al.triggered ? 'border-emeraldcore/50 bg-emerald-950/40' : 'border-line bg-card'} px-3 py-2">
+          <div><strong class="font-num text-white">${al.asset}</strong> · ${al.cond === 'above' ? 'أعلى من' : 'أقل من'} <span class="font-num text-sky-400 font-bold">${al.price}</span>${al.triggered ? ' <span class="text-emeraldcore font-bold">(تم التحقق)</span>' : ''}</div>
           <button data-dela="${i}" class="del-a text-slate-400 hover:text-coralcore">✕</button>
         </div>`).join('') : '<div class="text-slate-400">لا توجد تنبيهات نشطة بعد.</div>';
 
@@ -749,6 +1069,10 @@
       document.querySelectorAll('[data-i18n]').forEach(el => {
         if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n];
       });
+      mountTickerTape();
+      if (state.tab === 'charts' && state.chartMode === 'tv') {
+        mountTradingViewChart(state.customTv || getAsset(state.assetId).tv);
+      }
     }
 
     function init() {
@@ -761,6 +1085,7 @@
       document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileNav').classList.toggle('hidden'));
       document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
       document.getElementById('langBtn').addEventListener('click', () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; applyLang(); });
+      document.getElementById('refreshPricesBtn').addEventListener('click', () => fetchLiveMarkets(true));
 
       document.querySelectorAll('.cat-btn').forEach(b => b.addEventListener('click', () => {
         state.cat = b.dataset.cat;
@@ -768,17 +1093,41 @@
         renderOverview();
       }));
 
-      document.getElementById('assetSelect').addEventListener('change', e => { state.assetId = e.target.value; renderChartTab(); });
+      document.getElementById('assetSelect').addEventListener('change', e => {
+        state.customTv = null;
+        state.assetId = e.target.value;
+        renderChartTab();
+      });
+      document.getElementById('customSymbolForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const raw = document.getElementById('customSymbolInput').value.trim().toUpperCase();
+        if (!raw) return;
+        state.customTv = raw;
+        state.chartMode = 'tv';
+        renderChartTab();
+        toast(`تم فتح الشارت الحي لـ ${raw}`, 'ok');
+      });
+      document.getElementById('modeTvBtn').addEventListener('click', () => { state.chartMode = 'tv'; renderChartTab(); });
+      document.getElementById('modeLiteBtn').addEventListener('click', () => { state.chartMode = 'lite'; renderChartTab(); });
       document.getElementById('toggleStarChartBtn').addEventListener('click', () => toggleWatchlist(state.assetId));
-      document.getElementById('toggleSma10').addEventListener('change', renderChartTab);
-      document.getElementById('toggleSma20').addEventListener('change', renderChartTab);
+      document.getElementById('toggleSma10').addEventListener('change', () => { if (state.chartMode === 'lite') renderLiteChart(getAsset(state.assetId)); });
+      document.getElementById('toggleSma20').addEventListener('change', () => { if (state.chartMode === 'lite') renderLiteChart(getAsset(state.assetId)); });
       document.querySelectorAll('.tf-btn').forEach(b => b.addEventListener('click', () => {
         state.tf = b.dataset.tf;
         document.querySelectorAll('.tf-btn').forEach(x => x.className = x === b ? 'tf-btn rounded bg-skycore px-2 py-1 font-bold text-white' : 'tf-btn rounded px-2 py-1 text-slate-400 hover:text-white');
         renderChartTab();
       }));
+      document.getElementById('sendToCalcBtn').addEventListener('click', () => {
+        const a = getAsset(state.assetId);
+        if (a.price !== null) {
+          document.getElementById('calcEntry').value = a.price < 10 ? a.price.toFixed(4) : a.price.toFixed(2);
+          document.getElementById('calcType').value = a.cat === 'forex' ? 'forex' : (a.id === 'XAU' ? 'gold' : 'crypto_stock');
+        }
+        switchTab('calc');
+      });
       document.getElementById('saveAssetNoteBtn').addEventListener('click', () => {
-        state.notes[state.assetId] = document.getElementById('assetNoteInput').value.trim();
+        const key = state.customTv || state.assetId;
+        state.notes[key] = document.getElementById('assetNoteInput').value.trim();
         saveStore('excora_notes', state.notes);
         toast('تم حفظ ملاحظة التحليل محلياً.', 'ok');
       });
@@ -808,7 +1157,8 @@
         state.alerts.unshift({
           asset: document.getElementById('alertAsset').value,
           cond: document.getElementById('alertCond').value,
-          price: document.getElementById('alertPrice').value
+          price: document.getElementById('alertPrice').value,
+          triggered: false
         });
         saveStore('excora_alerts', state.alerts);
         renderIdeasAndAlerts();
@@ -831,6 +1181,10 @@
 
       renderOverview();
       calculateRisk();
+      mountTickerTape();
+      fetchLiveMarkets(false);
+      clearInterval(refreshTimer);
+      refreshTimer = setInterval(() => fetchLiveMarkets(false), 30000);
     }
 
     window.addEventListener('DOMContentLoaded', init);
