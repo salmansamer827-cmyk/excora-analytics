@@ -92,9 +92,59 @@
     .bottom-nav-pad {
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
+    /* Pro App Launch Splash Screen */
+    #excoraSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, #0F172A 0%, #000000 62%);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+    }
+    #excoraSplash.splash-hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes splashLogoIn {
+      0% { opacity: 0; transform: scale(0.86); filter: drop-shadow(0 0 0 rgba(59,130,246,0)); }
+      60% { opacity: 1; transform: scale(1.02); filter: drop-shadow(0 0 28px rgba(59,130,246,0.32)); }
+      100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 18px rgba(255,255,255,0.14)); }
+    }
+    @keyframes splashWordIn {
+      0% { opacity: 0; transform: translateY(8px); letter-spacing: 0.45em; }
+      100% { opacity: 1; transform: translateY(0); letter-spacing: 0.28em; }
+    }
+    @keyframes splashBar {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(0%); }
+    }
+    .splash-logo-anim { animation: splashLogoIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .splash-word-anim { opacity: 0; animation: splashWordIn 0.7s 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .splash-bar-anim { animation: splashBar 1.05s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+
+  <!-- Pro Launch Splash Screen -->
+  <div id="excoraSplash" aria-hidden="true">
+    <div class="flex flex-col items-center gap-5 px-6">
+      <div class="relative flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full bg-skycore/15 blur-2xl scale-125"></div>
+        <img src="icons/icon-512.png" alt="EXCORA" class="splash-logo-anim relative h-28 w-28 sm:h-32 sm:w-32 rounded-[28px] object-cover bg-black ring-1 ring-white/15 shadow-2xl" />
+      </div>
+      <div class="text-center space-y-1.5">
+        <div class="splash-word-anim font-brand text-2xl sm:text-3xl font-bold text-white pl-[0.28em]">EXCORA</div>
+        <div class="splash-word-anim text-[11px] font-medium tracking-widest text-slate-400">ANALYTICS</div>
+      </div>
+      <div class="mt-2 h-[2px] w-36 overflow-hidden rounded-full bg-white/10">
+        <div class="splash-bar-anim h-full w-full rounded-full bg-gradient-to-r from-skycore via-sky-300 to-white"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast -->
   <div id="toast" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-5 z-50 hidden w-[90%] max-w-sm rounded-xl border border-line bg-card px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-2xl text-center md:text-start"></div>
@@ -104,7 +154,7 @@
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-2.5 sm:px-4">
       <div class="flex items-center gap-3">
         <button id="brandBtn" class="flex items-center gap-2.5 focus:outline-none">
-          <img src="icons/icon-512.png" alt="EXCORA" class="h-8 w-8 sm:h-9 sm:w-9 rounded-lg border border-line object-cover bg-black" />
+          <img src="icons/icon-512.png" alt="EXCORA" class="h-9 w-9 sm:h-10 sm:w-10 rounded-xl object-cover bg-black ring-1 ring-white/15 shadow-md" />
           <div class="leading-none text-start">
             <div class="font-brand text-sm font-bold tracking-[0.18em] text-white">EXCORA</div>
             <div data-i18n="brand_sub" class="text-[10px] text-slate-400 mt-0.5">تحليل الأسواق</div>
@@ -1359,6 +1409,11 @@
         deferredInstallPrompt = null;
         document.getElementById('installAppBtn').classList.add('hidden');
       });
+
+      setTimeout(() => {
+        const sp = document.getElementById('excoraSplash');
+        if (sp) sp.classList.add('splash-hide');
+      }, 1150);
 
       renderOverview();
       calculateRisk();
