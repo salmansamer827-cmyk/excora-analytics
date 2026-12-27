@@ -138,6 +138,101 @@
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
+
+    /* Light Mode Theme (Binance / TradingView Clean Light) */
+    html.light, html.light body {
+      background-color: #F4F6FA;
+      color: #0F172A;
+    }
+    html.light header,
+    html.light nav,
+    html.light footer {
+      background-color: rgba(255, 255, 255, 0.96) !important;
+      border-color: #E2E8F0 !important;
+    }
+    html.light .bg-jet,
+    html.light .bg-jet\/95,
+    html.light .bg-jet\/90,
+    html.light .bg-jet\/80 {
+      background-color: #FFFFFF !important;
+    }
+    html.light .bg-obsidian {
+      background-color: #F4F6FA !important;
+    }
+    html.light .bg-surface,
+    html.light .bg-surface\/60 {
+      background-color: #FFFFFF !important;
+    }
+    html.light .panel {
+      background: #FFFFFF !important;
+      border-color: #E2E8F0 !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    html.light .bg-gradient-to-l {
+      background: linear-gradient(to left, #FFFFFF, #F8FAFC) !important;
+    }
+    html.light .bg-card,
+    html.light .bg-card\/60 {
+      background-color: #F1F5F9 !important;
+    }
+    html.light .border-line,
+    html.light .border-line\/70,
+    html.light .divide-line\/60 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #E2E8F0 !important;
+    }
+    html.light input,
+    html.light select,
+    html.light textarea {
+      background-color: #F8FAFC !important;
+      border-color: #CBD5E1 !important;
+      color: #0F172A !important;
+    }
+    html.light .text-white:not(.bg-skycore):not(.nav-active):not(.bg-emeraldcore):not(.hover\:text-white) {
+      color: #0F172A !important;
+    }
+    html.light .nav-btn.nav-active,
+    html.light .cat-btn.bg-skycore,
+    html.light .tf-btn.bg-skycore,
+    html.light .sub-btn.bg-skycore,
+    html.light #modeTvBtn.bg-skycore,
+    html.light #modeLiteBtn.bg-skycore,
+    html.light button.bg-skycore {
+      color: #FFFFFF !important;
+    }
+    html.light .text-slate-200,
+    html.light .text-slate-300 {
+      color: #334155 !important;
+    }
+    html.light .text-slate-400 {
+      color: #64748B !important;
+    }
+    html.light .text-line {
+      color: #CBD5E1 !important;
+    }
+    html.light .bnav-btn.text-slate-400 {
+      color: #64748B !important;
+    }
+    html.light .bnav-btn.bnav-active {
+      color: #2563EB !important;
+    }
+    html.light #excoraSplash {
+      background: #FFFFFF;
+    }
+    html.light #excoraSplash .text-white {
+      color: #0F172A !important;
+    }
+    html.light #excoraSplash img {
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+    }
+    html.light #toast {
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+      border-color: #CBD5E1 !important;
+    }
+    html.light .ticker-chip:hover {
+      background-color: #F1F5F9;
+      border-radius: 0.5rem;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -183,6 +278,9 @@
           <i data-lucide="star" class="h-3.5 w-3.5 text-amber-400"></i>
           <span class="font-num" id="wlCountNum">4</span>
         </span>
+        <button id="themeBtn" class="rounded-lg border border-line bg-surface p-1.5 text-slate-200 hover:border-skycore transition" aria-label="Theme" title="الوضع الداكن / الفاتح">
+          <i id="themeIcon" data-lucide="sun" class="h-3.5 w-3.5"></i>
+        </button>
         <button id="langBtn" class="rounded-lg border border-line bg-surface px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:border-skycore transition">EN</button>
       </div>
     </div>
@@ -665,6 +763,7 @@
 
     let state = {
       lang: 'ar',
+      theme: loadStore('excora_theme', 'dark'),
       tab: 'overview',
       ideasSub: 'alerts',
       cat: 'all',
@@ -763,11 +862,11 @@
         symbol: tvSymbol,
         interval: state.tf,
         timezone: 'Asia/Baghdad',
-        theme: 'dark',
+        theme: state.theme === 'light' ? 'light' : 'dark',
         style: '1',
         locale: state.lang === 'ar' ? 'ar_AE' : 'en',
-        backgroundColor: '#0A0D14',
-        gridColor: 'rgba(32, 41, 62, 0.45)',
+        backgroundColor: state.theme === 'light' ? '#FFFFFF' : '#0A0D14',
+        gridColor: state.theme === 'light' ? 'rgba(203, 213, 225, 0.55)' : 'rgba(32, 41, 62, 0.45)',
         allow_symbol_change: true,
         calendar: false,
         support_host: 'https://www.tradingview.com'
@@ -808,7 +907,7 @@
         showIntervalTabs: true,
         displayMode: 'single',
         locale: state.lang === 'ar' ? 'ar_AE' : 'en',
-        colorTheme: 'dark'
+        colorTheme: state.theme === 'light' ? 'light' : 'dark'
       });
       inner.appendChild(script);
       host.appendChild(inner);
@@ -832,7 +931,7 @@
       script.async = true;
       script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-events.js';
       script.text = JSON.stringify({
-        colorTheme: 'dark',
+        colorTheme: state.theme === 'light' ? 'light' : 'dark',
         isTransparent: true,
         width: '100%',
         height: '100%',
@@ -1092,10 +1191,10 @@
         data: { labels: data.map((_, i) => i + 1), datasets },
         options: {
           responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#CBD5E1', boxWidth: 12 } } },
+          plugins: { legend: { labels: { color: state.theme === 'light' ? '#334155' : '#CBD5E1', boxWidth: 12 } } },
           scales: {
-            x: { grid: { color: 'rgba(32,41,62,0.4)' }, ticks: { color: '#64748B', maxTicksLimit: 8 } },
-            y: { position: 'right', grid: { color: 'rgba(32,41,62,0.45)' }, ticks: { color: '#94A3B8' } }
+            x: { grid: { color: state.theme === 'light' ? 'rgba(203,213,225,0.5)' : 'rgba(32,41,62,0.4)' }, ticks: { color: '#64748B', maxTicksLimit: 8 } },
+            y: { position: 'right', grid: { color: state.theme === 'light' ? 'rgba(203,213,225,0.55)' : 'rgba(32,41,62,0.45)' }, ticks: { color: state.theme === 'light' ? '#475569' : '#94A3B8' } }
           }
         }
       });
@@ -1263,6 +1362,29 @@
         </div>`).join('') : '<div class="text-xs text-slate-400 text-center py-4">لا توجد أفكار بعد.</div>';
     }
 
+    function applyTheme(reRenderWidgets = false) {
+      const isLight = state.theme === 'light';
+      document.documentElement.classList.toggle('light', isLight);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', isLight ? '#FFFFFF' : '#000000');
+      const icon = document.getElementById('themeIcon');
+      if (icon) {
+        icon.setAttribute('data-lucide', isLight ? 'moon' : 'sun');
+        applyTheme(false);
+      if (window.lucide) lucide.createIcons();
+      }
+      if (reRenderWidgets) {
+        if (state.tab === 'charts') {
+          const tvSym = state.customTv || getAsset(state.assetId).tv;
+          if (state.chartMode === 'tv') mountTradingViewChart(tvSym);
+          else renderLiteChart(getAsset(state.assetId));
+          mountTechnicalGauge(tvSym);
+        }
+        if (state.tab === 'journal') renderJournal();
+        if (state.calendarMounted) mountEconomicCalendar();
+      }
+    }
+
     function applyLang() {
       const d = I18N[state.lang];
       document.documentElement.lang = state.lang;
@@ -1286,6 +1408,11 @@
 
       document.getElementById('brandBtn').addEventListener('click', () => switchTab('overview'));
       document.querySelectorAll('.nav-btn, .bnav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveStore('excora_theme', state.theme);
+        applyTheme(true);
+      });
       document.getElementById('langBtn').addEventListener('click', () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; applyLang(); });
       document.getElementById('refreshPricesBtn').addEventListener('click', () => fetchLiveMarkets(true));
       document.getElementById('marketSearchInput').addEventListener('input', e => { state.search = e.target.value; renderOverview(); });
