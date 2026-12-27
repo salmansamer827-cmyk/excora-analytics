@@ -92,7 +92,7 @@
     .bottom-nav-pad {
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-    /* Pro App Launch Splash Screen */
+    /* Binance-style Clean Launch Splash Screen */
     #excoraSplash {
       position: fixed;
       inset: 0;
@@ -101,48 +101,52 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at 50% 42%, #0F172A 0%, #000000 62%);
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+      background: #000000;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
     #excoraSplash.splash-hide {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
-    @keyframes splashLogoIn {
-      0% { opacity: 0; transform: scale(0.86); filter: drop-shadow(0 0 0 rgba(59,130,246,0)); }
-      60% { opacity: 1; transform: scale(1.02); filter: drop-shadow(0 0 28px rgba(59,130,246,0.32)); }
-      100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 18px rgba(255,255,255,0.14)); }
+    @keyframes binanceSplashPop {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
     }
-    @keyframes splashWordIn {
-      0% { opacity: 0; transform: translateY(8px); letter-spacing: 0.45em; }
-      100% { opacity: 1; transform: translateY(0); letter-spacing: 0.28em; }
+    .splash-logo-anim { animation: binanceSplashPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .splash-word-anim { opacity: 0; animation: binanceSplashPop 0.45s 0.12s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Native EXCORA Ticker Tape (No external logo) */
+    .ex-ticker-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      direction: ltr;
     }
-    @keyframes splashBar {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(0%); }
+    .ex-ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0.5rem 0;
+      animation: exMarquee 28s linear infinite;
     }
-    .splash-logo-anim { animation: splashLogoIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .splash-word-anim { opacity: 0; animation: splashWordIn 0.7s 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .splash-bar-anim { animation: splashBar 1.05s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .ex-ticker-wrap:hover .ex-ticker-track,
+    .ex-ticker-wrap:active .ex-ticker-track {
+      animation-play-state: paused;
+    }
+    @keyframes exMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Pro Launch Splash Screen -->
+  <!-- Binance-style Clean Launch Splash Screen -->
   <div id="excoraSplash" aria-hidden="true">
-    <div class="flex flex-col items-center gap-5 px-6">
-      <div class="relative flex items-center justify-center">
-        <div class="absolute inset-0 rounded-full bg-skycore/15 blur-2xl scale-125"></div>
-        <img src="icons/icon-512.png" alt="EXCORA" class="splash-logo-anim relative h-28 w-28 sm:h-32 sm:w-32 rounded-[28px] object-cover bg-black ring-1 ring-white/15 shadow-2xl" />
-      </div>
-      <div class="text-center space-y-1.5">
-        <div class="splash-word-anim font-brand text-2xl sm:text-3xl font-bold text-white pl-[0.28em]">EXCORA</div>
-        <div class="splash-word-anim text-[11px] font-medium tracking-widest text-slate-400">ANALYTICS</div>
-      </div>
-      <div class="mt-2 h-[2px] w-36 overflow-hidden rounded-full bg-white/10">
-        <div class="splash-bar-anim h-full w-full rounded-full bg-gradient-to-r from-skycore via-sky-300 to-white"></div>
-      </div>
+    <div class="flex flex-col items-center gap-4">
+      <img src="icons/icon-512.png" alt="EXCORA" class="splash-logo-anim h-24 w-24 sm:h-28 sm:w-28 rounded-3xl object-cover bg-black" />
+      <div class="splash-word-anim font-brand text-xl sm:text-2xl font-bold tracking-[0.26em] text-white pl-[0.26em]">EXCORA</div>
     </div>
   </div>
 
@@ -184,9 +188,11 @@
     </div>
   </header>
 
-  <!-- Live TradingView Ticker Tape -->
-  <div class="border-b border-line bg-jet/90">
-    <div id="tvTickerContainer" class="tradingview-widget-container w-full min-h-[40px]"></div>
+  <!-- Native EXCORA Ticker Tape -->
+  <div class="border-b border-line bg-jet">
+    <div class="ex-ticker-wrap w-full">
+      <div id="exTickerTrack" class="ex-ticker-track text-xs"></div>
+    </div>
   </div>
 
   <main class="mx-auto w-full max-w-7xl flex-1 px-3.5 py-4 sm:px-4 sm:py-5 space-y-4 sm:space-y-5 pb-safe-nav md:pb-8">
@@ -558,7 +564,7 @@
   </main>
 
   <footer class="hidden md:block mt-auto border-t border-line bg-jet/80 py-4 px-4 text-center text-xs text-slate-400">
-    EXCORA Analytics — منصة تحليل أسواق مدعومة برسوم وبيانات TradingView (ليست نصيحة استثمارية ولا تتضمن إيداعات أو وساطة فعلية).
+    EXCORA Analytics — منصة تحليل أسواق وأدوات متداولين (ليست نصيحة استثمارية ولا تتضمن إيداعات أو وساطة فعلية).
   </footer>
 
   <!-- Mobile Bottom Navigation Bar -->
@@ -705,36 +711,32 @@
     }
 
     function mountTickerTape() {
-      const host = document.getElementById('tvTickerContainer');
-      if (!host) return;
-      host.innerHTML = '';
-      const widgetDiv = document.createElement('div');
-      widgetDiv.className = 'tradingview-widget-container__widget';
-      host.appendChild(widgetDiv);
-
-      const script = document.createElement('script');
-      script.type = 'text/javascript';
-      script.async = true;
-      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
-      script.text = JSON.stringify({
-        symbols: [
-          { proName: 'BINANCE:BTCUSDT', title: 'BTC' },
-          { proName: 'BINANCE:ETHUSDT', title: 'ETH' },
-          { proName: 'BINANCE:SOLUSDT', title: 'SOL' },
-          { proName: 'OANDA:XAUUSD', title: 'GOLD' },
-          { proName: 'TVC:USOIL', title: 'OIL' },
-          { proName: 'NASDAQ:NVDA', title: 'NVDA' },
-          { proName: 'NASDAQ:AAPL', title: 'AAPL' },
-          { proName: 'FX:EURUSD', title: 'EUR/USD' },
-          { proName: 'FX:GBPUSD', title: 'GBP/USD' }
-        ],
-        showSymbolLogo: true,
-        isTransparent: true,
-        displayMode: 'compact',
-        colorTheme: 'dark',
-        locale: state.lang === 'ar' ? 'ar_AE' : 'en'
-      });
-      host.appendChild(script);
+      const track = document.getElementById('exTickerTrack');
+      if (!track) return;
+      const items = ASSETS.filter(a => a.price !== null);
+      if (!items.length) {
+        track.innerHTML = '<span class="px-4 text-[11px] text-slate-400">EXCORA · BTC · ETH · SOL · XAU · EUR/USD · GBP/USD</span>';
+        return;
+      }
+      const makeChip = a => {
+        const hasCh = a.change !== null && a.change !== undefined;
+        const up = hasCh && a.change >= 0;
+        const ch = hasCh
+          ? `<span class="font-num text-[11px] font-semibold ${up ? 'text-emeraldcore' : 'text-coralcore'}">${up ? '+' : ''}${a.change.toFixed(2)}%</span>`
+          : '';
+        return `<button data-open="${a.id}" class="ticker-chip inline-flex items-center gap-2 px-2 hover:text-skycore transition">
+          <span class="font-num font-bold text-white">${a.symbol}</span>
+          <span class="font-num text-slate-300">${fmtPrice(a.price)}</span>
+          ${ch}
+        </button>`;
+      };
+      const row = items.map(makeChip).join('<span class="text-line">|</span>');
+      track.innerHTML = row + '<span class="text-line px-2">|</span>' + row;
+      track.querySelectorAll('.ticker-chip').forEach(b => b.addEventListener('click', () => {
+        state.customTv = null;
+        state.assetId = b.dataset.open;
+        switchTab('charts');
+      }));
     }
 
     function mountTradingViewChart(tvSymbol) {
@@ -896,6 +898,7 @@
           : 'اضغط على أي أصل للشارت الحي';
       }
 
+      mountTickerTape();
       checkAlerts();
       if (state.tab === 'overview') renderOverview();
       if (state.tab === 'charts') updateChartHeaderOnly();
@@ -1413,7 +1416,7 @@
       setTimeout(() => {
         const sp = document.getElementById('excoraSplash');
         if (sp) sp.classList.add('splash-hide');
-      }, 1150);
+      }, 850);
 
       renderOverview();
       calculateRisk();
