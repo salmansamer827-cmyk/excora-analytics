@@ -11,7 +11,7 @@
   <title>EXCORA Analytics — تحليل الأسواق العالمية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -30,8 +30,9 @@
             coralcore: '#F43F5E',
           },
           fontFamily: {
-            sans: ['Cairo', 'Inter', 'sans-serif'],
-            num: ['Inter', 'Cairo', 'sans-serif'],
+            sans: ['IBM Plex Sans Arabic', 'Inter', 'sans-serif'],
+            num: ['Inter', 'IBM Plex Sans Arabic', 'sans-serif'],
+            brand: ['Space Grotesk', 'Inter', 'sans-serif'],
           }
         }
       }
@@ -41,12 +42,15 @@
     html, body {
       background-color: #0A0D14;
       color: #F1F5F9;
-      font-family: 'Cairo', 'Inter', sans-serif;
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
     }
     .font-num {
-      font-family: 'Inter', 'Cairo', sans-serif;
+      font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+      letter-spacing: -0.015em;
       font-variant-numeric: tabular-nums;
       direction: ltr;
       display: inline-block;
@@ -102,7 +106,7 @@
         <button id="brandBtn" class="flex items-center gap-2.5 focus:outline-none">
           <img src="icons/icon-512.png" alt="EXCORA" class="h-8 w-8 sm:h-9 sm:w-9 rounded-lg border border-line object-cover bg-black" />
           <div class="leading-none text-start">
-            <div class="font-num text-sm font-extrabold tracking-widest text-white">EXCORA</div>
+            <div class="font-brand text-sm font-bold tracking-[0.18em] text-white">EXCORA</div>
             <div data-i18n="brand_sub" class="text-[10px] text-slate-400 mt-0.5">تحليل الأسواق</div>
           </div>
         </button>
@@ -121,10 +125,6 @@
           <i data-lucide="download" class="h-3.5 w-3.5"></i>
           <span>تثبيت</span>
         </button>
-        <span class="inline-flex items-center gap-1.5 rounded-full border border-emeraldcore/30 bg-emeraldcore/10 px-2.5 py-1 text-[10px] font-bold text-emeraldcore">
-          <span class="h-1.5 w-1.5 rounded-full bg-emeraldcore animate-pulse"></span>
-          <span class="font-num">v4 Live</span>
-        </span>
         <span id="watchlistCountPill" class="hidden sm:inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1 text-xs text-slate-200">
           <i data-lucide="star" class="h-3.5 w-3.5 text-amber-400"></i>
           <span class="font-num" id="wlCountNum">4</span>
@@ -145,21 +145,13 @@
     <section id="tab-overview" class="tab-panel fade-in space-y-4 sm:space-y-5">
       <!-- Compact App Hero -->
       <div class="panel rounded-2xl p-4 sm:p-6 grid gap-4 lg:grid-cols-12 items-center bg-gradient-to-l from-jet via-obsidian to-surface">
-        <div class="lg:col-span-8 space-y-2.5 sm:space-y-3 text-center sm:text-start">
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-skycore/30 bg-skycore/10 px-2.5 py-0.5 text-[11px] font-semibold text-sky-300">
-            <span class="h-1.5 w-1.5 rounded-full bg-emeraldcore"></span>
-            <span data-i18n="hero_pill">تحليل مباشر · TradingView</span>
-          </span>
-          <h1 class="text-2xl sm:text-4xl font-extrabold text-white leading-snug" data-i18n="hero_title">
+        <div class="lg:col-span-8 space-y-2 text-center sm:text-start">
+          <h1 class="text-2xl sm:text-4xl font-bold text-white leading-snug tracking-tight" data-i18n="hero_title">
             اقرأ كل الأسواق في <span class="text-skycore">شاشة واحدة</span>
           </h1>
-          <p class="max-w-2xl text-xs sm:text-sm text-slate-300 leading-relaxed mx-auto sm:mx-0" data-i18n="hero_desc">
+          <p class="max-w-2xl text-xs sm:text-sm text-slate-400 leading-relaxed mx-auto sm:mx-0" data-i18n="hero_desc">
             الكريبتو والذهب والنفط والأسهم والفوركس مع مؤشرات فنية، تقويم اقتصادي، وحاسبة مخاطر.
           </p>
-          <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 pt-1">
-            <button id="goChartsBtn" class="rounded-xl bg-skycore px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-blue-500 transition" data-i18n="cta_charts">التحليل المباشر</button>
-            <button id="goCalcBtn" class="rounded-xl border border-line bg-card px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-100 hover:border-skycore transition" data-i18n="cta_calc">حاسبة اللوت</button>
-          </div>
         </div>
         <div class="hidden lg:flex lg:col-span-4 justify-center">
           <img src="icons/icon-512.png" alt="EXCORA Logo" class="h-36 w-36 rounded-2xl border border-line bg-black object-cover shadow-2xl" />
@@ -171,7 +163,7 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-base sm:text-lg font-bold text-white" data-i18n="wl_title">قائمة المراقبة</h2>
-            <p class="text-[11px] text-slate-400" id="lastUpdateText">جارٍ جلب أسعار السوق المباشرة...</p>
+            <p class="text-[11px] text-slate-400" id="lastUpdateText">جارٍ تحديث الأسعار...</p>
           </div>
           <button id="refreshPricesBtn" class="inline-flex items-center gap-1.5 rounded-xl border border-line bg-card px-3 py-1.5 text-[11px] font-semibold text-slate-200 hover:border-skycore transition shrink-0">
             <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
@@ -203,7 +195,6 @@
                 <th class="px-3.5 py-2.5 text-start">الأصل</th>
                 <th class="px-2 py-2.5 text-end">السعر</th>
                 <th class="px-2 py-2.5 text-end">24س</th>
-                <th class="hidden sm:table-cell px-3 py-2.5 text-center">المصدر</th>
                 <th class="px-2 py-2.5 text-center">★</th>
                 <th class="px-3 py-2.5 text-center">فتح</th>
               </tr>
@@ -215,7 +206,7 @@
 
       <!-- Compact Disclaimer Strip -->
       <div class="rounded-xl border border-line/70 bg-surface/60 px-3.5 py-2 text-[11px] text-slate-400 text-center leading-relaxed" data-i18n="notice_short">
-        أدوات تحليل فقط بدون إيداعات أو تنفيذ صفقات · الأسعار من <bdi dir="ltr">TradingView</bdi> و<bdi dir="ltr">Binance API</bdi> (الفوركس مرجعي).
+        أدوات تحليل وملاحظات تداول فقط بدون إيداعات أو تنفيذ صفقات.
       </div>
     </section>
 
@@ -289,7 +280,6 @@
           <div class="panel rounded-2xl p-3 sm:p-4 space-y-2 overflow-hidden">
             <div class="flex items-center justify-between">
               <h3 class="text-xs sm:text-sm font-bold text-white" data-i18n="ta_title">مؤشر الإشارات الفنية (شراء / بيع)</h3>
-              <span class="text-[10px] text-slate-400 font-num">TradingView</span>
             </div>
             <div id="tvTaContainer" class="tv-ta-frame rounded-xl overflow-hidden bg-obsidian"></div>
           </div>
@@ -302,10 +292,6 @@
               <div class="rounded-xl bg-card p-2.5 border border-line/70">
                 <div class="text-[10px] text-slate-400" data-i18n="ind_symbol">رمز TradingView</div>
                 <div id="techSymbol" class="mt-0.5 font-num font-bold text-sky-400 truncate">--</div>
-              </div>
-              <div class="rounded-xl bg-card p-2.5 border border-line/70">
-                <div class="text-[10px] text-slate-400" data-i18n="ind_source">المصدر</div>
-                <div id="techSource" class="mt-0.5 font-bold text-white">--</div>
               </div>
               <div id="liteStatsBox" class="hidden col-span-2 lg:col-span-1 grid grid-cols-2 gap-2">
                 <div class="rounded-xl bg-card p-2.5 border border-line/70">
@@ -513,8 +499,7 @@
 
       <div id="sub-calendar" class="hidden panel rounded-2xl p-3 sm:p-4 space-y-2 overflow-hidden">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm sm:text-base font-bold text-white">التقويم الاقتصادي المباشر (الأخبار المهمة)</h2>
-          <span class="text-[10px] text-slate-400 font-num">TradingView</span>
+          <h2 class="text-sm sm:text-base font-bold text-white">التقويم الاقتصادي (الأخبار المهمة)</h2>
         </div>
         <div id="tvCalendarContainer" class="tv-cal-frame rounded-xl overflow-hidden bg-obsidian"></div>
       </div>
@@ -565,7 +550,7 @@
         wl_title: 'قائمة المراقبة',
         refresh_btn: 'تحديث',
         all_markets: 'جميع الأسواق',
-        notice_short: 'أدوات تحليل فقط بدون إيداعات أو تنفيذ صفقات · الأسعار من TradingView و Binance API (الفوركس مرجعي).',
+        notice_short: 'أدوات تحليل وملاحظات تداول فقط بدون إيداعات أو تنفيذ صفقات.',
         open_symbol: 'عرض',
         mode_tv: 'TradingView',
         mode_lite: 'SMA',
@@ -588,7 +573,7 @@
         wl_title: 'Watchlist',
         refresh_btn: 'Refresh',
         all_markets: 'All Markets',
-        notice_short: 'Analysis tools only — no deposits or execution. Data via TradingView & Binance API (FX reference).',
+        notice_short: 'Analysis tools and trader notes only — no deposits or trade execution.',
         open_symbol: 'Go',
         mode_tv: 'TradingView',
         mode_lite: 'SMA',
@@ -849,7 +834,7 @@
       if (okCount > 0) {
         const now = new Date();
         state.lastUpdated = now.toLocaleTimeString('en-GB', { hour12: false });
-        if (showToast) toast('تم تحديث الأسعار المباشرة.', 'ok');
+        if (showToast) toast('تم تحديث الأسعار.', 'ok');
       } else if (showToast) {
         toast('تعذر جلب الأسعار الحية حالياً.', 'err');
       }
@@ -929,10 +914,10 @@
         const up = hasCh && a.change >= 0;
         const priceHtml = a.price !== null
           ? `<button data-open="${a.id}" class="open-a font-num text-sm sm:text-lg font-bold text-white">${fmtPrice(a.price)}</button>`
-          : `<button data-open="${a.id}" class="open-a text-xs font-bold text-sky-400 hover:underline">الشارت الحي ↗</button>`;
+          : `<button data-open="${a.id}" class="open-a text-xs font-bold text-sky-400 hover:underline">افتح الشارت ↗</button>`;
         const chHtml = hasCh
           ? `<span class="font-num text-[11px] font-semibold ${up ? 'text-emeraldcore' : 'text-coralcore'}">${up ? '+' : ''}${a.change.toFixed(2)}%</span>`
-          : sourceBadge(a.source);
+          : '';
         return `<div class="panel rounded-xl p-3 sm:p-3.5 flex flex-col justify-between gap-2 hover:border-skycore transition">
           <div class="flex items-center justify-between gap-1">
             <button data-open="${a.id}" class="open-a font-num text-xs sm:text-sm font-bold text-white hover:text-skycore truncate">${a.symbol}</button>
@@ -959,11 +944,10 @@
           <td class="px-3.5 py-2.5"><div class="font-num font-bold text-white text-xs sm:text-sm">${a.symbol}</div><div class="text-[10px] text-slate-400">${a.name}</div></td>
           <td class="px-2 py-2.5 text-end font-num font-semibold text-white text-xs sm:text-sm">${a.price !== null ? fmtPrice(a.price) : '<span class="text-[11px] text-slate-400">بالشارت</span>'}</td>
           <td class="px-2 py-2.5 text-end font-num font-semibold text-[11px] sm:text-xs ${hasCh ? (up ? 'text-emeraldcore' : 'text-coralcore') : 'text-slate-500'}">${hasCh ? ((up ? '+' : '') + a.change.toFixed(2) + '%') : '—'}</td>
-          <td class="hidden sm:table-cell px-3 py-2.5 text-center">${sourceBadge(a.source)}</td>
           <td class="px-2 py-2.5 text-center"><button data-star="${a.id}" class="star-a text-sm ${starred ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'}">${starred ? '★' : '☆'}</button></td>
           <td class="px-3 py-2.5 text-center"><button data-open="${a.id}" class="open-a rounded-lg bg-skycore/20 px-2.5 py-1 text-[11px] font-bold text-sky-300 hover:bg-skycore hover:text-white transition">تحليل</button></td>
         </tr>`;
-      }).join('') : '<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">لا توجد نتائج مطابقة للبحث.</td></tr>';
+      }).join('') : '<tr><td colspan="5" class="py-6 text-center text-xs text-slate-400">لا توجد نتائج مطابقة للبحث.</td></tr>';
 
       document.querySelectorAll('.open-a').forEach(b => b.addEventListener('click', () => {
         state.customTv = null;
@@ -987,7 +971,6 @@
         document.getElementById('chartAssetPrice').textContent = state.customTv;
         document.getElementById('chartAssetChange').textContent = 'TradingView';
         document.getElementById('chartAssetChange').className = 'font-num text-[11px] font-semibold text-sky-400';
-        document.getElementById('techSource').textContent = 'TradingView';
         return;
       }
       document.getElementById('chartAssetPrice').textContent = asset.price !== null ? fmtPrice(asset.price) : asset.symbol;
@@ -996,11 +979,9 @@
         ch.textContent = `${asset.change >= 0 ? '+' : ''}${asset.change.toFixed(2)}%`;
         ch.className = 'font-num text-[11px] font-semibold ' + (asset.change >= 0 ? 'text-emeraldcore' : 'text-coralcore');
       } else {
-        ch.textContent = asset.source === 'ref' ? 'سعر مرجعي' : 'مباشر داخل الشارت';
+        ch.textContent = '';
         ch.className = 'text-[11px] font-semibold text-slate-400';
       }
-      const srcMap = { live: 'Binance (مباشر)', ref: 'ER-API (مرجعي)', tv: 'TradingView', loading: 'جارٍ...', offline: 'غير متصل' };
-      document.getElementById('techSource').textContent = srcMap[asset.source] || 'TradingView';
     }
 
     function genSeries(base, tf) {
@@ -1251,8 +1232,6 @@
       document.getElementById('jDate').value = new Date().toISOString().slice(0, 10);
 
       document.getElementById('brandBtn').addEventListener('click', () => switchTab('overview'));
-      document.getElementById('goChartsBtn').addEventListener('click', () => switchTab('charts'));
-      document.getElementById('goCalcBtn').addEventListener('click', () => switchTab('calc'));
       document.querySelectorAll('.nav-btn, .bnav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
       document.getElementById('langBtn').addEventListener('click', () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; applyLang(); });
       document.getElementById('refreshPricesBtn').addEventListener('click', () => fetchLiveMarkets(true));
