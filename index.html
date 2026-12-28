@@ -630,27 +630,28 @@
           <div class="text-end">
             <div id="chartAssetPrice" class="font-num text-lg sm:text-xl font-bold text-txtmain leading-tight">--</div>
             <div id="chartAssetChange" class="font-num text-[11px] font-semibold text-txtmut">--</div>
+            <div id="exTfCountdown" class="mt-0.5 inline-flex items-center gap-1 rounded-md bg-sky-500/15 border border-sky-400/35 px-1.5 py-0.5 text-[10px] font-num font-bold text-sky-400 leading-none" title="الوقت المتبقي لإغلاق الشمعة الحالية">4H • --:--</div>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <!-- Native Timeframes: 1m to Monthly (1M) -->
           <div class="flex gap-1 rounded-xl pill-track p-1 max-w-full overflow-x-auto no-scrollbar">
-            <button data-tf="1m" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1m</button>
-            <button data-tf="3m" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">3m</button>
-            <button data-tf="5m" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">5m</button>
-            <button data-tf="15m" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">15m</button>
-            <button data-tf="30m" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">30m</button>
-            <button data-tf="1h" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1H</button>
-            <button data-tf="2h" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">2H</button>
-            <button data-tf="4h" class="tf-btn shrink-0 rounded-lg bg-exblue px-2 py-1 text-[11px] font-bold text-white keep-white font-num">4H</button>
-            <button data-tf="6h" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">6H</button>
-            <button data-tf="8h" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">8H</button>
-            <button data-tf="12h" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">12H</button>
-            <button data-tf="1d" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1D</button>
-            <button data-tf="3d" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">3D</button>
-            <button data-tf="1w" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1W</button>
-            <button data-tf="1M" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1M</button>
+            <button data-tf="1m" title="فريم دقيقة واحدة" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1m</button>
+            <button data-tf="3m" title="فريم 3 دقائق" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">3m</button>
+            <button data-tf="5m" title="فريم 5 دقائق" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">5m</button>
+            <button data-tf="15m" title="فريم 15 دقيقة" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">15m</button>
+            <button data-tf="30m" title="فريم 30 دقيقة" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">30m</button>
+            <button data-tf="1h" title="فريم ساعة واحدة" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1H</button>
+            <button data-tf="2h" title="فريم ساعتين" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">2H</button>
+            <button data-tf="4h" title="فريم 4 ساعات" class="tf-btn shrink-0 rounded-lg bg-exblue px-2 py-1 text-[11px] font-bold text-white keep-white font-num">4H</button>
+            <button data-tf="6h" title="فريم 6 ساعات" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">6H</button>
+            <button data-tf="8h" title="فريم 8 ساعات" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">8H</button>
+            <button data-tf="12h" title="فريم 12 ساعة" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">12H</button>
+            <button data-tf="1d" title="فريم يومي" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1D</button>
+            <button data-tf="3d" title="فريم 3 أيام" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">3D</button>
+            <button data-tf="1w" title="فريم أسبوعي" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1W</button>
+            <button data-tf="1M" title="فريم شهري" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1M</button>
           </div>
 
           <!-- Native Indicator Toggles -->
@@ -678,7 +679,10 @@
               </div>
               <span id="exChartDataTag" class="rounded-full bg-bgelev px-2 py-0.5 text-[10px] text-txtmut">—</span>
             </div>
-            <div id="excoraChartContainer" class="relative w-full h-[380px] sm:h-[440px] rounded-2xl overflow-hidden bg-bgmain/60 border border-line/60"></div>
+            <div class="relative w-full h-[380px] sm:h-[440px] rounded-2xl overflow-hidden bg-bgmain/60 border border-line/60">
+              <div id="excoraChartContainer" class="w-full h-full"></div>
+              <div id="exChartAxisCountdown" class="pointer-events-none absolute top-2 end-2 z-10 inline-flex items-center gap-1 rounded-md bg-slate-950/80 border border-sky-400/40 px-1.5 py-0.5 text-[10px] font-num font-bold text-sky-300 backdrop-blur-sm">--:--</div>
+            </div>
           </div>
 
           <!-- EXCORA Native Technical Signal Panel (computed from live candles!) -->
@@ -2208,12 +2212,75 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    // === EXCORA LIVE TIMEFRAME CANDLE COUNTDOWN (v36) ===
+    const TF_META = {
+      '1m':  { sec: 60, lbl: '1m', ar: 'دقيقة' },
+      '3m':  { sec: 180, lbl: '3m', ar: '3 دقائق' },
+      '5m':  { sec: 300, lbl: '5m', ar: '5 دقائق' },
+      '15m': { sec: 900, lbl: '15m', ar: '15 دقيقة' },
+      '30m': { sec: 1800, lbl: '30m', ar: '30 دقيقة' },
+      '1h':  { sec: 3600, lbl: '1H', ar: 'ساعة' },
+      '2h':  { sec: 7200, lbl: '2H', ar: 'ساعتان' },
+      '4h':  { sec: 14400, lbl: '4H', ar: '4 ساعات' },
+      '6h':  { sec: 21600, lbl: '6H', ar: '6 ساعات' },
+      '8h':  { sec: 28800, lbl: '8H', ar: '8 ساعات' },
+      '12h': { sec: 43200, lbl: '12H', ar: '12 ساعة' },
+      '1d':  { sec: 86400, lbl: '1D', ar: 'يومي' },
+      '3d':  { sec: 259200, lbl: '3D', ar: '3 أيام' },
+      '1w':  { sec: 604800, lbl: '1W', ar: 'أسبوعي' },
+      '1M':  { sec: 2592000, lbl: '1M', ar: 'شهري' }
+    };
+
+    function getRemainingSecForTf(tf) {
+      const now = new Date();
+      const nowSec = Math.floor(now.getTime() / 1000);
+      if (tf === '1M') {
+        const nextMonthUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1, 0, 0, 0) / 1000;
+        return Math.max(0, Math.floor(nextMonthUtc - nowSec));
+      }
+      if (tf === '1w') {
+        // Align to Monday 00:00 UTC (same as Binance weekly klines)
+        const dow = now.getUTCDay(); // 0=Sun..6=Sat
+        const daysSinceMon = (dow + 6) % 7;
+        const nextMonUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + (7 - daysSinceMon), 0, 0, 0) / 1000;
+        return Math.max(0, Math.floor(nextMonUtc - nowSec));
+      }
+      const step = (TF_META[tf] && TF_META[tf].sec) || 14400;
+      const rem = step - (nowSec % step);
+      return rem === 0 ? step : rem;
+    }
+
+    function fmtCountdown(sec) {
+      const pad = n => String(n).padStart(2, '0');
+      const d = Math.floor(sec / 86400);
+      const h = Math.floor((sec % 86400) / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      if (d > 0) return `${d}d ${pad(h)}:${pad(m)}:${pad(s)}`;
+      if (h > 0) return `${pad(h)}:${pad(m)}:${pad(s)}`;
+      return `${pad(m)}:${pad(s)}`;
+    }
+
+    function updateTfCountdown() {
+      const meta = TF_META[state.tf] || TF_META['4h'];
+      const remStr = fmtCountdown(getRemainingSecForTf(state.tf));
+      const el = document.getElementById('exTfCountdown');
+      if (el) el.textContent = `${meta.lbl} (${meta.ar}) • ${remStr}`;
+      const ax = document.getElementById('exChartAxisCountdown');
+      if (ax) ax.textContent = `${meta.lbl} • ${remStr}`;
+    }
+
+    setInterval(() => {
+      if (state.tab === 'charts') updateTfCountdown();
+    }, 1000);
+
     async function renderChartTab() {
       const sel = document.getElementById('assetSelect');
       sel.innerHTML = ASSETS.map(a => `<option value="${a.id}">${a.symbol} — ${assetName(a)}</option>`).join('');
       sel.value = state.assetId;
       updateChartStar();
       updateChartHeaderOnly();
+      if (typeof updateTfCountdown === 'function') updateTfCountdown();
       if (typeof renderMarketsBoard === 'function') renderMarketsBoard();
       const asset = getAsset(state.assetId);
       document.getElementById('assetNoteInput').value = state.notes[asset.id] || '';
@@ -2756,6 +2823,7 @@
       document.querySelectorAll('.tf-btn').forEach(b => b.addEventListener('click', () => {
         state.tf = b.dataset.tf;
         document.querySelectorAll('.tf-btn').forEach(x => x.className = x === b ? 'tf-btn shrink-0 rounded-lg bg-exblue px-2 py-1 text-[11px] font-bold text-white keep-white font-num' : 'tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num');
+        updateTfCountdown();
         renderChartTab();
       }));
       document.getElementById('sendToPortBtn').addEventListener('click', () => {
