@@ -1,15 +1,18 @@
-const CACHE_NAME = 'excora-analytics-v16';
+const CACHE_NAME = 'excora-analytics-v18';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/excora-blue-192.png',
+  './icons/excora-blue-512.png'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(ASSETS))
+      .catch(() => {})
+      .then(() => self.skipWaiting())
   );
 });
 
