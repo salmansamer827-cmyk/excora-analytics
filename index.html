@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#07090F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/excora-blue-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/excora-blue-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/excora-bluebg-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/excora-bluebg-180.png" />
   <title>EXCORA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -354,7 +354,7 @@
   <!-- Launch Splash Screen -->
   <div id="excoraSplash" aria-hidden="true">
     <div class="flex flex-col items-center gap-4">
-      <img src="icons/excora-blue-512.png" alt="EXCORA" class="splash-logo-anim h-24 w-24 sm:h-28 sm:w-28 rounded-3xl object-cover shadow-2xl" style="background:#000000" />
+      <img src="icons/excora-bluebg-512.png" alt="EXCORA" class="splash-logo-anim h-24 w-24 sm:h-28 sm:w-28 rounded-3xl object-cover shadow-2xl" style="background:#51AAFA" />
       <div class="splash-word-anim font-brand text-xl sm:text-2xl font-bold tracking-[0.26em] text-white pl-[0.26em]">EXCORA</div>
     </div>
   </div>
@@ -367,7 +367,7 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between gap-2.5 px-4 py-3">
       <!-- Brand Identity (opens User Panel & Settings) -->
       <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 shrink-0 rounded-xl pe-2 py-0.5 hover:bg-white/5 transition" aria-label="User Panel & Settings">
-        <img src="icons/excora-blue-512.png" alt="EXCORA" class="h-9 w-9 rounded-xl object-cover border border-sky-400/30 shadow-md" style="background:#000000" />
+        <img src="icons/excora-bluebg-512.png" alt="EXCORA" class="h-9 w-9 rounded-xl object-cover border border-sky-400/30 shadow-md" style="background:#51AAFA" />
         <span class="font-brand text-[15px] font-bold tracking-[0.22em] text-txtmain">EXCORA</span>
       </button>
 
@@ -854,7 +854,7 @@
     <section id="tab-profile" class="tab-panel hidden fade-in space-y-4">
       <div class="ex-hero rounded-3xl p-5 flex items-center justify-between gap-4">
         <div class="relative z-10 flex items-center gap-3.5 min-w-0">
-          <img src="icons/excora-blue-512.png" alt="EXCORA" class="h-14 w-14 rounded-2xl object-cover border border-sky-400/30 shadow-lg shrink-0" style="background:#000000" />
+          <img src="icons/excora-bluebg-512.png" alt="EXCORA" class="h-14 w-14 rounded-2xl object-cover border border-sky-400/30 shadow-lg shrink-0" style="background:#51AAFA" />
           <div class="min-w-0">
             <h2 id="profileDisplayName" class="text-lg font-bold text-txtmain truncate">EXCORA Trader</h2>
             <div class="flex items-center gap-2 text-xs text-txtmut mt-0.5">
@@ -1841,7 +1841,7 @@
     }
 
     function backupWorkspaceJSON() {
-      const data = { app: 'EXCORA', version: 22, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, alerts: state.alerts, ideas: state.ideas };
+      const data = { app: 'EXCORA', version: 23, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, alerts: state.alerts, ideas: state.ideas };
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       a.download = `EXCORA_Backup_${new Date().toISOString().slice(0, 10)}.json`;
@@ -2244,7 +2244,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', init);
-    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=22').catch(() => {}); }); }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=23').catch(() => {}); }); }
   </script>
 </body>
 </html>

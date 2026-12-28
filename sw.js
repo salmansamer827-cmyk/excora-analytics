@@ -1,10 +1,10 @@
-const CACHE_NAME = 'excora-analytics-v22';
+const CACHE_NAME = 'excora-analytics-v23';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icons/excora-blue-192.png',
-  './icons/excora-blue-512.png'
+  './icons/excora-bluebg-192.png',
+  './icons/excora-bluebg-512.png'
 ];
 
 self.addEventListener('install', (event) => {
