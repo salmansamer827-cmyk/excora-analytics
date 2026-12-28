@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#07090F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="manifest.json?v=28" />
+  <link rel="manifest" href="manifest.json?v=29" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/excora-bluebg-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/excora-bluebg-180.png" />
   <title>EXCORA</title>
@@ -1289,29 +1289,55 @@
     function assetLogoSvg(a, size = 34) {
       const id = (a && a.id) || 'BTC';
       const s = `width="${size}" height="${size}" viewBox="0 0 36 36"`;
-      const map = {
-        BTC: `<svg ${s}><rect width="36" height="36" rx="11" fill="#F7931A" fill-opacity="0.18"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#F7931A" stroke-opacity="0.45"/><path d="M19.8 11.2v-2h-1.6v2h-1.5v-2h-1.6v2h-2.5v1.7h1.1c.5 0 .8.3.8.8v8.6c0 .5-.3.8-.8.8h-1.1v1.7h2.5v2h1.6v-2h1.5v2h1.6v-2c2.5-.2 4.1-1.4 4.1-3.6 0-1.6-.9-2.7-2.4-3.1 1.1-.5 1.8-1.5 1.8-2.8 0-1.9-1.4-3-3.5-3.3zm-2.4 2.1h1.5c1.1 0 1.8.6 1.8 1.6s-.7 1.6-1.8 1.6h-1.5v-3.2zm1.8 8.7h-1.8v-3.5h1.8c1.3 0 2 .6 2 1.8s-.7 1.7-2 1.7z" fill="#F7931A"/></svg>`,
-        ETH: `<svg ${s}><rect width="36" height="36" rx="11" fill="#627EEA" fill-opacity="0.18"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#627EEA" stroke-opacity="0.45"/><path d="M18 7.5l-6.3 10.6L18 22l6.3-3.9L18 7.5z" fill="#A5B4FC"/><path d="M18 23.3l-6.3-3.8L18 28.5l6.3-9L18 23.3z" fill="#627EEA"/></svg>`,
-        SOL: `<svg ${s}><rect width="36" height="36" rx="11" fill="#9945FF" fill-opacity="0.18"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#14F195" stroke-opacity="0.42"/><path d="M10.5 22.8l2-2.2h13l-2 2.2h-13zm0-4.9l2-2.2h13l-2 2.2h-13zm13-4.9l2 2.2h-13l-2-2.2h13z" fill="#14F195"/></svg>`,
-        BNB: `<svg ${s}><rect width="36" height="36" rx="11" fill="#F3BA2F" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#F3BA2F" stroke-opacity="0.45"/><path d="M18 9l3.3 3.3-1.7 1.7L18 12.4 16.4 14l-1.7-1.7L18 9zm-6 6l1.7-1.7 1.7 1.7-1.7 1.7L12 15zm6 12l-3.3-3.3 1.7-1.7 1.6 1.6 1.6-1.6 1.7 1.7L18 27zm6-12l-1.7 1.7-1.7-1.7 1.7-1.7L24 15zm-6 1.3l1.7 1.7-1.7 1.7-1.7-1.7 1.7-1.7z" fill="#F3BA2F"/></svg>`,
-        XRP: `<svg ${s}><rect width="36" height="36" rx="11" fill="#94A3B8" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#CBD5E1" stroke-opacity="0.4"/><path d="M10.2 10.5h2.7l3.7 3.7c.8.8 2 .8 2.8 0l3.7-3.7h2.7l-5 5c-1.5 1.5-4.1 1.5-5.6 0l-5-5zm15.6 15h-2.7l-3.7-3.7c-.8-.8-2-.8-2.8 0l-3.7 3.7h-2.7l5-5c1.5-1.5 4.1-1.5 5.6 0l5 5z" fill="#E2E8F0"/></svg>`,
-        XAU: `<svg ${s}><rect width="36" height="36" rx="11" fill="#EAB308" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#FACC15" stroke-opacity="0.45"/><path d="M11 22.5l2.2-5.5h9.6l2.2 5.5H11zm3.4-7l1.8-4h3.6l1.8 4h-7.2z" fill="#FACC15"/></svg>`,
-        XAG: `<svg ${s}><rect width="36" height="36" rx="11" fill="#94A3B8" fill-opacity="0.18"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#CBD5E1" stroke-opacity="0.4"/><path d="M10.5 22.5l2.5-6h10l2.5 6h-15z" fill="#CBD5E1"/><path d="M14 14.5l1.5-3.5h5l1.5 3.5h-8z" fill="#E2E8F0"/></svg>`,
-        WTI: `<svg ${s}><rect width="36" height="36" rx="11" fill="#F97316" fill-opacity="0.18"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#FB923C" stroke-opacity="0.45"/><path d="M18 8.5s6.5 7.2 6.5 11.7a6.5 6.5 0 11-13 0C11.5 15.7 18 8.5 18 8.5z" fill="#FB923C"/></svg>`,
-        NVDA: `<svg ${s}><rect width="36" height="36" rx="11" fill="#76B900" fill-opacity="0.18"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#84CC16" stroke-opacity="0.45"/><path d="M9.5 18c2.2-4.2 5.8-6.2 9.8-6.2 3.4 0 6.2 1.6 7.5 4.2-2.2 4.3-5.8 6.4-9.8 6.4-3.3 0-6-1.7-7.5-4.4zm9.3-3a3 3 0 100 6 3 3 0 000-6z" fill="#84CC16"/></svg>`,
-        AAPL: `<svg ${s}><rect width="36" height="36" rx="11" fill="#E2E8F0" fill-opacity="0.14"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#E2E8F0" stroke-opacity="0.38"/><path d="M21.8 18.6c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7c-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2s1.4-.6 2.6-.6 1.5.6 2.6.6 1.7-1 2.4-2c.8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3zm-2-5.9c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z" fill="#F1F5F9"/></svg>`,
-        TSLA: `<svg ${s}><rect width="36" height="36" rx="11" fill="#EF4444" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#F87171" stroke-opacity="0.45"/><path d="M18 13.8l-1.9-2.1c2.4-.2 4.8-.2 7.2 0l-1.9 2.1L18 26.5l-2.3-10.2c-2.2-.1-4.3-.4-6.2-1l1.1-1.6c1.9.5 3.9.8 6 .9L18 13.8zm0-4.3c3.5 0 6.8.5 9.8 1.4l-.8 1.4c-2.8-.8-5.8-1.2-9-1.2s-6.2.4-9 1.2l-.8-1.4c3-.9 6.3-1.4 9.8-1.4z" fill="#F87171"/></svg>`,
-        MSFT: `<svg ${s}><rect width="36" height="36" rx="11" fill="#38BDF8" fill-opacity="0.14"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#38BDF8" stroke-opacity="0.38"/><rect x="10" y="10" width="7" height="7" rx="1" fill="#F25022"/><rect x="19" y="10" width="7" height="7" rx="1" fill="#7FBA00"/><rect x="10" y="19" width="7" height="7" rx="1" fill="#00A4EF"/><rect x="19" y="19" width="7" height="7" rx="1" fill="#FFB900"/></svg>`,
-        SPX: `<svg ${s}><rect width="36" height="36" rx="11" fill="#38BDF8" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#38BDF8" stroke-opacity="0.45"/><text x="18" y="21.5" text-anchor="middle" fill="#7DD3FC" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">500</text></svg>`,
-        NDX: `<svg ${s}><rect width="36" height="36" rx="11" fill="#0EA5E9" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#38BDF8" stroke-opacity="0.45"/><text x="18" y="21.5" text-anchor="middle" fill="#38BDF8" font-family="Space Grotesk, sans-serif" font-size="9.5" font-weight="700">NDX</text></svg>`,
-        DJI: `<svg ${s}><rect width="36" height="36" rx="11" fill="#2563EB" fill-opacity="0.18"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#60A5FA" stroke-opacity="0.45"/><text x="18" y="21.5" text-anchor="middle" fill="#93C5FD" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700">US30</text></svg>`,
-        EURUSD: `<svg ${s}><rect width="36" height="36" rx="11" fill="#14B8A6" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#2DD4BF" stroke-opacity="0.42"/><text x="18" y="21.5" text-anchor="middle" fill="#5EEAD4" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">€ / $</text></svg>`,
-        GBPUSD: `<svg ${s}><rect width="36" height="36" rx="11" fill="#10B981" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#34D399" stroke-opacity="0.42"/><text x="18" y="21.5" text-anchor="middle" fill="#6EE7B7" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">£ / $</text></svg>`,
-        USDJPY: `<svg ${s}><rect width="36" height="36" rx="11" fill="#06B6D4" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#22D3EE" stroke-opacity="0.42"/><text x="18" y="21.5" text-anchor="middle" fill="#67E8F9" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">$ / ¥</text></svg>`
-      };
-      return map[id] || `<svg ${s}><rect width="36" height="36" rx="11" fill="#3B82F6" fill-opacity="0.18"/><text x="18" y="21.5" text-anchor="middle" fill="#93C5FD" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700">${id.slice(0,3)}</text></svg>`;
-    }
+      const imgCls = `rounded-[11px] object-cover shrink-0 border border-white/10 shadow-sm`;
 
+      // Real official crypto & stock logo URLs (with instant inline SVG fallback on error/offline)
+      const realLogos = {
+        BTC: 'https://assets.coincap.io/assets/icons/btc@2x.png',
+        ETH: 'https://assets.coincap.io/assets/icons/eth@2x.png',
+        SOL: 'https://assets.coincap.io/assets/icons/sol@2x.png',
+        BNB: 'https://assets.coincap.io/assets/icons/bnb@2x.png',
+        XRP: 'https://assets.coincap.io/assets/icons/xrp@2x.png',
+        NVDA: 'https://cdn.simpleicons.org/nvidia/76B900',
+        AAPL: 'https://cdn.simpleicons.org/apple/F1F5F9',
+        TSLA: 'https://cdn.simpleicons.org/tesla/E82127',
+        MSFT: 'https://cdn.simpleicons.org/microsoft/00A4EF'
+      };
+
+      const fallbacks = {
+        BTC: `<svg ${s}><rect width="36" height="36" rx="18" fill="#F7931A"/><path d="M21 11.2v-2h-1.8v2h-1.6v-2h-1.8v2H13v1.9h1.2c.6 0 .9.3.9.9v8c0 .6-.3.9-.9.9H13V25h2.8v2h1.8v-2h1.6v2H21v-2c2.7-.2 4.3-1.5 4.3-3.8 0-1.7-.9-2.8-2.5-3.2 1.2-.5 1.9-1.6 1.9-2.9 0-2-1.5-3.6-3.7-3.9zm-3.2 2.2h1.7c1.2 0 1.9.6 1.9 1.6s-.7 1.6-1.9 1.6h-1.7v-3.2zm2 8.7h-2v-3.6h2c1.4 0 2.2.7 2.2 1.8s-.8 1.8-2.2 1.8z" fill="#FFF"/></svg>`,
+        ETH: `<svg ${s}><rect width="36" height="36" rx="18" fill="#627EEA"/><path d="M18 7l-6.5 11L18 22l6.5-4L18 7z" fill="#FFF" fill-opacity=".95"/><path d="M18 23.4l-6.5-3.9L18 29l6.5-9.5L18 23.4z" fill="#DDE4FF"/></svg>`,
+        SOL: `<svg ${s}><defs><linearGradient id="solG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00FFA3"/><stop offset="100%" stop-color="#DC1FFF"/></linearGradient></defs><rect width="36" height="36" rx="18" fill="#111827"/><path d="M10.5 23l2-2.2h13l-2 2.2h-13zm0-5l2-2.2h13l-2 2.2h-13zm13-5l2 2.2h-13l-2-2.2h13z" fill="url(#solG)"/></svg>`,
+        BNB: `<svg ${s}><rect width="36" height="36" rx="18" fill="#F3BA2F"/><path d="M18 8.8l3.5 3.5-1.8 1.8L18 12.4l-1.7 1.7-1.8-1.8L18 8.8zm-6.2 6.2l1.8-1.8 1.8 1.8-1.8 1.8L11.8 15zm6.2 12.2l-3.5-3.5 1.8-1.8 1.7 1.7 1.7-1.7 1.8 1.8L18 27.2zm6.2-12.2l-1.8 1.8-1.8-1.8 1.8-1.8 1.8 1.8zM18 16.2l1.8 1.8-1.8 1.8-1.8-1.8 1.8-1.8z" fill="#FFF"/></svg>`,
+        XRP: `<svg ${s}><rect width="36" height="36" rx="18" fill="#23292F"/><path d="M10 10.5h2.9l3.8 3.8c.7.7 1.9.7 2.6 0l3.8-3.8H26l-5.2 5.2c-1.5 1.5-4.1 1.5-5.6 0L10 10.5zm16 15h-2.9l-3.8-3.8c-.7-.7-1.9-.7-2.6 0l-3.8 3.8H10l5.2-5.2c1.5-1.5 4.1-1.5 5.6 0L26 25.5z" fill="#FFF"/></svg>`,
+        NVDA: `<svg ${s}><rect width="36" height="36" rx="11" fill="#101820"/><path d="M9.5 18c2.2-4.2 5.8-6.2 9.8-6.2 3.4 0 6.2 1.6 7.5 4.2-2.2 4.3-5.8 6.4-9.8 6.4-3.3 0-6-1.7-7.5-4.4zm9.3-3a3 3 0 100 6 3 3 0 000-6z" fill="#76B900"/></svg>`,
+        AAPL: `<svg ${s}><rect width="36" height="36" rx="11" fill="#111827"/><path d="M21.8 18.6c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7c-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2s1.4-.6 2.6-.6 1.5.6 2.6.6 1.7-1 2.4-2c.8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3zm-2-5.9c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z" fill="#F8FAFC"/></svg>`,
+        TSLA: `<svg ${s}><rect width="36" height="36" rx="11" fill="#111827"/><path d="M18 13.8l-1.9-2.1c2.4-.2 4.8-.2 7.2 0l-1.9 2.1L18 26.5l-2.3-10.2c-2.2-.1-4.3-.4-6.2-1l1.1-1.6c1.9.5 3.9.8 6 .9L18 13.8zm0-4.3c3.5 0 6.8.5 9.8 1.4l-.8 1.4c-2.8-.8-5.8-1.2-9-1.2s-6.2.4-9 1.2l-.8-1.4c3-.9 6.3-1.4 9.8-1.4z" fill="#E82127"/></svg>`,
+        MSFT: `<svg ${s}><rect width="36" height="36" rx="11" fill="#111827"/><rect x="10" y="10" width="7" height="7" rx="1" fill="#F25022"/><rect x="19" y="10" width="7" height="7" rx="1" fill="#7FBA00"/><rect x="10" y="19" width="7" height="7" rx="1" fill="#00A4EF"/><rect x="19" y="19" width="7" height="7" rx="1" fill="#FFB900"/></svg>`
+      };
+
+      // Return crisp real PNG/SVG logo with instant inline SVG fallback
+      if (realLogos[id]) {
+        const bg = (id === 'NVDA' || id === 'AAPL' || id === 'TSLA' || id === 'MSFT') ? 'background:#101820;padding:5px;' : 'background:rgba(255,255,255,0.04);';
+        const shape = (id === 'NVDA' || id === 'AAPL' || id === 'TSLA' || id === 'MSFT') ? 'rounded-[11px]' : 'rounded-full';
+        const safeFb = encodeURIComponent(fallbacks[id]).replace(/'/g, '%27');
+        return `<img src="${realLogos[id]}" alt="${id}" width="${size}" height="${size}" style="width:${size}px;height:${size}px;${bg}" class="${shape} object-contain shrink-0 border border-white/10" loading="lazy" onerror="this.onerror=null;this.style.padding='0';this.src='data:image/svg+xml;charset=utf-8,${safeFb}'" />`;
+      }
+
+      // Authentic inline SVG emblems for Commodities, Indices, and Dual-Flag Forex pairs
+      const specials = {
+        XAU: `<svg ${s}><defs><linearGradient id="auG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="50%" stop-color="#EAB308"/><stop offset="100%" stop-color="#A16207"/></linearGradient></defs><rect width="36" height="36" rx="11" fill="#422006" fill-opacity="0.72"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#FACC15" stroke-opacity="0.5"/><path d="M8.5 23.5l2.8-6.5h13.4l2.8 6.5h-19z" fill="url(#auG)"/><path d="M12.5 15.6l2-4.6h7l2 4.6h-11z" fill="url(#auG)" opacity="0.92"/></svg>`,
+        XAG: `<svg ${s}><defs><linearGradient id="agG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F8FAFC"/><stop offset="50%" stop-color="#94A3B8"/><stop offset="100%" stop-color="#475569"/></linearGradient></defs><rect width="36" height="36" rx="11" fill="#1E293B"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#CBD5E1" stroke-opacity="0.45"/><path d="M8.5 23.5l2.8-6.5h13.4l2.8 6.5h-19z" fill="url(#agG)"/><path d="M12.5 15.6l2-4.6h7l2 4.6h-11z" fill="url(#agG)" opacity="0.92"/></svg>`,
+        WTI: `<svg ${s}><defs><linearGradient id="oilG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FB923C"/><stop offset="100%" stop-color="#9A3412"/></linearGradient></defs><rect width="36" height="36" rx="11" fill="#1C1917"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#FB923C" stroke-opacity="0.45"/><path d="M18 7.5s7.2 8 7.2 13a7.2 7.2 0 11-14.4 0c0-5 7.2-13 7.2-13z" fill="url(#oilG)"/><path d="M14.5 21a3.6 3.6 0 003.5 3.6" fill="none" stroke="#FED7AA" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+        SPX: `<svg ${s}><rect width="36" height="36" rx="11" fill="#0C2447"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#38BDF8" stroke-opacity="0.45"/><rect x="6" y="7" width="24" height="2.6" rx="1" fill="#EF4444"/><text x="18" y="21.5" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">S&amp;P</text><text x="18" y="29" text-anchor="middle" fill="#38BDF8" font-family="Inter, sans-serif" font-size="7" font-weight="700">500</text></svg>`,
+        NDX: `<svg ${s}><rect width="36" height="36" rx="11" fill="#0B2239"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#00A6E0" stroke-opacity="0.5"/><path d="M10 25l5-14h3.2l-5 14H10zm8 0l5-14h3.2l-5 14H18z" fill="#00A6E0"/></svg>`,
+        DJI: `<svg ${s}><rect width="36" height="36" rx="11" fill="#0F2544"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#60A5FA" stroke-opacity="0.45"/><text x="18" y="18.5" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">US</text><text x="18" y="27.5" text-anchor="middle" fill="#60A5FA" font-family="Inter, sans-serif" font-size="9.5" font-weight="800">30</text></svg>`,
+        EURUSD: `<svg ${s}><defs><clipPath id="euC"><circle cx="14" cy="18" r="9.5"/></clipPath><clipPath id="usC1"><circle cx="22.5" cy="18" r="9.5"/></clipPath></defs><g clip-path="url(#euC)"><rect x="4" y="8" width="20" height="20" fill="#003399"/><circle cx="14" cy="13" r="1" fill="#FFCC00"/><circle cx="18" cy="18" r="1" fill="#FFCC00"/><circle cx="14" cy="23" r="1" fill="#FFCC00"/><circle cx="10" cy="18" r="1" fill="#FFCC00"/></g><g clip-path="url(#usC1)"><rect x="13" y="8" width="19" height="20" fill="#FFFFFF"/><rect x="13" y="8" width="19" height="3" fill="#B22234"/><rect x="13" y="13.5" width="19" height="3" fill="#B22234"/><rect x="13" y="19" width="19" height="3" fill="#B22234"/><rect x="13" y="24.5" width="19" height="3" fill="#B22234"/><rect x="13" y="8" width="9" height="10" fill="#3C3B6E"/></g><circle cx="14" cy="18" r="9.5" fill="none" stroke="#0F172A" stroke-width="1"/><circle cx="22.5" cy="18" r="9.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/></svg>`,
+        GBPUSD: `<svg ${s}><defs><clipPath id="gbC"><circle cx="14" cy="18" r="9.5"/></clipPath><clipPath id="usC2"><circle cx="22.5" cy="18" r="9.5"/></clipPath></defs><g clip-path="url(#gbC)"><rect x="4" y="8" width="20" height="20" fill="#012169"/><path d="M4 8l20 20M24 8L4 28" stroke="#FFF" stroke-width="3.2"/><path d="M4 8l20 20M24 8L4 28" stroke="#C8102E" stroke-width="1.5"/><path d="M14 8v20M4 18h20" stroke="#FFF" stroke-width="4.2"/><path d="M14 8v20M4 18h20" stroke="#C8102E" stroke-width="2.4"/></g><g clip-path="url(#usC2)"><rect x="13" y="8" width="19" height="20" fill="#FFFFFF"/><rect x="13" y="8" width="19" height="3" fill="#B22234"/><rect x="13" y="13.5" width="19" height="3" fill="#B22234"/><rect x="13" y="19" width="19" height="3" fill="#B22234"/><rect x="13" y="24.5" width="19" height="3" fill="#B22234"/><rect x="13" y="8" width="9" height="10" fill="#3C3B6E"/></g><circle cx="22.5" cy="18" r="9.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/></svg>`,
+        USDJPY: `<svg ${s}><defs><clipPath id="usC3"><circle cx="14" cy="18" r="9.5"/></clipPath><clipPath id="jpC"><circle cx="22.5" cy="18" r="9.5"/></clipPath></defs><g clip-path="url(#usC3)"><rect x="4" y="8" width="20" height="20" fill="#FFFFFF"/><rect x="4" y="8" width="20" height="3" fill="#B22234"/><rect x="4" y="13.5" width="20" height="3" fill="#B22234"/><rect x="4" y="19" width="20" height="3" fill="#B22234"/><rect x="4" y="24.5" width="20" height="3" fill="#B22234"/><rect x="4" y="8" width="9.5" height="10" fill="#3C3B6E"/></g><g clip-path="url(#jpC)"><rect x="13" y="8" width="19" height="20" fill="#FFFFFF"/><circle cx="23" cy="18" r="5" fill="#BC002D"/></g><circle cx="22.5" cy="18" r="9.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/></svg>`
+      };
+      return specials[id] || `<svg ${s}><rect width="36" height="36" rx="11" fill="#3B82F6" fill-opacity="0.22"/><text x="18" y="21.5" text-anchor="middle" fill="#93C5FD" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700">${id.slice(0,3)}</text></svg>`;
+    }
     function badgeStyleFor(a) {
       if (a.cat === 'crypto') return a.id === 'BTC' ? 'bg-amber-500/15 text-amber-400' : (a.id === 'ETH' ? 'bg-indigo-500/15 text-indigo-400' : (a.id === 'SOL' ? 'bg-fuchsia-500/15 text-fuchsia-400' : 'bg-exblue/15 text-exblue'));
       if (a.cat === 'commodities') return a.id === 'XAU' ? 'bg-yellow-500/15 text-yellow-400' : (a.id === 'XAG' ? 'bg-slate-400/15 text-slate-300' : 'bg-orange-500/15 text-orange-400');
@@ -1899,7 +1925,7 @@
     }
 
     function backupWorkspaceJSON() {
-      const data = { app: 'EXCORA', version: 28, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, portfolio: state.portfolio, alerts: state.alerts, ideas: state.ideas };
+      const data = { app: 'EXCORA', version: 29, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, portfolio: state.portfolio, alerts: state.alerts, ideas: state.ideas };
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       a.download = `EXCORA_Backup_${new Date().toISOString().slice(0, 10)}.json`;
@@ -2316,7 +2342,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', init);
-    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=28').catch(() => {}); }); }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=29').catch(() => {}); }); }
 
     setTimeout(() => { document.querySelectorAll('#excoraSplash').forEach(sp => sp.classList.add('splash-hide')); }, 1500);
   </script>
