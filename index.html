@@ -56,9 +56,37 @@
       display: inline-block;
     }
     .panel {
-      background: #101520;
-      border: 1px solid #20293E;
+      background: linear-gradient(180deg, rgba(20, 26, 40, 0.92) 0%, rgba(12, 16, 26, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
     }
+    .panel-soft {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.065);
+    }
+    html.light .panel-soft {
+      background: #F8FAFC;
+      border-color: #E2E8F0;
+    }
+    button:active {
+      transform: scale(0.985);
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 280px;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(60% 100% at 50% 0%, rgba(59, 130, 246, 0.09) 0%, rgba(0, 0, 0, 0) 100%);
+    }
+    html.light body::before {
+      background: radial-gradient(60% 100% at 50% 0%, rgba(37, 99, 235, 0.06) 0%, rgba(244, 246, 250, 0) 100%);
+    }
+    header, main, nav, footer { position: relative; z-index: 1; }
+    .wl-accent-up { border-inline-start: 2px solid #10B981; }
+    .wl-accent-down { border-inline-start: 2px solid #F43F5E; }
     .nav-active {
       color: #FFFFFF;
       background: #2563EB;
@@ -254,6 +282,22 @@
           </button>
         </div>
         <div id="watchlistGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3"></div>
+      </div>
+
+      <!-- Executive Market Pulse Strip (live computed) -->
+      <div id="pulseStrip" class="grid grid-cols-3 gap-2 sm:gap-3 text-xs">
+        <div class="panel-soft rounded-xl px-3 py-2.5">
+          <div class="text-[10px] text-slate-400" data-i18n="pulse_top">الأعلى صعوداً</div>
+          <div id="pulseTopGainer" class="font-num mt-0.5 font-bold text-emeraldcore truncate">—</div>
+        </div>
+        <div class="panel-soft rounded-xl px-3 py-2.5">
+          <div class="text-[10px] text-slate-400" data-i18n="pulse_low">الأكثر تراجعاً</div>
+          <div id="pulseTopLoser" class="font-num mt-0.5 font-bold text-coralcore truncate">—</div>
+        </div>
+        <div class="panel-soft rounded-xl px-3 py-2.5">
+          <div class="text-[10px] text-slate-400" data-i18n="pulse_sessions">جلسات مفتوحة</div>
+          <div id="pulseOpenSessions" class="font-num mt-0.5 font-bold text-sky-400">—</div>
+        </div>
       </div>
 
       <!-- Global Market Sessions Clock -->
@@ -473,9 +517,18 @@
               <span class="text-[11px] text-slate-400" data-i18n="res_reward">الربح عند الهدف</span>
               <span id="resRewardUsd" class="font-num text-lg sm:text-xl font-extrabold text-emeraldcore">--</span>
             </div>
-            <div class="rounded-xl border border-line bg-card p-3.5 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-1">
-              <span class="text-[11px] text-slate-400" data-i18n="res_rr">العائد / المخاطرة</span>
-              <span id="resRR" class="font-num text-lg sm:text-xl font-extrabold text-sky-400">--</span>
+            <div class="rounded-xl border border-line bg-card p-3.5 space-y-2.5">
+              <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-1">
+                <span class="text-[11px] text-slate-400" data-i18n="res_rr">العائد / المخاطرة</span>
+                <div class="flex items-center gap-2">
+                  <span id="resRRQuality" class="rounded-full px-2 py-0.5 text-[10px] font-bold bg-slate-700/40 text-slate-300">—</span>
+                  <span id="resRR" class="font-num text-lg sm:text-xl font-extrabold text-sky-400">--</span>
+                </div>
+              </div>
+              <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-700/40 flex">
+                <div id="rrBarRisk" class="h-full bg-coralcore transition-all duration-300" style="width: 50%"></div>
+                <div id="rrBarReward" class="h-full bg-emeraldcore transition-all duration-300" style="width: 50%"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -659,7 +712,7 @@
         id_title: 'الأفكار التحليلية', bias_bull: 'صعودي (Bullish)', bias_bear: 'هبوطي (Bearish)', bias_neutral: 'محايد (Neutral)',
         id_text_ph: 'اكتب فكرتك التحليلية ومستويات الدعم والمقاومة...', id_post: 'نشر الفكرة', cal_title: 'التقويم الاقتصادي (الأخبار المهمة)',
         open_chart_lbl: 'افتح الشارت ↗', in_chart_lbl: 'بالشارت', analyze_btn: 'تحليل',
-        sess_open: 'مفتوح', sess_closed: 'مغلق', sess_247: '24/7'
+        sess_open: 'مفتوح', sess_closed: 'مغلق', sess_247: '24/7', pulse_top: 'الأعلى صعوداً', pulse_low: 'الأكثر تراجعاً', pulse_sessions: 'جلسات مفتوحة', rr_excellent: 'ممتاز', rr_good: 'جيد', rr_low: 'منخفض'
       },
       en: {
         brand_sub: 'Global Market Analytics', install_btn: 'Install',
@@ -688,7 +741,7 @@
         id_title: 'Trade Ideas', bias_bull: 'Bullish', bias_bear: 'Bearish', bias_neutral: 'Neutral',
         id_text_ph: 'Share your chart thesis & key levels...', id_post: 'Post Idea', cal_title: 'Economic Calendar (Key Events)',
         open_chart_lbl: 'Open Chart ↗', in_chart_lbl: 'Chart', analyze_btn: 'Analyze',
-        sess_open: 'OPEN', sess_closed: 'CLOSED', sess_247: '24/7'
+        sess_open: 'OPEN', sess_closed: 'CLOSED', sess_247: '24/7', pulse_top: 'Top Gainer', pulse_low: 'Top Mover', pulse_sessions: 'Open Sessions', rr_excellent: 'Strong', rr_good: 'Balanced', rr_low: 'Tight'
       }
     };
 
@@ -790,6 +843,28 @@
             ${s.open ? t('sess_open') : t('sess_closed')}
           </span>
         </div>`).join('');
+      const ps = document.getElementById('pulseOpenSessions');
+      if (ps) {
+        const openCount = sessions.filter(x => x.open).length;
+        ps.textContent = `${openCount} / ${sessions.length}`;
+      }
+    }
+
+    function updatePulseStrip() {
+      const movers = ASSETS.filter(a => a.change !== null && a.change !== undefined);
+      const topEl = document.getElementById('pulseTopGainer');
+      const lowEl = document.getElementById('pulseTopLoser');
+      if (!topEl || !lowEl) return;
+      if (!movers.length) {
+        topEl.textContent = '—';
+        lowEl.textContent = '—';
+        return;
+      }
+      const sorted = movers.slice().sort((a, b) => b.change - a.change);
+      const best = sorted[0];
+      const worst = sorted[sorted.length - 1];
+      topEl.textContent = `${best.id} ${best.change >= 0 ? '+' : ''}${best.change.toFixed(2)}%`;
+      lowEl.textContent = `${worst.id} ${worst.change >= 0 ? '+' : ''}${worst.change.toFixed(2)}%`;
     }
 
     function mountTickerTape() {
@@ -972,6 +1047,7 @@
       }
 
       mountTickerTape();
+      updatePulseStrip();
       checkAlerts();
       if (state.tab === 'overview') renderOverview();
       if (state.tab === 'charts') updateChartHeaderOnly();
@@ -1039,7 +1115,8 @@
         const chHtml = hasCh
           ? `<span class="font-num text-[11px] font-semibold ${up ? 'text-emeraldcore' : 'text-coralcore'}">${up ? '+' : ''}${a.change.toFixed(2)}%</span>`
           : '';
-        return `<div class="panel rounded-xl p-3 sm:p-3.5 flex flex-col justify-between gap-2 hover:border-skycore transition">
+        const accentCls = hasCh ? (up ? 'wl-accent-up' : 'wl-accent-down') : '';
+        return `<div class="panel ${accentCls} rounded-xl p-3 sm:p-3.5 flex flex-col justify-between gap-2 hover:border-skycore/60 transition">
           <div class="flex items-center justify-between gap-1">
             <button data-open="${a.id}" class="open-a font-num text-xs sm:text-sm font-bold text-white hover:text-skycore truncate">${a.symbol}</button>
             <button data-star="${a.id}" class="star-a text-sm text-amber-400 leading-none">★</button>
@@ -1227,6 +1304,31 @@
       const rr = rewardDist > 0 ? rewardDist / dist : 0;
       document.getElementById('resRewardUsd').textContent = rewardDist > 0 ? fmtUsd(riskUsd * rr) : '--';
       document.getElementById('resRR').textContent = rr > 0 ? `1 : ${rr.toFixed(2)}` : '--';
+      const barRisk = document.getElementById('rrBarRisk');
+      const barRew = document.getElementById('rrBarReward');
+      const qEl = document.getElementById('resRRQuality');
+      if (barRisk && barRew && qEl) {
+        if (rr > 0) {
+          const riskShare = Math.max(15, Math.min(85, (1 / (1 + rr)) * 100));
+          barRisk.style.width = `${riskShare.toFixed(1)}%`;
+          barRew.style.width = `${(100 - riskShare).toFixed(1)}%`;
+          if (rr >= 2.5) {
+            qEl.textContent = t('rr_excellent');
+            qEl.className = 'rounded-full px-2 py-0.5 text-[10px] font-bold bg-emeraldcore/20 text-emeraldcore';
+          } else if (rr >= 1.5) {
+            qEl.textContent = t('rr_good');
+            qEl.className = 'rounded-full px-2 py-0.5 text-[10px] font-bold bg-skycore/20 text-sky-400';
+          } else {
+            qEl.textContent = t('rr_low');
+            qEl.className = 'rounded-full px-2 py-0.5 text-[10px] font-bold bg-coralcore/20 text-coralcore';
+          }
+        } else {
+          barRisk.style.width = '50%';
+          barRew.style.width = '50%';
+          qEl.textContent = '—';
+          qEl.className = 'rounded-full px-2 py-0.5 text-[10px] font-bold bg-slate-700/40 text-slate-300';
+        }
+      }
     }
 
     function exportJournalCSV() {
@@ -1411,6 +1513,7 @@
         if (val) el.setAttribute('placeholder', val);
       });
       renderGlobalSessions();
+      updatePulseStrip();
       renderOverview();
       if (reRenderWidgets) {
         if (state.tab === 'charts') renderChartTab();
@@ -1575,6 +1678,7 @@
       }, 850);
 
       renderGlobalSessions();
+      updatePulseStrip();
       renderOverview();
       calculateRisk();
       mountTickerTape();
