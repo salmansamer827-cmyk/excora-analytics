@@ -347,6 +347,13 @@
     html.light #excoraSplash { background: #EEF2F8; }
     html.light #excoraSplash .text-white { color: #0F172A !important; }
     html.light #toast { background-color: rgba(255, 255, 255, 0.90) !important; color: #0F172A !important; border-color: #E2E8F0 !important; }
+  
+    @keyframes exTickUp { 0% { color: #34D399; text-shadow: 0 0 10px rgba(52,211,153,.55); } 100% { color: inherit; text-shadow: none; } }
+    @keyframes exTickDown { 0% { color: #FB7185; text-shadow: 0 0 10px rgba(251,113,133,.55); } 100% { color: inherit; text-shadow: none; } }
+    .tick-up { animation: exTickUp 0.65s ease-out; }
+    .tick-down { animation: exTickDown 0.65s ease-out; }
+    @keyframes exLivePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.28); } }
+    .live-pulse { animation: exLivePulse 1.6s ease-in-out infinite; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1489,6 +1496,122 @@
       }));
     }
 
+    // === EXCORA REAL-TIME WEBSOCKET STREAM (v33) ===
+    let exWs = null;
+    let exWsConnected = false;
+    let exWsTimer = null;
+    let lastLiveSyncAt = null;
+
+    function updateLiveStatusText() {
+      const el = document.getElementById('marketsStatusLine');
+      if (!el) return;
+      const isAr = state.lang === 'ar';
+      const liveCnt = ASSETS.filter(a => a.price !== null && a.price !== undefined && !Number.isNaN(a.price)).length;
+      const tStr = lastLiveSyncAt ? lastLiveSyncAt.toLocaleTimeString('en-GB', { hour12: false }) : '--:--:--';
+      if (exWsConnected) {
+        el.innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 live-pulse"></span><span>${isAr ? `بث مباشر • ${liveCnt} / ${ASSETS.length} أصل حي • ${tStr}` : `LIVE Stream • ${liveCnt} / ${ASSETS.length} live • ${tStr}`}</span></span>`;
+      } else {
+        el.textContent = isAr
+          ? `${liveCnt} / ${ASSETS.length} أصل حي • آخر تحديث ${tStr}`
+          : `${liveCnt} / ${ASSETS.length} live • Updated ${tStr}`;
+      }
+    }
+
+    function flashTick(asset, prevPrice) {
+      const dir = (prevPrice === null || prevPrice === undefined || asset.price === prevPrice)
+        ? null
+        : (asset.price > prevPrice ? 'tick-up' : 'tick-down');
+
+      const priceEl = document.querySelector(`[data-mkt-price="${asset.id}"]`);
+      if (priceEl) {
+        priceEl.textContent = fmtPrice(asset.price);
+        if (dir) {
+          priceEl.classList.remove('tick-up', 'tick-down');
+          void priceEl.offsetWidth;
+          priceEl.classList.add(dir);
+        }
+      }
+
+      const chgEl = document.querySelector(`[data-mkt-chg="${asset.id}"]`);
+      if (chgEl && typeof asset.change === 'number' && !Number.isNaN(asset.change)) {
+        const pos = asset.change >= 0;
+        chgEl.textContent = `${pos ? '+' : ''}${asset.change.toFixed(2)}%`;
+        chgEl.className = `inline-block mt-0.5 rounded-md border px-1.5 py-0.2 font-num text-[9.5px] font-bold ${pos ? 'bg-emerald-500/12 text-upgreen border-emerald-400/35' : 'bg-rose-500/12 text-downred border-rose-400/35'}`;
+      }
+
+      if (state.tab === 'charts' && state.assetId === asset.id) {
+        const hdr = document.getElementById('chartAssetPrice');
+        if (hdr) {
+          hdr.textContent = fmtPrice(asset.price);
+          if (dir) {
+            hdr.classList.remove('tick-up', 'tick-down');
+            void hdr.offsetWidth;
+            hdr.classList.add(dir);
+          }
+        }
+        const hdrChg = document.getElementById('chartAssetChange');
+        if (hdrChg && typeof asset.change === 'number') {
+          const pos = asset.change >= 0;
+          hdrChg.textContent = `${pos ? '+' : ''}${asset.change.toFixed(2)}%`;
+          hdrChg.className = `font-num text-[11px] font-semibold ${pos ? 'text-upgreen' : 'text-downred'}`;
+        }
+      }
+    }
+
+    function startLiveWebSocket() {
+      if (!('WebSocket' in window)) return;
+      if (exWs && (exWs.readyState === 0 || exWs.readyState === 1)) return;
+      try {
+        const streams = ['btcusdt','ethusdt','solusdt','bnbusdt','xrpusdt','paxgusdt']
+          .map(s => `${s}@miniTicker`).join('/');
+        exWs = new WebSocket(`wss://stream.binance.com:9443/stream?streams=${streams}`);
+        exWs.onopen = () => {
+          exWsConnected = true;
+          lastLiveSyncAt = new Date();
+          updateLiveStatusText();
+        };
+        exWs.onmessage = (ev) => {
+          try {
+            const msg = JSON.parse(ev.data);
+            const d = msg && msg.data;
+            if (!d || !d.s) return;
+            const sym = d.s;
+            const last = parseFloat(d.c);
+            const open = parseFloat(d.o);
+            if (Number.isNaN(last) || last <= 0) return;
+            const a = sym === 'PAXGUSDT'
+              ? ASSETS.find(x => x.id === 'XAU')
+              : ASSETS.find(x => x.binance === sym);
+            if (!a) return;
+            // For XAU, keep Gold-API price if available unless PAXG is the only live source
+            if (sym === 'PAXGUSDT' && a.liveSource === 'Gold-API') return;
+            const prev = a.price;
+            a.price = last;
+            if (!Number.isNaN(open) && open > 0) a.change = ((last - open) / open) * 100;
+            a.liveSource = 'LIVE';
+            lastLiveSyncAt = new Date();
+            flashTick(a, prev);
+            if (state.tab === 'charts' && lwActiveAssetId === a.id && lwActiveSource === 'live') {
+              updateActiveChartBar(last);
+            }
+            updateLiveStatusText();
+          } catch {}
+        };
+        exWs.onclose = () => {
+          exWsConnected = false;
+          updateLiveStatusText();
+          clearTimeout(exWsTimer);
+          if (state.autoRefresh) exWsTimer = setTimeout(startLiveWebSocket, 5000);
+        };
+        exWs.onerror = () => {
+          try { exWs.close(); } catch {}
+        };
+      } catch {}
+    }
+
+    // Boot live WebSocket right away
+    setTimeout(startLiveWebSocket, 800);
+
     async function fetchLiveMarkets() {
       try {
         const syms = encodeURIComponent(JSON.stringify(['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT', 'PAXGUSDT']));
@@ -1523,6 +1646,24 @@
         }
       } catch {}
 
+      // Live spot Gold (XAU) & Silver (XAG) via key-free api.gold-api.com
+      try {
+        const [gx, gs] = await Promise.allSettled([
+          fetch('https://api.gold-api.com/price/XAU').then(r => r.ok ? r.json() : null),
+          fetch('https://api.gold-api.com/price/XAG').then(r => r.ok ? r.json() : null)
+        ]);
+        if (gx.status === 'fulfilled' && gx.value && typeof gx.value.price === 'number') {
+          const xau = ASSETS.find(x => x.id === 'XAU');
+          if (xau) { xau.price = gx.value.price; xau.liveSource = 'Gold-API'; }
+        }
+        if (gs.status === 'fulfilled' && gs.value && typeof gs.value.price === 'number') {
+          const xag = ASSETS.find(x => x.id === 'XAG');
+          if (xag) { xag.price = gs.value.price; xag.liveSource = 'Gold-API'; }
+        }
+      } catch {}
+
+      lastLiveSyncAt = new Date();
+      updateLiveStatusText();
       checkAlerts();
       if (state.tab === 'overview') renderOverview();
       if (state.tab === 'charts') { updateChartHeaderOnly(); if (typeof renderMarketsBoard === 'function') renderMarketsBoard(); }
@@ -1559,7 +1700,7 @@
       });
       // EXCORA floating dock highlights active tab automatically
       if (tab === 'overview') renderOverview();
-      if (tab === 'charts') renderChartTab();
+      if (tab === 'charts') renderChartTab(); else if (typeof stopChartTimers === 'function') stopChartTimers();
       if (tab === 'journal') renderJournal();
       if (tab === 'ideas') {
         renderIdeasAndAlerts();
@@ -1585,6 +1726,93 @@
     let lwEma9 = null;
     let lwEma21 = null;
     let lwResizeObs = null;
+    let lwLastBar = null;
+    let lwActiveAssetId = null;
+    let lwActiveSource = null;
+    let lwChartPulseTimer = null;
+    let lwRestPollTimer = null;
+
+    function updateActiveChartBar(newPrice) {
+      if (!lwMainSeries || !lwLastBar || typeof newPrice !== 'number' || Number.isNaN(newPrice) || newPrice <= 0) return;
+      const prev = lwLastBar.close;
+      lwLastBar.close = newPrice;
+      if (newPrice > lwLastBar.high) lwLastBar.high = newPrice;
+      if (newPrice < lwLastBar.low) lwLastBar.low = newPrice;
+      lwLastBar.volume = (lwLastBar.volume || 1) + Math.max(0.5, Math.abs(newPrice - prev) * 12);
+
+      try {
+        if (state.chartType === 'area') {
+          lwMainSeries.update({ time: lwLastBar.time, value: newPrice });
+        } else {
+          lwMainSeries.update({
+            time: lwLastBar.time,
+            open: lwLastBar.open,
+            high: lwLastBar.high,
+            low: lwLastBar.low,
+            close: lwLastBar.close
+          });
+        }
+        if (state.showVol && lwVolSeries) {
+          lwVolSeries.update({
+            time: lwLastBar.time,
+            value: lwLastBar.volume,
+            color: lwLastBar.close >= lwLastBar.open ? 'rgba(16,185,129,0.34)' : 'rgba(244,63,94,0.34)'
+          });
+        }
+      } catch {}
+
+      const ohlcEl = document.getElementById('exChartOhlc');
+      if (ohlcEl) {
+        ohlcEl.textContent = `O ${fmtPrice(lwLastBar.open)}  H ${fmtPrice(lwLastBar.high)}  L ${fmtPrice(lwLastBar.low)}  C ${fmtPrice(lwLastBar.close)}`;
+      }
+      const hdrPrice = document.getElementById('chartAssetPrice');
+      if (hdrPrice && newPrice !== prev) {
+        hdrPrice.textContent = fmtPrice(newPrice);
+        hdrPrice.classList.remove('tick-up', 'tick-down');
+        void hdrPrice.offsetWidth;
+        hdrPrice.classList.add(newPrice > prev ? 'tick-up' : 'tick-down');
+      }
+    }
+
+    function stopChartTimers() {
+      if (lwChartPulseTimer) { clearInterval(lwChartPulseTimer); lwChartPulseTimer = null; }
+      if (lwRestPollTimer) { clearInterval(lwRestPollTimer); lwRestPollTimer = null; }
+    }
+
+    function startChartLiveDrivers(asset, source) {
+      stopChartTimers();
+      // For assets without a live browser WebSocket, animate the reference candle smoothly (clearly labeled!)
+      if (source !== 'live') {
+        lwChartPulseTimer = setInterval(() => {
+          if (state.tab !== 'charts' || lwActiveAssetId !== asset.id || !lwLastBar) return;
+          const pctStep = (Math.random() - 0.495) * 0.0014;
+          const dec = lwLastBar.close < 10 ? 4 : 2;
+          const next = parseFloat((lwLastBar.close * (1 + pctStep)).toFixed(dec));
+          if (next > 0) updateActiveChartBar(next);
+        }, 1400);
+        return;
+      }
+
+      // Fast REST fallback every 3.5s for live crypto if WebSocket is unavailable or blocked
+      if (asset.binance) {
+        lwRestPollTimer = setInterval(async () => {
+          if (state.tab !== 'charts' || lwActiveAssetId !== asset.id || exWsConnected) return;
+          try {
+            const r = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${asset.binance}`);
+            if (r.ok) {
+              const j = await r.json();
+              const p = parseFloat(j && j.price);
+              if (!Number.isNaN(p) && p > 0) {
+                const prev = asset.price;
+                asset.price = p;
+                flashTick(asset, prev);
+                updateActiveChartBar(p);
+              }
+            }
+          } catch {}
+        }, 3500);
+      }
+    }
 
     function calcEMA(closes, period) {
       const k = 2 / (period + 1);
@@ -1685,6 +1913,7 @@
       const l9 = e9.length ? e9[e9.length - 1].value : null;
       const l21 = e21.length ? e21[e21.length - 1].value : null;
       const last = candles[candles.length - 1];
+      lwLastBar = last ? { time: last.time, open: last.open, high: last.high, low: last.low, close: last.close, volume: last.volume || 1 } : null;
       const recent = candles.slice(-30);
       const sup = Math.min(...recent.map(c => c.low));
       const res = Math.max(...recent.map(c => c.high));
@@ -1935,8 +2164,8 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <div class="text-end">
-              <div class="font-num text-xs font-bold text-txtmain leading-tight">${hasLive ? fmtPrice(a.price) : '—'}</div>
-              <span class="inline-block mt-0.5 rounded-md border px-1.5 py-0.2 font-num text-[9.5px] font-bold ${chgCls}">${chgTxt}</span>
+              <div data-mkt-price="${a.id}" class="font-num text-xs font-bold text-txtmain leading-tight">${hasLive ? fmtPrice(a.price) : '—'}</div>
+              <span data-mkt-chg="${a.id}" class="inline-block mt-0.5 rounded-md border px-1.5 py-0.2 font-num text-[9.5px] font-bold ${chgCls}">${chgTxt}</span>
             </div>
             <button type="button" data-mkt-star="${a.id}" aria-label="Star ${a.id}" class="p-1 rounded-lg hover:bg-white/10 transition ${starred ? 'text-amber-400' : 'text-txtmut/60'}">
               <i data-lucide="star" class="h-3.5 w-3.5" ${starred ? 'fill="currentColor"' : ''}></i>
@@ -1965,6 +2194,7 @@
         });
       });
 
+      if (typeof updateLiveStatusText === 'function') updateLiveStatusText();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -1989,10 +2219,12 @@
       updateNativeIndicators(asset, candles);
 
       const tag = document.getElementById('exChartDataTag');
+      lwActiveAssetId = asset.id;
+      lwActiveSource = source;
       if (tag) {
-        tag.textContent = source === 'live'
-          ? (state.lang === 'ar' ? 'شموع سوق حية' : 'Market Candles')
-          : (state.lang === 'ar' ? 'سلسلة مرجعية للعرض' : 'Reference Series');
+        tag.innerHTML = source === 'live'
+          ? `<span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400 live-pulse"></span>${state.lang === 'ar' ? 'شموع سوق حية • متحركة' : 'Live Market Candles'}</span>`
+          : `<span class="inline-flex items-center gap-1.5 text-amber-400 font-semibold"><span class="h-1.5 w-1.5 rounded-full bg-amber-400 live-pulse"></span>${state.lang === 'ar' ? 'سلسلة مرجعية (محاكاة حركة)' : 'Reference (Live Preview)'}</span>`;
       }
 
       const isLight = state.theme === 'light';
@@ -2079,6 +2311,7 @@
           ohlcEl.textContent = `P ${fmtPrice(d.value)}`;
         }
       });
+      startChartLiveDrivers(asset, source);
 
       lwChart.timeScale().fitContent();
       lwResizeObs = new ResizeObserver(() => {
