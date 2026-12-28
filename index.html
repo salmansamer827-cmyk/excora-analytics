@@ -354,6 +354,40 @@
     .tick-down { animation: exTickDown 0.65s ease-out; }
     @keyframes exLivePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.28); } }
     .live-pulse { animation: exLivePulse 1.6s ease-in-out infinite; }
+  
+    /* === EXCORA APPLE / STRIPE MINIMAL WORDMARK (v42) === */
+    .ex-brand-apple {
+      font-family: 'Inter', 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      line-height: 1;
+      color: #F8FAFC;
+      display: inline-flex;
+      align-items: baseline;
+      direction: ltr;
+    }
+    html.light .ex-brand-apple,
+    body.light .ex-brand-apple,
+    [data-theme="light"] .ex-brand-apple {
+      color: #0F172A;
+    }
+    .ex-brand-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #51AAFA;
+      margin-left: 1px;
+      box-shadow: 0 0 11px rgba(81,170,250,0.85);
+      flex-shrink: 0;
+    }
+    html.light #heroPnlBadge,
+    [data-theme="light"] #heroPnlBadge {
+      background: rgba(16,185,129,0.14) !important;
+      color: #047857 !important;
+      border: 1px solid rgba(16,185,129,0.32) !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -374,8 +408,8 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between gap-2.5 px-4 py-3">
       <!-- Brand Identity (opens User Panel & Settings) -->
       <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 shrink-0 rounded-xl pe-2 py-0.5 hover:bg-white/5 transition" aria-label="User Panel & Settings">
-        <img src="icons/excora-bluebg-512.png" alt="EXCORA" class="h-9 w-9 rounded-xl object-cover border border-sky-400/30 shadow-md" style="background:#51AAFA" />
-        <span class="font-brand text-[15px] font-bold tracking-[0.22em] text-txtmain">EXCORA</span>
+        <img src="icons/excora-bluebg-512.png" alt="EXCORA" class="h-9 w-9 rounded-xl object-cover border border-sky-400/30 shadow-md shrink-0" style="background:#51AAFA" />
+        <span class="ex-brand-apple">EXCORA<span class="ex-brand-dot"></span></span>
       </button>
 
       <!-- Rounded-Square Utility Controls -->
