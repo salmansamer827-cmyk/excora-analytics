@@ -244,6 +244,36 @@
     html[dir="ltr"] .row-edge-up { box-shadow: inset 2.5px 0 0 rgba(52, 211, 153, 0.78); }
     html[dir="ltr"] .row-edge-down { box-shadow: inset 2.5px 0 0 rgba(251, 113, 133, 0.78); }
     .seg-shell { display: none; }
+    .ex-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 44px;
+      height: 24px;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      flex-shrink: 0;
+    }
+    .ex-switch::after {
+      content: '';
+      position: absolute;
+      inset-inline-start: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ex-switch.on {
+      background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+    .ex-switch.on::after { transform: translateX(-20px); }
+    html[dir="ltr"] .ex-switch.on::after { transform: translateX(20px); }
     .custom-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
     .custom-scroll::-webkit-scrollbar-thumb { background: #2B3139; border-radius: 9999px; }
     .no-scroll::-webkit-scrollbar { display: none; }
@@ -334,9 +364,9 @@
   <!-- EXCORA Signature Minimal Header -->
   <header class="sticky top-0 z-40 bg-bgmain/80 backdrop-blur-xl border-b border-line/60">
     <div class="mx-auto flex max-w-5xl items-center justify-between gap-2.5 px-4 py-3">
-      <!-- Brand Identity -->
-      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 shrink-0">
-        <img src="icons/excora-blue-512.png" alt="EXCORA" class="h-8 w-8 rounded-xl object-cover border border-white/20" style="background:#000000" />
+      <!-- Brand Identity (opens User Panel & Settings) -->
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 shrink-0 rounded-xl pe-2 py-0.5 hover:bg-white/5 transition" aria-label="User Panel & Settings">
+        <img src="icons/excora-blue-512.png" alt="EXCORA" class="h-9 w-9 rounded-xl object-cover border border-sky-400/30 shadow-md" style="background:#000000" />
         <span class="font-brand text-[15px] font-bold tracking-[0.22em] text-txtmain">EXCORA</span>
       </button>
 
@@ -353,9 +383,7 @@
         <button id="shareBtn" class="hidden sm:inline-flex icon-btn" aria-label="Share">
           <i data-lucide="share-2" class="h-[16px] w-[16px]"></i>
         </button>
-        <button id="profileBtn" class="icon-btn border-exblue/30 bg-exblue/10 text-exblue" aria-label="Profile">
-          <i data-lucide="user" class="h-[17px] w-[17px]"></i>
-        </button>
+
       </div>
     </div>
   </header>
@@ -804,58 +832,116 @@
       </div>
     </section>
 
-    <!-- USER PROFILE & WORKSPACE PANEL -->
+    <!-- USER PANEL & SETTINGS -->
     <section id="tab-profile" class="tab-panel hidden fade-in space-y-4">
-      <div class="ex-card rounded-2xl p-5 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3.5">
-          <div id="profileAvatar" class="h-14 w-14 rounded-2xl bg-exblue/15 border border-exblue/30 flex items-center justify-center font-brand text-xl font-bold text-exblue shrink-0">EX</div>
-          <div>
-            <h2 id="profileDisplayName" class="text-lg font-bold text-txtmain">EXCORA Trader</h2>
-            <div class="flex items-center gap-2 text-xs text-txtmut">
+      <div class="ex-hero rounded-3xl p-5 flex items-center justify-between gap-4">
+        <div class="relative z-10 flex items-center gap-3.5 min-w-0">
+          <img src="icons/excora-blue-512.png" alt="EXCORA" class="h-14 w-14 rounded-2xl object-cover border border-sky-400/30 shadow-lg shrink-0" style="background:#000000" />
+          <div class="min-w-0">
+            <h2 id="profileDisplayName" class="text-lg font-bold text-txtmain truncate">EXCORA Trader</h2>
+            <div class="flex items-center gap-2 text-xs text-txtmut mt-0.5">
               <span id="profileHandle" class="font-num">@trader</span>
               <span>·</span>
-              <span id="profileStyleBadge" class="rounded-full bg-bgelev px-2 py-0.5 text-[10px] font-semibold text-txtmain">Swing</span>
+              <span id="profileStyleBadge" class="rounded-full bg-exblue/15 border border-exblue/30 px-2 py-0.5 text-[10px] font-bold text-sky-400">Swing</span>
             </div>
           </div>
         </div>
-        <button id="backHomeFromProfile" class="rounded-xl bg-bgelev px-3.5 py-2 text-xs font-semibold text-txtmain" data-i18n="prof_back">العودة</button>
+        <button id="backHomeFromProfile" class="relative z-10 btn-soft-action rounded-xl px-4 py-2 text-xs font-bold text-txtmain shrink-0" data-i18n="prof_back">العودة</button>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div class="ex-card rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="prof_wl">قائمة المراقبة</div><div id="profStatWl" class="font-num mt-0.5 text-xl font-bold text-txtmain">0</div></div>
-        <div class="ex-card rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="prof_trades">الصفقات</div><div id="profStatTrades" class="font-num mt-0.5 text-xl font-bold text-txtmain">0</div></div>
-        <div class="ex-card rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="prof_notes">الملاحظات</div><div id="profStatNotes" class="font-num mt-0.5 text-xl font-bold text-txtmain">0</div></div>
-        <div class="ex-card rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="prof_alerts">التنبيهات</div><div id="profStatAlerts" class="font-num mt-0.5 text-xl font-bold text-exblue">0</div></div>
+        <div class="ex-bento rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="prof_wl">قائمة المراقبة</div><div id="profStatWl" class="font-num mt-0.5 text-xl font-bold text-txtmain">0</div></div>
+        <div class="ex-bento rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="prof_trades">الصفقات</div><div id="profStatTrades" class="font-num mt-0.5 text-xl font-bold text-txtmain">0</div></div>
+        <div class="ex-bento rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="prof_notes">الملاحظات</div><div id="profStatNotes" class="font-num mt-0.5 text-xl font-bold text-txtmain">0</div></div>
+        <div class="ex-bento rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="prof_alerts">التنبيهات</div><div id="profStatAlerts" class="font-num mt-0.5 text-xl font-bold text-sky-400">0</div></div>
       </div>
 
       <div class="grid gap-4 lg:grid-cols-12">
-        <div class="lg:col-span-7 ex-card rounded-2xl p-5 space-y-3">
-          <h3 class="text-sm font-bold text-txtmain" data-i18n="prof_edit_title">بيانات الحساب وإعدادات التداول</h3>
-          <form id="profileForm" class="space-y-3 text-xs sm:text-sm">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_name_lbl">الاسم المعروض</label><input id="profNameInput" type="text" maxlength="40" class="w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none" /></div>
-              <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_handle_lbl">اسم المستخدم (@)</label><input id="profHandleInput" type="text" maxlength="24" placeholder="@trader" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" /></div>
-              <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_style_lbl">أسلوب التداول</label><select id="profStyleInput" class="w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none"><option value="Scalping">Scalping</option><option value="Day Trading">Day Trading</option><option value="Swing" selected>Swing</option><option value="Investing">Investing</option></select></div>
-              <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_bal_lbl">رأس المال الافتراضي (USD)</label><input id="profBalanceInput" type="number" min="1" step="100" value="5000" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" /></div>
-              <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_risk_lbl">نسبة المخاطرة (%)</label><input id="profRiskInput" type="number" min="0.1" max="50" step="0.1" value="1.5" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" /></div>
+        <!-- Settings Card -->
+        <div class="lg:col-span-5 ex-card rounded-3xl p-5 space-y-3.5">
+          <div class="flex items-center gap-2">
+            <i data-lucide="settings" class="h-4 w-4 text-sky-400"></i>
+            <h3 class="text-sm font-bold text-txtmain" data-i18n="set_title">الإعدادات</h3>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="flex items-center justify-between gap-3 rounded-2xl ex-card-soft px-3.5 py-3">
+              <div>
+                <div class="font-semibold text-txtmain" data-i18n="set_theme">الوضع الليلي</div>
+                <div class="text-[10.5px] text-txtmut" data-i18n="set_theme_sub">تبديل بين الداكن والفاتح الزجاجي</div>
+              </div>
+              <button id="setThemeSwitch" type="button" class="ex-switch on" aria-label="Dark mode"></button>
             </div>
-            <button type="submit" class="w-full sm:w-auto rounded-xl bg-exblue px-6 py-2.5 text-xs sm:text-sm font-bold text-white keep-white" data-i18n="prof_save">حفظ ومزامنة الحاسبة</button>
-          </form>
+
+            <div class="flex items-center justify-between gap-3 rounded-2xl ex-card-soft px-3.5 py-3">
+              <div>
+                <div class="font-semibold text-txtmain" data-i18n="set_lang">اللغة (AR / EN)</div>
+                <div class="text-[10.5px] text-txtmut" data-i18n="set_lang_sub">تبديل واجهة المنصة</div>
+              </div>
+              <button id="setLangBtn" type="button" class="btn-soft-action rounded-xl px-3 py-1.5 font-num text-xs font-bold text-sky-400">EN</button>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 rounded-2xl ex-card-soft px-3.5 py-3">
+              <div>
+                <div class="font-semibold text-txtmain" data-i18n="set_hidebal">إخفاء الرصيد</div>
+                <div class="text-[10.5px] text-txtmut" data-i18n="set_hidebal_sub">وضع الخصوصية في الرئيسية</div>
+              </div>
+              <button id="setHideBalSwitch" type="button" class="ex-switch" aria-label="Hide balance"></button>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 rounded-2xl ex-card-soft px-3.5 py-3">
+              <div>
+                <div class="font-semibold text-txtmain" data-i18n="set_autoref">تحديث الأسعار تلقائياً</div>
+                <div class="text-[10.5px] text-txtmut" data-i18n="set_autoref_sub">تحديث كل 30 ثانية</div>
+              </div>
+              <button id="setAutoRefSwitch" type="button" class="ex-switch on" aria-label="Auto refresh"></button>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 rounded-2xl ex-card-soft px-3.5 py-3">
+              <div>
+                <div class="font-semibold text-txtmain" data-i18n="set_sound">صوت التنبيهات</div>
+                <div class="text-[10.5px] text-txtmut" data-i18n="set_sound_sub">نغمة خفيفة عند تحقق السعر</div>
+              </div>
+              <button id="setSoundSwitch" type="button" class="ex-switch on" aria-label="Alert sound"></button>
+            </div>
+
+            <button id="installAppBtn" type="button" class="hidden w-full btn-primary-cta rounded-2xl py-2.5 text-xs font-bold text-white keep-white inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="download" class="h-4 w-4"></i>
+              <span data-i18n="set_install">تثبيت التطبيق على الهاتف</span>
+            </button>
+          </div>
         </div>
 
-        <div class="lg:col-span-5 ex-card rounded-2xl p-5 space-y-3">
-          <h3 class="text-sm font-bold text-txtmain" data-i18n="prof_data_title">إدارة البيانات</h3>
-          <p class="rounded-xl bg-bgmain border border-line p-3 text-[11px] text-txtmut leading-relaxed" data-i18n="prof_local_desc">التخزين حالياً محلي على هذا الجهاز. يمكن لاحقاً ربط المنصة بـ Supabase أو Firebase لحسابات سحابية متعددة المستخدمين.</p>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <button id="profBackupBtn" type="button" class="rounded-xl bg-bgelev py-2.5 font-semibold text-txtmain" data-i18n="prof_backup_btn">تصدير JSON</button>
-            <label class="rounded-xl bg-bgelev py-2.5 font-semibold text-txtmain text-center cursor-pointer"><span data-i18n="prof_restore_btn">استرجاع</span><input id="profRestoreInput" type="file" accept=".json,application/json" class="hidden" /></label>
+        <!-- Account & Trading Defaults -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="ex-card rounded-3xl p-5 space-y-3">
+            <h3 class="text-sm font-bold text-txtmain" data-i18n="prof_edit_title">بيانات الحساب وإعدادات التداول</h3>
+            <form id="profileForm" class="space-y-3 text-xs sm:text-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_name_lbl">الاسم المعروض</label><input id="profNameInput" type="text" maxlength="40" class="w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none" /></div>
+                <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_handle_lbl">اسم المستخدم (@)</label><input id="profHandleInput" type="text" maxlength="24" placeholder="@trader" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" /></div>
+                <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_style_lbl">أسلوب التداول</label><select id="profStyleInput" class="w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none"><option value="Scalping">Scalping</option><option value="Day Trading">Day Trading</option><option value="Swing" selected>Swing</option><option value="Investing">Investing</option></select></div>
+                <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_bal_lbl">رأس المال الافتراضي (USD)</label><input id="profBalanceInput" type="number" min="1" step="100" value="5000" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" /></div>
+                <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_risk_lbl">نسبة المخاطرة (%)</label><input id="profRiskInput" type="number" min="0.1" max="50" step="0.1" value="1.5" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" /></div>
+              </div>
+              <button type="submit" class="w-full sm:w-auto btn-primary-cta rounded-xl px-6 py-2.5 text-xs sm:text-sm font-bold text-white keep-white" data-i18n="prof_save">حفظ ومزامنة الحاسبة</button>
+            </form>
           </div>
-          <button id="profResetToggleBtn" type="button" class="w-full rounded-xl border border-downred/40 bg-downred/10 py-2 text-xs font-bold text-downred" data-i18n="prof_clear_btn">مسح البيانات المحلية</button>
-          <div id="profResetConfirm" class="hidden rounded-xl border border-downred/50 bg-bgmain p-3 space-y-2 text-xs">
-            <div class="text-txtmain" data-i18n="prof_clear_confirm_txt">حذف كل الصفقات والملاحظات والتنبيهات من هذا الجهاز؟</div>
-            <div class="flex gap-2">
-              <button id="profConfirmResetBtn" type="button" class="flex-1 rounded-lg bg-downred py-1.5 font-bold text-white keep-white" data-i18n="prof_yes_clear">نعم، امسح</button>
-              <button id="profCancelResetBtn" type="button" class="flex-1 rounded-lg bg-bgelev py-1.5 font-semibold text-txtmain" data-i18n="prof_cancel">إلغاء</button>
+
+          <div class="ex-card rounded-3xl p-5 space-y-3">
+            <h3 class="text-sm font-bold text-txtmain" data-i18n="prof_data_title">إدارة البيانات</h3>
+            <p class="rounded-2xl ex-card-soft p-3 text-[11px] text-txtmut leading-relaxed" data-i18n="prof_local_desc">التخزين حالياً محلي على هذا الجهاز. يمكن لاحقاً ربط المنصة بـ Supabase أو Firebase لحسابات سحابية متعددة المستخدمين.</p>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button id="profBackupBtn" type="button" class="btn-soft-action rounded-xl py-2.5 font-semibold text-txtmain" data-i18n="prof_backup_btn">تصدير JSON</button>
+              <label class="btn-soft-action rounded-xl py-2.5 font-semibold text-txtmain text-center cursor-pointer"><span data-i18n="prof_restore_btn">استرجاع</span><input id="profRestoreInput" type="file" accept=".json,application/json" class="hidden" /></label>
+            </div>
+            <button id="profResetToggleBtn" type="button" class="w-full rounded-xl border border-downred/40 bg-downred/10 py-2 text-xs font-bold text-downred" data-i18n="prof_clear_btn">مسح البيانات المحلية</button>
+            <div id="profResetConfirm" class="hidden rounded-2xl border border-downred/50 bg-bgmain p-3 space-y-2 text-xs">
+              <div class="text-txtmain" data-i18n="prof_clear_confirm_txt">حذف كل الصفقات والملاحظات والتنبيهات من هذا الجهاز؟</div>
+              <div class="flex gap-2">
+                <button id="profConfirmResetBtn" type="button" class="flex-1 rounded-lg bg-downred py-1.5 font-bold text-white keep-white" data-i18n="prof_yes_clear">نعم، امسح</button>
+                <button id="profCancelResetBtn" type="button" class="flex-1 rounded-lg bg-bgelev py-1.5 font-semibold text-txtmain" data-i18n="prof_cancel">إلغاء</button>
+              </div>
             </div>
           </div>
         </div>
@@ -942,7 +1028,7 @@
         id_title: 'الأفكار التحليلية', bias_bull: 'صعودي', bias_bear: 'هبوطي', bias_neutral: 'محايد', id_text_ph: 'اكتب فكرتك التحليلية ومستويات الدعم والمقاومة...', id_post: 'نشر الفكرة', cal_title: 'التقويم الاقتصادي',
         open_chart_lbl: 'افتح الشارت ↗', in_chart_lbl: 'بالشارت',
         rr_excellent: 'ممتاز', rr_good: 'جيد', rr_low: 'منخفض',
-        prof_guest: 'متداول EXCORA', prof_back: 'العودة', prof_wl: 'قائمة المراقبة', prof_trades: 'الصفقات', prof_notes: 'الملاحظات', prof_alerts: 'التنبيهات',
+        set_title: 'الإعدادات', set_theme: 'الوضع الليلي', set_theme_sub: 'تبديل بين الداكن والفاتح الزجاجي', set_lang: 'اللغة (AR / EN)', set_lang_sub: 'تبديل واجهة المنصة', set_hidebal: 'إخفاء الرصيد', set_hidebal_sub: 'وضع الخصوصية في الرئيسية', set_autoref: 'تحديث الأسعار تلقائياً', set_autoref_sub: 'تحديث كل 30 ثانية', set_sound: 'صوت التنبيهات', set_sound_sub: 'نغمة خفيفة عند تحقق السعر', set_install: 'تثبيت التطبيق على الهاتف', prof_guest: 'متداول EXCORA', prof_back: 'العودة', prof_wl: 'قائمة المراقبة', prof_trades: 'الصفقات', prof_notes: 'الملاحظات', prof_alerts: 'التنبيهات',
         prof_edit_title: 'بيانات الحساب وإعدادات التداول', prof_name_lbl: 'الاسم المعروض', prof_handle_lbl: 'اسم المستخدم (@)', prof_style_lbl: 'أسلوب التداول',
         prof_bal_lbl: 'رأس المال الافتراضي (USD)', prof_risk_lbl: 'نسبة المخاطرة (%)', prof_save: 'حفظ ومزامنة الحاسبة',
         prof_data_title: 'إدارة البيانات', prof_local_desc: 'التخزين حالياً محلي على هذا الجهاز. يمكن لاحقاً ربط المنصة بـ Supabase أو Firebase لحسابات سحابية متعددة المستخدمين.',
@@ -972,7 +1058,7 @@
         id_title: 'Trade Ideas', bias_bull: 'Bullish', bias_bear: 'Bearish', bias_neutral: 'Neutral', id_text_ph: 'Share your chart thesis & key levels...', id_post: 'Post Idea', cal_title: 'Economic Calendar',
         open_chart_lbl: 'Open Chart ↗', in_chart_lbl: 'Chart',
         rr_excellent: 'Strong', rr_good: 'Balanced', rr_low: 'Tight',
-        prof_guest: 'EXCORA Trader', prof_back: 'Back', prof_wl: 'Watchlist', prof_trades: 'Trades', prof_notes: 'Notes', prof_alerts: 'Alerts',
+        set_title: 'Settings', set_theme: 'Dark Mode', set_theme_sub: 'Switch dark / frosted light glass', set_lang: 'Language (AR / EN)', set_lang_sub: 'Switch interface language', set_hidebal: 'Hide Balance', set_hidebal_sub: 'Privacy mode on Home', set_autoref: 'Auto-Refresh Prices', set_autoref_sub: 'Refresh every 30 seconds', set_sound: 'Alert Sound', set_sound_sub: 'Subtle chime when target hits', set_install: 'Install App on Phone', prof_guest: 'EXCORA Trader', prof_back: 'Back', prof_wl: 'Watchlist', prof_trades: 'Trades', prof_notes: 'Notes', prof_alerts: 'Alerts',
         prof_edit_title: 'Profile & Trading Defaults', prof_name_lbl: 'Display Name', prof_handle_lbl: 'Handle (@)', prof_style_lbl: 'Trading Style',
         prof_bal_lbl: 'Default Balance (USD)', prof_risk_lbl: 'Risk (%)', prof_save: 'Save & Sync Calculator',
         prof_data_title: 'Data Management', prof_local_desc: 'Storage is currently local on this device. Connect Supabase or Firebase later for multi-user cloud accounts.',
@@ -1013,6 +1099,8 @@
       lang: loadStore('excora_lang', 'ar'),
       theme: loadStore('excora_theme', 'dark'),
       hideBal: loadStore('excora_hide_bal', false),
+      autoRefresh: loadStore('excora_auto_ref', true),
+      alertSound: loadStore('excora_alert_sound', true),
       tab: 'overview',
       ideasSub: 'alerts',
       cat: 'all',
@@ -1295,6 +1383,7 @@
           al.triggered = true;
           triggered = true;
           toast(`${al.asset} @ ${fmtPrice(a.price)}`, 'ok');
+          if (state.alertSound) playAlertPing();
         }
       });
       if (triggered) {
@@ -1539,7 +1628,7 @@
     }
 
     function backupWorkspaceJSON() {
-      const data = { app: 'EXCORA', version: 20, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, alerts: state.alerts, ideas: state.ideas };
+      const data = { app: 'EXCORA', version: 21, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, alerts: state.alerts, ideas: state.ideas };
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       a.download = `EXCORA_Backup_${new Date().toISOString().slice(0, 10)}.json`;
@@ -1626,6 +1715,36 @@
         </div>`).join('') : `<div class="text-xs text-txtmut text-center py-4">${state.lang === 'ar' ? 'لا توجد أفكار بعد.' : 'No ideas posted yet.'}</div>`;
     }
 
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const ib = document.getElementById('installAppBtn');
+      if (ib) { ib.classList.remove('hidden'); ib.classList.add('inline-flex'); }
+    });
+
+    function playAlertPing() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.28);
+      } catch {}
+    }
+
+    function syncSettingsUI() {
+      document.getElementById('setThemeSwitch')?.classList.toggle('on', state.theme === 'dark');
+      document.getElementById('setHideBalSwitch')?.classList.toggle('on', !!state.hideBal);
+      document.getElementById('setAutoRefSwitch')?.classList.toggle('on', state.autoRefresh !== false);
+      document.getElementById('setSoundSwitch')?.classList.toggle('on', state.alertSound !== false);
+      const slb = document.getElementById('setLangBtn');
+      if (slb) slb.textContent = state.lang === 'ar' ? 'EN' : 'AR';
+    }
+
     function renderProfile() {
       const p = state.profile || {};
       const name = (p.name || '').trim() || t('prof_guest');
@@ -1633,7 +1752,7 @@
       document.getElementById('profileDisplayName').textContent = name;
       document.getElementById('profileHandle').textContent = handle.startsWith('@') ? handle : '@' + handle;
       document.getElementById('profileStyleBadge').textContent = p.style || 'Swing';
-      document.getElementById('profileAvatar').textContent = name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'EX';
+      syncSettingsUI();
       document.getElementById('profNameInput').value = p.name || '';
       document.getElementById('profHandleInput').value = handle.startsWith('@') ? handle : '@' + handle;
       document.getElementById('profStyleInput').value = p.style || 'Swing';
@@ -1685,10 +1804,50 @@
       if (state.profile?.risk) document.getElementById('calcRiskPct').value = state.profile.risk;
       if (state.hideBal) document.getElementById('eyeBalIcon').setAttribute('data-lucide', 'eye-off');
 
-      document.getElementById('profileBtn').addEventListener('click', () => switchTab('profile'));
+      document.getElementById('setThemeSwitch')?.addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveStore('excora_theme', state.theme);
+        applyTheme(true);
+        syncSettingsUI();
+      });
+      document.getElementById('setLangBtn')?.addEventListener('click', () => {
+        state.lang = state.lang === 'ar' ? 'en' : 'ar';
+        saveStore('excora_lang', state.lang);
+        applyLang(true);
+        syncSettingsUI();
+      });
+      document.getElementById('setHideBalSwitch')?.addEventListener('click', () => {
+        state.hideBal = !state.hideBal;
+        saveStore('excora_hide_bal', state.hideBal);
+        document.getElementById('eyeBalIcon')?.setAttribute('data-lucide', state.hideBal ? 'eye-off' : 'eye');
+        if (window.lucide) lucide.createIcons();
+        updateBentoCards();
+        syncSettingsUI();
+      });
+      document.getElementById('setAutoRefSwitch')?.addEventListener('click', () => {
+        state.autoRefresh = !state.autoRefresh;
+        saveStore('excora_auto_ref', state.autoRefresh);
+        clearInterval(refreshTimer);
+        if (state.autoRefresh) { fetchLiveMarkets(); refreshTimer = setInterval(fetchLiveMarkets, 30000); }
+        syncSettingsUI();
+        toast(state.autoRefresh ? (state.lang === 'ar' ? 'تم تفعيل التحديث التلقائي.' : 'Auto-refresh enabled.') : (state.lang === 'ar' ? 'تم إيقاف التحديث التلقائي.' : 'Auto-refresh paused.'), 'ok');
+      });
+      document.getElementById('setSoundSwitch')?.addEventListener('click', () => {
+        state.alertSound = !state.alertSound;
+        saveStore('excora_alert_sound', state.alertSound);
+        syncSettingsUI();
+        if (state.alertSound) playAlertPing();
+      });
+      document.getElementById('installAppBtn')?.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        document.getElementById('installAppBtn')?.classList.add('hidden');
+      });
       document.getElementById('backHomeFromProfile').addEventListener('click', () => switchTab('overview'));
       document.getElementById('hdrAlertsBtn').addEventListener('click', () => switchTab('ideas'));
-      document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab('overview'));
+      document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab(state.tab === 'profile' ? 'overview' : 'profile'));
       document.getElementById('homePnlLine').addEventListener('click', () => switchTab('journal'));
       document.getElementById('quickLogTradeBtn').addEventListener('click', () => switchTab('journal'));
       document.getElementById('quickCalcBtn').addEventListener('click', () => switchTab('calc'));
@@ -1730,8 +1889,8 @@
       });
 
       document.querySelectorAll('.bnav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-      document.getElementById('themeBtn').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveStore('excora_theme', state.theme); applyTheme(true); });
-      document.getElementById('langBtn').addEventListener('click', () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; saveStore('excora_lang', state.lang); applyLang(true); });
+      document.getElementById('themeBtn').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveStore('excora_theme', state.theme); applyTheme(true); syncSettingsUI(); });
+      document.getElementById('langBtn').addEventListener('click', () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; saveStore('excora_lang', state.lang); applyLang(true); syncSettingsUI(); });
       document.getElementById('shareBtn').addEventListener('click', () => {
         if (navigator.share) navigator.share({ title: 'EXCORA', url: window.location.href }).catch(() => {});
         else if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).then(() => toast(state.lang === 'ar' ? 'تم نسخ الرابط.' : 'Link copied.', 'ok')).catch(() => {});
@@ -1848,12 +2007,12 @@
       calculateRisk();
       fetchLiveMarkets();
       clearInterval(refreshTimer); clearInterval(clockTimer);
-      refreshTimer = setInterval(fetchLiveMarkets, 30000);
+      if (state.autoRefresh !== false) refreshTimer = setInterval(fetchLiveMarkets, 30000);
       clockTimer = setInterval(updateBentoCards, 30000);
     }
 
     window.addEventListener('DOMContentLoaded', init);
-    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20').catch(() => {}); }); }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=21').catch(() => {}); }); }
   </script>
 </body>
 </html>
