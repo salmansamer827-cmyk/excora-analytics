@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#181A20" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
-  <title>EXCORA — Global Market Analytics</title>
+  <title>EXCORA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -20,14 +20,15 @@
       theme: {
         extend: {
           colors: {
-            jet: '#000000',
-            obsidian: '#0A0D14',
-            surface: '#101520',
-            card: '#151B2A',
-            line: '#20293E',
-            skycore: '#3B82F6',
-            emeraldcore: '#10B981',
-            coralcore: '#F43F5E',
+            bgmain: '#181A20',
+            bgcard: '#1E2329',
+            bgelev: '#2B3139',
+            line: '#2B3139',
+            txtmain: '#EAECEF',
+            txtmut: '#848E9C',
+            exblue: '#3B82F6',
+            upgreen: '#0ECB81',
+            downred: '#F6465D',
           },
           fontFamily: {
             sans: ['IBM Plex Sans Arabic', 'Inter', 'sans-serif'],
@@ -40,74 +41,143 @@
   </script>
   <style>
     html, body {
-      background-color: #0A0D14;
-      color: #F1F5F9;
+      background-color: #181A20;
+      color: #EAECEF;
       font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
     }
     .font-num {
       font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
-      letter-spacing: -0.015em;
       font-variant-numeric: tabular-nums;
       direction: ltr;
       display: inline-block;
     }
-    .panel {
-      background: linear-gradient(180deg, rgba(20, 26, 40, 0.92) 0%, rgba(12, 16, 26, 0.96) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.075);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      backdrop-filter: blur(12px);
+    .ex-card {
+      background-color: #202630;
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
     }
-    .panel-soft {
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.065);
+    .ex-bento {
+      background: linear-gradient(180deg, #242A34 0%, #1F252E 100%);
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease;
     }
-    html.light .panel-soft {
-      background: #F8FAFC;
-      border-color: #E2E8F0;
+    .ex-bento:active { transform: scale(0.975); }
+    .ex-bento:hover { border-color: rgba(59, 130, 246, 0.45); }
+    .ex-card-soft {
+      background-color: #2B3139;
     }
-    button:active {
-      transform: scale(0.985);
-    }
-    body::before {
+    .bnav-btn { position: relative; }
+    .bnav-active { color: #3B82F6 !important; font-weight: 700 !important; }
+    .bnav-active::before {
       content: '';
-      position: fixed;
-      inset: 0 0 auto 0;
-      height: 280px;
-      pointer-events: none;
-      z-index: 0;
-      background: radial-gradient(60% 100% at 50% 0%, rgba(59, 130, 246, 0.09) 0%, rgba(0, 0, 0, 0) 100%);
+      position: absolute;
+      top: 0;
+      inset-inline: 28%;
+      height: 2px;
+      border-radius: 0 0 9999px 9999px;
+      background: #3B82F6;
     }
-    html.light body::before {
-      background: radial-gradient(60% 100% at 50% 0%, rgba(37, 99, 235, 0.06) 0%, rgba(244, 246, 250, 0) 100%);
+    .seg-shell {
+      background-color: #252B34;
+      border: 1px solid rgba(255, 255, 255, 0.05);
     }
-    header, main, nav, footer { position: relative; z-index: 1; }
-    .wl-accent-up { border-inline-start: 2px solid #10B981; }
-    .wl-accent-down { border-inline-start: 2px solid #F43F5E; }
-    .nav-active {
-      color: #FFFFFF;
-      background: #2563EB;
+    .seg-active {
+      background-color: #363E4A !important;
+      color: #EAECEF !important;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
     }
-    .bnav-active {
-      color: #3B82F6;
+    .strip-active {
+      color: #EAECEF !important;
+      font-weight: 700;
+      position: relative;
     }
-    .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: #20293E; border-radius: 9999px; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    .fade-in { animation: fadeIn 0.18s ease-out; }
-    .tv-frame { height: 500px; min-height: 420px; width: 100%; }
-    @media (max-width: 640px) {
-      .tv-frame { height: 420px; min-height: 360px; }
+    .strip-active::after {
+      content: '';
+      position: absolute;
+      bottom: -9px;
+      inset-inline: 8%;
+      height: 2.5px;
+      border-radius: 9999px;
+      background: #3B82F6;
     }
-    .tv-ta-frame { height: 410px; width: 100%; }
-    .tv-cal-frame { height: 520px; width: 100%; }
-    .pb-safe-nav { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
+    .bento-dots { display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .bento-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(132, 142, 156, 0.42);
+      transition: all 0.2s ease;
+    }
+    .bento-dot.active {
+      width: 12px;
+      background: #EAECEF;
+    }
+    .btn-primary-cta {
+      background: linear-gradient(180deg, #4B8DF8 0%, #2563EB 100%);
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.30);
+    }
+    .btn-primary-cta:hover { background: linear-gradient(180deg, #60A5FA 0%, #3B82F6 100%); }
+    .btn-soft-action {
+      background-color: #2B3139;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .btn-soft-action:hover { border-color: rgba(59, 130, 246, 0.4); }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      width: 34px;
+      border-radius: 10px;
+      color: #A1AAB7;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+    .icon-btn:hover { background-color: #252B34; color: #EAECEF; }
+    .icon-btn:active { transform: scale(0.92); }
+    .chg-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .asset-badge {
+      height: 32px;
+      width: 32px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #2B3139; border-radius: 9999px; }
+    .no-scroll::-webkit-scrollbar { display: none; }
+    .no-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.16s ease-out; }
+    button:active { transform: scale(0.985); }
+
+    .tv-frame { height: 480px; min-height: 400px; width: 100%; }
+    @media (max-width: 640px) { .tv-frame { height: 410px; min-height: 360px; } }
+    .tv-ta-frame { height: 400px; width: 100%; }
+    .tv-cal-frame { height: 500px; width: 100%; }
+    .pb-safe-nav { padding-bottom: calc(4.8rem + env(safe-area-inset-bottom, 0px)); }
     .bottom-nav-pad { padding-bottom: env(safe-area-inset-bottom, 0px); }
 
-    /* Binance-style Clean Launch Splash Screen */
+    /* Binance-style Launch Splash Screen */
     #excoraSplash {
       position: fixed;
       inset: 0;
@@ -119,83 +189,45 @@
       background: #000000;
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
-    #excoraSplash.splash-hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    @keyframes binanceSplashPop {
-      0% { opacity: 0; transform: scale(0.9); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-    .splash-logo-anim { animation: binanceSplashPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .splash-word-anim { opacity: 0; animation: binanceSplashPop 0.45s 0.12s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-
-    /* Native EXCORA Ticker Tape (No external logo) */
-    .ex-ticker-wrap {
-      overflow: hidden;
-      white-space: nowrap;
-      position: relative;
-      direction: ltr;
-    }
-    .ex-ticker-track {
-      display: inline-flex;
-      align-items: center;
-      gap: 1.5rem;
-      padding: 0.5rem 0;
-      animation: exMarquee 32s linear infinite;
-    }
-    .ex-ticker-wrap:hover .ex-ticker-track,
-    .ex-ticker-wrap:active .ex-ticker-track {
-      animation-play-state: paused;
-    }
-    @keyframes exMarquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
+    #excoraSplash.splash-hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    @keyframes splashPop { 0% { opacity: 0; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1); } }
+    .splash-logo-anim { animation: splashPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .splash-word-anim { opacity: 0; animation: splashPop 0.45s 0.12s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
     /* Light Mode Theme */
-    html.light, html.light body { background-color: #F4F6FA; color: #0F172A; }
+    html.light, html.light body { background-color: #F5F7FA; color: #181A20; }
     html.light header, html.light nav, html.light footer {
-      background-color: rgba(255, 255, 255, 0.96) !important;
-      border-color: #E2E8F0 !important;
+      background-color: #FFFFFF !important;
+      border-color: #E6E8EA !important;
     }
-    html.light .bg-jet, html.light .bg-jet\/95, html.light .bg-jet\/90, html.light .bg-jet\/80 { background-color: #FFFFFF !important; }
-    html.light .bg-obsidian { background-color: #F4F6FA !important; }
-    html.light .bg-surface, html.light .bg-surface\/60 { background-color: #FFFFFF !important; }
-    html.light .panel {
-      background: #FFFFFF !important;
-      border-color: #E2E8F0 !important;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-    html.light .bg-gradient-to-l { background: linear-gradient(to left, #FFFFFF, #F8FAFC) !important; }
-    html.light .bg-card, html.light .bg-card\/60 { background-color: #F1F5F9 !important; }
-    html.light .border-line, html.light .border-line\/70,
-    html.light .divide-line\/60 > :not([hidden]) ~ :not([hidden]) { border-color: #E2E8F0 !important; }
+    html.light .bg-bgmain { background-color: #F5F7FA !important; }
+    html.light .ex-card { background-color: #FFFFFF !important; border-color: #E6E8EA !important; }
+    html.light .ex-card-soft, html.light .bg-bgelev { background-color: #F0F2F5 !important; }
+    html.light .bg-bgcard { background-color: #FFFFFF !important; }
+    html.light .border-line, html.light .divide-line > :not([hidden]) ~ :not([hidden]) { border-color: #E6E8EA !important; }
+    html.light .text-txtmain, html.light .text-white:not(.bg-exblue):not(.keep-white) { color: #181A20 !important; }
+    html.light .text-txtmut { color: #707A8A !important; }
+    html.light .strip-active { color: #181A20 !important; }
+    html.light .seg-shell { background-color: #EAECEF !important; border-color: #DCE0E5 !important; }
+    html.light .seg-active { background-color: #FFFFFF !important; color: #181A20 !important; box-shadow: 0 1px 3px rgba(0,0,0,0.10); }
+    html.light .ex-bento { background: #FFFFFF !important; border-color: #E6E8EA !important; box-shadow: 0 2px 8px rgba(15,23,42,0.05); }
+    html.light .bento-dot.active { background: #181A20 !important; }
+    html.light .btn-soft-action { background-color: #EEF1F5 !important; border-color: #DDE1E6 !important; color: #181A20 !important; }
+    html.light .icon-btn { color: #5E6673 !important; }
+    html.light .icon-btn:hover { background-color: #EEF1F5 !important; color: #181A20 !important; }
     html.light input, html.light select, html.light textarea {
-      background-color: #F8FAFC !important;
-      border-color: #CBD5E1 !important;
-      color: #0F172A !important;
+      background-color: #F5F7FA !important;
+      border-color: #D8DCE1 !important;
+      color: #181A20 !important;
     }
-    html.light .text-white:not(.bg-skycore):not(.nav-active):not(.bg-emeraldcore):not(.hover\:text-white) { color: #0F172A !important; }
-    html.light .nav-btn.nav-active, html.light .cat-btn.bg-skycore, html.light .tf-btn.bg-skycore,
-    html.light .sub-btn.bg-skycore, html.light #modeTvBtn.bg-skycore, html.light #modeLiteBtn.bg-skycore,
-    html.light button.bg-skycore { color: #FFFFFF !important; }
-    html.light .text-slate-200, html.light .text-slate-300 { color: #334155 !important; }
-    html.light .text-slate-400 { color: #64748B !important; }
-    html.light .text-line { color: #CBD5E1 !important; }
-    html.light .bnav-btn.text-slate-400 { color: #64748B !important; }
-    html.light .bnav-btn.bnav-active { color: #2563EB !important; }
     html.light #excoraSplash { background: #FFFFFF; }
-    html.light #excoraSplash .text-white { color: #0F172A !important; }
-    html.light #excoraSplash img { box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14); }
-    html.light #toast { background-color: #FFFFFF !important; color: #0F172A !important; border-color: #CBD5E1 !important; }
-    html.light .ticker-chip:hover { background-color: #F1F5F9; border-radius: 0.5rem; }
+    html.light #excoraSplash .text-white { color: #181A20 !important; }
+    html.light #toast { background-color: #FFFFFF !important; color: #181A20 !important; border-color: #E6E8EA !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Binance-style Clean Launch Splash Screen -->
+  <!-- Launch Splash Screen -->
   <div id="excoraSplash" aria-hidden="true">
     <div class="flex flex-col items-center gap-4">
       <img src="icons/icon-512.png" alt="EXCORA" class="splash-logo-anim h-24 w-24 sm:h-28 sm:w-28 rounded-3xl object-cover bg-black" />
@@ -204,184 +236,235 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-5 z-50 hidden w-[90%] max-w-sm rounded-xl border border-line bg-card px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-2xl text-center md:text-start"></div>
+  <div id="toast" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-5 z-50 hidden w-[90%] max-w-sm rounded-xl border border-line bg-bgcard px-4 py-3 text-xs sm:text-sm font-semibold text-txtmain shadow-2xl text-center md:text-start"></div>
 
-  <!-- Header -->
-  <header class="sticky top-0 z-40 border-b border-line bg-jet/95 backdrop-blur-md">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-2.5 sm:px-4">
-      <div class="flex items-center gap-3">
-        <button id="brandBtn" class="flex items-center gap-2.5 focus:outline-none">
-          <img src="icons/icon-512.png" alt="EXCORA" class="h-9 w-9 sm:h-10 sm:w-10 rounded-xl object-cover bg-black ring-1 ring-white/15 shadow-md" />
-          <div class="leading-none text-start">
-            <div class="font-brand text-sm font-bold tracking-[0.18em] text-white">EXCORA</div>
-            <div data-i18n="brand_sub" class="text-[10px] text-slate-400 mt-0.5">تحليل الأسواق العالمية</div>
-          </div>
+  <!-- Binance-Style Top Header -->
+  <header class="sticky top-0 z-40 bg-bgmain/95 backdrop-blur-md border-b border-line/50">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3.5 py-2.5 sm:px-4">
+      <!-- Right (in RTL): Avatar + Brand + Alerts Shortcut -->
+      <div class="flex items-center gap-2">
+        <button id="profileBtn" class="relative h-9 w-9 rounded-full overflow-hidden bg-black border border-white/15 flex items-center justify-center shrink-0 ring-2 ring-transparent hover:ring-exblue/50 transition" aria-label="Profile">
+          <img src="icons/icon-512.png" alt="EXCORA" class="h-full w-full object-cover" />
         </button>
-
-        <nav class="hidden md:flex items-center gap-1 mx-3">
-          <button data-tab="overview" class="nav-btn nav-active rounded-lg px-3 py-1.5 text-xs font-bold transition" data-i18n="nav_overview">نظرة عامة</button>
-          <button data-tab="charts" class="nav-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition" data-i18n="nav_charts">الرسوم والتحليل</button>
-          <button data-tab="calc" class="nav-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition" data-i18n="nav_calc">حاسبة المخاطر</button>
-          <button data-tab="journal" class="nav-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition" data-i18n="nav_journal">دفتر الصفقات</button>
-          <button data-tab="ideas" class="nav-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition" data-i18n="nav_ideas">التنبيهات والتقويم</button>
-        </nav>
+        <button id="hdrAlertsBtn" class="icon-btn relative" aria-label="Alerts">
+          <i data-lucide="bell" class="h-[18px] w-[18px]"></i>
+          <span id="hdrAlertBadge" class="hidden absolute top-0.5 end-0.5 min-w-[16px] h-4 px-1 rounded-full bg-exblue text-[9px] font-num font-bold text-white keep-white flex items-center justify-center leading-none">0</span>
+        </button>
+        <span class="hidden sm:inline font-brand text-sm font-bold tracking-[0.2em] text-txtmain ps-1">EXCORA</span>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="installAppBtn" class="hidden inline-flex items-center gap-1 rounded-lg bg-skycore px-2.5 py-1 text-[11px] font-bold text-white hover:bg-blue-500 transition">
-          <i data-lucide="download" class="h-3.5 w-3.5"></i>
-          <span data-i18n="install_btn">تثبيت</span>
+      <!-- Center: Segmented Switch (Platform / Portfolio) -->
+      <div class="seg-shell flex items-center rounded-xl p-1 text-xs font-semibold">
+        <button id="segHomeBtn" class="seg-active rounded-lg px-4 py-1.5 text-txtmain transition" data-i18n="seg_platform">المنصة</button>
+        <button id="segWalletBtn" class="rounded-lg px-4 py-1.5 text-txtmut hover:text-txtmain transition" data-i18n="seg_portfolio">المحفظة</button>
+      </div>
+
+      <!-- Left (in RTL): Theme / Lang / Share -->
+      <div class="flex items-center gap-0.5">
+        <button id="themeBtn" class="icon-btn" aria-label="Theme">
+          <i id="themeIcon" data-lucide="sun" class="h-[18px] w-[18px]"></i>
         </button>
-        <button id="profileBtn" class="rounded-lg border border-line bg-surface p-1.5 text-slate-200 hover:border-skycore transition" aria-label="Profile" title="Profile">
-          <i data-lucide="user" class="h-3.5 w-3.5"></i>
+        <button id="langBtn" class="icon-btn font-num text-[11px] font-bold w-auto px-2">EN</button>
+        <button id="shareBtn" class="hidden sm:inline-flex icon-btn" aria-label="Share">
+          <i data-lucide="share-2" class="h-[17px] w-[17px]"></i>
         </button>
-        <button id="shareBtn" class="rounded-lg border border-line bg-surface p-1.5 text-slate-200 hover:border-skycore transition" aria-label="Share" title="Share">
-          <i data-lucide="share-2" class="h-3.5 w-3.5"></i>
-        </button>
-        <button id="themeBtn" class="rounded-lg border border-line bg-surface p-1.5 text-slate-200 hover:border-skycore transition" aria-label="Theme" title="Theme">
-          <i id="themeIcon" data-lucide="sun" class="h-3.5 w-3.5"></i>
-        </button>
-        <button id="langBtn" class="rounded-lg border border-line bg-surface px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:border-skycore transition">EN</button>
       </div>
     </div>
   </header>
 
-  <!-- Native EXCORA Ticker Tape -->
-  <div class="border-b border-line bg-jet">
-    <div class="ex-ticker-wrap w-full">
-      <div id="exTickerTrack" class="ex-ticker-track text-xs"></div>
-    </div>
-  </div>
+  <main class="mx-auto w-full max-w-5xl flex-1 px-3.5 py-3.5 sm:px-4 sm:py-5 space-y-4 pb-safe-nav md:pb-8">
 
-  <main class="mx-auto w-full max-w-7xl flex-1 px-3.5 py-4 sm:px-4 sm:py-5 space-y-4 sm:space-y-5 pb-safe-nav md:pb-8">
-
-    <!-- OVERVIEW TAB -->
-    <section id="tab-overview" class="tab-panel fade-in space-y-4 sm:space-y-5">
-      <!-- Minimal Executive Hero -->
-      <div class="panel rounded-2xl p-4 sm:p-6 grid gap-4 lg:grid-cols-12 items-center bg-gradient-to-l from-jet via-obsidian to-surface">
-        <div class="lg:col-span-8 space-y-1.5 text-center sm:text-start">
-          <h1 class="text-2xl sm:text-4xl font-bold text-white leading-snug tracking-tight" data-i18n="hero_title">
-            اقرأ كل الأسواق في شاشة واحدة
-          </h1>
-          <p class="max-w-2xl text-xs sm:text-sm text-slate-400 leading-relaxed mx-auto sm:mx-0" data-i18n="hero_desc">
-            الكريبتو والمؤشرات العالمية والذهب والنفط والأسهم والفوركس مع أدوات إدارة المخاطر والتقويم الاقتصادي.
-          </p>
-        </div>
-        <div class="hidden lg:flex lg:col-span-4 justify-center">
-          <img src="icons/icon-512.png" alt="EXCORA Logo" class="h-32 w-32 rounded-2xl bg-black object-cover ring-1 ring-white/10 shadow-2xl" />
-        </div>
+    <!-- HOME TAB (Binance-style Layout) -->
+    <section id="tab-overview" class="tab-panel fade-in space-y-4">
+      <!-- Search Bar (Binance-style pill with jump action) -->
+      <div class="relative flex items-center">
+        <i data-lucide="search" class="pointer-events-none absolute start-3.5 h-4 w-4 text-txtmut"></i>
+        <input id="homeSearchInput" type="search" data-i18n-ph="search_ph" placeholder="ابحث عن BTC, ذهب, SPX..." class="w-full rounded-xl bg-bgcard border border-line/80 py-2.5 ps-10 pe-11 text-xs sm:text-sm text-txtmain placeholder-txtmut focus:border-exblue focus:outline-none transition" />
+        <button id="searchJumpChartBtn" type="button" class="absolute end-2 h-7 w-7 rounded-lg flex items-center justify-center text-txtmut hover:bg-bgelev hover:text-exblue transition" aria-label="Open Chart">
+          <i data-lucide="scan-line" class="h-4 w-4"></i>
+        </button>
       </div>
 
-      <!-- Watchlist -->
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base sm:text-lg font-bold text-white" data-i18n="wl_title">قائمة المراقبة</h2>
-            <p class="text-[11px] text-slate-400" id="lastUpdateText">جارٍ تحديث الأسعار...</p>
+      <!-- Portfolio / Account Balance Hero (Binance Hierarchy) -->
+      <div class="flex items-start justify-between gap-3 px-0.5 pt-0.5">
+        <div class="space-y-0.5 min-w-0">
+          <div class="flex items-center gap-1.5 text-[11.5px] text-txtmut">
+            <span data-i18n="est_balance">القيمة التقديرية (USD)</span>
+            <button id="toggleHideBalBtn" class="p-0.5 text-txtmut hover:text-txtmain transition" aria-label="Hide balance">
+              <i id="eyeBalIcon" data-lucide="eye" class="h-3.5 w-3.5"></i>
+            </button>
           </div>
-          <button id="refreshPricesBtn" class="inline-flex items-center gap-1.5 rounded-xl border border-line bg-card px-3 py-1.5 text-[11px] font-semibold text-slate-200 hover:border-skycore transition shrink-0">
-            <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
-            <span data-i18n="refresh_btn">تحديث</span>
+          <div id="homeBalanceVal" class="font-num text-[32px] sm:text-4xl font-bold text-txtmain tracking-tight leading-[1.12]">5,000.00</div>
+          <div id="homeBalanceApprox" class="font-num text-[11.5px] text-txtmut">≈ $5,000.00</div>
+          <button id="homePnlLine" type="button" class="mt-0.5 inline-flex items-center gap-1.5 text-[11.5px] hover:opacity-85 transition">
+            <span class="text-txtmut underline decoration-txtmut/40 underline-offset-4" data-i18n="journal_pnl_lbl">أداء الدفتر</span>
+            <span id="homePnlVal" class="font-num font-semibold text-upgreen">+$0.00 (+0.00%)</span>
           </button>
         </div>
-        <div id="watchlistGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3"></div>
-      </div>
 
-      <!-- Executive Market Pulse Strip (live computed) -->
-      <div id="pulseStrip" class="grid grid-cols-3 gap-2 sm:gap-3 text-xs">
-        <div class="panel-soft rounded-xl px-3 py-2.5">
-          <div class="text-[10px] text-slate-400" data-i18n="pulse_top">الأعلى صعوداً</div>
-          <div id="pulseTopGainer" class="font-num mt-0.5 font-bold text-emeraldcore truncate">—</div>
-        </div>
-        <div class="panel-soft rounded-xl px-3 py-2.5">
-          <div class="text-[10px] text-slate-400" data-i18n="pulse_low">الأكثر تراجعاً</div>
-          <div id="pulseTopLoser" class="font-num mt-0.5 font-bold text-coralcore truncate">—</div>
-        </div>
-        <div class="panel-soft rounded-xl px-3 py-2.5">
-          <div class="text-[10px] text-slate-400" data-i18n="pulse_sessions">جلسات مفتوحة</div>
-          <div id="pulseOpenSessions" class="font-num mt-0.5 font-bold text-sky-400">—</div>
+        <div class="flex flex-col items-end gap-2 shrink-0 pt-2">
+          <button id="quickLogTradeBtn" class="btn-primary-cta rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold text-white keep-white transition inline-flex items-center gap-1.5 min-h-[40px]">
+            <i data-lucide="plus" class="h-4 w-4"></i>
+            <span data-i18n="log_trade_cta">تسجيل صفقة</span>
+          </button>
+          <button id="quickCalcBtn" class="btn-soft-action rounded-xl px-3.5 py-1.5 text-[11px] font-semibold text-txtmain transition inline-flex items-center gap-1">
+            <i data-lucide="calculator" class="h-3.5 w-3.5 text-exblue"></i>
+            <span data-i18n="quick_calc_lbl">حاسبة المخاطر</span>
+          </button>
         </div>
       </div>
 
-      <!-- Global Market Sessions Clock -->
-      <div class="panel rounded-2xl p-3 sm:p-4 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-xs sm:text-sm font-bold text-white" data-i18n="sessions_title">جلسات الأسواق العالمية</h3>
-          <span id="utcClock" class="font-num text-[11px] text-slate-400">--:-- UTC</span>
-        </div>
-        <div id="sessionsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]"></div>
-      </div>
-
-      <!-- All Markets Table + Instant Search -->
-      <div class="panel rounded-2xl overflow-hidden">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-line px-3.5 py-2.5 sm:px-4 sm:py-3">
+      <!-- 2x2 Bento Grid (Binance Card Craft + Interactive Pager Dots) -->
+      <div class="grid grid-cols-2 gap-3">
+        <!-- Card 1: Top Movers (toggles Gainer / Loser via dots or arrow) -->
+        <div class="ex-bento rounded-2xl p-3.5 flex flex-col justify-between min-h-[144px] cursor-pointer" id="bentoTopCard">
+          <div class="flex items-center justify-between w-full">
+            <span id="bentoTopTitle" class="text-[11px] font-medium text-txtmut" data-i18n="bento_top">الأعلى صعوداً</span>
+            <i data-lucide="chevron-left" class="h-3.5 w-3.5 text-txtmut"></i>
+          </div>
+          <div class="flex items-center justify-between gap-2 my-1.5">
+            <div class="min-w-0">
+              <div id="bentoTopSym" class="font-num text-sm font-bold text-txtmain truncate">—</div>
+              <div id="bentoTopPrice" class="font-num text-[17px] sm:text-xl font-bold text-txtmain mt-0.5 leading-tight">—</div>
+            </div>
+            <div id="bentoTopBadgeIcon" class="asset-badge bg-upgreen/15 text-upgreen">▲</div>
+          </div>
           <div class="flex items-center justify-between gap-2">
-            <h2 class="text-sm font-bold text-white shrink-0" data-i18n="all_markets">جميع الأسواق</h2>
-            <input id="marketSearchInput" type="search" data-i18n-ph="search_ph" placeholder="ابحث: BTC, ذهب, SPX..." class="w-40 sm:w-52 rounded-lg border border-line bg-card px-2.5 py-1 text-[11px] text-white placeholder-slate-500 focus:border-skycore focus:outline-none" />
-          </div>
-          <div id="catFilters" class="flex flex-wrap gap-1 text-[11px]">
-            <button data-cat="all" class="cat-btn rounded-lg bg-skycore px-2.5 py-1 font-bold text-white" data-i18n="cat_all">الكل</button>
-            <button data-cat="crypto" class="cat-btn rounded-lg border border-line px-2.5 py-1 text-slate-300" data-i18n="cat_crypto">كريبتو</button>
-            <button data-cat="indices" class="cat-btn rounded-lg border border-line px-2.5 py-1 text-slate-300" data-i18n="cat_indices">مؤشرات</button>
-            <button data-cat="commodities" class="cat-btn rounded-lg border border-line px-2.5 py-1 text-slate-300" data-i18n="cat_commodities">سلع</button>
-            <button data-cat="stocks" class="cat-btn rounded-lg border border-line px-2.5 py-1 text-slate-300" data-i18n="cat_stocks">أسهم</button>
-            <button data-cat="forex" class="cat-btn rounded-lg border border-line px-2.5 py-1 text-slate-300" data-i18n="cat_forex">فوركس</button>
+            <span id="bentoTopChg" class="rounded px-1.5 py-0.5 bg-upgreen/15 font-num text-[10.5px] font-bold text-upgreen">—</span>
+            <div class="bento-dots" id="bentoTopDots">
+              <button type="button" data-idx="0" class="bento-dot active" aria-label="Top Gainer"></button>
+              <button type="button" data-idx="1" class="bento-dot" aria-label="Top Loser"></button>
+            </div>
           </div>
         </div>
+
+        <!-- Card 2: Global Market Sessions -->
+        <div class="ex-bento rounded-2xl p-3.5 flex flex-col justify-between min-h-[144px] cursor-pointer" id="bentoSessionsBtn">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-[11px] font-medium text-txtmut" data-i18n="bento_sessions">الجلسات العالمية</span>
+            <i data-lucide="chevron-left" class="h-3.5 w-3.5 text-txtmut"></i>
+          </div>
+          <div class="space-y-1.5 w-full my-1" id="bentoSessionsList"></div>
+          <div class="flex items-center justify-between w-full pt-0.5">
+            <span id="bentoUtc" class="font-num text-[10px] text-txtmut">--:-- UTC</span>
+            <div class="bento-dots">
+              <span class="bento-dot active"></span>
+              <span class="bento-dot"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Journal Performance + Sparkline -->
+        <div class="ex-bento rounded-2xl p-3.5 flex flex-col justify-between min-h-[144px] cursor-pointer" id="bentoJournalBtn">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-[11px] font-medium text-txtmut" data-i18n="bento_journal">أداء الصفقات</span>
+            <span id="bentoWinRate" class="rounded bg-exblue/15 px-1.5 py-0.5 font-num text-[10px] font-bold text-exblue">0%</span>
+          </div>
+          <div class="w-full my-1">
+            <svg viewBox="0 0 120 30" class="w-full h-7 overflow-visible">
+              <polyline id="bentoSpark" fill="none" stroke="#0ECB81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="0,24 25,20 50,22 75,13 100,15 120,6" />
+            </svg>
+            <div id="bentoJournalPnl" class="font-num text-[17px] font-bold text-upgreen leading-tight mt-0.5">+$0.00</div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-[10px] text-txtmut"><span data-i18n="bento_pf">عامل الربح</span>: <span id="bentoPF" class="font-num font-bold text-txtmain">—</span></div>
+            <div class="bento-dots">
+              <span class="bento-dot active"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Watchlist Spotlight (cycles through pinned markets!) -->
+        <div class="ex-bento rounded-2xl p-3.5 flex flex-col justify-between min-h-[144px] cursor-pointer" id="bentoWatchCard">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-[11px] font-medium text-txtmut" data-i18n="bento_watch">مراقبة سريعة</span>
+            <span class="rounded bg-upgreen/15 px-1.5 py-0.5 text-[10px] font-bold text-upgreen" id="bentoWatchBadge">—</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 my-1.5">
+            <div class="min-w-0">
+              <div id="bentoWatchSym" class="font-num text-sm font-bold text-txtmain truncate">BTC/USDT</div>
+              <div id="bentoWatchPrice" class="font-num text-[17px] sm:text-xl font-bold text-txtmain mt-0.5 leading-tight">—</div>
+            </div>
+            <div id="bentoWatchAvatar" class="asset-badge bg-amber-500/15 text-amber-400">BTC</div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="bentoWatchSub" class="text-[10px] text-txtmut" data-i18n="open_chart_lbl">افتح الشارت ↗</span>
+            <div class="bento-dots" id="bentoWatchDots"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Discovery Strip + Sort Button (Exact Binance Anchor Bar) -->
+      <div class="flex items-center gap-2 pt-1.5 border-b border-line/70">
+        <div id="catStrip" class="flex-1 flex items-center gap-5 overflow-x-auto no-scroll pb-2.5 text-[13px] sm:text-sm text-txtmut">
+          <button data-cat="all" class="cat-btn strip-active shrink-0 pb-0.5" data-i18n="cat_discover">اكتشف</button>
+          <button data-cat="watchlist" class="cat-btn shrink-0 pb-0.5 hover:text-txtmain transition" data-i18n="cat_fav">المتابَعات</button>
+          <button data-cat="crypto" class="cat-btn shrink-0 pb-0.5 hover:text-txtmain transition" data-i18n="cat_crypto">كريبتو</button>
+          <button data-cat="indices" class="cat-btn shrink-0 pb-0.5 hover:text-txtmain transition" data-i18n="cat_indices">مؤشرات</button>
+          <button data-cat="commodities" class="cat-btn shrink-0 pb-0.5 hover:text-txtmain transition" data-i18n="cat_commodities">ذهب وسلع</button>
+          <button data-cat="stocks" class="cat-btn shrink-0 pb-0.5 hover:text-txtmain transition" data-i18n="cat_stocks">الأسهم</button>
+          <button data-cat="forex" class="cat-btn shrink-0 pb-0.5 hover:text-txtmain transition" data-i18n="cat_forex">فوركس</button>
+        </div>
+        <button id="sortToggleBtn" type="button" class="mb-2 shrink-0 inline-flex items-center gap-1 rounded-lg bg-bgelev px-2 py-1 text-[10px] font-bold text-txtmut hover:text-txtmain transition" aria-label="Sort">
+          <i data-lucide="arrow-up-down" class="h-3 w-3"></i>
+          <span id="sortModeLabel" data-i18n="sort_default">الكل</span>
+        </button>
+      </div>
+
+      <!-- Clean Markets List -->
+      <div class="ex-card rounded-2xl overflow-hidden">
         <div class="overflow-x-auto custom-scroll">
           <table class="w-full text-xs sm:text-sm">
-            <thead class="bg-card/60 text-[11px] text-slate-400 border-b border-line">
+            <thead class="text-[11px] text-txtmut border-b border-line">
               <tr>
-                <th class="px-3.5 py-2.5 text-start" data-i18n="th_asset">الأصل</th>
-                <th class="px-2 py-2.5 text-end" data-i18n="th_price">السعر</th>
-                <th class="px-2 py-2.5 text-end" data-i18n="th_chg">24س</th>
-                <th class="px-2 py-2.5 text-center">★</th>
-                <th class="px-3 py-2.5 text-center" data-i18n="th_open">فتح</th>
+                <th class="px-3.5 py-2.5 text-start font-medium" data-i18n="th_asset">الأصل</th>
+                <th class="px-2 py-2.5 text-end font-medium" data-i18n="th_price">السعر</th>
+                <th class="px-3 py-2.5 text-end font-medium" data-i18n="th_chg">24س</th>
+                <th class="px-2.5 py-2.5 text-center font-medium">★</th>
               </tr>
             </thead>
-            <tbody id="marketsBody" class="divide-y divide-line/60"></tbody>
+            <tbody id="marketsBody" class="divide-y divide-line"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- Compact Disclaimer Strip -->
-      <div class="rounded-xl border border-line/70 bg-surface/60 px-3.5 py-2 text-[11px] text-slate-400 text-center leading-relaxed" data-i18n="notice_short">
+      <div class="text-center text-[11px] text-txtmut pt-1" data-i18n="notice_short">
         أدوات تحليل وملاحظات تداول فقط بدون إيداعات أو تنفيذ صفقات.
       </div>
     </section>
 
     <!-- CHARTS & ANALYSIS TAB -->
     <section id="tab-charts" class="tab-panel hidden fade-in space-y-3.5">
-      <div class="panel rounded-2xl p-3.5 sm:p-4 space-y-3">
+      <div class="ex-card rounded-2xl p-3.5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-2">
-            <select id="assetSelect" class="rounded-xl border border-line bg-card px-2.5 py-2 text-xs sm:text-sm font-bold text-white focus:border-skycore focus:outline-none"></select>
-            <button id="toggleStarChartBtn" class="rounded-xl border border-line bg-card p-2 text-slate-300 hover:text-amber-400 transition" title="Watchlist">
+            <select id="assetSelect" class="rounded-xl border border-line bg-bgmain px-2.5 py-2 text-xs sm:text-sm font-bold text-txtmain focus:border-exblue focus:outline-none"></select>
+            <button id="toggleStarChartBtn" class="rounded-xl border border-line bg-bgmain p-2 text-txtmut hover:text-amber-400 transition">
               <i data-lucide="star" class="h-4 w-4"></i>
             </button>
           </div>
           <div class="text-end">
-            <div id="chartAssetPrice" class="font-num text-base sm:text-lg font-bold text-white leading-tight">--</div>
-            <div id="chartAssetChange" class="font-num text-[11px] font-semibold text-slate-400">--</div>
+            <div id="chartAssetPrice" class="font-num text-base sm:text-lg font-bold text-txtmain leading-tight">--</div>
+            <div id="chartAssetChange" class="font-num text-[11px] font-semibold text-txtmut">--</div>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <form id="customSymbolForm" class="flex items-center gap-1.5 flex-1 min-w-[190px]">
-            <input id="customSymbolInput" type="text" placeholder="BINANCE:XRPUSDT" class="font-num w-full sm:w-48 rounded-lg border border-line bg-card px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:border-skycore focus:outline-none text-start" />
-            <button type="submit" class="rounded-lg border border-skycore/50 bg-skycore/15 px-3 py-1.5 font-bold text-sky-300 hover:bg-skycore hover:text-white transition shrink-0" data-i18n="open_symbol">عرض</button>
+            <input id="customSymbolInput" type="text" placeholder="BINANCE:XRPUSDT" class="font-num w-full sm:w-48 rounded-lg border border-line bg-bgmain px-2.5 py-1.5 text-xs text-txtmain placeholder-txtmut focus:border-exblue focus:outline-none text-start" />
+            <button type="submit" class="rounded-lg bg-exblue/15 border border-exblue/40 px-3 py-1.5 font-bold text-exblue hover:bg-exblue hover:text-white transition shrink-0" data-i18n="open_symbol">عرض</button>
           </form>
 
           <div class="flex items-center gap-1.5">
-            <div class="flex gap-0.5 border border-line rounded-lg bg-card p-0.5">
-              <button id="modeTvBtn" class="rounded px-2 py-1 text-[11px] font-bold bg-skycore text-white" data-i18n="mode_tv">Pro</button>
-              <button id="modeLiteBtn" class="rounded px-2 py-1 text-[11px] text-slate-400 hover:text-white" data-i18n="mode_lite">SMA</button>
+            <div class="flex gap-0.5 rounded-lg bg-bgelev p-0.5">
+              <button id="modeTvBtn" class="rounded px-2 py-1 text-[11px] font-bold bg-exblue text-white keep-white" data-i18n="mode_tv">Pro</button>
+              <button id="modeLiteBtn" class="rounded px-2 py-1 text-[11px] text-txtmut hover:text-txtmain" data-i18n="mode_lite">SMA</button>
             </div>
-            <div class="flex gap-0.5 border border-line rounded-lg bg-card p-0.5">
-              <button data-tf="60" class="tf-btn rounded px-2 py-1 text-[11px] text-slate-400 hover:text-white">1H</button>
-              <button data-tf="240" class="tf-btn rounded px-2 py-1 text-[11px] text-slate-400 hover:text-white">4H</button>
-              <button data-tf="D" class="tf-btn rounded bg-skycore px-2 py-1 text-[11px] font-bold text-white">1D</button>
-              <button data-tf="W" class="tf-btn rounded px-2 py-1 text-[11px] text-slate-400 hover:text-white">1W</button>
+            <div class="flex gap-0.5 rounded-lg bg-bgelev p-0.5">
+              <button data-tf="60" class="tf-btn rounded px-2 py-1 text-[11px] text-txtmut hover:text-txtmain">1H</button>
+              <button data-tf="240" class="tf-btn rounded px-2 py-1 text-[11px] text-txtmut hover:text-txtmain">4H</button>
+              <button data-tf="D" class="tf-btn rounded bg-exblue px-2 py-1 text-[11px] font-bold text-white keep-white">1D</button>
+              <button data-tf="W" class="tf-btn rounded px-2 py-1 text-[11px] text-txtmut hover:text-txtmain">1W</button>
             </div>
           </div>
         </div>
@@ -389,148 +472,142 @@
 
       <div class="grid gap-4 lg:grid-cols-12">
         <div class="lg:col-span-8 space-y-4">
-          <div class="panel rounded-2xl p-2 sm:p-3 overflow-hidden">
+          <div class="ex-card rounded-2xl p-2 sm:p-3 overflow-hidden">
             <div id="tvChartWrapper">
-              <div id="tvChartContainer" class="tv-frame rounded-xl overflow-hidden bg-jet"></div>
-              <div class="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-slate-400">
-                <span id="tvSymbolLabel" class="font-num text-slate-300">OANDA:XAUUSD</span>
-                <a id="tvExternalLink" href="https://www.tradingview.com/" target="_blank" rel="noopener" class="text-sky-400 hover:underline" data-i18n="tv_attr">الرسوم البيانية بواسطة TradingView</a>
+              <div id="tvChartContainer" class="tv-frame rounded-xl overflow-hidden bg-bgmain"></div>
+              <div class="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-txtmut">
+                <span id="tvSymbolLabel" class="font-num text-txtmain">OANDA:XAUUSD</span>
+                <a id="tvExternalLink" href="https://www.tradingview.com/" target="_blank" rel="noopener" class="text-exblue hover:underline" data-i18n="tv_attr">الرسوم البيانية بواسطة TradingView</a>
               </div>
             </div>
 
             <div id="liteChartWrapper" class="hidden p-2 space-y-3">
               <div class="flex flex-wrap items-center gap-2 text-xs">
-                <label class="flex items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 py-1.5 cursor-pointer">
-                  <input id="toggleSma10" type="checkbox" checked class="accent-sky-500" />
-                  <span class="font-num text-sky-400 font-semibold">SMA 10</span>
+                <label class="flex items-center gap-1.5 rounded-lg bg-bgelev px-2.5 py-1.5 cursor-pointer">
+                  <input id="toggleSma10" type="checkbox" checked class="accent-blue-500" />
+                  <span class="font-num text-exblue font-semibold">SMA 10</span>
                 </label>
-                <label class="flex items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 py-1.5 cursor-pointer">
+                <label class="flex items-center gap-1.5 rounded-lg bg-bgelev px-2.5 py-1.5 cursor-pointer">
                   <input id="toggleSma20" type="checkbox" checked class="accent-amber-400" />
                   <span class="font-num text-amber-400 font-semibold">SMA 20</span>
                 </label>
-                <span id="liteChartNote" class="text-slate-400 text-[11px]"></span>
               </div>
-              <div class="relative h-72 w-full">
-                <canvas id="analysisChart"></canvas>
-              </div>
+              <div class="relative h-72 w-full"><canvas id="analysisChart"></canvas></div>
             </div>
           </div>
 
-          <div class="panel rounded-2xl p-3 sm:p-4 space-y-2 overflow-hidden">
-            <h3 class="text-xs sm:text-sm font-bold text-white" data-i18n="ta_title">مؤشر الإشارات الفنية (شراء / بيع)</h3>
-            <div id="tvTaContainer" class="tv-ta-frame rounded-xl overflow-hidden bg-obsidian"></div>
+          <div class="ex-card rounded-2xl p-3 sm:p-4 space-y-2 overflow-hidden">
+            <h3 class="text-xs sm:text-sm font-bold text-txtmain" data-i18n="ta_title">مؤشر الإشارات الفنية (شراء / بيع)</h3>
+            <div id="tvTaContainer" class="tv-ta-frame rounded-xl overflow-hidden bg-bgmain"></div>
           </div>
         </div>
 
         <div class="lg:col-span-4 space-y-3.5">
-          <div class="panel rounded-2xl p-3.5 space-y-2.5">
-            <h3 class="text-xs sm:text-sm font-bold text-white" data-i18n="ind_title">معلومات الأصل</h3>
-            <div class="grid grid-cols-1 gap-2 text-xs">
-              <div class="rounded-xl bg-card p-2.5 border border-line/70">
-                <div class="text-[10px] text-slate-400" data-i18n="ind_symbol">الرمز</div>
-                <div id="techSymbol" class="mt-0.5 font-num font-bold text-sky-400 truncate">--</div>
+          <div class="ex-card rounded-2xl p-3.5 space-y-2.5">
+            <h3 class="text-xs sm:text-sm font-bold text-txtmain" data-i18n="ind_title">معلومات الأصل</h3>
+            <div class="rounded-xl bg-bgmain border border-line p-2.5 text-xs">
+              <div class="text-[10px] text-txtmut" data-i18n="ind_symbol">الرمز</div>
+              <div id="techSymbol" class="mt-0.5 font-num font-bold text-exblue truncate">--</div>
+            </div>
+            <div id="liteStatsBox" class="hidden grid grid-cols-2 gap-2 text-xs">
+              <div class="rounded-xl bg-bgmain border border-line p-2.5">
+                <div class="text-[10px] text-txtmut" data-i18n="trend_lbl">الاتجاه</div>
+                <div id="techTrend" class="mt-0.5 font-bold text-upgreen">--</div>
               </div>
-              <div id="liteStatsBox" class="hidden grid grid-cols-2 gap-2">
-                <div class="rounded-xl bg-card p-2.5 border border-line/70">
-                  <div class="text-[10px] text-slate-400" data-i18n="trend_lbl">الاتجاه</div>
-                  <div id="techTrend" class="mt-0.5 font-bold text-emeraldcore">--</div>
-                </div>
-                <div class="rounded-xl bg-card p-2.5 border border-line/70">
-                  <div class="text-[10px] text-slate-400 font-num">SMA 10 / 20</div>
-                  <div id="techSmaPair" class="mt-0.5 font-num font-bold text-white">--</div>
-                </div>
+              <div class="rounded-xl bg-bgmain border border-line p-2.5">
+                <div class="text-[10px] text-txtmut font-num">SMA 10 / 20</div>
+                <div id="techSmaPair" class="mt-0.5 font-num font-bold text-txtmain">--</div>
               </div>
             </div>
-            <button id="sendToCalcBtn" class="w-full rounded-xl border border-line bg-card py-2 text-xs font-semibold text-slate-200 hover:border-skycore transition" data-i18n="use_in_calc">حساب المخاطر لهذا الأصل</button>
+            <button id="sendToCalcBtn" class="w-full rounded-xl bg-bgelev py-2 text-xs font-semibold text-txtmain hover:bg-exblue hover:text-white transition" data-i18n="use_in_calc">حساب المخاطر لهذا الأصل</button>
           </div>
 
-          <div class="panel rounded-2xl p-3.5 space-y-2">
-            <h3 class="text-xs sm:text-sm font-bold text-white" data-i18n="note_title">ملاحظة المحلّل</h3>
-            <textarea id="assetNoteInput" rows="4" data-i18n-ph="note_ph" placeholder="الدعم والمقاومة أو خطة الدخول..." class="w-full rounded-xl border border-line bg-card p-2.5 text-xs text-white placeholder-slate-500 focus:border-skycore focus:outline-none"></textarea>
-            <button id="saveAssetNoteBtn" class="w-full rounded-xl bg-skycore py-2 text-xs font-bold text-white hover:bg-blue-500 transition" data-i18n="save_note">حفظ الملاحظة</button>
+          <div class="ex-card rounded-2xl p-3.5 space-y-2">
+            <h3 class="text-xs sm:text-sm font-bold text-txtmain" data-i18n="note_title">ملاحظة المحلّل</h3>
+            <textarea id="assetNoteInput" rows="4" data-i18n-ph="note_ph" placeholder="الدعم والمقاومة أو خطة الدخول..." class="w-full rounded-xl border border-line bg-bgmain p-2.5 text-xs text-txtmain placeholder-txtmut focus:border-exblue focus:outline-none"></textarea>
+            <button id="saveAssetNoteBtn" class="w-full rounded-xl bg-exblue py-2 text-xs font-bold text-white keep-white hover:bg-blue-500 transition" data-i18n="save_note">حفظ الملاحظة</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- RISK & LOT CALCULATOR TAB -->
+    <!-- RISK CALCULATOR TAB -->
     <section id="tab-calc" class="tab-panel hidden fade-in">
       <div class="grid gap-4 lg:grid-cols-12">
-        <div class="lg:col-span-7 panel rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="lg:col-span-7 ex-card rounded-2xl p-4 sm:p-6 space-y-4">
           <div class="space-y-2">
             <div>
-              <h2 class="text-lg sm:text-xl font-bold text-white" data-i18n="calc_title">حاسبة المخاطر وحجم الصفقة</h2>
-              <p class="text-xs text-slate-400 mt-0.5" data-i18n="calc_sub">اختر أصلاً للتعبئة السريعة أو أدخل القيم يدوياً</p>
+              <h2 class="text-lg sm:text-xl font-bold text-txtmain" data-i18n="calc_title">حاسبة المخاطر وحجم الصفقة</h2>
+              <p class="text-xs text-txtmut mt-0.5" data-i18n="calc_sub">اختر أصلاً للتعبئة السريعة أو أدخل القيم يدوياً</p>
             </div>
             <div class="flex flex-wrap gap-1.5" id="calcQuickAssets">
-              <button type="button" data-qasset="BTC" class="q-asset-btn rounded-lg border border-line bg-card px-2.5 py-1 text-[11px] font-num font-bold text-slate-200 hover:border-skycore transition">BTC</button>
-              <button type="button" data-qasset="ETH" class="q-asset-btn rounded-lg border border-line bg-card px-2.5 py-1 text-[11px] font-num font-bold text-slate-200 hover:border-skycore transition">ETH</button>
-              <button type="button" data-qasset="SOL" class="q-asset-btn rounded-lg border border-line bg-card px-2.5 py-1 text-[11px] font-num font-bold text-slate-200 hover:border-skycore transition">SOL</button>
-              <button type="button" data-qasset="BNB" class="q-asset-btn rounded-lg border border-line bg-card px-2.5 py-1 text-[11px] font-num font-bold text-slate-200 hover:border-skycore transition">BNB</button>
-              <button type="button" data-qasset="XAU" class="q-asset-btn rounded-lg border border-line bg-card px-2.5 py-1 text-[11px] font-num font-bold text-amber-400 hover:border-skycore transition">XAU/USD</button>
-              <button type="button" data-qasset="EURUSD" class="q-asset-btn rounded-lg border border-line bg-card px-2.5 py-1 text-[11px] font-num font-bold text-sky-400 hover:border-skycore transition">EUR/USD</button>
-              <button type="button" data-qasset="GBPUSD" class="q-asset-btn rounded-lg border border-line bg-card px-2.5 py-1 text-[11px] font-num font-bold text-sky-400 hover:border-skycore transition">GBP/USD</button>
+              <button type="button" data-qasset="BTC" class="q-asset-btn rounded-lg bg-bgelev px-2.5 py-1 text-[11px] font-num font-bold text-txtmain hover:bg-exblue hover:text-white transition">BTC</button>
+              <button type="button" data-qasset="ETH" class="q-asset-btn rounded-lg bg-bgelev px-2.5 py-1 text-[11px] font-num font-bold text-txtmain hover:bg-exblue hover:text-white transition">ETH</button>
+              <button type="button" data-qasset="SOL" class="q-asset-btn rounded-lg bg-bgelev px-2.5 py-1 text-[11px] font-num font-bold text-txtmain hover:bg-exblue hover:text-white transition">SOL</button>
+              <button type="button" data-qasset="BNB" class="q-asset-btn rounded-lg bg-bgelev px-2.5 py-1 text-[11px] font-num font-bold text-txtmain hover:bg-exblue hover:text-white transition">BNB</button>
+              <button type="button" data-qasset="XAU" class="q-asset-btn rounded-lg bg-bgelev px-2.5 py-1 text-[11px] font-num font-bold text-amber-400 hover:bg-exblue hover:text-white transition">XAU/USD</button>
+              <button type="button" data-qasset="EURUSD" class="q-asset-btn rounded-lg bg-bgelev px-2.5 py-1 text-[11px] font-num font-bold text-exblue hover:bg-exblue hover:text-white transition">EUR/USD</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-3 sm:gap-4 text-xs sm:text-sm">
+          <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
             <div class="col-span-2 sm:col-span-1">
-              <label class="block text-[11px] text-slate-300 mb-1" data-i18n="calc_type">نوع السوق</label>
-              <select id="calcType" class="w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none">
+              <label class="block text-[11px] text-txtmut mb-1" data-i18n="calc_type">نوع السوق</label>
+              <select id="calcType" class="w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none">
                 <option value="crypto_stock" data-i18n="opt_units">كريبتو / أسهم (وحدات)</option>
                 <option value="gold" data-i18n="opt_gold">ذهب XAU/USD (أونصة / لوت 100)</option>
                 <option value="forex" data-i18n="opt_fx">فوركس (لوت قياسي 100,000)</option>
               </select>
             </div>
             <div>
-              <label class="block text-[11px] text-slate-300 mb-1" data-i18n="calc_bal">رأس المال (USD)</label>
-              <input id="calcBalance" type="number" min="1" step="100" value="5000" class="font-num w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none text-start" />
+              <label class="block text-[11px] text-txtmut mb-1" data-i18n="calc_bal">رأس المال (USD)</label>
+              <input id="calcBalance" type="number" min="1" step="100" value="5000" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" />
             </div>
             <div>
-              <label class="block text-[11px] text-slate-300 mb-1" data-i18n="calc_risk">المخاطرة (%)</label>
-              <input id="calcRiskPct" type="number" min="0.1" max="50" step="0.1" value="1.5" class="font-num w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none text-start" />
+              <label class="block text-[11px] text-txtmut mb-1" data-i18n="calc_risk">المخاطرة (%)</label>
+              <input id="calcRiskPct" type="number" min="0.1" max="50" step="0.1" value="1.5" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" />
             </div>
             <div>
-              <label class="block text-[11px] text-slate-300 mb-1" data-i18n="calc_entry">الدخول (Entry)</label>
-              <input id="calcEntry" type="number" step="any" value="2740" class="font-num w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none text-start" />
+              <label class="block text-[11px] text-txtmut mb-1" data-i18n="calc_entry">الدخول (Entry)</label>
+              <input id="calcEntry" type="number" step="any" value="2740" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" />
             </div>
             <div>
-              <label class="block text-[11px] text-slate-300 mb-1" data-i18n="calc_sl">وقف الخسارة (SL)</label>
-              <input id="calcStop" type="number" step="any" value="2725" class="font-num w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none text-start" />
+              <label class="block text-[11px] text-txtmut mb-1" data-i18n="calc_sl">وقف الخسارة (SL)</label>
+              <input id="calcStop" type="number" step="any" value="2725" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" />
             </div>
             <div>
-              <label class="block text-[11px] text-slate-300 mb-1" data-i18n="calc_tp">الهدف (TP)</label>
-              <input id="calcTarget" type="number" step="any" value="2785" class="font-num w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none text-start" />
+              <label class="block text-[11px] text-txtmut mb-1" data-i18n="calc_tp">الهدف (TP)</label>
+              <input id="calcTarget" type="number" step="any" value="2785" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" />
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-5 panel rounded-2xl p-4 sm:p-6 space-y-3 flex flex-col justify-center">
-          <h3 class="text-xs font-bold text-slate-400" data-i18n="calc_res">النتيجة الفورية</h3>
+        <div class="lg:col-span-5 ex-card rounded-2xl p-4 sm:p-6 space-y-3 flex flex-col justify-center">
+          <h3 class="text-xs font-bold text-txtmut" data-i18n="calc_res">النتيجة الفورية</h3>
           <div class="grid grid-cols-2 lg:grid-cols-1 gap-2.5">
-            <div class="rounded-xl border border-line bg-card p-3.5 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-1">
-              <span class="text-[11px] text-slate-400" data-i18n="res_loss">أقصى خسارة</span>
-              <span id="resRiskUsd" class="font-num text-lg sm:text-xl font-extrabold text-coralcore">$75.00</span>
+            <div class="rounded-xl bg-bgmain border border-line p-3.5 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-1">
+              <span class="text-[11px] text-txtmut" data-i18n="res_loss">أقصى خسارة</span>
+              <span id="resRiskUsd" class="font-num text-lg sm:text-xl font-bold text-downred">$75.00</span>
             </div>
-            <div class="rounded-xl border border-skycore/40 bg-skycore/10 p-3.5 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-1">
-              <span class="text-[11px] text-sky-400" data-i18n="res_size">الحجم المقترح</span>
-              <span id="resPosSize" class="font-num text-base sm:text-xl font-extrabold text-white">--</span>
+            <div class="rounded-xl bg-exblue/10 border border-exblue/40 p-3.5 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-1">
+              <span class="text-[11px] text-exblue" data-i18n="res_size">الحجم المقترح</span>
+              <span id="resPosSize" class="font-num text-base sm:text-xl font-bold text-txtmain">--</span>
             </div>
-            <div class="rounded-xl border border-line bg-card p-3.5 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-1">
-              <span class="text-[11px] text-slate-400" data-i18n="res_reward">الربح عند الهدف</span>
-              <span id="resRewardUsd" class="font-num text-lg sm:text-xl font-extrabold text-emeraldcore">--</span>
+            <div class="rounded-xl bg-bgmain border border-line p-3.5 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-1">
+              <span class="text-[11px] text-txtmut" data-i18n="res_reward">الربح عند الهدف</span>
+              <span id="resRewardUsd" class="font-num text-lg sm:text-xl font-bold text-upgreen">--</span>
             </div>
-            <div class="rounded-xl border border-line bg-card p-3.5 space-y-2.5">
-              <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-1">
-                <span class="text-[11px] text-slate-400" data-i18n="res_rr">العائد / المخاطرة</span>
-                <div class="flex items-center gap-2">
-                  <span id="resRRQuality" class="rounded-full px-2 py-0.5 text-[10px] font-bold bg-slate-700/40 text-slate-300">—</span>
-                  <span id="resRR" class="font-num text-lg sm:text-xl font-extrabold text-sky-400">--</span>
+            <div class="rounded-xl bg-bgmain border border-line p-3.5 space-y-2">
+              <div class="flex justify-between items-center gap-1">
+                <span class="text-[11px] text-txtmut" data-i18n="res_rr">العائد / المخاطرة</span>
+                <div class="flex items-center gap-1.5">
+                  <span id="resRRQuality" class="rounded-full px-2 py-0.5 text-[10px] font-bold bg-bgelev text-txtmut">—</span>
+                  <span id="resRR" class="font-num text-base sm:text-lg font-bold text-exblue">--</span>
                 </div>
               </div>
-              <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-700/40 flex">
-                <div id="rrBarRisk" class="h-full bg-coralcore transition-all duration-300" style="width: 50%"></div>
-                <div id="rrBarReward" class="h-full bg-emeraldcore transition-all duration-300" style="width: 50%"></div>
+              <div class="h-1.5 w-full overflow-hidden rounded-full bg-bgelev flex">
+                <div id="rrBarRisk" class="h-full bg-downred transition-all duration-300" style="width: 50%"></div>
+                <div id="rrBarReward" class="h-full bg-upgreen transition-all duration-300" style="width: 50%"></div>
               </div>
             </div>
           </div>
@@ -538,24 +615,24 @@
       </div>
     </section>
 
-    <!-- TRADING JOURNAL TAB -->
+    <!-- PORTFOLIO / JOURNAL TAB -->
     <section id="tab-journal" class="tab-panel hidden fade-in space-y-4">
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
-        <div class="panel rounded-2xl p-3.5"><div class="text-[11px] text-slate-400" data-i18n="j_trades">الصفقات</div><div id="jTotal" class="font-num mt-0.5 text-xl font-bold text-white">0</div></div>
-        <div class="panel rounded-2xl p-3.5"><div class="text-[11px] text-slate-400" data-i18n="j_winrate">النجاح</div><div id="jWinRate" class="font-num mt-0.5 text-xl font-bold text-sky-400">0%</div></div>
-        <div class="panel rounded-2xl p-3.5"><div class="text-[11px] text-slate-400" data-i18n="j_net">صافي النتيجة</div><div id="jNetPnl" class="font-num mt-0.5 text-xl font-bold text-emeraldcore">$0.00</div></div>
-        <div class="panel rounded-2xl p-3.5"><div class="text-[11px] text-slate-400" data-i18n="j_pf">عامل الربح</div><div id="jProfitFactor" class="font-num mt-0.5 text-xl font-bold text-white">—</div></div>
-        <div class="panel rounded-2xl p-3.5 col-span-2 sm:col-span-1"><div class="text-[11px] text-slate-400" data-i18n="j_best">أفضل صفقة</div><div id="jBest" class="font-num mt-0.5 text-xl font-bold text-white">$0.00</div></div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <div class="ex-card rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="j_trades">الصفقات</div><div id="jTotal" class="font-num mt-0.5 text-xl font-bold text-txtmain">0</div></div>
+        <div class="ex-card rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="j_winrate">النجاح</div><div id="jWinRate" class="font-num mt-0.5 text-xl font-bold text-exblue">0%</div></div>
+        <div class="ex-card rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="j_net">صافي النتيجة</div><div id="jNetPnl" class="font-num mt-0.5 text-xl font-bold text-upgreen">$0.00</div></div>
+        <div class="ex-card rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="j_pf">عامل الربح</div><div id="jProfitFactor" class="font-num mt-0.5 text-xl font-bold text-txtmain">—</div></div>
+        <div class="ex-card rounded-2xl p-3.5 col-span-2 sm:col-span-1"><div class="text-[11px] text-txtmut" data-i18n="j_best">أفضل صفقة</div><div id="jBest" class="font-num mt-0.5 text-xl font-bold text-txtmain">$0.00</div></div>
       </div>
 
       <div class="grid gap-4 lg:grid-cols-12">
-        <div class="lg:col-span-5 panel rounded-2xl p-4 space-y-3">
+        <div class="lg:col-span-5 ex-card rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-white" data-i18n="j_add_title">تسجيل صفقة جديدة</h3>
+            <h3 class="text-sm font-bold text-txtmain" data-i18n="j_add_title">تسجيل صفقة جديدة</h3>
             <div class="flex items-center gap-1.5">
-              <button id="exportJournalCsvBtn" class="inline-flex items-center gap-1 rounded-lg border border-line bg-card px-2 py-1 text-[10px] font-semibold text-slate-200 hover:border-skycore transition">CSV</button>
-              <button id="backupJsonBtn" class="inline-flex items-center gap-1 rounded-lg border border-line bg-card px-2 py-1 text-[10px] font-semibold text-slate-200 hover:border-skycore transition" data-i18n="backup_btn">نسخة</button>
-              <label class="inline-flex items-center gap-1 rounded-lg border border-line bg-card px-2 py-1 text-[10px] font-semibold text-slate-200 hover:border-skycore transition cursor-pointer">
+              <button id="exportJournalCsvBtn" class="rounded-lg bg-bgelev px-2 py-1 text-[10px] font-semibold text-txtmain hover:bg-exblue hover:text-white transition">CSV</button>
+              <button id="backupJsonBtn" class="rounded-lg bg-bgelev px-2 py-1 text-[10px] font-semibold text-txtmain hover:bg-exblue hover:text-white transition" data-i18n="backup_btn">نسخة</button>
+              <label class="rounded-lg bg-bgelev px-2 py-1 text-[10px] font-semibold text-txtmain hover:bg-exblue hover:text-white transition cursor-pointer">
                 <span data-i18n="restore_btn">استرجاع</span>
                 <input id="restoreJsonInput" type="file" accept=".json,application/json" class="hidden" />
               </label>
@@ -563,192 +640,149 @@
           </div>
           <form id="journalForm" class="space-y-2.5 text-xs">
             <div class="grid grid-cols-2 gap-2">
-              <input id="jAsset" type="text" required placeholder="XAUUSD" class="font-num rounded-xl border border-line bg-card px-3 py-2 text-white text-start" />
-              <select id="jSide" class="rounded-xl border border-line bg-card px-3 py-2 text-white">
+              <input id="jAsset" type="text" required placeholder="XAUUSD" class="font-num rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain text-start" />
+              <select id="jSide" class="rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain">
                 <option value="Buy" data-i18n="side_buy">شراء (Long)</option>
                 <option value="Sell" data-i18n="side_sell">بيع (Short)</option>
               </select>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <input id="jPnl" type="number" step="0.01" required data-i18n-ph="j_pnl_ph" placeholder="النتيجة USD" class="font-num rounded-xl border border-line bg-card px-3 py-2 text-white text-start" />
-              <input id="jDate" type="date" required class="font-num rounded-xl border border-line bg-card px-3 py-2 text-white text-start" />
+              <input id="jPnl" type="number" step="0.01" required data-i18n-ph="j_pnl_ph" placeholder="النتيجة USD" class="font-num rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain text-start" />
+              <input id="jDate" type="date" required class="font-num rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain text-start" />
             </div>
-            <textarea id="jNote" rows="2" data-i18n-ph="j_note_ph" placeholder="سبب الدخول أو الدرس المستفاد..." class="w-full rounded-xl border border-line bg-card px-3 py-2 text-white"></textarea>
-            <button type="submit" class="w-full rounded-xl bg-skycore py-2.5 text-sm font-bold text-white hover:bg-blue-500 transition" data-i18n="j_submit">إضافة للدفتر</button>
+            <textarea id="jNote" rows="2" data-i18n-ph="j_note_ph" placeholder="سبب الدخول أو الدرس المستفاد..." class="w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain"></textarea>
+            <button type="submit" class="w-full rounded-xl bg-exblue py-2.5 text-sm font-bold text-white keep-white hover:bg-blue-500 transition" data-i18n="j_submit">إضافة للدفتر</button>
           </form>
         </div>
 
-        <div class="lg:col-span-7 panel rounded-2xl p-4 space-y-2.5">
-          <h3 class="text-sm font-bold text-white" data-i18n="j_curve">منحنى الأداء التراكمي</h3>
+        <div class="lg:col-span-7 ex-card rounded-2xl p-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-txtmain" data-i18n="j_curve">منحنى الأداء التراكمي</h3>
           <div class="relative h-52 w-full"><canvas id="equityChart"></canvas></div>
         </div>
       </div>
 
-      <div class="panel rounded-2xl overflow-hidden">
+      <div class="ex-card rounded-2xl overflow-hidden">
         <div class="overflow-x-auto custom-scroll">
           <table class="w-full text-xs">
-            <thead class="bg-card/60 text-slate-400 border-b border-line">
+            <thead class="text-txtmut border-b border-line">
               <tr>
-                <th class="px-3.5 py-2.5 text-start" data-i18n="th_date">التاريخ</th>
-                <th class="px-3 py-2.5 text-start" data-i18n="th_asset">الأصل</th>
-                <th class="px-2 py-2.5 text-center" data-i18n="th_side">الاتجاه</th>
-                <th class="px-3 py-2.5 text-end" data-i18n="th_pnl">النتيجة ($)</th>
-                <th class="hidden sm:table-cell px-3 py-2.5 text-start" data-i18n="th_note">ملاحظة</th>
-                <th class="px-2 py-2.5 text-center" data-i18n="th_del">حذف</th>
+                <th class="px-3.5 py-2.5 text-start font-medium" data-i18n="th_date">التاريخ</th>
+                <th class="px-3 py-2.5 text-start font-medium" data-i18n="th_asset">الأصل</th>
+                <th class="px-2 py-2.5 text-center font-medium" data-i18n="th_side">الاتجاه</th>
+                <th class="px-3 py-2.5 text-end font-medium" data-i18n="th_pnl">النتيجة ($)</th>
+                <th class="hidden sm:table-cell px-3 py-2.5 text-start font-medium" data-i18n="th_note">ملاحظة</th>
+                <th class="px-2 py-2.5 text-center font-medium" data-i18n="th_del">حذف</th>
               </tr>
             </thead>
-            <tbody id="journalBody" class="divide-y divide-line/60"></tbody>
+            <tbody id="journalBody" class="divide-y divide-line"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ALERTS, IDEAS & ECONOMIC CALENDAR TAB -->
+    <!-- ALERTS & ECONOMIC CALENDAR TAB -->
     <section id="tab-ideas" class="tab-panel hidden fade-in space-y-4">
-      <div class="flex gap-1.5 panel rounded-xl p-1.5 w-full sm:w-fit">
-        <button data-sub="alerts" class="sub-btn flex-1 sm:flex-initial rounded-lg bg-skycore px-3.5 py-1.5 text-xs font-bold text-white transition" data-i18n="sub_alerts">التنبيهات والأفكار</button>
-        <button data-sub="calendar" class="sub-btn flex-1 sm:flex-initial rounded-lg px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition" data-i18n="sub_cal">التقويم الاقتصادي</button>
+      <div class="flex gap-1.5 rounded-xl bg-bgelev p-1 w-full sm:w-fit">
+        <button data-sub="alerts" class="sub-btn flex-1 sm:flex-initial rounded-lg bg-exblue px-3.5 py-1.5 text-xs font-bold text-white keep-white transition" data-i18n="sub_alerts">التنبيهات والأفكار</button>
+        <button data-sub="calendar" class="sub-btn flex-1 sm:flex-initial rounded-lg px-3.5 py-1.5 text-xs font-semibold text-txtmut hover:text-txtmain transition" data-i18n="sub_cal">التقويم الاقتصادي</button>
       </div>
 
       <div id="sub-alerts" class="grid gap-4 lg:grid-cols-12">
-        <div class="lg:col-span-5 panel rounded-2xl p-4 space-y-3.5">
+        <div class="lg:col-span-5 ex-card rounded-2xl p-4 space-y-3.5">
           <div>
-            <h2 class="text-base sm:text-lg font-bold text-white" data-i18n="al_title">تنبيهات الأسعار</h2>
-            <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="al_sub">تُفحَص تلقائياً عند تحديث الأسعار.</p>
+            <h2 class="text-base sm:text-lg font-bold text-txtmain" data-i18n="al_title">تنبيهات الأسعار</h2>
+            <p class="text-[11px] text-txtmut mt-0.5" data-i18n="al_sub">تُفحَص تلقائياً عند تحديث الأسعار.</p>
           </div>
           <form id="alertForm" class="space-y-2.5 text-xs">
-            <select id="alertAsset" class="w-full rounded-xl border border-line bg-card px-3 py-2 text-white"></select>
+            <select id="alertAsset" class="w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain"></select>
             <div class="grid grid-cols-2 gap-2">
-              <select id="alertCond" class="rounded-xl border border-line bg-card px-3 py-2 text-white">
+              <select id="alertCond" class="rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain">
                 <option value="above" data-i18n="cond_above">أعلى من</option>
                 <option value="below" data-i18n="cond_below">أقل من</option>
               </select>
-              <input id="alertPrice" type="number" step="any" required data-i18n-ph="al_price_ph" placeholder="السعر المستهدف" class="font-num rounded-xl border border-line bg-card px-3 py-2 text-white text-start" />
+              <input id="alertPrice" type="number" step="any" required data-i18n-ph="al_price_ph" placeholder="السعر المستهدف" class="font-num rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain text-start" />
             </div>
-            <button type="submit" class="w-full rounded-xl bg-skycore py-2.5 text-sm font-bold text-white" data-i18n="al_add">إضافة تنبيه</button>
+            <button type="submit" class="w-full rounded-xl bg-exblue py-2.5 text-sm font-bold text-white keep-white" data-i18n="al_add">إضافة تنبيه</button>
           </form>
           <div id="alertsList" class="space-y-2 text-xs"></div>
         </div>
 
-        <div class="lg:col-span-7 panel rounded-2xl p-4 space-y-3.5">
-          <h2 class="text-base sm:text-lg font-bold text-white" data-i18n="id_title">الأفكار التحليلية</h2>
+        <div class="lg:col-span-7 ex-card rounded-2xl p-4 space-y-3.5">
+          <h2 class="text-base sm:text-lg font-bold text-txtmain" data-i18n="id_title">الأفكار التحليلية</h2>
           <form id="ideaForm" class="space-y-2.5 text-xs border-b border-line pb-3.5">
             <div class="grid grid-cols-2 gap-2">
-              <input id="ideaSymbol" type="text" required placeholder="BTC/USDT" class="font-num rounded-xl border border-line bg-card px-3 py-2 text-white text-start" />
-              <select id="ideaBias" class="rounded-xl border border-line bg-card px-3 py-2 text-white">
+              <input id="ideaSymbol" type="text" required placeholder="BTC/USDT" class="font-num rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain text-start" />
+              <select id="ideaBias" class="rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain">
                 <option value="bull" data-i18n="bias_bull">صعودي (Bullish)</option>
                 <option value="bear" data-i18n="bias_bear">هبوطي (Bearish)</option>
                 <option value="neutral" data-i18n="bias_neutral">محايد (Neutral)</option>
               </select>
             </div>
-            <textarea id="ideaText" rows="2" required data-i18n-ph="id_text_ph" placeholder="اكتب فكرتك التحليلية ومستويات الدعم والمقاومة..." class="w-full rounded-xl border border-line bg-card px-3 py-2 text-white"></textarea>
-            <button type="submit" class="w-full sm:w-auto rounded-xl bg-emeraldcore px-4 py-2 font-bold text-jet" data-i18n="id_post">نشر الفكرة</button>
+            <textarea id="ideaText" rows="2" required data-i18n-ph="id_text_ph" placeholder="اكتب فكرتك التحليلية ومستويات الدعم والمقاومة..." class="w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain"></textarea>
+            <button type="submit" class="w-full sm:w-auto rounded-xl bg-upgreen px-4 py-2 font-bold text-black" data-i18n="id_post">نشر الفكرة</button>
           </form>
           <div id="ideasFeed" class="space-y-2.5"></div>
         </div>
       </div>
 
-      <div id="sub-calendar" class="hidden panel rounded-2xl p-3 sm:p-4 space-y-2 overflow-hidden">
-        <h2 class="text-sm sm:text-base font-bold text-white" data-i18n="cal_title">التقويم الاقتصادي (الأخبار المهمة)</h2>
-        <div id="tvCalendarContainer" class="tv-cal-frame rounded-xl overflow-hidden bg-obsidian"></div>
+      <div id="sub-calendar" class="hidden ex-card rounded-2xl p-3 sm:p-4 space-y-2 overflow-hidden">
+        <h2 class="text-sm sm:text-base font-bold text-txtmain" data-i18n="cal_title">التقويم الاقتصادي</h2>
+        <div id="tvCalendarContainer" class="tv-cal-frame rounded-xl overflow-hidden bg-bgmain"></div>
       </div>
     </section>
 
-
-    <!-- USER PROFILE & WORKSPACE DASHBOARD TAB -->
+    <!-- USER PROFILE & WORKSPACE PANEL -->
     <section id="tab-profile" class="tab-panel hidden fade-in space-y-4">
-      <!-- Profile Header Card -->
-      <div class="panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="flex items-center gap-4">
-          <div id="profileAvatar" class="h-14 w-14 rounded-2xl bg-skycore/15 border border-skycore/30 flex items-center justify-center font-brand text-xl font-bold text-sky-400 shrink-0">EX</div>
-          <div class="space-y-0.5">
-            <h2 id="profileDisplayName" class="text-lg sm:text-xl font-bold text-white" data-i18n="prof_guest">متداول EXCORA</h2>
-            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+      <div class="ex-card rounded-2xl p-5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div id="profileAvatar" class="h-14 w-14 rounded-2xl bg-exblue/15 border border-exblue/30 flex items-center justify-center font-brand text-xl font-bold text-exblue shrink-0">EX</div>
+          <div>
+            <h2 id="profileDisplayName" class="text-lg font-bold text-txtmain">EXCORA Trader</h2>
+            <div class="flex items-center gap-2 text-xs text-txtmut">
               <span id="profileHandle" class="font-num">@trader</span>
               <span>·</span>
-              <span id="profileStyleBadge" class="rounded-full bg-card border border-line px-2 py-0.5 text-[10px] font-semibold text-slate-300">Swing</span>
+              <span id="profileStyleBadge" class="rounded-full bg-bgelev px-2 py-0.5 text-[10px] font-semibold text-txtmain">Swing</span>
             </div>
           </div>
         </div>
-        <button id="backHomeFromProfile" class="rounded-xl border border-line bg-card px-4 py-2 text-xs font-semibold text-slate-200 hover:border-skycore transition self-start sm:self-center" data-i18n="prof_back">العودة للرئيسية</button>
+        <button id="backHomeFromProfile" class="rounded-xl bg-bgelev px-3.5 py-2 text-xs font-semibold text-txtmain" data-i18n="prof_back">العودة</button>
       </div>
 
-      <!-- Real Workspace Stats -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-        <div class="panel rounded-2xl p-3.5">
-          <div class="text-[11px] text-slate-400" data-i18n="prof_wl">قائمة المراقبة</div>
-          <div id="profStatWl" class="font-num mt-0.5 text-xl font-bold text-white">0</div>
-        </div>
-        <div class="panel rounded-2xl p-3.5">
-          <div class="text-[11px] text-slate-400" data-i18n="prof_trades">الصفقات المسجلة</div>
-          <div id="profStatTrades" class="font-num mt-0.5 text-xl font-bold text-white">0</div>
-        </div>
-        <div class="panel rounded-2xl p-3.5">
-          <div class="text-[11px] text-slate-400" data-i18n="prof_notes">ملاحظات التحليل</div>
-          <div id="profStatNotes" class="font-num mt-0.5 text-xl font-bold text-white">0</div>
-        </div>
-        <div class="panel rounded-2xl p-3.5">
-          <div class="text-[11px] text-slate-400" data-i18n="prof_alerts">التنبيهات النشطة</div>
-          <div id="profStatAlerts" class="font-num mt-0.5 text-xl font-bold text-sky-400">0</div>
-        </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="ex-card rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="prof_wl">قائمة المراقبة</div><div id="profStatWl" class="font-num mt-0.5 text-xl font-bold text-txtmain">0</div></div>
+        <div class="ex-card rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="prof_trades">الصفقات</div><div id="profStatTrades" class="font-num mt-0.5 text-xl font-bold text-txtmain">0</div></div>
+        <div class="ex-card rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="prof_notes">الملاحظات</div><div id="profStatNotes" class="font-num mt-0.5 text-xl font-bold text-txtmain">0</div></div>
+        <div class="ex-card rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="prof_alerts">التنبيهات</div><div id="profStatAlerts" class="font-num mt-0.5 text-xl font-bold text-exblue">0</div></div>
       </div>
 
       <div class="grid gap-4 lg:grid-cols-12">
-        <!-- Edit Profile & Default Risk Settings -->
-        <div class="lg:col-span-7 panel rounded-2xl p-5 space-y-4">
-          <h3 class="text-sm font-bold text-white" data-i18n="prof_edit_title">بيانات الحساب وإعدادات التداول</h3>
+        <div class="lg:col-span-7 ex-card rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-bold text-txtmain" data-i18n="prof_edit_title">بيانات الحساب وإعدادات التداول</h3>
           <form id="profileForm" class="space-y-3 text-xs sm:text-sm">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1" data-i18n="prof_name_lbl">الاسم المعروض</label>
-                <input id="profNameInput" type="text" maxlength="40" data-i18n-ph="prof_name_ph" placeholder="الاسم الكامل" class="w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1" data-i18n="prof_handle_lbl">اسم المستخدم (@)</label>
-                <input id="profHandleInput" type="text" maxlength="24" placeholder="@trader" class="font-num w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none text-start" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1" data-i18n="prof_style_lbl">أسلوب التداول</label>
-                <select id="profStyleInput" class="w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none">
-                  <option value="Scalping">Scalping (مضاربة سريعة)</option>
-                  <option value="Day Trading">Day Trading (يومي)</option>
-                  <option value="Swing" selected>Swing (متأرجح)</option>
-                  <option value="Investing">Investing (استثمار طويل)</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1" data-i18n="prof_bal_lbl">رأس المال الافتراضي (USD)</label>
-                <input id="profBalanceInput" type="number" min="1" step="100" value="5000" class="font-num w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none text-start" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1" data-i18n="prof_risk_lbl">نسبة المخاطرة الافتراضية (%)</label>
-                <input id="profRiskInput" type="number" min="0.1" max="50" step="0.1" value="1.5" class="font-num w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none text-start" />
-              </div>
+              <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_name_lbl">الاسم المعروض</label><input id="profNameInput" type="text" maxlength="40" class="w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none" /></div>
+              <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_handle_lbl">اسم المستخدم (@)</label><input id="profHandleInput" type="text" maxlength="24" placeholder="@trader" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" /></div>
+              <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_style_lbl">أسلوب التداول</label><select id="profStyleInput" class="w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none"><option value="Scalping">Scalping</option><option value="Day Trading">Day Trading</option><option value="Swing" selected>Swing</option><option value="Investing">Investing</option></select></div>
+              <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_bal_lbl">رأس المال الافتراضي (USD)</label><input id="profBalanceInput" type="number" min="1" step="100" value="5000" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" /></div>
+              <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_risk_lbl">نسبة المخاطرة (%)</label><input id="profRiskInput" type="number" min="0.1" max="50" step="0.1" value="1.5" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" /></div>
             </div>
-            <button type="submit" class="w-full sm:w-auto rounded-xl bg-skycore px-6 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-blue-500 transition" data-i18n="prof_save">حفظ الإعدادات ومزامنة الحاسبة</button>
+            <button type="submit" class="w-full sm:w-auto rounded-xl bg-exblue px-6 py-2.5 text-xs sm:text-sm font-bold text-white keep-white" data-i18n="prof_save">حفظ ومزامنة الحاسبة</button>
           </form>
         </div>
 
-        <!-- Storage, Data & Cloud Sync Status -->
-        <div class="lg:col-span-5 panel rounded-2xl p-5 space-y-4">
-          <h3 class="text-sm font-bold text-white" data-i18n="prof_data_title">إدارة البيانات والتخزين</h3>
-          <div class="panel-soft rounded-xl p-3.5 text-xs text-slate-300 leading-relaxed space-y-1">
-            <div class="font-bold text-white" data-i18n="prof_local_title">وضع التخزين الحالي: محلي على هذا الجهاز</div>
-            <p class="text-[11px] text-slate-400" data-i18n="prof_local_desc">تُحفظ إعداداتك ودفتر صفقاتك وملاحظاتك محلياً في متصفحك. لتفعيل حسابات متعددة المستخدمين وتسجيل دخول حقيقي سحابياً، يمكن ربط المنصة لاحقاً بقاعدة بيانات Supabase أو Firebase.</p>
-          </div>
+        <div class="lg:col-span-5 ex-card rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm font-bold text-txtmain" data-i18n="prof_data_title">إدارة البيانات</h3>
+          <p class="rounded-xl bg-bgmain border border-line p-3 text-[11px] text-txtmut leading-relaxed" data-i18n="prof_local_desc">التخزين حالياً محلي على هذا الجهاز. يمكن لاحقاً ربط المنصة بـ Supabase أو Firebase لحسابات سحابية متعددة المستخدمين.</p>
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <button id="profBackupBtn" type="button" class="rounded-xl border border-line bg-card py-2.5 font-semibold text-slate-200 hover:border-skycore transition" data-i18n="prof_backup_btn">تصدير نسخة JSON</button>
-            <label class="rounded-xl border border-line bg-card py-2.5 font-semibold text-slate-200 hover:border-skycore transition text-center cursor-pointer">
-              <span data-i18n="prof_restore_btn">استرجاع نسخة</span>
-              <input id="profRestoreInput" type="file" accept=".json,application/json" class="hidden" />
-            </label>
+            <button id="profBackupBtn" type="button" class="rounded-xl bg-bgelev py-2.5 font-semibold text-txtmain" data-i18n="prof_backup_btn">تصدير JSON</button>
+            <label class="rounded-xl bg-bgelev py-2.5 font-semibold text-txtmain text-center cursor-pointer"><span data-i18n="prof_restore_btn">استرجاع</span><input id="profRestoreInput" type="file" accept=".json,application/json" class="hidden" /></label>
           </div>
-          <button id="profResetToggleBtn" type="button" class="w-full rounded-xl border border-coralcore/40 bg-coralcore/10 py-2.5 text-xs font-bold text-coralcore hover:bg-coralcore hover:text-white transition" data-i18n="prof_clear_btn">مسح البيانات المحلية</button>
-          <div id="profResetConfirm" class="hidden rounded-xl border border-coralcore/50 bg-rose-950/30 p-3 space-y-2 text-xs">
-            <div class="text-slate-200" data-i18n="prof_clear_confirm_txt">هل أنت متأكد من حذف كل الصفقات والملاحظات والتنبيهات من هذا الجهاز؟</div>
+          <button id="profResetToggleBtn" type="button" class="w-full rounded-xl border border-downred/40 bg-downred/10 py-2 text-xs font-bold text-downred" data-i18n="prof_clear_btn">مسح البيانات المحلية</button>
+          <div id="profResetConfirm" class="hidden rounded-xl border border-downred/50 bg-bgmain p-3 space-y-2 text-xs">
+            <div class="text-txtmain" data-i18n="prof_clear_confirm_txt">حذف كل الصفقات والملاحظات والتنبيهات من هذا الجهاز؟</div>
             <div class="flex gap-2">
-              <button id="profConfirmResetBtn" type="button" class="flex-1 rounded-lg bg-coralcore py-1.5 font-bold text-white" data-i18n="prof_yes_clear">نعم، امسح</button>
-              <button id="profCancelResetBtn" type="button" class="flex-1 rounded-lg border border-line bg-card py-1.5 font-semibold text-slate-200" data-i18n="prof_cancel">إلغاء</button>
+              <button id="profConfirmResetBtn" type="button" class="flex-1 rounded-lg bg-downred py-1.5 font-bold text-white keep-white" data-i18n="prof_yes_clear">نعم، امسح</button>
+              <button id="profCancelResetBtn" type="button" class="flex-1 rounded-lg bg-bgelev py-1.5 font-semibold text-txtmain" data-i18n="prof_cancel">إلغاء</button>
             </div>
           </div>
         </div>
@@ -757,30 +791,26 @@
 
   </main>
 
-  <footer class="hidden md:block mt-auto border-t border-line bg-jet/80 py-4 px-4 text-center text-xs text-slate-400" data-i18n="footer_txt">
-    EXCORA — منصة تحليل أسواق عالمية وأدوات متداولين (ليست نصيحة استثمارية ولا تتضمن إيداعات أو وساطة فعلية).
-  </footer>
-
-  <!-- Mobile Bottom Navigation Bar -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-line bg-jet/95 backdrop-blur-md bottom-nav-pad">
-    <div class="grid grid-cols-5 h-16">
-      <button data-tab="overview" class="bnav-btn bnav-active flex flex-col items-center justify-center gap-1 text-[10px] font-bold transition">
-        <i data-lucide="layout-grid" class="h-5 w-5"></i>
+  <!-- Binance-Style 5-Tab Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 border-t border-line bg-bgmain bottom-nav-pad">
+    <div class="mx-auto max-w-5xl grid grid-cols-5 h-16">
+      <button data-tab="overview" class="bnav-btn bnav-active flex flex-col items-center justify-center gap-1 text-[10px] font-bold text-txtmut transition">
+        <i data-lucide="home" class="h-5 w-5"></i>
         <span data-i18n="bnav_home">الرئيسية</span>
       </button>
-      <button data-tab="charts" class="bnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-slate-400 transition">
+      <button data-tab="charts" class="bnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-txtmut transition">
         <i data-lucide="candlestick-chart" class="h-5 w-5"></i>
         <span data-i18n="bnav_charts">الشارت</span>
       </button>
-      <button data-tab="calc" class="bnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-slate-400 transition">
+      <button data-tab="calc" class="bnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-txtmut transition">
         <i data-lucide="calculator" class="h-5 w-5"></i>
         <span data-i18n="bnav_calc">الحاسبة</span>
       </button>
-      <button data-tab="journal" class="bnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-slate-400 transition">
-        <i data-lucide="book-open" class="h-5 w-5"></i>
-        <span data-i18n="bnav_journal">الدفتر</span>
+      <button data-tab="journal" class="bnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-txtmut transition">
+        <i data-lucide="wallet" class="h-5 w-5"></i>
+        <span data-i18n="bnav_journal">المحفظة</span>
       </button>
-      <button data-tab="ideas" class="bnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-slate-400 transition">
+      <button data-tab="ideas" class="bnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-txtmut transition">
         <i data-lucide="calendar-clock" class="h-5 w-5"></i>
         <span data-i18n="bnav_ideas">التقويم</span>
       </button>
@@ -790,17 +820,13 @@
   <script>
     const I18N = {
       ar: {
-        brand_sub: 'تحليل الأسواق العالمية', install_btn: 'تثبيت',
-        nav_overview: 'نظرة عامة', nav_charts: 'الرسوم والتحليل', nav_calc: 'حاسبة المخاطر', nav_journal: 'دفتر الصفقات', nav_ideas: 'التنبيهات والتقويم',
-        bnav_home: 'الرئيسية', bnav_charts: 'الشارت', bnav_calc: 'الحاسبة', bnav_journal: 'الدفتر', bnav_ideas: 'التقويم',
-        hero_title: 'اقرأ كل الأسواق في شاشة واحدة',
-        hero_desc: 'الكريبتو والمؤشرات العالمية والذهب والنفط والأسهم والفوركس مع أدوات إدارة المخاطر والتقويم الاقتصادي.',
-        wl_title: 'قائمة المراقبة', refresh_btn: 'تحديث', sessions_title: 'جلسات الأسواق العالمية',
-        all_markets: 'جميع الأسواق', search_ph: 'ابحث: BTC, ذهب, SPX...',
-        cat_all: 'الكل', cat_crypto: 'كريبتو', cat_indices: 'مؤشرات', cat_commodities: 'سلع', cat_stocks: 'أسهم', cat_forex: 'فوركس',
-        th_asset: 'الأصل', th_price: 'السعر', th_chg: '24س', th_open: 'فتح', th_date: 'التاريخ', th_side: 'الاتجاه', th_pnl: 'النتيجة ($)', th_note: 'ملاحظة', th_del: 'حذف',
+        seg_platform: 'المنصة', seg_portfolio: 'المحفظة',
+        bnav_home: 'الرئيسية', bnav_charts: 'الشارت', bnav_calc: 'الحاسبة', bnav_journal: 'المحفظة', bnav_ideas: 'التقويم',
+        search_ph: 'ابحث عن BTC, ذهب, SPX...', est_balance: 'القيمة التقديرية (USD)', journal_pnl_lbl: 'أداء الدفتر', log_trade_cta: 'تسجيل صفقة',
+        bento_top: 'الأعلى صعوداً', bento_loser: 'الأكثر تراجعاً', quick_calc_lbl: 'حاسبة المخاطر', sort_default: 'الكل', sort_chg: 'التغيّر', bento_sessions: 'الجلسات العالمية', bento_journal: 'أداء الصفقات', bento_pf: 'عامل الربح', bento_watch: 'مراقبة سريعة',
+        cat_discover: 'اكتشف', cat_fav: 'المتابَعات', cat_crypto: 'كريبتو', cat_indices: 'مؤشرات', cat_commodities: 'ذهب وسلع', cat_stocks: 'الأسهم', cat_forex: 'فوركس',
+        th_asset: 'الأصل', th_price: 'السعر', th_chg: '24س', th_date: 'التاريخ', th_side: 'الاتجاه', th_pnl: 'النتيجة ($)', th_note: 'ملاحظة', th_del: 'حذف',
         notice_short: 'أدوات تحليل وملاحظات تداول فقط بدون إيداعات أو تنفيذ صفقات.',
-        footer_txt: 'EXCORA — منصة تحليل أسواق عالمية وأدوات متداولين (ليست نصيحة استثمارية ولا تتضمن إيداعات أو وساطة فعلية).',
         open_symbol: 'عرض', mode_tv: 'Pro', mode_lite: 'SMA', tv_attr: 'الرسوم البيانية بواسطة TradingView',
         ta_title: 'مؤشر الإشارات الفنية (شراء / بيع)', ind_title: 'معلومات الأصل', ind_symbol: 'الرمز', trend_lbl: 'الاتجاه',
         use_in_calc: 'حساب المخاطر لهذا الأصل', note_title: 'ملاحظة المحلّل', note_ph: 'الدعم والمقاومة أو خطة الدخول...', save_note: 'حفظ الملاحظة',
@@ -813,23 +839,24 @@
         side_buy: 'شراء (Long)', side_sell: 'بيع (Short)', j_pnl_ph: 'النتيجة USD', j_note_ph: 'سبب الدخول أو الدرس المستفاد...', j_submit: 'إضافة للدفتر', j_curve: 'منحنى الأداء التراكمي',
         sub_alerts: 'التنبيهات والأفكار', sub_cal: 'التقويم الاقتصادي',
         al_title: 'تنبيهات الأسعار', al_sub: 'تُفحَص تلقائياً عند تحديث الأسعار.', cond_above: 'أعلى من', cond_below: 'أقل من', al_price_ph: 'السعر المستهدف', al_add: 'إضافة تنبيه',
-        id_title: 'الأفكار التحليلية', bias_bull: 'صعودي (Bullish)', bias_bear: 'هبوطي (Bearish)', bias_neutral: 'محايد (Neutral)',
-        id_text_ph: 'اكتب فكرتك التحليلية ومستويات الدعم والمقاومة...', id_post: 'نشر الفكرة', cal_title: 'التقويم الاقتصادي (الأخبار المهمة)',
-        open_chart_lbl: 'افتح الشارت ↗', in_chart_lbl: 'بالشارت', analyze_btn: 'تحليل',
-        sess_open: 'مفتوح', sess_closed: 'مغلق', sess_247: '24/7', pulse_top: 'الأعلى صعوداً', pulse_low: 'الأكثر تراجعاً', pulse_sessions: 'جلسات مفتوحة', rr_excellent: 'ممتاز', rr_good: 'جيد', rr_low: 'منخفض', prof_guest: 'متداول EXCORA', prof_back: 'العودة للرئيسية', prof_wl: 'قائمة المراقبة', prof_trades: 'الصفقات المسجلة', prof_notes: 'ملاحظات التحليل', prof_alerts: 'التنبيهات النشطة', prof_edit_title: 'بيانات الحساب وإعدادات التداول', prof_name_lbl: 'الاسم المعروض', prof_name_ph: 'الاسم الكامل', prof_handle_lbl: 'اسم المستخدم (@)', prof_style_lbl: 'أسلوب التداول', prof_bal_lbl: 'رأس المال الافتراضي (USD)', prof_risk_lbl: 'نسبة المخاطرة الافتراضية (%)', prof_save: 'حفظ الإعدادات ومزامنة الحاسبة', prof_data_title: 'إدارة البيانات والتخزين', prof_local_title: 'وضع التخزين الحالي: محلي على هذا الجهاز', prof_local_desc: 'تُحفظ إعداداتك ودفتر صفقاتك وملاحظاتك محلياً في متصفحك. لتفعيل حسابات متعددة المستخدمين وتسجيل دخول حقيقي سحابياً، يمكن ربط المنصة لاحقاً بقاعدة بيانات Supabase أو Firebase.', prof_backup_btn: 'تصدير نسخة JSON', prof_restore_btn: 'استرجاع نسخة', prof_clear_btn: 'مسح البيانات المحلية', prof_clear_confirm_txt: 'هل أنت متأكد من حذف كل الصفقات والملاحظات والتنبيهات من هذا الجهاز؟', prof_yes_clear: 'نعم، امسح', prof_cancel: 'إلغاء'
+        id_title: 'الأفكار التحليلية', bias_bull: 'صعودي', bias_bear: 'هبوطي', bias_neutral: 'محايد', id_text_ph: 'اكتب فكرتك التحليلية ومستويات الدعم والمقاومة...', id_post: 'نشر الفكرة', cal_title: 'التقويم الاقتصادي',
+        open_chart_lbl: 'افتح الشارت ↗', in_chart_lbl: 'بالشارت',
+        rr_excellent: 'ممتاز', rr_good: 'جيد', rr_low: 'منخفض',
+        prof_guest: 'متداول EXCORA', prof_back: 'العودة', prof_wl: 'قائمة المراقبة', prof_trades: 'الصفقات', prof_notes: 'الملاحظات', prof_alerts: 'التنبيهات',
+        prof_edit_title: 'بيانات الحساب وإعدادات التداول', prof_name_lbl: 'الاسم المعروض', prof_handle_lbl: 'اسم المستخدم (@)', prof_style_lbl: 'أسلوب التداول',
+        prof_bal_lbl: 'رأس المال الافتراضي (USD)', prof_risk_lbl: 'نسبة المخاطرة (%)', prof_save: 'حفظ ومزامنة الحاسبة',
+        prof_data_title: 'إدارة البيانات', prof_local_desc: 'التخزين حالياً محلي على هذا الجهاز. يمكن لاحقاً ربط المنصة بـ Supabase أو Firebase لحسابات سحابية متعددة المستخدمين.',
+        prof_backup_btn: 'تصدير JSON', prof_restore_btn: 'استرجاع', prof_clear_btn: 'مسح البيانات المحلية',
+        prof_clear_confirm_txt: 'حذف كل الصفقات والملاحظات والتنبيهات من هذا الجهاز؟', prof_yes_clear: 'نعم، امسح', prof_cancel: 'إلغاء'
       },
       en: {
-        brand_sub: 'Global Market Analytics', install_btn: 'Install',
-        nav_overview: 'Overview', nav_charts: 'Charts', nav_calc: 'Risk Calc', nav_journal: 'Journal', nav_ideas: 'Alerts & News',
-        bnav_home: 'Home', bnav_charts: 'Chart', bnav_calc: 'Calc', bnav_journal: 'Journal', bnav_ideas: 'Calendar',
-        hero_title: 'Every Global Market. One Screen.',
-        hero_desc: 'Crypto, global indices, gold, oil, equities, and forex with risk management tools and economic calendar.',
-        wl_title: 'Watchlist', refresh_btn: 'Refresh', sessions_title: 'Global Market Sessions',
-        all_markets: 'All Markets', search_ph: 'Search: BTC, Gold, SPX...',
-        cat_all: 'All', cat_crypto: 'Crypto', cat_indices: 'Indices', cat_commodities: 'Commodities', cat_stocks: 'Stocks', cat_forex: 'Forex',
-        th_asset: 'Asset', th_price: 'Price', th_chg: '24h', th_open: 'Open', th_date: 'Date', th_side: 'Side', th_pnl: 'PnL ($)', th_note: 'Note', th_del: 'Del',
+        seg_platform: 'Platform', seg_portfolio: 'Portfolio',
+        bnav_home: 'Home', bnav_charts: 'Chart', bnav_calc: 'Calc', bnav_journal: 'Portfolio', bnav_ideas: 'Calendar',
+        search_ph: 'Search BTC, Gold, SPX...', est_balance: 'Est. Value (USD)', journal_pnl_lbl: 'Journal PnL', log_trade_cta: 'Log Trade',
+        bento_top: 'Top Gainer', bento_loser: 'Top Mover ↓', quick_calc_lbl: 'Risk Calc', sort_default: 'All', sort_chg: '24h %', bento_sessions: 'Sessions', bento_journal: 'Performance', bento_pf: 'Profit Factor', bento_watch: 'Quick Watch',
+        cat_discover: 'Discover', cat_fav: 'Favorites', cat_crypto: 'Crypto', cat_indices: 'Indices', cat_commodities: 'Commodities', cat_stocks: 'Stocks', cat_forex: 'Forex',
+        th_asset: 'Asset', th_price: 'Price', th_chg: '24h', th_date: 'Date', th_side: 'Side', th_pnl: 'PnL ($)', th_note: 'Note', th_del: 'Del',
         notice_short: 'Market analytics and trader notes only — no deposits or trade execution.',
-        footer_txt: 'EXCORA — Global market analytics platform & trader tools (not investment advice; no deposits or brokerage execution).',
         open_symbol: 'Go', mode_tv: 'Pro', mode_lite: 'SMA', tv_attr: 'Charts by TradingView',
         ta_title: 'Technical Rating (Buy / Sell)', ind_title: 'Asset Info', ind_symbol: 'Symbol', trend_lbl: 'Trend',
         use_in_calc: 'Use in Risk Calculator', note_title: 'Analyst Note', note_ph: 'Support, resistance, or trade plan...', save_note: 'Save Note',
@@ -842,10 +869,15 @@
         side_buy: 'Long (Buy)', side_sell: 'Short (Sell)', j_pnl_ph: 'PnL USD', j_note_ph: 'Entry reason or lesson...', j_submit: 'Add to Journal', j_curve: 'Cumulative Equity Curve',
         sub_alerts: 'Alerts & Ideas', sub_cal: 'Economic Calendar',
         al_title: 'Price Alerts', al_sub: 'Checked automatically on price refresh.', cond_above: 'Above', cond_below: 'Below', al_price_ph: 'Target Price', al_add: 'Add Alert',
-        id_title: 'Trade Ideas', bias_bull: 'Bullish', bias_bear: 'Bearish', bias_neutral: 'Neutral',
-        id_text_ph: 'Share your chart thesis & key levels...', id_post: 'Post Idea', cal_title: 'Economic Calendar (Key Events)',
-        open_chart_lbl: 'Open Chart ↗', in_chart_lbl: 'Chart', analyze_btn: 'Analyze',
-        sess_open: 'OPEN', sess_closed: 'CLOSED', sess_247: '24/7', pulse_top: 'Top Gainer', pulse_low: 'Top Mover', pulse_sessions: 'Open Sessions', rr_excellent: 'Strong', rr_good: 'Balanced', rr_low: 'Tight', prof_guest: 'EXCORA Trader', prof_back: 'Back Home', prof_wl: 'Watchlist', prof_trades: 'Logged Trades', prof_notes: 'Analyst Notes', prof_alerts: 'Active Alerts', prof_edit_title: 'Profile & Trading Defaults', prof_name_lbl: 'Display Name', prof_name_ph: 'Your name', prof_handle_lbl: 'Handle (@)', prof_style_lbl: 'Trading Style', prof_bal_lbl: 'Default Balance (USD)', prof_risk_lbl: 'Default Risk (%)', prof_save: 'Save & Sync Calculator', prof_data_title: 'Data & Storage', prof_local_title: 'Storage Mode: Local on this device', prof_local_desc: 'Your profile, journal, and notes are stored locally in your browser. To enable real multi-user cloud accounts and login, connect Supabase or Firebase later.', prof_backup_btn: 'Export JSON', prof_restore_btn: 'Restore JSON', prof_clear_btn: 'Clear Local Data', prof_clear_confirm_txt: 'Delete all logged trades, notes, and alerts from this device?', prof_yes_clear: 'Yes, Clear', prof_cancel: 'Cancel'
+        id_title: 'Trade Ideas', bias_bull: 'Bullish', bias_bear: 'Bearish', bias_neutral: 'Neutral', id_text_ph: 'Share your chart thesis & key levels...', id_post: 'Post Idea', cal_title: 'Economic Calendar',
+        open_chart_lbl: 'Open Chart ↗', in_chart_lbl: 'Chart',
+        rr_excellent: 'Strong', rr_good: 'Balanced', rr_low: 'Tight',
+        prof_guest: 'EXCORA Trader', prof_back: 'Back', prof_wl: 'Watchlist', prof_trades: 'Trades', prof_notes: 'Notes', prof_alerts: 'Alerts',
+        prof_edit_title: 'Profile & Trading Defaults', prof_name_lbl: 'Display Name', prof_handle_lbl: 'Handle (@)', prof_style_lbl: 'Trading Style',
+        prof_bal_lbl: 'Default Balance (USD)', prof_risk_lbl: 'Risk (%)', prof_save: 'Save & Sync Calculator',
+        prof_data_title: 'Data Management', prof_local_desc: 'Storage is currently local on this device. Connect Supabase or Firebase later for multi-user cloud accounts.',
+        prof_backup_btn: 'Export JSON', prof_restore_btn: 'Restore', prof_clear_btn: 'Clear Local Data',
+        prof_clear_confirm_txt: 'Delete all logged trades, notes, and alerts from this device?', prof_yes_clear: 'Yes, Clear', prof_cancel: 'Cancel'
       }
     };
 
@@ -880,10 +912,14 @@
     let state = {
       lang: loadStore('excora_lang', 'ar'),
       theme: loadStore('excora_theme', 'dark'),
+      hideBal: loadStore('excora_hide_bal', false),
       tab: 'overview',
       ideasSub: 'alerts',
       cat: 'all',
       search: '',
+      sortMode: 'default',
+      bentoTopIdx: 0,
+      bentoWatchIdx: 0,
       assetId: 'XAU',
       customTv: null,
       tf: 'D',
@@ -894,7 +930,6 @@
       journal: loadStore('excora_journal', []),
       alerts: loadStore('excora_alerts', []),
       ideas: loadStore('excora_ideas', []),
-      lastUpdated: null,
       calendarMounted: false
     };
 
@@ -902,7 +937,6 @@
     let equityChart = null;
     let refreshTimer = null;
     let clockTimer = null;
-    let deferredInstallPrompt = null;
 
     const t = key => (I18N[state.lang] && I18N[state.lang][key]) || I18N.ar[key] || key;
     const getAsset = id => ASSETS.find(a => a.id === id) || ASSETS[0];
@@ -914,198 +948,213 @@
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.className = 'fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-5 z-50 w-[90%] max-w-sm rounded-xl border px-4 py-3 text-xs sm:text-sm font-semibold shadow-2xl text-center md:text-start ' +
-        (tone === 'ok' ? 'border-emeraldcore/50 bg-emerald-950 text-emerald-200' :
-         tone === 'err' ? 'border-coralcore/50 bg-rose-950 text-rose-200' : 'border-skycore/50 bg-card text-white');
+        (tone === 'ok' ? 'border-upgreen/50 bg-bgcard text-upgreen' :
+         tone === 'err' ? 'border-downred/50 bg-bgcard text-downred' : 'border-exblue/50 bg-bgcard text-txtmain');
       el.classList.remove('hidden');
       clearTimeout(window._t);
       window._t = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
-    function renderGlobalSessions() {
+    function updateBentoCards() {
+      const j = state.journal;
+      const baseBal = parseFloat(state.profile?.balance) || 5000;
+      const net = j.reduce((a, b) => a + b.pnl, 0);
+      const totalEq = baseBal + net;
+      const pct = baseBal > 0 ? (net / baseBal) * 100 : 0;
+
+      // Header Alert Count Badge
+      const activeAlerts = state.alerts.filter(a => !a.triggered).length;
+      const hb = document.getElementById('hdrAlertBadge');
+      if (hb) {
+        if (activeAlerts > 0) { hb.textContent = activeAlerts > 99 ? '99+' : activeAlerts; hb.classList.remove('hidden'); }
+        else hb.classList.add('hidden');
+      }
+
+      // Balance & PnL Hero
+      const balEl = document.getElementById('homeBalanceVal');
+      const approxEl = document.getElementById('homeBalanceApprox');
+      const pnlEl = document.getElementById('homePnlVal');
+      if (balEl) balEl.textContent = state.hideBal ? '••••••' : totalEq.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (approxEl) approxEl.textContent = state.hideBal ? '≈ ••••' : '≈ ' + fmtUsd(totalEq);
+      if (pnlEl) {
+        if (state.hideBal) {
+          pnlEl.textContent = '••••';
+          pnlEl.className = 'font-num font-semibold text-txtmut';
+        } else {
+          pnlEl.textContent = `${net >= 0 ? '+' : ''}${fmtUsd(net)} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)`;
+          pnlEl.className = 'font-num font-semibold ' + (net >= 0 ? 'text-upgreen' : 'text-downred');
+        }
+      }
+
+      // Card 1: Top Gainer / Loser Switchable via Pager Dots
+      const movers = ASSETS.filter(a => a.change !== null && a.change !== undefined).sort((a, b) => b.change - a.change);
+      if (movers.length) {
+        const isLoser = state.bentoTopIdx === 1 && movers.length > 1;
+        const picked = isLoser ? movers[movers.length - 1] : movers[0];
+        const up = picked.change >= 0;
+        document.getElementById('bentoTopTitle').textContent = isLoser ? t('bento_loser') : t('bento_top');
+        document.getElementById('bentoTopSym').textContent = picked.symbol;
+        document.getElementById('bentoTopPrice').textContent = fmtPrice(picked.price);
+        const ch = document.getElementById('bentoTopChg');
+        ch.textContent = `${up ? '+' : ''}${picked.change.toFixed(2)}%`;
+        ch.className = `rounded px-1.5 py-0.5 font-num text-[10.5px] font-bold ${up ? 'bg-upgreen/15 text-upgreen' : 'bg-downred/15 text-downred'}`;
+        const bi = document.getElementById('bentoTopBadgeIcon');
+        if (bi) {
+          bi.textContent = up ? '▲' : '▼';
+          bi.className = `asset-badge ${up ? 'bg-upgreen/15 text-upgreen' : 'bg-downred/15 text-downred'}`;
+        }
+        document.getElementById('bentoTopCard').dataset.targetAsset = picked.id;
+        document.querySelectorAll('#bentoTopDots .bento-dot').forEach((d, idx) => d.classList.toggle('active', idx === (isLoser ? 1 : 0)));
+      }
+
+      // Search dynamic placeholder when live data arrives
+      const sInput = document.getElementById('homeSearchInput');
+      if (sInput && movers.length && !state.search) {
+        sInput.setAttribute('placeholder', state.lang === 'ar'
+          ? `${movers[0].id} من أكبر الرابحين 🔥`
+          : `${movers[0].id} is a top gainer 🔥`);
+      }
+
+      // Card 2: Global Sessions
       const now = new Date();
-      const day = now.getUTCDay(); // 0=Sun, 6=Sat
+      const day = now.getUTCDay();
       const mins = now.getUTCHours() * 60 + now.getUTCMinutes();
-      const isWeekend = (day === 0 || day === 6);
-      const clock = document.getElementById('utcClock');
-      if (clock) clock.textContent = now.toISOString().slice(11, 16) + ' UTC';
-
-      const sessions = [
-        { ar: 'طوكيو', en: 'Tokyo', open: !isWeekend && mins >= 0 && mins < 540, hours: '00:00–09:00' },
-        { ar: 'لندن', en: 'London', open: !isWeekend && mins >= 480 && mins < 1020, hours: '08:00–17:00' },
-        { ar: 'نيويورك', en: 'New York', open: !isWeekend && mins >= 810 && mins < 1200, hours: '13:30–20:00' },
-        { ar: 'الكريبتو', en: 'Crypto', open: true, hours: t('sess_247') }
+      const wknd = day === 0 || day === 6;
+      const utcEl = document.getElementById('bentoUtc');
+      if (utcEl) utcEl.textContent = now.toISOString().slice(11, 16) + ' UTC';
+      const sess = [
+        { n: state.lang === 'ar' ? 'لندن' : 'London', open: !wknd && mins >= 480 && mins < 1020 },
+        { n: state.lang === 'ar' ? 'نيويورك' : 'New York', open: !wknd && mins >= 810 && mins < 1200 },
+        { n: state.lang === 'ar' ? 'طوكيو' : 'Tokyo', open: !wknd && mins >= 0 && mins < 540 }
       ];
-      const grid = document.getElementById('sessionsGrid');
-      if (!grid) return;
-      grid.innerHTML = sessions.map(s => `
-        <div class="rounded-xl bg-card border border-line/70 px-3 py-2 flex items-center justify-between gap-2">
-          <div>
-            <div class="font-bold text-white">${state.lang === 'ar' ? s.ar : s.en}</div>
-            <div class="font-num text-[10px] text-slate-400">${s.hours}</div>
-          </div>
-          <span class="inline-flex items-center gap-1 text-[10px] font-bold ${s.open ? 'text-emeraldcore' : 'text-slate-400'}">
-            <span class="h-1.5 w-1.5 rounded-full ${s.open ? 'bg-emeraldcore' : 'bg-slate-500'}"></span>
-            ${s.open ? t('sess_open') : t('sess_closed')}
-          </span>
-        </div>`).join('');
-      const ps = document.getElementById('pulseOpenSessions');
-      if (ps) {
-        const openCount = sessions.filter(x => x.open).length;
-        ps.textContent = `${openCount} / ${sessions.length}`;
+      const sList = document.getElementById('bentoSessionsList');
+      if (sList) {
+        sList.innerHTML = sess.map(x => `
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-txtmain font-semibold">${x.n}</span>
+            <span class="inline-flex items-center gap-1 ${x.open ? 'text-upgreen' : 'text-txtmut'}">
+              <span class="h-1.5 w-1.5 rounded-full ${x.open ? 'bg-upgreen' : 'bg-txtmut/60'}"></span>
+              ${x.open ? (state.lang === 'ar' ? 'مفتوح' : 'Open') : (state.lang === 'ar' ? 'مغلق' : 'Closed')}
+            </span>
+          </div>`).join('');
+      }
+
+      // Card 3: Journal Performance & Sparkline
+      const wins = j.filter(x => x.pnl > 0);
+      const losses = j.filter(x => x.pnl < 0);
+      const gw = wins.reduce((a, b) => a + b.pnl, 0);
+      const gl = Math.abs(losses.reduce((a, b) => a + b.pnl, 0));
+      const pf = gl > 0 ? (gw / gl).toFixed(2) : (gw > 0 ? '∞' : '—');
+      document.getElementById('bentoWinRate').textContent = j.length ? `${Math.round((wins.length / j.length) * 100)}%` : '0%';
+      const bjPnl = document.getElementById('bentoJournalPnl');
+      bjPnl.textContent = state.hideBal ? '••••' : `${net >= 0 ? '+' : ''}${fmtUsd(net)}`;
+      bjPnl.className = 'font-num text-base font-bold ' + (net >= 0 ? 'text-upgreen' : 'text-downred');
+      document.getElementById('bentoPF').textContent = pf;
+      const spark = document.getElementById('bentoSpark');
+      if (spark) {
+        if (j.length >= 2) {
+          let eq = 0;
+          const pts = j.slice().reverse().map(x => (eq += x.pnl));
+          const min = Math.min(0, ...pts), max = Math.max(1, ...pts);
+          const span = Math.max(1, max - min);
+          const coords = pts.map((v, i) => `${((i / (pts.length - 1)) * 120).toFixed(1)},${(26 - ((v - min) / span) * 22).toFixed(1)}`);
+          spark.setAttribute('points', coords.join(' '));
+        }
+        spark.setAttribute('stroke', net >= 0 ? '#0ECB81' : '#F6465D');
+      }
+
+      // Card 4: Pinned Watchlist Spotlight with interactive pager dots
+      const wlPool = state.watchlist.length ? state.watchlist.slice(0, 4) : ['BTC'];
+      if (state.bentoWatchIdx >= wlPool.length) state.bentoWatchIdx = 0;
+      const watchAsset = getAsset(wlPool[state.bentoWatchIdx]);
+      document.getElementById('bentoWatchSym').textContent = watchAsset.symbol;
+      document.getElementById('bentoWatchPrice').textContent = watchAsset.price !== null ? fmtPrice(watchAsset.price) : t('in_chart_lbl');
+      const wa = document.getElementById('bentoWatchAvatar');
+      if (wa) {
+        const style = badgeStyleFor(watchAsset);
+        wa.textContent = watchAsset.id.slice(0, 3);
+        wa.className = `asset-badge ${style}`;
+      }
+      const wb = document.getElementById('bentoWatchBadge');
+      if (watchAsset.change !== null && watchAsset.change !== undefined) {
+        const up = watchAsset.change >= 0;
+        wb.textContent = `${up ? '+' : ''}${watchAsset.change.toFixed(2)}%`;
+        wb.className = `rounded px-1.5 py-0.5 text-[10px] font-bold font-num ${up ? 'bg-upgreen/15 text-upgreen' : 'bg-downred/15 text-downred'}`;
+      } else {
+        wb.textContent = '★';
+        wb.className = 'rounded px-1.5 py-0.5 text-[10px] font-bold bg-bgelev text-amber-400';
+      }
+      document.getElementById('bentoWatchCard').dataset.targetAsset = watchAsset.id;
+      const wd = document.getElementById('bentoWatchDots');
+      if (wd) {
+        wd.innerHTML = wlPool.map((_, i) => `<button type="button" data-widx="${i}" class="bento-dot ${i === state.bentoWatchIdx ? 'active' : ''}" aria-label="Watch ${i + 1}"></button>`).join('');
+        wd.querySelectorAll('.bento-dot').forEach(dot => dot.addEventListener('click', e => {
+          e.stopPropagation();
+          state.bentoWatchIdx = parseInt(dot.dataset.widx, 10) || 0;
+          updateBentoCards();
+        }));
       }
     }
 
-    function updatePulseStrip() {
-      const movers = ASSETS.filter(a => a.change !== null && a.change !== undefined);
-      const topEl = document.getElementById('pulseTopGainer');
-      const lowEl = document.getElementById('pulseTopLoser');
-      if (!topEl || !lowEl) return;
-      if (!movers.length) {
-        topEl.textContent = '—';
-        lowEl.textContent = '—';
-        return;
-      }
-      const sorted = movers.slice().sort((a, b) => b.change - a.change);
-      const best = sorted[0];
-      const worst = sorted[sorted.length - 1];
-      topEl.textContent = `${best.id} ${best.change >= 0 ? '+' : ''}${best.change.toFixed(2)}%`;
-      lowEl.textContent = `${worst.id} ${worst.change >= 0 ? '+' : ''}${worst.change.toFixed(2)}%`;
+    function badgeStyleFor(a) {
+      if (a.cat === 'crypto') return a.id === 'BTC' ? 'bg-amber-500/15 text-amber-400' : (a.id === 'ETH' ? 'bg-indigo-500/15 text-indigo-400' : (a.id === 'SOL' ? 'bg-fuchsia-500/15 text-fuchsia-400' : 'bg-exblue/15 text-exblue'));
+      if (a.cat === 'commodities') return a.id === 'XAU' ? 'bg-yellow-500/15 text-yellow-400' : (a.id === 'XAG' ? 'bg-slate-400/15 text-slate-300' : 'bg-orange-500/15 text-orange-400');
+      if (a.cat === 'indices') return 'bg-sky-500/15 text-sky-400';
+      if (a.cat === 'stocks') return 'bg-emerald-500/15 text-emerald-400';
+      return 'bg-teal-500/15 text-teal-400';
     }
 
-    function mountTickerTape() {
-      const track = document.getElementById('exTickerTrack');
-      if (!track) return;
-      const items = ASSETS.filter(a => a.price !== null);
-      if (!items.length) {
-        track.innerHTML = '<span class="px-4 text-[11px] text-slate-400">EXCORA · BTC · ETH · SOL · BNB · XRP · EUR/USD · GBP/USD · USD/JPY</span>';
-        return;
+    function renderOverview() {
+      updateBentoCards();
+      const q = (state.search || '').trim().toLowerCase();
+      let rows = ASSETS.filter(a => {
+        const matchCat = state.cat === 'all' ? true : (state.cat === 'watchlist' ? state.watchlist.includes(a.id) : a.cat === state.cat);
+        const matchQ = !q || a.symbol.toLowerCase().includes(q) || a.nameAr.toLowerCase().includes(q) || a.nameEn.toLowerCase().includes(q) || a.id.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      if (state.sortMode === 'chg') {
+        rows = rows.slice().sort((a, b) => (b.change ?? -999) - (a.change ?? -999));
       }
-      const makeChip = a => {
+      const sl = document.getElementById('sortModeLabel');
+      if (sl) sl.textContent = state.sortMode === 'chg' ? t('sort_chg') : t('sort_default');
+
+      document.getElementById('marketsBody').innerHTML = rows.length ? rows.map(a => {
         const hasCh = a.change !== null && a.change !== undefined;
         const up = hasCh && a.change >= 0;
-        const ch = hasCh
-          ? `<span class="font-num text-[11px] font-semibold ${up ? 'text-emeraldcore' : 'text-coralcore'}">${up ? '+' : ''}${a.change.toFixed(2)}%</span>`
-          : '';
-        return `<button data-open="${a.id}" class="ticker-chip inline-flex items-center gap-2 px-2 hover:text-skycore transition">
-          <span class="font-num font-bold text-white">${a.symbol}</span>
-          <span class="font-num text-slate-300">${fmtPrice(a.price)}</span>
-          ${ch}
-        </button>`;
-      };
-      const row = items.map(makeChip).join('<span class="text-line">|</span>');
-      track.innerHTML = row + '<span class="text-line px-2">|</span>' + row;
-      track.querySelectorAll('.ticker-chip').forEach(b => b.addEventListener('click', () => {
+        const starred = state.watchlist.includes(a.id);
+        return `<tr data-open="${a.id}" class="market-row hover:bg-bgelev/45 active:bg-bgelev/70 cursor-pointer transition">
+          <td class="px-3.5 py-3">
+            <div class="flex items-center gap-2.5">
+              <span class="asset-badge ${badgeStyleFor(a)}">${a.id.slice(0, 3)}</span>
+              <div class="min-w-0">
+                <div class="font-num font-bold text-txtmain text-[13px] sm:text-sm leading-tight">${a.symbol}</div>
+                <div class="text-[10.5px] text-txtmut truncate">${assetName(a)}</div>
+              </div>
+            </div>
+          </td>
+          <td class="px-2 py-3 text-end font-num font-bold text-txtmain text-[13px] sm:text-sm">${a.price !== null ? fmtPrice(a.price) : `<span class="text-[11px] font-normal text-txtmut">${t('in_chart_lbl')}</span>`}</td>
+          <td class="px-3 py-3 text-end">
+            ${hasCh ? `<span class="chg-pill font-num text-white keep-white ${up ? 'bg-upgreen' : 'bg-downred'}">${up ? '+' : ''}${a.change.toFixed(2)}%</span>` : `<span class="chg-pill bg-bgelev text-txtmut font-normal text-[10.5px]">${t('open_chart_lbl').replace(' ↗','')}</span>`}
+          </td>
+          <td class="px-2.5 py-3 text-center">
+            <button data-star="${a.id}" class="star-a h-8 w-8 rounded-lg inline-flex items-center justify-center text-base hover:bg-bgelev transition ${starred ? 'text-amber-400' : 'text-txtmut hover:text-amber-300'}">${starred ? '★' : '☆'}</button>
+          </td>
+        </tr>`;
+      }).join('') : `<tr><td colspan="4" class="py-8 text-center text-xs text-txtmut">${state.lang === 'ar' ? 'لا توجد نتائج مطابقة.' : 'No matching markets.'}</td></tr>`;
+
+      document.querySelectorAll('.market-row').forEach(row => row.addEventListener('click', e => {
+        if (e.target.closest('.star-a')) return;
         state.customTv = null;
-        state.assetId = b.dataset.open;
+        state.assetId = row.dataset.open;
         switchTab('charts');
+      }));
+      document.querySelectorAll('.star-a').forEach(b => b.addEventListener('click', e => {
+        e.stopPropagation();
+        toggleWatchlist(b.dataset.star);
       }));
     }
 
-    function mountTradingViewChart(tvSymbol) {
-      const host = document.getElementById('tvChartContainer');
-      if (!host) return;
-      host.innerHTML = '';
-      const inner = document.createElement('div');
-      inner.className = 'tradingview-widget-container';
-      inner.style.height = '100%';
-      inner.style.width = '100%';
-      const widgetDiv = document.createElement('div');
-      widgetDiv.className = 'tradingview-widget-container__widget';
-      widgetDiv.style.height = '100%';
-      widgetDiv.style.width = '100%';
-      inner.appendChild(widgetDiv);
-
-      const script = document.createElement('script');
-      script.type = 'text/javascript';
-      script.async = true;
-      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
-      script.text = JSON.stringify({
-        autosize: true,
-        symbol: tvSymbol,
-        interval: state.tf,
-        timezone: 'Asia/Baghdad',
-        theme: state.theme === 'light' ? 'light' : 'dark',
-        style: '1',
-        locale: state.lang === 'ar' ? 'ar_AE' : 'en',
-        backgroundColor: state.theme === 'light' ? '#FFFFFF' : '#0A0D14',
-        gridColor: state.theme === 'light' ? 'rgba(203, 213, 225, 0.55)' : 'rgba(32, 41, 62, 0.45)',
-        allow_symbol_change: true,
-        calendar: false,
-        support_host: 'https://www.tradingview.com'
-      });
-      inner.appendChild(script);
-      host.appendChild(inner);
-
-      const label = document.getElementById('tvSymbolLabel');
-      const link = document.getElementById('tvExternalLink');
-      if (label) label.textContent = tvSymbol;
-      if (link) link.href = 'https://www.tradingview.com/symbols/' + encodeURIComponent(tvSymbol.replace(':', '-')) + '/';
-    }
-
-    function mountTechnicalGauge(tvSymbol) {
-      const host = document.getElementById('tvTaContainer');
-      if (!host) return;
-      host.innerHTML = '';
-      const inner = document.createElement('div');
-      inner.className = 'tradingview-widget-container';
-      inner.style.height = '100%';
-      inner.style.width = '100%';
-      const widgetDiv = document.createElement('div');
-      widgetDiv.className = 'tradingview-widget-container__widget';
-      inner.appendChild(widgetDiv);
-
-      const tfMap = { '60': '1h', '240': '4h', 'D': '1D', 'W': '1W' };
-      const script = document.createElement('script');
-      script.type = 'text/javascript';
-      script.async = true;
-      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js';
-      script.text = JSON.stringify({
-        interval: tfMap[state.tf] || '1D',
-        width: '100%',
-        isTransparent: true,
-        height: '100%',
-        symbol: tvSymbol,
-        showIntervalTabs: true,
-        displayMode: 'single',
-        locale: state.lang === 'ar' ? 'ar_AE' : 'en',
-        colorTheme: state.theme === 'light' ? 'light' : 'dark'
-      });
-      inner.appendChild(script);
-      host.appendChild(inner);
-    }
-
-    function mountEconomicCalendar() {
-      const host = document.getElementById('tvCalendarContainer');
-      if (!host) return;
-      host.innerHTML = '';
-      const inner = document.createElement('div');
-      inner.className = 'tradingview-widget-container';
-      inner.style.height = '100%';
-      inner.style.width = '100%';
-      const widgetDiv = document.createElement('div');
-      widgetDiv.className = 'tradingview-widget-container__widget';
-      inner.appendChild(widgetDiv);
-
-      const script = document.createElement('script');
-      script.type = 'text/javascript';
-      script.async = true;
-      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-events.js';
-      script.text = JSON.stringify({
-        colorTheme: state.theme === 'light' ? 'light' : 'dark',
-        isTransparent: true,
-        width: '100%',
-        height: '100%',
-        locale: state.lang === 'ar' ? 'ar_AE' : 'en',
-        importanceFilter: '0,1',
-        countryFilter: 'us,eu,gb,jp'
-      });
-      inner.appendChild(script);
-      host.appendChild(inner);
-      state.calendarMounted = true;
-    }
-
-    async function fetchLiveMarkets(showToast = false) {
-      let okCount = 0;
+    async function fetchLiveMarkets() {
       try {
         const syms = encodeURIComponent(JSON.stringify(['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT']));
         const res = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=${syms}`);
@@ -1114,11 +1163,7 @@
           if (Array.isArray(data)) {
             data.forEach(item => {
               const a = ASSETS.find(x => x.binance === item.symbol);
-              if (a) {
-                a.price = parseFloat(item.lastPrice);
-                a.change = parseFloat(item.priceChangePercent);
-                okCount++;
-              }
+              if (a) { a.price = parseFloat(item.lastPrice); a.change = parseFloat(item.priceChangePercent); }
             });
           }
         }
@@ -1131,28 +1176,11 @@
           if (data && data.rates) {
             ASSETS.filter(a => a.fxCode && data.rates[a.fxCode]).forEach(a => {
               a.price = a.fxDirect ? data.rates[a.fxCode] : (1 / data.rates[a.fxCode]);
-              okCount++;
             });
           }
         }
       } catch {}
 
-      if (okCount > 0) {
-        state.lastUpdated = new Date().toLocaleTimeString('en-GB', { hour12: false });
-        if (showToast) toast(state.lang === 'ar' ? 'تم تحديث الأسعار.' : 'Prices updated.', 'ok');
-      } else if (showToast) {
-        toast(state.lang === 'ar' ? 'تعذر تحديث الأسعار حالياً.' : 'Unable to refresh prices.', 'err');
-      }
-
-      const lu = document.getElementById('lastUpdateText');
-      if (lu) {
-        lu.textContent = state.lastUpdated
-          ? (state.lang === 'ar' ? `آخر تحديث: ${state.lastUpdated}` : `Updated: ${state.lastUpdated}`)
-          : '';
-      }
-
-      mountTickerTape();
-      updatePulseStrip();
       checkAlerts();
       if (state.tab === 'overview') renderOverview();
       if (state.tab === 'charts') updateChartHeaderOnly();
@@ -1165,8 +1193,7 @@
         const a = ASSETS.find(x => x.symbol === al.asset);
         if (!a || a.price === null) return;
         const target = parseFloat(al.price);
-        if (Number.isNaN(target)) return;
-        if ((al.cond === 'above' && a.price >= target) || (al.cond === 'below' && a.price <= target)) {
+        if (!Number.isNaN(target) && ((al.cond === 'above' && a.price >= target) || (al.cond === 'below' && a.price <= target))) {
           al.triggered = true;
           triggered = true;
           toast(`${al.asset} @ ${fmtPrice(a.price)}`, 'ok');
@@ -1182,14 +1209,20 @@
       state.tab = tab;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById('tab-' + tab)?.classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        if (b.dataset.tab === tab) { b.classList.add('nav-active'); b.classList.remove('text-slate-300'); }
-        else { b.classList.remove('nav-active'); b.classList.add('text-slate-300'); }
-      });
       document.querySelectorAll('.bnav-btn').forEach(b => {
-        if (b.dataset.tab === tab) { b.classList.add('bnav-active'); b.classList.remove('text-slate-400'); }
-        else { b.classList.remove('bnav-active'); b.classList.add('text-slate-400'); }
+        if (b.dataset.tab === tab) b.classList.add('bnav-active');
+        else b.classList.remove('bnav-active');
       });
+      const sh = document.getElementById('segHomeBtn');
+      const sw = document.getElementById('segWalletBtn');
+      if (tab === 'journal') {
+        sw.className = 'seg-active rounded-lg px-4 py-1.5 text-txtmain transition';
+        sh.className = 'rounded-lg px-4 py-1.5 text-txtmut hover:text-txtmain transition';
+      } else {
+        sh.className = 'seg-active rounded-lg px-4 py-1.5 text-txtmain transition';
+        sw.className = 'rounded-lg px-4 py-1.5 text-txtmut hover:text-txtmain transition';
+      }
+      if (tab === 'overview') renderOverview();
       if (tab === 'charts') renderChartTab();
       if (tab === 'journal') renderJournal();
       if (tab === 'ideas') {
@@ -1209,62 +1242,85 @@
       updateChartStar();
     }
 
-    function renderOverview() {
-      const wg = document.getElementById('watchlistGrid');
-      const wlAssets = state.watchlist.map(getAsset);
-      wg.innerHTML = wlAssets.length ? wlAssets.map(a => {
-        const hasCh = a.change !== null && a.change !== undefined;
-        const up = hasCh && a.change >= 0;
-        const priceHtml = a.price !== null
-          ? `<button data-open="${a.id}" class="open-a font-num text-sm sm:text-lg font-bold text-white">${fmtPrice(a.price)}</button>`
-          : `<button data-open="${a.id}" class="open-a text-xs font-bold text-sky-400 hover:underline">${t('open_chart_lbl')}</button>`;
-        const chHtml = hasCh
-          ? `<span class="font-num text-[11px] font-semibold ${up ? 'text-emeraldcore' : 'text-coralcore'}">${up ? '+' : ''}${a.change.toFixed(2)}%</span>`
-          : '';
-        const accentCls = hasCh ? (up ? 'wl-accent-up' : 'wl-accent-down') : '';
-        return `<div class="panel ${accentCls} rounded-xl p-3 sm:p-3.5 flex flex-col justify-between gap-2 hover:border-skycore/60 transition">
-          <div class="flex items-center justify-between gap-1">
-            <button data-open="${a.id}" class="open-a font-num text-xs sm:text-sm font-bold text-white hover:text-skycore truncate">${a.symbol}</button>
-            <button data-star="${a.id}" class="star-a text-sm text-amber-400 leading-none">★</button>
-          </div>
-          <div class="flex items-end justify-between gap-1">
-            ${priceHtml}
-            ${chHtml}
-          </div>
-        </div>`;
-      }).join('') : `<div class="panel rounded-xl p-4 text-xs text-slate-400 col-span-2 lg:col-span-4 text-center">${state.lang === 'ar' ? 'قائمة المراقبة فارغة — اضغط ★ لإضافة أي سوق.' : 'Watchlist is empty — tap ★ to pin markets.'}</div>`;
-
-      const q = (state.search || '').trim().toLowerCase();
-      const rows = ASSETS.filter(a => {
-        const matchCat = state.cat === 'all' || a.cat === state.cat;
-        const matchQ = !q || a.symbol.toLowerCase().includes(q) || a.nameAr.toLowerCase().includes(q) || a.nameEn.toLowerCase().includes(q) || a.id.toLowerCase().includes(q);
-        return matchCat && matchQ;
+    function mountTradingViewChart(tvSymbol) {
+      const host = document.getElementById('tvChartContainer');
+      if (!host) return;
+      host.innerHTML = '';
+      const inner = document.createElement('div');
+      inner.className = 'tradingview-widget-container';
+      inner.style.height = '100%'; inner.style.width = '100%';
+      const widgetDiv = document.createElement('div');
+      widgetDiv.className = 'tradingview-widget-container__widget';
+      widgetDiv.style.height = '100%'; widgetDiv.style.width = '100%';
+      inner.appendChild(widgetDiv);
+      const script = document.createElement('script');
+      script.type = 'text/javascript'; script.async = true;
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+      script.text = JSON.stringify({
+        autosize: true, symbol: tvSymbol, interval: state.tf, timezone: 'Asia/Baghdad',
+        theme: state.theme === 'light' ? 'light' : 'dark', style: '1',
+        locale: state.lang === 'ar' ? 'ar_AE' : 'en',
+        backgroundColor: state.theme === 'light' ? '#FFFFFF' : '#181A20',
+        gridColor: state.theme === 'light' ? 'rgba(203, 213, 225, 0.5)' : 'rgba(43, 49, 57, 0.6)',
+        allow_symbol_change: true, calendar: false, support_host: 'https://www.tradingview.com'
       });
-      document.getElementById('marketsBody').innerHTML = rows.length ? rows.map(a => {
-        const hasCh = a.change !== null && a.change !== undefined;
-        const up = hasCh && a.change >= 0;
-        const starred = state.watchlist.includes(a.id);
-        return `<tr class="hover:bg-card/60 transition">
-          <td class="px-3.5 py-2.5"><div class="font-num font-bold text-white text-xs sm:text-sm">${a.symbol}</div><div class="text-[10px] text-slate-400">${assetName(a)}</div></td>
-          <td class="px-2 py-2.5 text-end font-num font-semibold text-white text-xs sm:text-sm">${a.price !== null ? fmtPrice(a.price) : `<span class="text-[11px] text-slate-400">${t('in_chart_lbl')}</span>`}</td>
-          <td class="px-2 py-2.5 text-end font-num font-semibold text-[11px] sm:text-xs ${hasCh ? (up ? 'text-emeraldcore' : 'text-coralcore') : 'text-slate-500'}">${hasCh ? ((up ? '+' : '') + a.change.toFixed(2) + '%') : '—'}</td>
-          <td class="px-2 py-2.5 text-center"><button data-star="${a.id}" class="star-a text-sm ${starred ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'}">${starred ? '★' : '☆'}</button></td>
-          <td class="px-3 py-2.5 text-center"><button data-open="${a.id}" class="open-a rounded-lg bg-skycore/20 px-2.5 py-1 text-[11px] font-bold text-sky-400 hover:bg-skycore hover:text-white transition">${t('analyze_btn')}</button></td>
-        </tr>`;
-      }).join('') : `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-400">${state.lang === 'ar' ? 'لا توجد نتائج مطابقة.' : 'No matching markets.'}</td></tr>`;
+      inner.appendChild(script);
+      host.appendChild(inner);
+      document.getElementById('tvSymbolLabel').textContent = tvSymbol;
+      document.getElementById('tvExternalLink').href = 'https://www.tradingview.com/symbols/' + encodeURIComponent(tvSymbol.replace(':', '-')) + '/';
+    }
 
-      document.querySelectorAll('.open-a').forEach(b => b.addEventListener('click', () => {
-        state.customTv = null;
-        state.assetId = b.dataset.open;
-        switchTab('charts');
-      }));
-      document.querySelectorAll('.star-a').forEach(b => b.addEventListener('click', () => toggleWatchlist(b.dataset.star)));
+    function mountTechnicalGauge(tvSymbol) {
+      const host = document.getElementById('tvTaContainer');
+      if (!host) return;
+      host.innerHTML = '';
+      const inner = document.createElement('div');
+      inner.className = 'tradingview-widget-container';
+      inner.style.height = '100%'; inner.style.width = '100%';
+      const widgetDiv = document.createElement('div');
+      widgetDiv.className = 'tradingview-widget-container__widget';
+      inner.appendChild(widgetDiv);
+      const tfMap = { '60': '1h', '240': '4h', 'D': '1D', 'W': '1W' };
+      const script = document.createElement('script');
+      script.type = 'text/javascript'; script.async = true;
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js';
+      script.text = JSON.stringify({
+        interval: tfMap[state.tf] || '1D', width: '100%', isTransparent: true, height: '100%',
+        symbol: tvSymbol, showIntervalTabs: true, displayMode: 'single',
+        locale: state.lang === 'ar' ? 'ar_AE' : 'en',
+        colorTheme: state.theme === 'light' ? 'light' : 'dark'
+      });
+      inner.appendChild(script);
+      host.appendChild(inner);
+    }
+
+    function mountEconomicCalendar() {
+      const host = document.getElementById('tvCalendarContainer');
+      if (!host) return;
+      host.innerHTML = '';
+      const inner = document.createElement('div');
+      inner.className = 'tradingview-widget-container';
+      inner.style.height = '100%'; inner.style.width = '100%';
+      const widgetDiv = document.createElement('div');
+      widgetDiv.className = 'tradingview-widget-container__widget';
+      inner.appendChild(widgetDiv);
+      const script = document.createElement('script');
+      script.type = 'text/javascript'; script.async = true;
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-events.js';
+      script.text = JSON.stringify({
+        colorTheme: state.theme === 'light' ? 'light' : 'dark', isTransparent: true,
+        width: '100%', height: '100%', locale: state.lang === 'ar' ? 'ar_AE' : 'en',
+        importanceFilter: '0,1', countryFilter: 'us,eu,gb,jp'
+      });
+      inner.appendChild(script);
+      host.appendChild(inner);
+      state.calendarMounted = true;
     }
 
     function updateChartStar() {
       const btn = document.getElementById('toggleStarChartBtn');
       const starred = state.watchlist.includes(state.assetId);
-      btn.className = 'rounded-xl border border-line bg-card p-2 transition ' + (starred ? 'text-amber-400' : 'text-slate-400 hover:text-amber-300');
+      btn.className = 'rounded-xl border border-line bg-bgmain p-2 transition ' + (starred ? 'text-amber-400' : 'text-txtmut hover:text-amber-300');
     }
 
     function updateChartHeaderOnly() {
@@ -1280,66 +1336,46 @@
       const ch = document.getElementById('chartAssetChange');
       if (asset.change !== null && asset.change !== undefined) {
         ch.textContent = `${asset.change >= 0 ? '+' : ''}${asset.change.toFixed(2)}%`;
-        ch.className = 'font-num text-[11px] font-semibold ' + (asset.change >= 0 ? 'text-emeraldcore' : 'text-coralcore');
-      } else {
-        ch.textContent = '';
-      }
+        ch.className = 'font-num text-[11px] font-semibold ' + (asset.change >= 0 ? 'text-upgreen' : 'text-downred');
+      } else ch.textContent = '';
     }
 
     function genSeries(base, tf) {
       const safeBase = base || 100;
       const seed = safeBase * (tf === '60' ? 1.15 : tf === '240' ? 1.35 : tf === 'W' ? 1.75 : 1.5);
       const pts = []; let cur = safeBase * 0.985;
-      for (let i = 0; i < 40; i++) {
-        cur = cur * (1 + Math.sin(i * 0.45 + seed) * 0.008 + Math.cos(i * 0.25) * 0.004);
-        pts.push(Number(cur.toFixed(safeBase < 10 ? 4 : 2)));
-      }
+      for (let i = 0; i < 40; i++) { cur = cur * (1 + Math.sin(i * 0.45 + seed) * 0.008 + Math.cos(i * 0.25) * 0.004); pts.push(Number(cur.toFixed(safeBase < 10 ? 4 : 2))); }
       pts[pts.length - 1] = safeBase;
       return pts;
     }
 
-    function calcSMA(arr, period) {
-      return arr.map((_, i) => {
-        if (i < period - 1) return null;
-        const slice = arr.slice(i - period + 1, i + 1);
-        return Number((slice.reduce((a, b) => a + b, 0) / period).toFixed(4));
-      });
+    function calcSMA(arr, p) {
+      return arr.map((_, i) => i < p - 1 ? null : Number((arr.slice(i - p + 1, i + 1).reduce((a, b) => a + b, 0) / p).toFixed(4)));
     }
 
     function renderLiteChart(asset) {
-      const noteEl = document.getElementById('liteChartNote');
-      noteEl.textContent = state.lang === 'ar' ? 'عرض مبسط للمتوسطات المتحركة' : 'Simplified moving average view';
       const data = genSeries(asset.price || 100, state.tf);
-      const sma10 = calcSMA(data, 10);
-      const sma20 = calcSMA(data, 20);
-      const show10 = document.getElementById('toggleSma10').checked;
-      const show20 = document.getElementById('toggleSma20').checked;
-
-      const last10 = sma10[sma10.length - 1];
-      const last20 = sma20[sma20.length - 1];
-      const bull = last10 && last20 && last10 >= last20;
+      const sma10 = calcSMA(data, 10), sma20 = calcSMA(data, 20);
+      const l10 = sma10[sma10.length - 1], l20 = sma20[sma20.length - 1];
+      const bull = l10 && l20 && l10 >= l20;
       const tr = document.getElementById('techTrend');
       tr.textContent = bull ? (state.lang === 'ar' ? 'صعودي' : 'Bullish') : (state.lang === 'ar' ? 'هبوطي' : 'Bearish');
-      tr.className = 'mt-0.5 font-bold ' + (bull ? 'text-emeraldcore' : 'text-coralcore');
-      document.getElementById('techSmaPair').textContent = `${last10 ? fmtPrice(last10) : '--'} / ${last20 ? fmtPrice(last20) : '--'}`;
+      tr.className = 'mt-0.5 font-bold ' + (bull ? 'text-upgreen' : 'text-downred');
+      document.getElementById('techSmaPair').textContent = `${l10 ? fmtPrice(l10) : '--'} / ${l20 ? fmtPrice(l20) : '--'}`;
 
-      const datasets = [{
-        label: asset.symbol, data, borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.12)',
-        borderWidth: 2, fill: true, tension: 0.28, pointRadius: 0
-      }];
-      if (show10) datasets.push({ label: 'SMA 10', data: sma10, borderColor: '#38BDF8', borderWidth: 1.6, pointRadius: 0, fill: false });
-      if (show20) datasets.push({ label: 'SMA 20', data: sma20, borderColor: '#FBBF24', borderWidth: 1.6, borderDash: [4, 3], pointRadius: 0, fill: false });
+      const datasets = [{ label: asset.symbol, data, borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.12)', borderWidth: 2, fill: true, tension: 0.28, pointRadius: 0 }];
+      if (document.getElementById('toggleSma10').checked) datasets.push({ label: 'SMA 10', data: sma10, borderColor: '#38BDF8', borderWidth: 1.5, pointRadius: 0, fill: false });
+      if (document.getElementById('toggleSma20').checked) datasets.push({ label: 'SMA 20', data: sma20, borderColor: '#FBBF24', borderWidth: 1.5, borderDash: [4, 3], pointRadius: 0, fill: false });
 
       if (analysisChart) analysisChart.destroy();
       analysisChart = new Chart(document.getElementById('analysisChart').getContext('2d'), {
-        type: 'line',
-        data: { labels: data.map((_, i) => i + 1), datasets },
+        type: 'line', data: { labels: data.map((_, i) => i + 1), datasets },
         options: {
           responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: state.theme === 'light' ? '#334155' : '#CBD5E1', boxWidth: 12 } } },
+          plugins: { legend: { labels: { color: state.theme === 'light' ? '#181A20' : '#EAECEF', boxWidth: 12 } } },
           scales: {
-            x: { grid: { color: state.theme === 'light' ? 'rgba(203,213,225,0.5)' : 'rgba(32,41,62,0.4)' }, ticks: { color: '#64748B', maxTicksLimit: 8 } },
-            y: { position: 'right', grid: { color: state.theme === 'light' ? 'rgba(203,213,225,0.55)' : 'rgba(32,41,62,0.45)' }, ticks: { color: state.theme === 'light' ? '#475569' : '#94A3B8' } }
+            x: { grid: { color: state.theme === 'light' ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)' }, ticks: { color: '#848E9C', maxTicksLimit: 8 } },
+            y: { position: 'right', grid: { color: state.theme === 'light' ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)' }, ticks: { color: '#848E9C' } }
           }
         }
       });
@@ -1347,35 +1383,22 @@
 
     function renderChartTab() {
       const sel = document.getElementById('assetSelect');
-      const curVal = state.assetId;
       sel.innerHTML = ASSETS.map(a => `<option value="${a.id}">${a.symbol} — ${assetName(a)}</option>`).join('');
-      sel.value = curVal;
+      sel.value = state.assetId;
       updateChartStar();
       updateChartHeaderOnly();
-
       const asset = getAsset(state.assetId);
       const tvSym = state.customTv || asset.tv;
       document.getElementById('assetNoteInput').value = state.notes[state.customTv || asset.id] || '';
-
-      const tvWrap = document.getElementById('tvChartWrapper');
-      const liteWrap = document.getElementById('liteChartWrapper');
-      const liteStats = document.getElementById('liteStatsBox');
-      const modeTvBtn = document.getElementById('modeTvBtn');
-      const modeLiteBtn = document.getElementById('modeLiteBtn');
-
       if (state.chartMode === 'tv') {
-        tvWrap.classList.remove('hidden');
-        liteWrap.classList.add('hidden');
-        liteStats.classList.add('hidden');
-        modeTvBtn.className = 'rounded px-2 py-1 text-[11px] font-bold bg-skycore text-white';
-        modeLiteBtn.className = 'rounded px-2 py-1 text-[11px] text-slate-400 hover:text-white';
+        document.getElementById('tvChartWrapper').classList.remove('hidden');
+        document.getElementById('liteChartWrapper').classList.add('hidden');
+        document.getElementById('liteStatsBox').classList.add('hidden');
         mountTradingViewChart(tvSym);
       } else {
-        tvWrap.classList.add('hidden');
-        liteWrap.classList.remove('hidden');
-        liteStats.classList.remove('hidden');
-        modeLiteBtn.className = 'rounded px-2 py-1 text-[11px] font-bold bg-skycore text-white';
-        modeTvBtn.className = 'rounded px-2 py-1 text-[11px] text-slate-400 hover:text-white';
+        document.getElementById('tvChartWrapper').classList.add('hidden');
+        document.getElementById('liteChartWrapper').classList.remove('hidden');
+        document.getElementById('liteStatsBox').classList.remove('hidden');
         renderLiteChart(asset);
       }
       mountTechnicalGauge(tvSym);
@@ -1388,218 +1411,144 @@
       const entry = parseFloat(document.getElementById('calcEntry').value) || 0;
       const stop = parseFloat(document.getElementById('calcStop').value) || 0;
       const target = parseFloat(document.getElementById('calcTarget').value) || 0;
-
       const riskUsd = bal * (riskPct / 100);
       const dist = Math.abs(entry - stop);
       document.getElementById('resRiskUsd').textContent = fmtUsd(riskUsd);
-
       if (dist <= 0 || entry <= 0) {
         document.getElementById('resPosSize').textContent = '--';
         document.getElementById('resRewardUsd').textContent = '--';
         document.getElementById('resRR').textContent = '--';
         return;
       }
-
       const units = riskUsd / dist;
-      let sizeLabel = `${units.toFixed(units < 10 ? 3 : 2)} units`;
-      if (type === 'forex') sizeLabel = `${(units / 100000).toFixed(2)} lots`;
-      else if (type === 'gold') sizeLabel = `${units.toFixed(2)} oz (${(units / 100).toFixed(2)} lots)`;
-      document.getElementById('resPosSize').textContent = sizeLabel;
-
-      const rewardDist = target > 0 ? Math.abs(target - entry) : 0;
-      const rr = rewardDist > 0 ? rewardDist / dist : 0;
-      document.getElementById('resRewardUsd').textContent = rewardDist > 0 ? fmtUsd(riskUsd * rr) : '--';
+      let label = `${units.toFixed(units < 10 ? 3 : 2)} units`;
+      if (type === 'forex') label = `${(units / 100000).toFixed(2)} lots`;
+      else if (type === 'gold') label = `${units.toFixed(2)} oz (${(units / 100).toFixed(2)} lots)`;
+      document.getElementById('resPosSize').textContent = label;
+      const rr = target > 0 ? Math.abs(target - entry) / dist : 0;
+      document.getElementById('resRewardUsd').textContent = rr > 0 ? fmtUsd(riskUsd * rr) : '--';
       document.getElementById('resRR').textContent = rr > 0 ? `1 : ${rr.toFixed(2)}` : '--';
-      const barRisk = document.getElementById('rrBarRisk');
-      const barRew = document.getElementById('rrBarReward');
-      const qEl = document.getElementById('resRRQuality');
-      if (barRisk && barRew && qEl) {
-        if (rr > 0) {
-          const riskShare = Math.max(15, Math.min(85, (1 / (1 + rr)) * 100));
-          barRisk.style.width = `${riskShare.toFixed(1)}%`;
-          barRew.style.width = `${(100 - riskShare).toFixed(1)}%`;
-          if (rr >= 2.5) {
-            qEl.textContent = t('rr_excellent');
-            qEl.className = 'rounded-full px-2 py-0.5 text-[10px] font-bold bg-emeraldcore/20 text-emeraldcore';
-          } else if (rr >= 1.5) {
-            qEl.textContent = t('rr_good');
-            qEl.className = 'rounded-full px-2 py-0.5 text-[10px] font-bold bg-skycore/20 text-sky-400';
-          } else {
-            qEl.textContent = t('rr_low');
-            qEl.className = 'rounded-full px-2 py-0.5 text-[10px] font-bold bg-coralcore/20 text-coralcore';
-          }
-        } else {
-          barRisk.style.width = '50%';
-          barRew.style.width = '50%';
-          qEl.textContent = '—';
-          qEl.className = 'rounded-full px-2 py-0.5 text-[10px] font-bold bg-slate-700/40 text-slate-300';
-        }
+      const br = document.getElementById('rrBarRisk'), bw = document.getElementById('rrBarReward'), q = document.getElementById('resRRQuality');
+      if (rr > 0) {
+        const rs = Math.max(15, Math.min(85, (1 / (1 + rr)) * 100));
+        br.style.width = `${rs.toFixed(1)}%`; bw.style.width = `${(100 - rs).toFixed(1)}%`;
+        q.textContent = rr >= 2.5 ? t('rr_excellent') : (rr >= 1.5 ? t('rr_good') : t('rr_low'));
+        q.className = 'rounded-full px-2 py-0.5 text-[10px] font-bold ' + (rr >= 2.5 ? 'bg-upgreen/20 text-upgreen' : (rr >= 1.5 ? 'bg-exblue/20 text-exblue' : 'bg-downred/20 text-downred'));
       }
     }
 
     function exportJournalCSV() {
-      if (!state.journal.length) {
-        toast(state.lang === 'ar' ? 'لا توجد صفقات للتصدير.' : 'No trades to export.', 'err');
-        return;
-      }
-      const header = ['Date', 'Asset', 'Side', 'PnL_USD', 'Note'];
+      if (!state.journal.length) return toast(state.lang === 'ar' ? 'لا توجد صفقات للتصدير.' : 'No trades to export.', 'err');
       const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const lines = [header.join(',')].concat(state.journal.map(r => [r.date, r.asset, r.side, r.pnl, r.note || ''].map(esc).join(',')));
-      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
+      const lines = ['Date,Asset,Side,PnL_USD,Note'].concat(state.journal.map(r => [r.date, r.asset, r.side, r.pnl, r.note || ''].map(esc).join(',')));
       const a = document.createElement('a');
-      a.href = url;
+      a.href = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' }));
       a.download = `EXCORA_Journal_${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(a);
       a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      toast(state.lang === 'ar' ? 'تم تصدير CSV.' : 'CSV exported.', 'ok');
+      toast('CSV exported.', 'ok');
     }
 
     function backupWorkspaceJSON() {
-      const data = {
-        app: 'EXCORA',
-        version: 9,
-        exportedAt: new Date().toISOString(),
-        watchlist: state.watchlist,
-        notes: state.notes,
-        journal: state.journal,
-        alerts: state.alerts,
-        ideas: state.ideas,
-        theme: state.theme,
-        lang: state.lang
-      };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
+      const data = { app: 'EXCORA', version: 13, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, alerts: state.alerts, ideas: state.ideas };
       const a = document.createElement('a');
-      a.href = url;
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       a.download = `EXCORA_Backup_${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
       a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      toast(state.lang === 'ar' ? 'تم حفظ نسخة احتياطية كاملة.' : 'Workspace backup saved.', 'ok');
+      toast(state.lang === 'ar' ? 'تم تصدير النسخة الاحتياطية.' : 'Backup saved.', 'ok');
     }
 
     function restoreWorkspaceJSON(file) {
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
+      const r = new FileReader();
+      r.onload = () => {
         try {
-          const d = JSON.parse(String(reader.result));
+          const d = JSON.parse(String(r.result));
+          if (d.profile) { state.profile = d.profile; saveStore('excora_profile', d.profile); }
           if (Array.isArray(d.watchlist)) { state.watchlist = d.watchlist; saveStore('excora_wl', d.watchlist); }
           if (d.notes && typeof d.notes === 'object') { state.notes = d.notes; saveStore('excora_notes', d.notes); }
           if (Array.isArray(d.journal)) { state.journal = d.journal; saveStore('excora_journal', d.journal); }
           if (Array.isArray(d.alerts)) { state.alerts = d.alerts; saveStore('excora_alerts', d.alerts); }
           if (Array.isArray(d.ideas)) { state.ideas = d.ideas; saveStore('excora_ideas', d.ideas); }
-          renderOverview();
-          renderJournal();
-          toast(state.lang === 'ar' ? 'تمت استعادة البيانات بنجاح.' : 'Backup restored.', 'ok');
-        } catch {
-          toast(state.lang === 'ar' ? 'ملف غير صالح.' : 'Invalid backup file.', 'err');
-        }
+          renderOverview(); renderJournal();
+          toast(state.lang === 'ar' ? 'تمت استعادة البيانات.' : 'Backup restored.', 'ok');
+        } catch { toast(state.lang === 'ar' ? 'ملف غير صالح.' : 'Invalid file.', 'err'); }
       };
-      reader.readAsText(file);
+      r.readAsText(file);
     }
 
     function renderJournal() {
       const j = state.journal;
-      const total = j.length;
-      const wins = j.filter(x => x.pnl > 0);
-      const losses = j.filter(x => x.pnl < 0);
-      const grossWin = wins.reduce((a, b) => a + b.pnl, 0);
-      const grossLoss = Math.abs(losses.reduce((a, b) => a + b.pnl, 0));
-      const pf = grossLoss > 0 ? (grossWin / grossLoss).toFixed(2) : (grossWin > 0 ? '∞' : '—');
+      const wins = j.filter(x => x.pnl > 0), losses = j.filter(x => x.pnl < 0);
+      const gw = wins.reduce((a, b) => a + b.pnl, 0), gl = Math.abs(losses.reduce((a, b) => a + b.pnl, 0));
       const net = j.reduce((a, b) => a + b.pnl, 0);
-      const best = j.length ? Math.max(...j.map(x => x.pnl)) : 0;
-
-      document.getElementById('jTotal').textContent = total;
-      document.getElementById('jWinRate').textContent = total ? ((wins.length / total) * 100).toFixed(0) + '%' : '0%';
-      const netEl = document.getElementById('jNetPnl');
-      netEl.textContent = fmtUsd(net);
-      netEl.className = 'font-num mt-0.5 text-xl font-bold ' + (net >= 0 ? 'text-emeraldcore' : 'text-coralcore');
-      document.getElementById('jProfitFactor').textContent = pf;
-      document.getElementById('jBest').textContent = fmtUsd(best);
-
+      document.getElementById('jTotal').textContent = j.length;
+      document.getElementById('jWinRate').textContent = j.length ? Math.round((wins.length / j.length) * 100) + '%' : '0%';
+      const ne = document.getElementById('jNetPnl');
+      ne.textContent = fmtUsd(net); ne.className = 'font-num mt-0.5 text-xl font-bold ' + (net >= 0 ? 'text-upgreen' : 'text-downred');
+      document.getElementById('jProfitFactor').textContent = gl > 0 ? (gw / gl).toFixed(2) : (gw > 0 ? '∞' : '—');
+      document.getElementById('jBest').textContent = fmtUsd(j.length ? Math.max(...j.map(x => x.pnl)) : 0);
       document.getElementById('journalBody').innerHTML = j.length ? j.map((r, i) => `
         <tr>
-          <td class="px-3.5 py-2.5 font-num text-slate-300">${r.date}</td>
-          <td class="px-3 py-2.5 font-num font-bold text-white">${r.asset}</td>
-          <td class="px-2 py-2.5 text-center"><span class="rounded px-2 py-0.5 font-bold ${r.side === 'Buy' ? 'bg-emeraldcore/20 text-emeraldcore' : 'bg-coralcore/20 text-coralcore'}">${r.side === 'Buy' ? (state.lang === 'ar' ? 'شراء' : 'Long') : (state.lang === 'ar' ? 'بيع' : 'Short')}</span></td>
-          <td class="px-3 py-2.5 text-end font-num font-bold ${r.pnl >= 0 ? 'text-emeraldcore' : 'text-coralcore'}">${fmtUsd(r.pnl)}</td>
-          <td class="hidden sm:table-cell px-3 py-2.5 text-slate-300">${r.note || '—'}</td>
-          <td class="px-2 py-2.5 text-center"><button data-delj="${i}" class="del-j text-slate-400 hover:text-coralcore">✕</button></td>
-        </tr>`).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-400">${state.lang === 'ar' ? 'لم تُسجَّل صفقات بعد.' : 'No trades logged yet.'}</td></tr>`;
-
+          <td class="px-3.5 py-2.5 font-num text-txtmut">${r.date}</td>
+          <td class="px-3 py-2.5 font-num font-bold text-txtmain">${r.asset}</td>
+          <td class="px-2 py-2.5 text-center"><span class="rounded px-2 py-0.5 font-bold ${r.side === 'Buy' ? 'bg-upgreen/20 text-upgreen' : 'bg-downred/20 text-downred'}">${r.side === 'Buy' ? (state.lang === 'ar' ? 'شراء' : 'Long') : (state.lang === 'ar' ? 'بيع' : 'Short')}</span></td>
+          <td class="px-3 py-2.5 text-end font-num font-bold ${r.pnl >= 0 ? 'text-upgreen' : 'text-downred'}">${fmtUsd(r.pnl)}</td>
+          <td class="hidden sm:table-cell px-3 py-2.5 text-txtmut">${r.note || '—'}</td>
+          <td class="px-2 py-2.5 text-center"><button data-delj="${i}" class="del-j text-txtmut hover:text-downred">✕</button></td>
+        </tr>`).join('') : `<tr><td colspan="6" class="py-6 text-center text-txtmut">${state.lang === 'ar' ? 'لم تُسجَّل صفقات بعد.' : 'No trades logged yet.'}</td></tr>`;
       document.querySelectorAll('.del-j').forEach(b => b.addEventListener('click', () => {
-        state.journal.splice(parseInt(b.dataset.delj, 10), 1);
-        saveStore('excora_journal', state.journal);
-        renderJournal();
+        state.journal.splice(parseInt(b.dataset.delj, 10), 1); saveStore('excora_journal', state.journal); renderJournal(); updateBentoCards();
       }));
 
       let eq = 0;
-      const pts = j.slice().reverse().map(x => { eq += x.pnl; return Number(eq.toFixed(2)); });
+      const pts = j.slice().reverse().map(x => Number((eq += x.pnl).toFixed(2)));
       if (equityChart) equityChart.destroy();
       equityChart = new Chart(document.getElementById('equityChart').getContext('2d'), {
         type: 'line',
-        data: {
-          labels: pts.length ? pts.map((_, i) => `#${i + 1}`) : ['—'],
-          datasets: [{ label: 'Equity ($)', data: pts.length ? pts : [0], borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.14)', fill: true, tension: 0.25 }]
-        },
+        data: { labels: pts.length ? pts.map((_, i) => `#${i + 1}`) : ['—'], datasets: [{ data: pts.length ? pts : [0], borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.14)', fill: true, tension: 0.25 }] },
         options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
           scales: {
-            x: { ticks: { color: '#64748B' }, grid: { color: state.theme === 'light' ? 'rgba(203,213,225,0.5)' : 'rgba(32,41,62,0.35)' } },
-            y: { position: 'right', ticks: { color: state.theme === 'light' ? '#475569' : '#94A3B8' }, grid: { color: state.theme === 'light' ? 'rgba(203,213,225,0.55)' : 'rgba(32,41,62,0.4)' } }
+            x: { ticks: { color: '#848E9C' }, grid: { color: state.theme === 'light' ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)' } },
+            y: { position: 'right', ticks: { color: '#848E9C' }, grid: { color: state.theme === 'light' ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)' } }
           }
         }
       });
     }
 
     function renderIdeasAndAlerts() {
-      const sel = document.getElementById('alertAsset');
-      sel.innerHTML = ASSETS.map(a => `<option value="${a.symbol}">${a.symbol}</option>`).join('');
-
+      document.getElementById('alertAsset').innerHTML = ASSETS.map(a => `<option value="${a.symbol}">${a.symbol}</option>`).join('');
       document.getElementById('alertsList').innerHTML = state.alerts.length ? state.alerts.map((al, i) => `
-        <div class="flex items-center justify-between rounded-xl border ${al.triggered ? 'border-emeraldcore/50 bg-emerald-950/40' : 'border-line bg-card'} px-3 py-2">
-          <div><strong class="font-num text-white">${al.asset}</strong> · ${al.cond === 'above' ? t('cond_above') : t('cond_below')} <span class="font-num text-sky-400 font-bold">${al.price}</span>${al.triggered ? ' <span class="text-emeraldcore font-bold">✓</span>' : ''}</div>
-          <button data-dela="${i}" class="del-a text-slate-400 hover:text-coralcore">✕</button>
-        </div>`).join('') : `<div class="text-slate-400">${state.lang === 'ar' ? 'لا توجد تنبيهات نشطة بعد.' : 'No active alerts yet.'}</div>`;
-
+        <div class="flex items-center justify-between rounded-xl border ${al.triggered ? 'border-upgreen/50 bg-upgreen/10' : 'border-line bg-bgmain'} px-3 py-2">
+          <div><strong class="font-num text-txtmain">${al.asset}</strong> · ${al.cond === 'above' ? t('cond_above') : t('cond_below')} <span class="font-num text-exblue font-bold">${al.price}</span>${al.triggered ? ' <span class="text-upgreen">✓</span>' : ''}</div>
+          <button data-dela="${i}" class="del-a text-txtmut hover:text-downred">✕</button>
+        </div>`).join('') : `<div class="text-txtmut">${state.lang === 'ar' ? 'لا توجد تنبيهات نشطة بعد.' : 'No active alerts yet.'}</div>`;
       document.querySelectorAll('.del-a').forEach(b => b.addEventListener('click', () => {
-        state.alerts.splice(parseInt(b.dataset.dela, 10), 1);
-        saveStore('excora_alerts', state.alerts);
-        renderIdeasAndAlerts();
+        state.alerts.splice(parseInt(b.dataset.dela, 10), 1); saveStore('excora_alerts', state.alerts); renderIdeasAndAlerts();
       }));
-
       document.getElementById('ideasFeed').innerHTML = state.ideas.length ? state.ideas.map(id => `
-        <div class="rounded-xl border border-line bg-card p-3 space-y-1">
+        <div class="rounded-xl border border-line bg-bgmain p-3 space-y-1">
           <div class="flex items-center justify-between text-xs">
-            <span class="font-num font-bold text-white">${id.symbol}</span>
-            <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ${id.bias === 'bull' ? 'bg-emeraldcore/20 text-emeraldcore' : id.bias === 'bear' ? 'bg-coralcore/20 text-coralcore' : 'bg-slate-600/40 text-slate-200'}">${id.bias === 'bull' ? t('bias_bull') : id.bias === 'bear' ? t('bias_bear') : t('bias_neutral')}</span>
+            <span class="font-num font-bold text-txtmain">${id.symbol}</span>
+            <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ${id.bias === 'bull' ? 'bg-upgreen/20 text-upgreen' : id.bias === 'bear' ? 'bg-downred/20 text-downred' : 'bg-bgelev text-txtmut'}">${id.bias === 'bull' ? t('bias_bull') : id.bias === 'bear' ? t('bias_bear') : t('bias_neutral')}</span>
           </div>
-          <p class="text-xs text-slate-300 leading-relaxed">${id.text}</p>
-        </div>`).join('') : `<div class="text-xs text-slate-400 text-center py-4">${state.lang === 'ar' ? 'لا توجد أفكار بعد.' : 'No ideas posted yet.'}</div>`;
+          <p class="text-xs text-txtmut leading-relaxed">${id.text}</p>
+        </div>`).join('') : `<div class="text-xs text-txtmut text-center py-4">${state.lang === 'ar' ? 'لا توجد أفكار بعد.' : 'No ideas posted yet.'}</div>`;
     }
 
     function renderProfile() {
       const p = state.profile || {};
-      const displayName = (p.name || '').trim() || t('prof_guest');
+      const name = (p.name || '').trim() || t('prof_guest');
       const handle = (p.handle || '@trader').trim() || '@trader';
-      document.getElementById('profileDisplayName').textContent = displayName;
+      document.getElementById('profileDisplayName').textContent = name;
       document.getElementById('profileHandle').textContent = handle.startsWith('@') ? handle : '@' + handle;
       document.getElementById('profileStyleBadge').textContent = p.style || 'Swing';
-      const initials = displayName.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'EX';
-      document.getElementById('profileAvatar').textContent = initials;
-
+      document.getElementById('profileAvatar').textContent = name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'EX';
       document.getElementById('profNameInput').value = p.name || '';
       document.getElementById('profHandleInput').value = handle.startsWith('@') ? handle : '@' + handle;
       document.getElementById('profStyleInput').value = p.style || 'Swing';
       document.getElementById('profBalanceInput').value = p.balance || 5000;
       document.getElementById('profRiskInput').value = p.risk || 1.5;
-
       document.getElementById('profStatWl').textContent = state.watchlist.length;
       document.getElementById('profStatTrades').textContent = state.journal.length;
       document.getElementById('profStatNotes').textContent = Object.values(state.notes || {}).filter(Boolean).length;
@@ -1607,57 +1556,33 @@
       document.getElementById('profResetConfirm').classList.add('hidden');
     }
 
-    function applyTheme(reRenderWidgets = false) {
+    function applyTheme(reRender = false) {
       const isLight = state.theme === 'light';
       document.documentElement.classList.toggle('light', isLight);
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', isLight ? '#FFFFFF' : '#000000');
+      if (meta) meta.setAttribute('content', isLight ? '#FFFFFF' : '#181A20');
       const icon = document.getElementById('themeIcon');
-      if (icon) {
-        icon.setAttribute('data-lucide', isLight ? 'moon' : 'sun');
-        if (window.lucide) lucide.createIcons();
-      }
-      if (reRenderWidgets) {
-        if (state.tab === 'charts') {
-          const tvSym = state.customTv || getAsset(state.assetId).tv;
-          if (state.chartMode === 'tv') mountTradingViewChart(tvSym);
-          else renderLiteChart(getAsset(state.assetId));
-          mountTechnicalGauge(tvSym);
-        }
+      if (icon) { icon.setAttribute('data-lucide', isLight ? 'moon' : 'sun'); if (window.lucide) lucide.createIcons(); }
+      if (reRender) {
+        if (state.tab === 'charts') renderChartTab();
         if (state.tab === 'journal') renderJournal();
         if (state.calendarMounted) mountEconomicCalendar();
       }
     }
 
-    function applyLang(reRenderWidgets = true) {
+    function applyLang(reRender = true) {
       document.documentElement.lang = state.lang;
       document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
       document.getElementById('langBtn').textContent = state.lang === 'ar' ? 'EN' : 'AR';
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const val = t(el.dataset.i18n);
-        if (val) el.textContent = val;
-      });
-      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-        const val = t(el.dataset.i18nPh);
-        if (val) el.setAttribute('placeholder', val);
-      });
-      renderGlobalSessions();
-      updatePulseStrip();
+      document.querySelectorAll('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (v) el.textContent = v; });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => { const v = t(el.dataset.i18nPh); if (v) el.setAttribute('placeholder', v); });
       renderOverview();
-      if (reRenderWidgets) {
+      if (reRender) {
         if (state.tab === 'charts') renderChartTab();
         if (state.tab === 'journal') renderJournal();
         if (state.tab === 'ideas') renderIdeasAndAlerts();
+        if (state.tab === 'profile') renderProfile();
         if (state.calendarMounted) mountEconomicCalendar();
-      }
-    }
-
-    function shareApp() {
-      const shareData = { title: 'EXCORA', text: 'EXCORA — Global Market Analytics', url: window.location.href };
-      if (navigator.share) {
-        navigator.share(shareData).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(window.location.href).then(() => toast(state.lang === 'ar' ? 'تم نسخ رابط المنصة.' : 'Link copied.', 'ok')).catch(() => {});
       }
     }
 
@@ -1666,22 +1591,153 @@
       applyLang(false);
       if (window.lucide) lucide.createIcons();
       document.getElementById('jDate').value = new Date().toISOString().slice(0, 10);
+      if (state.profile?.balance) document.getElementById('calcBalance').value = state.profile.balance;
+      if (state.profile?.risk) document.getElementById('calcRiskPct').value = state.profile.risk;
+      if (state.hideBal) document.getElementById('eyeBalIcon').setAttribute('data-lucide', 'eye-off');
 
-      document.getElementById('brandBtn').addEventListener('click', () => switchTab('overview'));
-      document.querySelectorAll('.nav-btn, .bnav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
       document.getElementById('profileBtn').addEventListener('click', () => switchTab('profile'));
       document.getElementById('backHomeFromProfile').addEventListener('click', () => switchTab('overview'));
+      document.getElementById('hdrAlertsBtn').addEventListener('click', () => switchTab('ideas'));
+      document.getElementById('segHomeBtn').addEventListener('click', () => switchTab('overview'));
+      document.getElementById('segWalletBtn').addEventListener('click', () => switchTab('journal'));
+      document.getElementById('homePnlLine').addEventListener('click', () => switchTab('journal'));
+      document.getElementById('quickLogTradeBtn').addEventListener('click', () => switchTab('journal'));
+      document.getElementById('quickCalcBtn').addEventListener('click', () => switchTab('calc'));
+      document.getElementById('searchJumpChartBtn').addEventListener('click', () => {
+        const raw = document.getElementById('homeSearchInput').value.trim().toUpperCase();
+        if (raw) {
+          const hit = ASSETS.find(a => a.id === raw || a.symbol.toUpperCase().includes(raw));
+          if (hit) { state.customTv = null; state.assetId = hit.id; }
+          else { state.customTv = raw.includes(':') ? raw : raw; }
+        }
+        switchTab('charts');
+      });
+      document.getElementById('bentoJournalBtn').addEventListener('click', () => switchTab('journal'));
+      document.getElementById('bentoSessionsBtn').addEventListener('click', () => switchTab('ideas'));
+      document.getElementById('bentoTopCard').addEventListener('click', e => {
+        if (e.target.closest('.bento-dot')) return;
+        const id = e.currentTarget.dataset.targetAsset;
+        if (id) { state.customTv = null; state.assetId = id; switchTab('charts'); }
+      });
+      document.querySelectorAll('#bentoTopDots .bento-dot').forEach(dot => dot.addEventListener('click', e => {
+        e.stopPropagation();
+        state.bentoTopIdx = parseInt(dot.dataset.idx, 10) || 0;
+        updateBentoCards();
+      }));
+      document.getElementById('bentoWatchCard').addEventListener('click', e => {
+        if (e.target.closest('.bento-dot')) return;
+        const id = e.currentTarget.dataset.targetAsset || 'BTC';
+        state.customTv = null; state.assetId = id; switchTab('charts');
+      });
+      document.getElementById('sortToggleBtn').addEventListener('click', () => {
+        state.sortMode = state.sortMode === 'default' ? 'chg' : 'default';
+        renderOverview();
+      });
+      document.getElementById('toggleHideBalBtn').addEventListener('click', () => {
+        state.hideBal = !state.hideBal; saveStore('excora_hide_bal', state.hideBal);
+        document.getElementById('eyeBalIcon').setAttribute('data-lucide', state.hideBal ? 'eye-off' : 'eye');
+        if (window.lucide) lucide.createIcons();
+        updateBentoCards();
+      });
+
+      document.querySelectorAll('.bnav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.getElementById('themeBtn').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveStore('excora_theme', state.theme); applyTheme(true); });
+      document.getElementById('langBtn').addEventListener('click', () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; saveStore('excora_lang', state.lang); applyLang(true); });
+      document.getElementById('shareBtn').addEventListener('click', () => {
+        if (navigator.share) navigator.share({ title: 'EXCORA', url: window.location.href }).catch(() => {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).then(() => toast(state.lang === 'ar' ? 'تم نسخ الرابط.' : 'Link copied.', 'ok')).catch(() => {});
+      });
+
+      document.getElementById('homeSearchInput').addEventListener('input', e => { state.search = e.target.value; renderOverview(); });
+      document.querySelectorAll('.cat-btn').forEach(b => b.addEventListener('click', () => {
+        state.cat = b.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(x => x.classList.remove('strip-active'));
+        b.classList.add('strip-active');
+        renderOverview();
+      }));
+
+      document.getElementById('assetSelect').addEventListener('change', e => { state.customTv = null; state.assetId = e.target.value; renderChartTab(); });
+      document.getElementById('customSymbolForm').addEventListener('submit', e => {
+        e.preventDefault(); const raw = document.getElementById('customSymbolInput').value.trim().toUpperCase();
+        if (raw) { state.customTv = raw; state.chartMode = 'tv'; renderChartTab(); }
+      });
+      document.getElementById('modeTvBtn').addEventListener('click', () => { state.chartMode = 'tv'; renderChartTab(); });
+      document.getElementById('modeLiteBtn').addEventListener('click', () => { state.chartMode = 'lite'; renderChartTab(); });
+      document.getElementById('toggleStarChartBtn').addEventListener('click', () => toggleWatchlist(state.assetId));
+      document.getElementById('toggleSma10').addEventListener('change', () => { if (state.chartMode === 'lite') renderLiteChart(getAsset(state.assetId)); });
+      document.getElementById('toggleSma20').addEventListener('change', () => { if (state.chartMode === 'lite') renderLiteChart(getAsset(state.assetId)); });
+      document.querySelectorAll('.tf-btn').forEach(b => b.addEventListener('click', () => {
+        state.tf = b.dataset.tf;
+        document.querySelectorAll('.tf-btn').forEach(x => x.className = x === b ? 'tf-btn rounded bg-exblue px-2 py-1 text-[11px] font-bold text-white keep-white' : 'tf-btn rounded px-2 py-1 text-[11px] text-txtmut hover:text-txtmain');
+        renderChartTab();
+      }));
+      document.getElementById('sendToCalcBtn').addEventListener('click', () => {
+        const a = getAsset(state.assetId);
+        if (a.price !== null) {
+          document.getElementById('calcEntry').value = a.price < 10 ? a.price.toFixed(4) : a.price.toFixed(2);
+          document.getElementById('calcType').value = a.cat === 'forex' ? 'forex' : (a.id === 'XAU' ? 'gold' : 'crypto_stock');
+        }
+        switchTab('calc');
+      });
+      document.getElementById('saveAssetNoteBtn').addEventListener('click', () => {
+        state.notes[state.customTv || state.assetId] = document.getElementById('assetNoteInput').value.trim();
+        saveStore('excora_notes', state.notes);
+        toast(state.lang === 'ar' ? 'تم حفظ الملاحظة.' : 'Note saved.', 'ok');
+      });
+
+      document.querySelectorAll('.q-asset-btn').forEach(b => b.addEventListener('click', () => {
+        const a = getAsset(b.dataset.qasset);
+        document.getElementById('calcType').value = a.cat === 'forex' ? 'forex' : (a.id === 'XAU' ? 'gold' : 'crypto_stock');
+        if (a.price !== null) { document.getElementById('calcEntry').value = a.price < 10 ? a.price.toFixed(4) : a.price.toFixed(2); toast(`${a.symbol}: ${fmtPrice(a.price)}`, 'ok'); }
+        calculateRisk();
+      }));
+      ['calcType', 'calcBalance', 'calcRiskPct', 'calcEntry', 'calcStop', 'calcTarget'].forEach(id => document.getElementById(id).addEventListener('input', calculateRisk));
+
+      document.getElementById('exportJournalCsvBtn').addEventListener('click', exportJournalCSV);
+      document.getElementById('backupJsonBtn').addEventListener('click', backupWorkspaceJSON);
       document.getElementById('profBackupBtn').addEventListener('click', backupWorkspaceJSON);
+      document.getElementById('restoreJsonInput').addEventListener('change', e => restoreWorkspaceJSON(e.target.files?.[0]));
       document.getElementById('profRestoreInput').addEventListener('change', e => restoreWorkspaceJSON(e.target.files?.[0]));
+
+      document.getElementById('journalForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.journal.unshift({ asset: document.getElementById('jAsset').value.trim().toUpperCase(), side: document.getElementById('jSide').value, pnl: parseFloat(document.getElementById('jPnl').value) || 0, date: document.getElementById('jDate').value, note: document.getElementById('jNote').value.trim() });
+        saveStore('excora_journal', state.journal); renderJournal(); updateBentoCards(); e.target.reset();
+        document.getElementById('jDate').value = new Date().toISOString().slice(0, 10);
+        toast(state.lang === 'ar' ? 'تمت إضافة الصفقة.' : 'Trade logged.', 'ok');
+      });
+
+      document.querySelectorAll('.sub-btn').forEach(b => b.addEventListener('click', () => {
+        state.ideasSub = b.dataset.sub;
+        document.querySelectorAll('.sub-btn').forEach(x => x.className = x === b ? 'sub-btn flex-1 sm:flex-initial rounded-lg bg-exblue px-3.5 py-1.5 text-xs font-bold text-white keep-white transition' : 'sub-btn flex-1 sm:flex-initial rounded-lg px-3.5 py-1.5 text-xs font-semibold text-txtmut hover:text-txtmain transition');
+        document.getElementById('sub-alerts').classList.toggle('hidden', state.ideasSub !== 'alerts');
+        document.getElementById('sub-calendar').classList.toggle('hidden', state.ideasSub !== 'calendar');
+        if (state.ideasSub === 'calendar' && !state.calendarMounted) mountEconomicCalendar();
+      }));
+
+      document.getElementById('alertForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.alerts.unshift({ asset: document.getElementById('alertAsset').value, cond: document.getElementById('alertCond').value, price: document.getElementById('alertPrice').value, triggered: false });
+        saveStore('excora_alerts', state.alerts); renderIdeasAndAlerts(); e.target.reset();
+        toast(state.lang === 'ar' ? 'تمت إضافة التنبيه.' : 'Alert added.', 'ok');
+      });
+
+      document.getElementById('ideaForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.ideas.unshift({ symbol: document.getElementById('ideaSymbol').value.trim().toUpperCase(), bias: document.getElementById('ideaBias').value, text: document.getElementById('ideaText').value.trim() });
+        saveStore('excora_ideas', state.ideas); renderIdeasAndAlerts(); e.target.reset();
+        toast(state.lang === 'ar' ? 'تم نشر الفكرة.' : 'Idea posted.', 'ok');
+      });
+
       document.getElementById('profResetToggleBtn').addEventListener('click', () => document.getElementById('profResetConfirm').classList.toggle('hidden'));
       document.getElementById('profCancelResetBtn').addEventListener('click', () => document.getElementById('profResetConfirm').classList.add('hidden'));
       document.getElementById('profConfirmResetBtn').addEventListener('click', () => {
         state.journal = []; state.notes = {}; state.alerts = []; state.ideas = [];
         saveStore('excora_journal', []); saveStore('excora_notes', {}); saveStore('excora_alerts', []); saveStore('excora_ideas', []);
-        renderProfile();
-        renderOverview();
+        renderProfile(); renderOverview();
         toast(state.lang === 'ar' ? 'تم مسح البيانات المحلية.' : 'Local data cleared.', 'ok');
       });
+
       document.getElementById('profileForm').addEventListener('submit', e => {
         e.preventDefault();
         state.profile = {
@@ -1694,171 +1750,21 @@
         saveStore('excora_profile', state.profile);
         document.getElementById('calcBalance').value = state.profile.balance;
         document.getElementById('calcRiskPct').value = state.profile.risk;
-        calculateRisk();
-        renderProfile();
-        toast(state.lang === 'ar' ? 'تم حفظ الإعدادات ومزامنة الحاسبة.' : 'Profile saved & calculator synced.', 'ok');
-      });
-      document.getElementById('shareBtn').addEventListener('click', shareApp);
-      document.getElementById('themeBtn').addEventListener('click', () => {
-        state.theme = state.theme === 'dark' ? 'light' : 'dark';
-        saveStore('excora_theme', state.theme);
-        applyTheme(true);
-      });
-      document.getElementById('langBtn').addEventListener('click', () => {
-        state.lang = state.lang === 'ar' ? 'en' : 'ar';
-        saveStore('excora_lang', state.lang);
-        applyLang(true);
-      });
-      document.getElementById('refreshPricesBtn').addEventListener('click', () => fetchLiveMarkets(true));
-      document.getElementById('marketSearchInput').addEventListener('input', e => { state.search = e.target.value; renderOverview(); });
-      document.getElementById('exportJournalCsvBtn').addEventListener('click', exportJournalCSV);
-      document.getElementById('backupJsonBtn').addEventListener('click', backupWorkspaceJSON);
-      document.getElementById('restoreJsonInput').addEventListener('change', e => restoreWorkspaceJSON(e.target.files?.[0]));
-
-      document.querySelectorAll('.sub-btn').forEach(b => b.addEventListener('click', () => {
-        state.ideasSub = b.dataset.sub;
-        document.querySelectorAll('.sub-btn').forEach(x => x.className = x === b
-          ? 'sub-btn flex-1 sm:flex-initial rounded-lg bg-skycore px-3.5 py-1.5 text-xs font-bold text-white transition'
-          : 'sub-btn flex-1 sm:flex-initial rounded-lg px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition');
-        document.getElementById('sub-alerts').classList.toggle('hidden', state.ideasSub !== 'alerts');
-        document.getElementById('sub-calendar').classList.toggle('hidden', state.ideasSub !== 'calendar');
-        if (state.ideasSub === 'calendar' && !state.calendarMounted) mountEconomicCalendar();
-      }));
-
-      document.querySelectorAll('.q-asset-btn').forEach(b => b.addEventListener('click', () => {
-        const a = getAsset(b.dataset.qasset);
-        document.getElementById('calcType').value = a.cat === 'forex' ? 'forex' : (a.id === 'XAU' ? 'gold' : 'crypto_stock');
-        if (a.price !== null) {
-          document.getElementById('calcEntry').value = a.price < 10 ? a.price.toFixed(4) : a.price.toFixed(2);
-          toast(`${a.symbol}: ${fmtPrice(a.price)}`, 'ok');
-        }
-        calculateRisk();
-      }));
-
-      document.querySelectorAll('.cat-btn').forEach(b => b.addEventListener('click', () => {
-        state.cat = b.dataset.cat;
-        document.querySelectorAll('.cat-btn').forEach(x => x.className = x === b ? 'cat-btn rounded-lg bg-skycore px-2.5 py-1 font-bold text-white' : 'cat-btn rounded-lg border border-line px-2.5 py-1 text-slate-300');
-        renderOverview();
-      }));
-
-      document.getElementById('assetSelect').addEventListener('change', e => { state.customTv = null; state.assetId = e.target.value; renderChartTab(); });
-      document.getElementById('customSymbolForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const raw = document.getElementById('customSymbolInput').value.trim().toUpperCase();
-        if (!raw) return;
-        state.customTv = raw;
-        state.chartMode = 'tv';
-        renderChartTab();
-      });
-      document.getElementById('modeTvBtn').addEventListener('click', () => { state.chartMode = 'tv'; renderChartTab(); });
-      document.getElementById('modeLiteBtn').addEventListener('click', () => { state.chartMode = 'lite'; renderChartTab(); });
-      document.getElementById('toggleStarChartBtn').addEventListener('click', () => toggleWatchlist(state.assetId));
-      document.getElementById('toggleSma10').addEventListener('change', () => { if (state.chartMode === 'lite') renderLiteChart(getAsset(state.assetId)); });
-      document.getElementById('toggleSma20').addEventListener('change', () => { if (state.chartMode === 'lite') renderLiteChart(getAsset(state.assetId)); });
-      document.querySelectorAll('.tf-btn').forEach(b => b.addEventListener('click', () => {
-        state.tf = b.dataset.tf;
-        document.querySelectorAll('.tf-btn').forEach(x => x.className = x === b ? 'tf-btn rounded bg-skycore px-2 py-1 text-[11px] font-bold text-white' : 'tf-btn rounded px-2 py-1 text-[11px] text-slate-400 hover:text-white');
-        renderChartTab();
-      }));
-      document.getElementById('sendToCalcBtn').addEventListener('click', () => {
-        const a = getAsset(state.assetId);
-        if (a.price !== null) {
-          document.getElementById('calcEntry').value = a.price < 10 ? a.price.toFixed(4) : a.price.toFixed(2);
-          document.getElementById('calcType').value = a.cat === 'forex' ? 'forex' : (a.id === 'XAU' ? 'gold' : 'crypto_stock');
-        }
-        switchTab('calc');
-      });
-      document.getElementById('saveAssetNoteBtn').addEventListener('click', () => {
-        const key = state.customTv || state.assetId;
-        state.notes[key] = document.getElementById('assetNoteInput').value.trim();
-        saveStore('excora_notes', state.notes);
-        toast(state.lang === 'ar' ? 'تم حفظ الملاحظة.' : 'Note saved.', 'ok');
+        calculateRisk(); renderProfile(); updateBentoCards();
+        toast(state.lang === 'ar' ? 'تم حفظ الإعدادات.' : 'Profile saved.', 'ok');
       });
 
-      ['calcType', 'calcBalance', 'calcRiskPct', 'calcEntry', 'calcStop', 'calcTarget'].forEach(id => {
-        document.getElementById(id).addEventListener('input', calculateRisk);
-      });
-
-      document.getElementById('journalForm').addEventListener('submit', e => {
-        e.preventDefault();
-        state.journal.unshift({
-          asset: document.getElementById('jAsset').value.trim().toUpperCase(),
-          side: document.getElementById('jSide').value,
-          pnl: parseFloat(document.getElementById('jPnl').value) || 0,
-          date: document.getElementById('jDate').value,
-          note: document.getElementById('jNote').value.trim()
-        });
-        saveStore('excora_journal', state.journal);
-        renderJournal();
-        e.target.reset();
-        document.getElementById('jDate').value = new Date().toISOString().slice(0, 10);
-        toast(state.lang === 'ar' ? 'تمت إضافة الصفقة.' : 'Trade logged.', 'ok');
-      });
-
-      document.getElementById('alertForm').addEventListener('submit', e => {
-        e.preventDefault();
-        state.alerts.unshift({
-          asset: document.getElementById('alertAsset').value,
-          cond: document.getElementById('alertCond').value,
-          price: document.getElementById('alertPrice').value,
-          triggered: false
-        });
-        saveStore('excora_alerts', state.alerts);
-        renderIdeasAndAlerts();
-        e.target.reset();
-        toast(state.lang === 'ar' ? 'تمت إضافة التنبيه.' : 'Alert added.', 'ok');
-      });
-
-      document.getElementById('ideaForm').addEventListener('submit', e => {
-        e.preventDefault();
-        state.ideas.unshift({
-          symbol: document.getElementById('ideaSymbol').value.trim().toUpperCase(),
-          bias: document.getElementById('ideaBias').value,
-          text: document.getElementById('ideaText').value.trim()
-        });
-        saveStore('excora_ideas', state.ideas);
-        renderIdeasAndAlerts();
-        e.target.reset();
-        toast(state.lang === 'ar' ? 'تم نشر الفكرة.' : 'Idea posted.', 'ok');
-      });
-
-      document.getElementById('installAppBtn').addEventListener('click', async () => {
-        if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        document.getElementById('installAppBtn').classList.add('hidden');
-      });
-
-      setTimeout(() => {
-        const sp = document.getElementById('excoraSplash');
-        if (sp) sp.classList.add('splash-hide');
-      }, 850);
-
-      renderGlobalSessions();
-      updatePulseStrip();
+      setTimeout(() => { const sp = document.getElementById('excoraSplash'); if (sp) sp.classList.add('splash-hide'); }, 800);
       renderOverview();
       calculateRisk();
-      mountTickerTape();
-      fetchLiveMarkets(false);
-      clearInterval(refreshTimer);
-      clearInterval(clockTimer);
-      refreshTimer = setInterval(() => fetchLiveMarkets(false), 30000);
-      clockTimer = setInterval(renderGlobalSessions, 30000);
+      fetchLiveMarkets();
+      clearInterval(refreshTimer); clearInterval(clockTimer);
+      refreshTimer = setInterval(fetchLiveMarkets, 30000);
+      clockTimer = setInterval(updateBentoCards, 30000);
     }
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      document.getElementById('installAppBtn')?.classList.remove('hidden');
-    });
 
     window.addEventListener('DOMContentLoaded', init);
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); }); }
   </script>
 </body>
 </html>
