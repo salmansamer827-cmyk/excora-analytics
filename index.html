@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#07090F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="manifest.json?v=24" />
+  <link rel="manifest" href="manifest.json?v=25" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/excora-bluebg-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/excora-bluebg-180.png" />
   <title>EXCORA</title>
@@ -417,9 +417,9 @@
               <i data-lucide="plus" class="h-4 w-4"></i>
               <span data-i18n="log_trade_cta">صفقة جديدة</span>
             </button>
-            <button id="quickCalcBtn" class="btn-soft-action flex-1 sm:flex-initial rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold text-txtmain transition inline-flex items-center justify-center gap-1.5 min-h-[42px]">
-              <i data-lucide="sliders-horizontal" class="h-4 w-4 text-sky-400"></i>
-              <span data-i18n="quick_calc_lbl">حاسبة المخاطر</span>
+            <button id="quickPortfolioBtn" class="btn-soft-action flex-1 sm:flex-initial rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold text-txtmain transition inline-flex items-center justify-center gap-1.5 min-h-[42px]">
+              <i data-lucide="briefcase" class="h-4 w-4 text-sky-400"></i>
+              <span data-i18n="quick_port_lbl">المحفظة</span>
             </button>
           </div>
         </div>
@@ -632,7 +632,7 @@
                 <div id="techTrend" class="mt-0.5 font-bold text-txtmain">—</div>
               </div>
             </div>
-            <button id="sendToCalcBtn" class="w-full btn-soft-action rounded-2xl py-2.5 text-xs font-bold text-txtmain transition" data-i18n="use_in_calc">حساب المخاطر لهذا الأصل</button>
+            <button id="sendToPortBtn" class="w-full btn-soft-action rounded-2xl py-2.5 text-xs font-bold text-txtmain transition inline-flex items-center justify-center gap-1.5"><i data-lucide="briefcase" class="h-3.5 w-3.5 text-sky-400"></i><span data-i18n="add_to_port">إضافة إلى المحفظة</span></button>
           </div>
 
           <div class="ex-card rounded-3xl p-4 space-y-2.5">
@@ -644,86 +644,96 @@
       </div>
     </section>
 
-    <!-- RISK CALCULATOR TAB -->
-    <section id="tab-calc" class="tab-panel hidden fade-in">
-      <div class="grid gap-4 lg:grid-cols-12">
-        <div class="lg:col-span-7 ex-card rounded-2xl p-4 sm:p-6 space-y-4">
-          <div class="space-y-2">
-            <div>
-              <h2 class="text-lg sm:text-xl font-bold text-txtmain" data-i18n="calc_title">حاسبة المخاطر وحجم الصفقة</h2>
-              <p class="text-xs text-txtmut mt-0.5" data-i18n="calc_sub">اختر أصلاً للتعبئة السريعة أو أدخل القيم يدوياً</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5" id="calcQuickAssets">
-              <button type="button" data-qasset="BTC" class="q-asset-btn rounded-lg bg-bgelev px-2.5 py-1 text-[11px] font-num font-bold text-txtmain hover:bg-exblue hover:text-white transition">BTC</button>
-              <button type="button" data-qasset="ETH" class="q-asset-btn rounded-lg bg-bgelev px-2.5 py-1 text-[11px] font-num font-bold text-txtmain hover:bg-exblue hover:text-white transition">ETH</button>
-              <button type="button" data-qasset="SOL" class="q-asset-btn rounded-lg bg-bgelev px-2.5 py-1 text-[11px] font-num font-bold text-txtmain hover:bg-exblue hover:text-white transition">SOL</button>
-              <button type="button" data-qasset="BNB" class="q-asset-btn rounded-lg bg-bgelev px-2.5 py-1 text-[11px] font-num font-bold text-txtmain hover:bg-exblue hover:text-white transition">BNB</button>
-              <button type="button" data-qasset="XAU" class="q-asset-btn rounded-lg bg-bgelev px-2.5 py-1 text-[11px] font-num font-bold text-amber-400 hover:bg-exblue hover:text-white transition">XAU/USD</button>
-              <button type="button" data-qasset="EURUSD" class="q-asset-btn rounded-lg bg-bgelev px-2.5 py-1 text-[11px] font-num font-bold text-exblue hover:bg-exblue hover:text-white transition">EUR/USD</button>
-            </div>
-          </div>
+    <!-- INVESTMENT PORTFOLIO TAB -->
+    <section id="tab-portfolio" class="tab-panel hidden fade-in space-y-4">
+      <!-- Portfolio Hero KPIs -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="ex-bento rounded-2xl p-3.5">
+          <div class="text-[11px] text-txtmut" data-i18n="pf_total_val">إجمالي القيمة</div>
+          <div id="pfTotalVal" class="font-num mt-1 text-lg sm:text-xl font-bold text-txtmain">$0.00</div>
+        </div>
+        <div class="ex-bento rounded-2xl p-3.5">
+          <div class="text-[11px] text-txtmut" data-i18n="pf_total_cost">إجمالي التكلفة</div>
+          <div id="pfTotalCost" class="font-num mt-1 text-lg sm:text-xl font-bold text-txtmain">$0.00</div>
+        </div>
+        <div class="ex-bento rounded-2xl p-3.5">
+          <div class="text-[11px] text-txtmut" data-i18n="pf_unreal_pnl">الربح / الخسارة</div>
+          <div id="pfUnrealPnl" class="font-num mt-1 text-lg sm:text-xl font-bold text-upgreen">$0.00</div>
+          <div id="pfUnrealPct" class="font-num text-[10.5px] font-semibold text-txtmut">0.00%</div>
+        </div>
+        <div class="ex-bento rounded-2xl p-3.5">
+          <div class="text-[11px] text-txtmut" data-i18n="pf_holdings_cnt">الأصول المملوكة</div>
+          <div id="pfCount" class="font-num mt-1 text-lg sm:text-xl font-bold text-sky-400">0</div>
+        </div>
+      </div>
 
-          <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
-            <div class="col-span-2 sm:col-span-1">
-              <label class="block text-[11px] text-txtmut mb-1" data-i18n="calc_type">نوع السوق</label>
-              <select id="calcType" class="w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none">
-                <option value="crypto_stock" data-i18n="opt_units">كريبتو / أسهم (وحدات)</option>
-                <option value="gold" data-i18n="opt_gold">ذهب XAU/USD (أونصة / لوت 100)</option>
-                <option value="forex" data-i18n="opt_fx">فوركس (لوت قياسي 100,000)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[11px] text-txtmut mb-1" data-i18n="calc_bal">رأس المال (USD)</label>
-              <input id="calcBalance" type="number" min="1" step="100" value="5000" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-txtmut mb-1" data-i18n="calc_risk">المخاطرة (%)</label>
-              <input id="calcRiskPct" type="number" min="0.1" max="50" step="0.1" value="1.5" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-txtmut mb-1" data-i18n="calc_entry">الدخول (Entry)</label>
-              <input id="calcEntry" type="number" step="any" value="2740" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-txtmut mb-1" data-i18n="calc_sl">وقف الخسارة (SL)</label>
-              <input id="calcStop" type="number" step="any" value="2725" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-txtmut mb-1" data-i18n="calc_tp">الهدف (TP)</label>
-              <input id="calcTarget" type="number" step="any" value="2785" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" />
-            </div>
+      <div class="grid gap-4 lg:grid-cols-12">
+        <!-- Add Position Form -->
+        <div class="lg:col-span-5 ex-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm sm:text-base font-bold text-txtmain" data-i18n="pf_add_title">إضافة أصل للمحفظة</h2>
+            <button id="pfUseLivePriceBtn" type="button" class="btn-soft-action rounded-xl px-2.5 py-1 text-[10.5px] font-bold text-sky-400" data-i18n="pf_use_price">السعر الحالي</button>
           </div>
+          <form id="portfolioForm" class="space-y-3 text-xs sm:text-sm">
+            <div>
+              <label class="block text-[11px] text-txtmut mb-1" data-i18n="pf_asset_lbl">الأصل</label>
+              <select id="pfAsset" class="w-full rounded-xl border border-line bg-bgmain/70 px-3 py-2 text-txtmain focus:border-sky-400 focus:outline-none"></select>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-txtmut mb-1" data-i18n="pf_qty_lbl">الكمية</label>
+                <input id="pfQty" type="number" step="any" min="0.000001" required placeholder="0.5" class="font-num w-full rounded-xl border border-line bg-bgmain/70 px-3 py-2 text-txtmain focus:border-sky-400 focus:outline-none text-start" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-txtmut mb-1" data-i18n="pf_buy_lbl">سعر الشراء ($)</label>
+                <input id="pfBuyPrice" type="number" step="any" min="0.000001" required placeholder="48000" class="font-num w-full rounded-xl border border-line bg-bgmain/70 px-3 py-2 text-txtmain focus:border-sky-400 focus:outline-none text-start" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] text-txtmut mb-1" data-i18n="pf_date_lbl">تاريخ الشراء</label>
+              <input id="pfDate" type="date" class="font-num w-full rounded-xl border border-line bg-bgmain/70 px-3 py-2 text-txtmain focus:border-sky-400 focus:outline-none text-start" />
+            </div>
+            <button type="submit" class="w-full btn-primary-cta rounded-2xl py-2.5 text-sm font-bold text-white keep-white transition" data-i18n="pf_submit">إضافة للمحفظة</button>
+          </form>
         </div>
 
-        <div class="lg:col-span-5 ex-card rounded-2xl p-4 sm:p-6 space-y-3 flex flex-col justify-center">
-          <h3 class="text-xs font-bold text-txtmut" data-i18n="calc_res">النتيجة الفورية</h3>
-          <div class="grid grid-cols-2 lg:grid-cols-1 gap-2.5">
-            <div class="rounded-xl bg-bgmain border border-line p-3.5 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-1">
-              <span class="text-[11px] text-txtmut" data-i18n="res_loss">أقصى خسارة</span>
-              <span id="resRiskUsd" class="font-num text-lg sm:text-xl font-bold text-downred">$75.00</span>
-            </div>
-            <div class="rounded-xl bg-exblue/10 border border-exblue/40 p-3.5 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-1">
-              <span class="text-[11px] text-exblue" data-i18n="res_size">الحجم المقترح</span>
-              <span id="resPosSize" class="font-num text-base sm:text-xl font-bold text-txtmain">--</span>
-            </div>
-            <div class="rounded-xl bg-bgmain border border-line p-3.5 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-1">
-              <span class="text-[11px] text-txtmut" data-i18n="res_reward">الربح عند الهدف</span>
-              <span id="resRewardUsd" class="font-num text-lg sm:text-xl font-bold text-upgreen">--</span>
-            </div>
-            <div class="rounded-xl bg-bgmain border border-line p-3.5 space-y-2">
-              <div class="flex justify-between items-center gap-1">
-                <span class="text-[11px] text-txtmut" data-i18n="res_rr">العائد / المخاطرة</span>
-                <div class="flex items-center gap-1.5">
-                  <span id="resRRQuality" class="rounded-full px-2 py-0.5 text-[10px] font-bold bg-bgelev text-txtmut">—</span>
-                  <span id="resRR" class="font-num text-base sm:text-lg font-bold text-exblue">--</span>
-                </div>
-              </div>
-              <div class="h-1.5 w-full overflow-hidden rounded-full bg-bgelev flex">
-                <div id="rrBarRisk" class="h-full bg-downred transition-all duration-300" style="width: 50%"></div>
-                <div id="rrBarReward" class="h-full bg-upgreen transition-all duration-300" style="width: 50%"></div>
-              </div>
+        <!-- Allocation Doughnut Chart -->
+        <div class="lg:col-span-7 ex-card rounded-3xl p-4 sm:p-5 space-y-3 flex flex-col">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-txtmain" data-i18n="pf_alloc_title">توزيع المحفظة</h3>
+            <span id="pfAllocSub" class="text-[11px] text-txtmut"></span>
+          </div>
+          <div class="relative flex-1 min-h-[210px] max-h-[240px] flex items-center justify-center">
+            <canvas id="portfolioAllocChart"></canvas>
+            <div id="pfEmptyAlloc" class="absolute inset-0 flex flex-col items-center justify-center text-center text-xs text-txtmut pointer-events-none">
+              <i data-lucide="pie-chart" class="h-8 w-8 mb-2 opacity-40"></i>
+              <span data-i18n="pf_empty_alloc">أضف أصلاً لعرض رسم التوزيع</span>
             </div>
           </div>
+          <div id="pfAllocLegend" class="flex flex-wrap gap-2 text-[11px]"></div>
+        </div>
+      </div>
+
+      <!-- Holdings Table -->
+      <div class="ex-card rounded-3xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-line/70 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-txtmain" data-i18n="pf_holdings_title">مراكز المحفظة</h3>
+          <span class="text-[11px] text-txtmut" data-i18n="pf_note_local">محفوظة محلياً على جهازك</span>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-xs sm:text-sm">
+            <thead class="text-[11px] text-txtmut border-b border-line/70">
+              <tr>
+                <th class="px-4 py-2.5 text-start font-medium" data-i18n="th_asset">الأصل</th>
+                <th class="px-2 py-2.5 text-end font-medium" data-i18n="pf_col_qty">الكمية</th>
+                <th class="px-2 py-2.5 text-end font-medium hidden sm:table-cell" data-i18n="pf_col_avg">متوسط الشراء</th>
+                <th class="px-2 py-2.5 text-end font-medium" data-i18n="pf_col_val">القيمة</th>
+                <th class="px-3 py-2.5 text-end font-medium" data-i18n="pf_col_pnl">الربح/الخسارة</th>
+                <th class="px-2.5 py-2.5 text-center font-medium">✕</th>
+              </tr>
+            </thead>
+            <tbody id="portfolioBody" class="divide-y divide-line/60"></tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -979,9 +989,9 @@
         <i data-lucide="candlestick-chart" class="h-[18px] w-[18px]"></i>
         <span data-i18n="bnav_charts">الشارت</span>
       </button>
-      <button data-tab="calc" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
-        <i data-lucide="sliders-horizontal" class="h-[18px] w-[18px]"></i>
-        <span data-i18n="bnav_calc">الحاسبة</span>
+      <button data-tab="portfolio" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
+        <i data-lucide="briefcase" class="h-[18px] w-[18px]"></i>
+        <span data-i18n="bnav_port">المحفظة</span>
       </button>
       <button data-tab="journal" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
         <i data-lucide="book-open-check" class="h-[18px] w-[18px]"></i>
@@ -1025,7 +1035,7 @@
     const I18N = {
       ar: {
         seg_platform: 'المنصة', seg_portfolio: 'المحفظة',
-        bnav_home: 'الرئيسية', bnav_charts: 'الشارت', bnav_calc: 'الحاسبة', bnav_journal: 'الدفتر', bnav_ideas: 'التقويم',
+        bnav_home: 'الرئيسية', bnav_charts: 'الشارت', bnav_port: 'المحفظة', quick_port_lbl: 'المحفظة', add_to_port: 'إضافة إلى المحفظة', pf_total_val: 'إجمالي القيمة', pf_total_cost: 'إجمالي التكلفة', pf_unreal_pnl: 'الربح / الخسارة', pf_holdings_cnt: 'الأصول المملوكة', pf_add_title: 'إضافة أصل للمحفظة', pf_use_price: 'السعر الحالي', pf_asset_lbl: 'الأصل', pf_qty_lbl: 'الكمية', pf_buy_lbl: 'سعر الشراء ($)', pf_date_lbl: 'تاريخ الشراء', pf_submit: 'إضافة للمحفظة', pf_alloc_title: 'توزيع المحفظة', pf_empty_alloc: 'أضف أصلاً لعرض رسم التوزيع', pf_holdings_title: 'مراكز المحفظة', pf_note_local: 'محفوظة محلياً على جهازك', pf_col_qty: 'الكمية', pf_col_avg: 'متوسط الشراء', pf_col_val: 'القيمة', pf_col_pnl: 'الربح/الخسارة', bnav_journal: 'الدفتر', bnav_ideas: 'التقويم',
         search_ph: 'ابحث عن BTC, ذهب, SPX...', est_balance: 'القيمة التقديرية (USD)', journal_pnl_lbl: 'أداء الدفتر', log_trade_cta: 'صفقة جديدة',
         bento_top: 'الأعلى صعوداً', bento_loser: 'الأكثر تراجعاً', quick_calc_lbl: 'حاسبة المخاطر', sort_default: 'الكل', sort_chg: 'التغيّر', bento_sessions: 'الجلسات العالمية', bento_journal: 'أداء الصفقات', bento_pf: 'عامل الربح', bento_watch: 'مراقبة سريعة',
         cat_discover: 'اكتشف', cat_fav: 'المتابَعات', cat_crypto: 'كريبتو', cat_indices: 'مؤشرات', cat_commodities: 'ذهب وسلع', cat_stocks: 'الأسهم', cat_forex: 'فوركس',
@@ -1055,7 +1065,7 @@
       },
       en: {
         seg_platform: 'Platform', seg_portfolio: 'Portfolio',
-        bnav_home: 'Home', bnav_charts: 'Chart', bnav_calc: 'Calc', bnav_journal: 'Journal', bnav_ideas: 'Calendar',
+        bnav_home: 'Home', bnav_charts: 'Chart', bnav_port: 'Portfolio', quick_port_lbl: 'Portfolio', add_to_port: 'Add to Portfolio', pf_total_val: 'Total Value', pf_total_cost: 'Total Cost', pf_unreal_pnl: 'Unrealized PnL', pf_holdings_cnt: 'Holdings', pf_add_title: 'Add Holding', pf_use_price: 'Live Price', pf_asset_lbl: 'Asset', pf_qty_lbl: 'Quantity', pf_buy_lbl: 'Buy Price ($)', pf_date_lbl: 'Purchase Date', pf_submit: 'Add to Portfolio', pf_alloc_title: 'Allocation', pf_empty_alloc: 'Add a holding to view allocation', pf_holdings_title: 'Your Holdings', pf_note_local: 'Saved locally on device', pf_col_qty: 'Qty', pf_col_avg: 'Avg Buy', pf_col_val: 'Value', pf_col_pnl: 'PnL', bnav_journal: 'Journal', bnav_ideas: 'Calendar',
         search_ph: 'Search BTC, Gold, SPX...', est_balance: 'Est. Value (USD)', journal_pnl_lbl: 'Journal PnL', log_trade_cta: 'Log Trade',
         bento_top: 'Top Gainer', bento_loser: 'Top Mover ↓', quick_calc_lbl: 'Risk Calc', sort_default: 'All', sort_chg: '24h %', bento_sessions: 'Sessions', bento_journal: 'Performance', bento_pf: 'Profit Factor', bento_watch: 'Quick Watch',
         cat_discover: 'Discover', cat_fav: 'Favorites', cat_crypto: 'Crypto', cat_indices: 'Indices', cat_commodities: 'Commodities', cat_stocks: 'Stocks', cat_forex: 'Forex',
@@ -1137,6 +1147,7 @@
       watchlist: loadStore('excora_wl', ['BTC', 'XAU', 'SPX', 'EURUSD']),
       notes: loadStore('excora_notes', {}),
       journal: loadStore('excora_journal', []),
+      portfolio: loadStore('excora_portfolio', []),
       alerts: loadStore('excora_alerts', []),
       ideas: loadStore('excora_ideas', []),
       calendarMounted: false
@@ -1144,6 +1155,7 @@
 
     let analysisChart = null;
     let equityChart = null;
+    let portfolioAllocChart = null;
     let refreshTimer = null;
     let clockTimer = null;
 
@@ -1166,10 +1178,12 @@
 
     function updateBentoCards() {
       const j = state.journal;
+      const hasPf = Array.isArray(state.portfolio) && state.portfolio.length > 0;
+      const pfSum = hasPf ? computePortfolioSummary() : null;
       const baseBal = parseFloat(state.profile?.balance) || 5000;
-      const net = j.reduce((a, b) => a + b.pnl, 0);
-      const totalEq = baseBal + net;
-      const pct = baseBal > 0 ? (net / baseBal) * 100 : 0;
+      const net = hasPf ? pfSum.net : j.reduce((a, b) => a + b.pnl, 0);
+      const totalEq = hasPf ? pfSum.totalVal : (baseBal + net);
+      const pct = hasPf ? pfSum.netPct : (baseBal > 0 ? (net / baseBal) * 100 : 0);
 
       // Header Alert Count Badge
       const activeAlerts = state.alerts.filter(a => !a.triggered).length;
@@ -1416,6 +1430,7 @@
       checkAlerts();
       if (state.tab === 'overview') renderOverview();
       if (state.tab === 'charts') updateChartHeaderOnly();
+      if (state.tab === 'portfolio') renderPortfolio();
     }
 
     function checkAlerts() {
@@ -1454,7 +1469,7 @@
         renderIdeasAndAlerts();
         if (state.ideasSub === 'calendar' && !state.calendarMounted) mountEconomicCalendar();
       }
-      if (tab === 'calc') calculateRisk();
+      if (tab === 'portfolio') renderPortfolio();
       if (tab === 'profile') renderProfile();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1796,36 +1811,109 @@
       lwResizeObs.observe(host);
     }
 
-    function calculateRisk() {
-      const type = document.getElementById('calcType').value;
-      const bal = parseFloat(document.getElementById('calcBalance').value) || 0;
-      const riskPct = parseFloat(document.getElementById('calcRiskPct').value) || 0;
-      const entry = parseFloat(document.getElementById('calcEntry').value) || 0;
-      const stop = parseFloat(document.getElementById('calcStop').value) || 0;
-      const target = parseFloat(document.getElementById('calcTarget').value) || 0;
-      const riskUsd = bal * (riskPct / 100);
-      const dist = Math.abs(entry - stop);
-      document.getElementById('resRiskUsd').textContent = fmtUsd(riskUsd);
-      if (dist <= 0 || entry <= 0) {
-        document.getElementById('resPosSize').textContent = '--';
-        document.getElementById('resRewardUsd').textContent = '--';
-        document.getElementById('resRR').textContent = '--';
+    const ALLOC_COLORS = ['#38BDF8', '#10B981', '#F59E0B', '#A855F7', '#F43F5E', '#14B8A6', '#6366F1', '#FB923C'];
+
+    function computePortfolioSummary() {
+      let totalVal = 0, totalCost = 0;
+      const items = (state.portfolio || []).map(h => {
+        const asset = getAsset(h.assetId);
+        const livePrice = (asset && asset.price !== null && asset.price !== undefined) ? asset.price : h.buyPrice;
+        const cost = h.qty * h.buyPrice;
+        const val = h.qty * livePrice;
+        const pnl = val - cost;
+        const pct = cost > 0 ? (pnl / cost) * 100 : 0;
+        totalVal += val;
+        totalCost += cost;
+        return { ...h, asset, livePrice, cost, val, pnl, pct };
+      });
+      const net = totalVal - totalCost;
+      const netPct = totalCost > 0 ? (net / totalCost) * 100 : 0;
+      return { items, totalVal, totalCost, net, netPct };
+    }
+
+    function renderPortfolio() {
+      const sel = document.getElementById('pfAsset');
+      if (sel && !sel.options.length) {
+        sel.innerHTML = ASSETS.map(a => `<option value="${a.id}">${a.symbol} — ${assetName(a)}</option>`).join('');
+      }
+      const dateEl = document.getElementById('pfDate');
+      if (dateEl && !dateEl.value) dateEl.value = new Date().toISOString().slice(0, 10);
+
+      const { items, totalVal, totalCost, net, netPct } = computePortfolioSummary();
+      document.getElementById('pfTotalVal').textContent = fmtUsd(totalVal);
+      document.getElementById('pfTotalCost').textContent = fmtUsd(totalCost);
+      const pnlEl = document.getElementById('pfUnrealPnl');
+      const pctEl = document.getElementById('pfUnrealPct');
+      pnlEl.textContent = `${net >= 0 ? '+' : ''}${fmtUsd(net)}`;
+      pnlEl.className = 'font-num mt-1 text-lg sm:text-xl font-bold ' + (net >= 0 ? 'text-upgreen' : 'text-downred');
+      pctEl.textContent = `${netPct >= 0 ? '+' : ''}${netPct.toFixed(2)}%`;
+      pctEl.className = 'font-num text-[10.5px] font-semibold ' + (net >= 0 ? 'text-upgreen' : 'text-downred');
+      document.getElementById('pfCount').textContent = items.length;
+
+      // Table rows
+      const tbody = document.getElementById('portfolioBody');
+      tbody.innerHTML = items.length ? items.map((x, idx) => {
+        const up = x.pnl >= 0;
+        return `<tr class="hover:bg-bgelev/40 transition">
+          <td class="px-4 py-3">
+            <div class="flex items-center gap-2.5">
+              <span class="shrink-0 inline-flex">${assetLogoSvg(x.asset, 32)}</span>
+              <div>
+                <div class="font-num font-bold text-txtmain text-[13px]">${x.asset.symbol}</div>
+                <div class="text-[10px] text-txtmut">${assetName(x.asset)}</div>
+              </div>
+            </div>
+          </td>
+          <td class="px-2 py-3 text-end font-num text-txtmain">${Number(x.qty).toLocaleString('en-US', { maximumFractionDigits: 6 })}</td>
+          <td class="px-2 py-3 text-end font-num text-txtmut hidden sm:table-cell">${fmtPrice(x.buyPrice)}</td>
+          <td class="px-2 py-3 text-end font-num font-bold text-txtmain">${fmtUsd(x.val)}</td>
+          <td class="px-3 py-3 text-end">
+            <div class="font-num text-[12px] font-bold ${up ? 'text-upgreen' : 'text-downred'}">${up ? '+' : ''}${fmtUsd(x.pnl)}</div>
+            <div class="font-num text-[10px] ${up ? 'text-upgreen' : 'text-downred'}">${up ? '+' : ''}${x.pct.toFixed(2)}%</div>
+          </td>
+          <td class="px-2.5 py-3 text-center">
+            <button data-delpf="${idx}" class="del-pf h-7 w-7 rounded-lg text-txtmut hover:text-downred hover:bg-downred/10 transition">✕</button>
+          </td>
+        </tr>`;
+      }).join('') : `<tr><td colspan="6" class="py-8 text-center text-xs text-txtmut">${state.lang === 'ar' ? 'المحفظة فارغة حالياً — أضف أول أصل استثماري لك أعلاه.' : 'Your portfolio is empty — add your first holding above.'}</td></tr>`;
+
+      document.querySelectorAll('.del-pf').forEach(b => b.addEventListener('click', () => {
+        state.portfolio.splice(parseInt(b.dataset.delpf, 10), 1);
+        saveStore('excora_portfolio', state.portfolio);
+        renderPortfolio();
+        updateBentoCards();
+      }));
+
+      // Allocation doughnut chart
+      const emptyEl = document.getElementById('pfEmptyAlloc');
+      const legendEl = document.getElementById('pfAllocLegend');
+      if (portfolioAllocChart) { portfolioAllocChart.destroy(); portfolioAllocChart = null; }
+      if (!items.length || totalVal <= 0) {
+        if (emptyEl) emptyEl.classList.remove('hidden');
+        if (legendEl) legendEl.innerHTML = '';
         return;
       }
-      const units = riskUsd / dist;
-      let label = `${units.toFixed(units < 10 ? 3 : 2)} units`;
-      if (type === 'forex') label = `${(units / 100000).toFixed(2)} lots`;
-      else if (type === 'gold') label = `${units.toFixed(2)} oz (${(units / 100).toFixed(2)} lots)`;
-      document.getElementById('resPosSize').textContent = label;
-      const rr = target > 0 ? Math.abs(target - entry) / dist : 0;
-      document.getElementById('resRewardUsd').textContent = rr > 0 ? fmtUsd(riskUsd * rr) : '--';
-      document.getElementById('resRR').textContent = rr > 0 ? `1 : ${rr.toFixed(2)}` : '--';
-      const br = document.getElementById('rrBarRisk'), bw = document.getElementById('rrBarReward'), q = document.getElementById('resRRQuality');
-      if (rr > 0) {
-        const rs = Math.max(15, Math.min(85, (1 / (1 + rr)) * 100));
-        br.style.width = `${rs.toFixed(1)}%`; bw.style.width = `${(100 - rs).toFixed(1)}%`;
-        q.textContent = rr >= 2.5 ? t('rr_excellent') : (rr >= 1.5 ? t('rr_good') : t('rr_low'));
-        q.className = 'rounded-full px-2 py-0.5 text-[10px] font-bold ' + (rr >= 2.5 ? 'bg-upgreen/20 text-upgreen' : (rr >= 1.5 ? 'bg-exblue/20 text-exblue' : 'bg-downred/20 text-downred'));
+      if (emptyEl) emptyEl.classList.add('hidden');
+      const grouped = {};
+      items.forEach(x => { grouped[x.asset.symbol] = (grouped[x.asset.symbol] || 0) + x.val; });
+      const entries = Object.entries(grouped).sort((a, b) => b[1] - a[1]);
+      const labels = entries.map(e => e[0]);
+      const values = entries.map(e => Number(e[1].toFixed(2)));
+      const colors = labels.map((_, i) => ALLOC_COLORS[i % ALLOC_COLORS.length]);
+
+      portfolioAllocChart = new Chart(document.getElementById('portfolioAllocChart').getContext('2d'), {
+        type: 'doughnut',
+        data: { labels, datasets: [{ data: values, backgroundColor: colors, borderWidth: 0, hoverOffset: 6 }] },
+        options: {
+          responsive: true, maintainAspectRatio: false, cutout: '68%',
+          plugins: { legend: { display: false } }
+        }
+      });
+      if (legendEl) {
+        legendEl.innerHTML = entries.map(([sym, val], i) => {
+          const share = ((val / totalVal) * 100).toFixed(1);
+          return `<span class="inline-flex items-center gap-1.5 rounded-full ex-card-soft px-2.5 py-1 font-num text-[11px]"><span class="h-2 w-2 rounded-full" style="background:${colors[i]}"></span><span class="font-bold text-txtmain">${sym}</span><span class="text-txtmut">${share}%</span></span>`;
+        }).join('');
       }
     }
 
@@ -1841,7 +1929,7 @@
     }
 
     function backupWorkspaceJSON() {
-      const data = { app: 'EXCORA', version: 24, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, alerts: state.alerts, ideas: state.ideas };
+      const data = { app: 'EXCORA', version: 25, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, portfolio: state.portfolio, alerts: state.alerts, ideas: state.ideas };
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       a.download = `EXCORA_Backup_${new Date().toISOString().slice(0, 10)}.json`;
@@ -1859,6 +1947,7 @@
           if (Array.isArray(d.watchlist)) { state.watchlist = d.watchlist; saveStore('excora_wl', d.watchlist); }
           if (d.notes && typeof d.notes === 'object') { state.notes = d.notes; saveStore('excora_notes', d.notes); }
           if (Array.isArray(d.journal)) { state.journal = d.journal; saveStore('excora_journal', d.journal); }
+          if (Array.isArray(d.portfolio)) { state.portfolio = d.portfolio; saveStore('excora_portfolio', d.portfolio); }
           if (Array.isArray(d.alerts)) { state.alerts = d.alerts; saveStore('excora_alerts', d.alerts); }
           if (Array.isArray(d.ideas)) { state.ideas = d.ideas; saveStore('excora_ideas', d.ideas); }
           renderOverview(); renderJournal();
@@ -1988,6 +2077,7 @@
       if (reRender) {
         if (state.tab === 'charts') renderChartTab();
         if (state.tab === 'journal') renderJournal();
+        if (state.tab === 'portfolio') renderPortfolio();
         if (state.calendarMounted) mountEconomicCalendar();
       }
     }
@@ -2013,8 +2103,6 @@
       applyLang(false);
       if (window.lucide) lucide.createIcons();
       document.getElementById('jDate').value = new Date().toISOString().slice(0, 10);
-      if (state.profile?.balance) document.getElementById('calcBalance').value = state.profile.balance;
-      if (state.profile?.risk) document.getElementById('calcRiskPct').value = state.profile.risk;
       if (state.hideBal) document.getElementById('eyeBalIcon').setAttribute('data-lucide', 'eye-off');
 
       document.getElementById('setThemeSwitch')?.addEventListener('click', () => {
@@ -2061,9 +2149,9 @@
       document.getElementById('backHomeFromProfile').addEventListener('click', () => switchTab('overview'));
       document.getElementById('hdrAlertsBtn').addEventListener('click', () => switchTab('ideas'));
       document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab(state.tab === 'profile' ? 'overview' : 'profile'));
-      document.getElementById('homePnlLine').addEventListener('click', () => switchTab('journal'));
+      document.getElementById('homePnlLine').addEventListener('click', () => switchTab(state.portfolio.length ? 'portfolio' : 'journal'));
       document.getElementById('quickLogTradeBtn').addEventListener('click', () => switchTab('journal'));
-      document.getElementById('quickCalcBtn').addEventListener('click', () => switchTab('calc'));
+      document.getElementById('quickPortfolioBtn').addEventListener('click', () => switchTab('portfolio'));
       document.getElementById('searchJumpChartBtn').addEventListener('click', () => {
         const raw = document.getElementById('homeSearchInput').value.trim().toUpperCase();
         if (raw) {
@@ -2151,13 +2239,36 @@
         document.querySelectorAll('.tf-btn').forEach(x => x.className = x === b ? 'tf-btn rounded-lg bg-exblue px-2.5 py-1 text-[11px] font-bold text-white keep-white font-num' : 'tf-btn rounded-lg px-2.5 py-1 text-[11px] text-txtmut hover:text-txtmain font-num');
         renderChartTab();
       }));
-      document.getElementById('sendToCalcBtn').addEventListener('click', () => {
+      document.getElementById('sendToPortBtn').addEventListener('click', () => {
         const a = getAsset(state.assetId);
+        switchTab('portfolio');
+        const sel = document.getElementById('pfAsset');
+        if (sel) sel.value = a.id;
+        if (a.price !== null) document.getElementById('pfBuyPrice').value = a.price < 10 ? a.price.toFixed(4) : a.price.toFixed(2);
+      });
+      document.getElementById('pfUseLivePriceBtn')?.addEventListener('click', () => {
+        const a = getAsset(document.getElementById('pfAsset').value);
         if (a.price !== null) {
-          document.getElementById('calcEntry').value = a.price < 10 ? a.price.toFixed(4) : a.price.toFixed(2);
-          document.getElementById('calcType').value = a.cat === 'forex' ? 'forex' : (a.id === 'XAU' ? 'gold' : 'crypto_stock');
+          document.getElementById('pfBuyPrice').value = a.price < 10 ? a.price.toFixed(4) : a.price.toFixed(2);
+          toast(`${a.symbol}: ${fmtPrice(a.price)}`, 'ok');
+        } else {
+          toast(state.lang === 'ar' ? 'أدخل السعر يدوياً لهذا الأصل.' : 'Enter price manually for this asset.', 'info');
         }
-        switchTab('calc');
+      });
+      document.getElementById('portfolioForm')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const assetId = document.getElementById('pfAsset').value;
+        const qty = parseFloat(document.getElementById('pfQty').value) || 0;
+        const buyPrice = parseFloat(document.getElementById('pfBuyPrice').value) || 0;
+        const date = document.getElementById('pfDate').value || new Date().toISOString().slice(0, 10);
+        if (qty <= 0 || buyPrice <= 0) return;
+        state.portfolio.unshift({ assetId, qty, buyPrice, date });
+        saveStore('excora_portfolio', state.portfolio);
+        renderPortfolio();
+        updateBentoCards();
+        e.target.reset();
+        document.getElementById('pfDate').value = new Date().toISOString().slice(0, 10);
+        toast(state.lang === 'ar' ? 'تمت إضافة الأصل للمحفظة.' : 'Holding added.', 'ok');
       });
       document.getElementById('saveAssetNoteBtn').addEventListener('click', () => {
         state.notes[state.customTv || state.assetId] = document.getElementById('assetNoteInput').value.trim();
@@ -2165,13 +2276,7 @@
         toast(state.lang === 'ar' ? 'تم حفظ الملاحظة.' : 'Note saved.', 'ok');
       });
 
-      document.querySelectorAll('.q-asset-btn').forEach(b => b.addEventListener('click', () => {
-        const a = getAsset(b.dataset.qasset);
-        document.getElementById('calcType').value = a.cat === 'forex' ? 'forex' : (a.id === 'XAU' ? 'gold' : 'crypto_stock');
-        if (a.price !== null) { document.getElementById('calcEntry').value = a.price < 10 ? a.price.toFixed(4) : a.price.toFixed(2); toast(`${a.symbol}: ${fmtPrice(a.price)}`, 'ok'); }
-        calculateRisk();
-      }));
-      ['calcType', 'calcBalance', 'calcRiskPct', 'calcEntry', 'calcStop', 'calcTarget'].forEach(id => document.getElementById(id).addEventListener('input', calculateRisk));
+
 
       document.getElementById('exportJournalCsvBtn').addEventListener('click', exportJournalCSV);
       document.getElementById('backupJsonBtn').addEventListener('click', backupWorkspaceJSON);
@@ -2212,8 +2317,8 @@
       document.getElementById('profResetToggleBtn').addEventListener('click', () => document.getElementById('profResetConfirm').classList.toggle('hidden'));
       document.getElementById('profCancelResetBtn').addEventListener('click', () => document.getElementById('profResetConfirm').classList.add('hidden'));
       document.getElementById('profConfirmResetBtn').addEventListener('click', () => {
-        state.journal = []; state.notes = {}; state.alerts = []; state.ideas = [];
-        saveStore('excora_journal', []); saveStore('excora_notes', {}); saveStore('excora_alerts', []); saveStore('excora_ideas', []);
+        state.journal = []; state.portfolio = []; state.notes = {}; state.alerts = []; state.ideas = [];
+        saveStore('excora_journal', []); saveStore('excora_portfolio', []); saveStore('excora_notes', {}); saveStore('excora_alerts', []); saveStore('excora_ideas', []);
         renderProfile(); renderOverview();
         toast(state.lang === 'ar' ? 'تم مسح البيانات المحلية.' : 'Local data cleared.', 'ok');
       });
@@ -2228,15 +2333,12 @@
           risk: parseFloat(document.getElementById('profRiskInput').value) || 1.5
         };
         saveStore('excora_profile', state.profile);
-        document.getElementById('calcBalance').value = state.profile.balance;
-        document.getElementById('calcRiskPct').value = state.profile.risk;
-        calculateRisk(); renderProfile(); updateBentoCards();
+        renderProfile(); updateBentoCards();
         toast(state.lang === 'ar' ? 'تم حفظ الإعدادات.' : 'Profile saved.', 'ok');
       });
 
       setTimeout(() => { const sp = document.getElementById('excoraSplash'); if (sp) sp.classList.add('splash-hide'); }, 800);
       renderOverview();
-      calculateRisk();
       fetchLiveMarkets();
       clearInterval(refreshTimer); clearInterval(clockTimer);
       if (state.autoRefresh !== false) refreshTimer = setInterval(fetchLiveMarkets, 30000);
@@ -2244,7 +2346,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', init);
-    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=24').catch(() => {}); }); }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=25').catch(() => {}); }); }
   </script>
 </body>
 </html>
