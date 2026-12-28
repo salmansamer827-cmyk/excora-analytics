@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#07090F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="manifest.json?v=25" />
+  <link rel="manifest" href="manifest.json?v=26" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/excora-bluebg-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/excora-bluebg-180.png" />
   <title>EXCORA</title>
@@ -986,8 +986,8 @@
         <span data-i18n="bnav_home">الرئيسية</span>
       </button>
       <button data-tab="charts" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
-        <i data-lucide="candlestick-chart" class="h-[18px] w-[18px]"></i>
-        <span data-i18n="bnav_charts">الشارت</span>
+        <i data-lucide="bar-chart-3" class="h-[18px] w-[18px]"></i>
+        <span data-i18n="bnav_charts">الأسواق</span>
       </button>
       <button data-tab="portfolio" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
         <i data-lucide="briefcase" class="h-[18px] w-[18px]"></i>
@@ -1035,7 +1035,7 @@
     const I18N = {
       ar: {
         seg_platform: 'المنصة', seg_portfolio: 'المحفظة',
-        bnav_home: 'الرئيسية', bnav_charts: 'الشارت', bnav_port: 'المحفظة', quick_port_lbl: 'المحفظة', add_to_port: 'إضافة إلى المحفظة', pf_total_val: 'إجمالي القيمة', pf_total_cost: 'إجمالي التكلفة', pf_unreal_pnl: 'الربح / الخسارة', pf_holdings_cnt: 'الأصول المملوكة', pf_add_title: 'إضافة أصل للمحفظة', pf_use_price: 'السعر الحالي', pf_asset_lbl: 'الأصل', pf_qty_lbl: 'الكمية', pf_buy_lbl: 'سعر الشراء ($)', pf_date_lbl: 'تاريخ الشراء', pf_submit: 'إضافة للمحفظة', pf_alloc_title: 'توزيع المحفظة', pf_empty_alloc: 'أضف أصلاً لعرض رسم التوزيع', pf_holdings_title: 'مراكز المحفظة', pf_note_local: 'محفوظة محلياً على جهازك', pf_col_qty: 'الكمية', pf_col_avg: 'متوسط الشراء', pf_col_val: 'القيمة', pf_col_pnl: 'الربح/الخسارة', bnav_journal: 'الدفتر', bnav_ideas: 'التقويم',
+        bnav_home: 'الرئيسية', bnav_charts: 'الأسواق', bnav_port: 'المحفظة', quick_port_lbl: 'المحفظة', add_to_port: 'إضافة إلى المحفظة', pf_total_val: 'إجمالي القيمة', pf_total_cost: 'إجمالي التكلفة', pf_unreal_pnl: 'الربح / الخسارة', pf_holdings_cnt: 'الأصول المملوكة', pf_add_title: 'إضافة أصل للمحفظة', pf_use_price: 'السعر الحالي', pf_asset_lbl: 'الأصل', pf_qty_lbl: 'الكمية', pf_buy_lbl: 'سعر الشراء ($)', pf_date_lbl: 'تاريخ الشراء', pf_submit: 'إضافة للمحفظة', pf_alloc_title: 'توزيع المحفظة', pf_empty_alloc: 'أضف أصلاً لعرض رسم التوزيع', pf_holdings_title: 'مراكز المحفظة', pf_note_local: 'محفوظة محلياً على جهازك', pf_col_qty: 'الكمية', pf_col_avg: 'متوسط الشراء', pf_col_val: 'القيمة', pf_col_pnl: 'الربح/الخسارة', bnav_journal: 'الدفتر', bnav_ideas: 'التقويم',
         search_ph: 'ابحث عن BTC, ذهب, SPX...', est_balance: 'القيمة التقديرية (USD)', journal_pnl_lbl: 'أداء الدفتر', log_trade_cta: 'صفقة جديدة',
         bento_top: 'الأعلى صعوداً', bento_loser: 'الأكثر تراجعاً', quick_calc_lbl: 'حاسبة المخاطر', sort_default: 'الكل', sort_chg: 'التغيّر', bento_sessions: 'الجلسات العالمية', bento_journal: 'أداء الصفقات', bento_pf: 'عامل الربح', bento_watch: 'مراقبة سريعة',
         cat_discover: 'اكتشف', cat_fav: 'المتابَعات', cat_crypto: 'كريبتو', cat_indices: 'مؤشرات', cat_commodities: 'ذهب وسلع', cat_stocks: 'الأسهم', cat_forex: 'فوركس',
@@ -1065,7 +1065,7 @@
       },
       en: {
         seg_platform: 'Platform', seg_portfolio: 'Portfolio',
-        bnav_home: 'Home', bnav_charts: 'Chart', bnav_port: 'Portfolio', quick_port_lbl: 'Portfolio', add_to_port: 'Add to Portfolio', pf_total_val: 'Total Value', pf_total_cost: 'Total Cost', pf_unreal_pnl: 'Unrealized PnL', pf_holdings_cnt: 'Holdings', pf_add_title: 'Add Holding', pf_use_price: 'Live Price', pf_asset_lbl: 'Asset', pf_qty_lbl: 'Quantity', pf_buy_lbl: 'Buy Price ($)', pf_date_lbl: 'Purchase Date', pf_submit: 'Add to Portfolio', pf_alloc_title: 'Allocation', pf_empty_alloc: 'Add a holding to view allocation', pf_holdings_title: 'Your Holdings', pf_note_local: 'Saved locally on device', pf_col_qty: 'Qty', pf_col_avg: 'Avg Buy', pf_col_val: 'Value', pf_col_pnl: 'PnL', bnav_journal: 'Journal', bnav_ideas: 'Calendar',
+        bnav_home: 'Home', bnav_charts: 'Markets', bnav_port: 'Portfolio', quick_port_lbl: 'Portfolio', add_to_port: 'Add to Portfolio', pf_total_val: 'Total Value', pf_total_cost: 'Total Cost', pf_unreal_pnl: 'Unrealized PnL', pf_holdings_cnt: 'Holdings', pf_add_title: 'Add Holding', pf_use_price: 'Live Price', pf_asset_lbl: 'Asset', pf_qty_lbl: 'Quantity', pf_buy_lbl: 'Buy Price ($)', pf_date_lbl: 'Purchase Date', pf_submit: 'Add to Portfolio', pf_alloc_title: 'Allocation', pf_empty_alloc: 'Add a holding to view allocation', pf_holdings_title: 'Your Holdings', pf_note_local: 'Saved locally on device', pf_col_qty: 'Qty', pf_col_avg: 'Avg Buy', pf_col_val: 'Value', pf_col_pnl: 'PnL', bnav_journal: 'Journal', bnav_ideas: 'Calendar',
         search_ph: 'Search BTC, Gold, SPX...', est_balance: 'Est. Value (USD)', journal_pnl_lbl: 'Journal PnL', log_trade_cta: 'Log Trade',
         bento_top: 'Top Gainer', bento_loser: 'Top Mover ↓', quick_calc_lbl: 'Risk Calc', sort_default: 'All', sort_chg: '24h %', bento_sessions: 'Sessions', bento_journal: 'Performance', bento_pf: 'Profit Factor', bento_watch: 'Quick Watch',
         cat_discover: 'Discover', cat_fav: 'Favorites', cat_crypto: 'Crypto', cat_indices: 'Indices', cat_commodities: 'Commodities', cat_stocks: 'Stocks', cat_forex: 'Forex',
@@ -1929,7 +1929,7 @@
     }
 
     function backupWorkspaceJSON() {
-      const data = { app: 'EXCORA', version: 25, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, portfolio: state.portfolio, alerts: state.alerts, ideas: state.ideas };
+      const data = { app: 'EXCORA', version: 26, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, portfolio: state.portfolio, alerts: state.alerts, ideas: state.ideas };
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       a.download = `EXCORA_Backup_${new Date().toISOString().slice(0, 10)}.json`;
@@ -2346,7 +2346,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', init);
-    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=25').catch(() => {}); }); }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=26').catch(() => {}); }); }
   </script>
 </body>
 </html>
