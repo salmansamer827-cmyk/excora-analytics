@@ -654,15 +654,28 @@
             <button data-tf="1M" title="فريم شهري" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1M</button>
           </div>
 
-          <!-- Native Indicator Toggles -->
+          <!-- Pro Indicator Toggles & Chart Controls (v38) -->
           <div class="flex flex-wrap items-center gap-1.5">
-            <button id="toggleEma9Btn" type="button" class="ind-chip rounded-lg px-2.5 py-1 text-[11px] font-num font-bold bg-sky-500/20 border border-sky-400/40 text-sky-400 transition">EMA 9</button>
-            <button id="toggleEma21Btn" type="button" class="ind-chip rounded-lg px-2.5 py-1 text-[11px] font-num font-bold bg-amber-500/20 border border-amber-400/40 text-amber-400 transition">EMA 21</button>
-            <button id="toggleVolBtn" type="button" class="ind-chip rounded-lg px-2.5 py-1 text-[11px] font-num font-bold bg-emerald-500/15 border border-emerald-400/35 text-emerald-400 transition">VOL</button>
+            <button id="toggleEma9Btn" type="button" class="ind-chip rounded-lg px-2 py-1 text-[10.5px] font-num font-bold bg-sky-500/20 border border-sky-400/40 text-sky-400 transition">EMA 9</button>
+            <button id="toggleEma21Btn" type="button" class="ind-chip rounded-lg px-2 py-1 text-[10.5px] font-num font-bold bg-amber-500/20 border border-amber-400/40 text-amber-400 transition">EMA 21</button>
+            <button id="toggleSma50Btn" type="button" class="ind-chip rounded-lg px-2 py-1 text-[10.5px] font-num font-bold bg-violet-500/15 border border-violet-400/35 text-violet-300 transition" style="opacity:0.45">SMA 50</button>
+            <button id="toggleBbBtn" type="button" class="ind-chip rounded-lg px-2 py-1 text-[10.5px] font-num font-bold bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 transition" style="opacity:0.45">BB</button>
+            <button id="toggleSrBtn" type="button" class="ind-chip rounded-lg px-2 py-1 text-[10.5px] font-num font-bold bg-rose-500/15 border border-rose-400/35 text-rose-300 transition">S/R</button>
+            <button id="toggleVolBtn" type="button" class="ind-chip rounded-lg px-2 py-1 text-[10.5px] font-num font-bold bg-emerald-500/15 border border-emerald-400/35 text-emerald-400 transition">VOL</button>
             <div class="flex gap-0.5 rounded-lg pill-track p-0.5">
               <button id="chartTypeCandleBtn" type="button" class="rounded px-2 py-1 text-[10.5px] font-bold bg-exblue text-white keep-white" data-i18n="type_candle">شموع</button>
               <button id="chartTypeAreaBtn" type="button" class="rounded px-2 py-1 text-[10.5px] text-txtmut hover:text-txtmain" data-i18n="type_area">مساحة</button>
+              <button id="chartTypeLineBtn" type="button" class="rounded px-2 py-1 text-[10.5px] text-txtmut hover:text-txtmain">خط</button>
             </div>
+            <button id="fitChartBtn" type="button" class="icon-btn !h-7 !w-7" title="ملاءمة العرض" aria-label="Fit chart">
+              <i data-lucide="scan" class="h-3.5 w-3.5"></i>
+            </button>
+            <button id="expandChartBtn" type="button" class="icon-btn !h-7 !w-7" title="توسيع الشارت" aria-label="Expand chart">
+              <i data-lucide="maximize-2" class="h-3.5 w-3.5"></i>
+            </button>
+            <button id="snapChartBtn" type="button" class="icon-btn !h-7 !w-7" title="حفظ صورة للشارت" aria-label="Screenshot chart">
+              <i data-lucide="camera" class="h-3.5 w-3.5"></i>
+            </button>
           </div>
         </div>
       </div>
@@ -679,7 +692,21 @@
               </div>
               <span id="exChartDataTag" class="rounded-full bg-bgelev px-2 py-0.5 text-[10px] text-txtmut">—</span>
             </div>
-            <div class="relative w-full h-[380px] sm:h-[440px] rounded-2xl overflow-hidden bg-bgmain/60 border border-line/60">
+            <div class="grid grid-cols-3 gap-2 text-[10.5px] font-num">
+              <div class="rounded-xl bg-bgmain/55 border border-line/50 px-2.5 py-1.5 flex items-center justify-between">
+                <span class="text-txtmut font-sans">أعلى الفترة</span>
+                <span id="exRangeHigh" class="font-bold text-upgreen">—</span>
+              </div>
+              <div class="rounded-xl bg-bgmain/55 border border-line/50 px-2.5 py-1.5 flex items-center justify-between">
+                <span class="text-txtmut font-sans">أدنى الفترة</span>
+                <span id="exRangeLow" class="font-bold text-downred">—</span>
+              </div>
+              <div class="rounded-xl bg-bgmain/55 border border-line/50 px-2.5 py-1.5 flex items-center justify-between">
+                <span class="text-txtmut font-sans">تغيّر الفترة</span>
+                <span id="exRangeChg" class="font-bold text-txtmain">—</span>
+              </div>
+            </div>
+            <div id="exChartCanvasWrap" class="relative w-full h-[380px] sm:h-[440px] rounded-2xl overflow-hidden bg-bgmain/60 border border-line/60 transition-all duration-300">
               <div id="excoraChartContainer" class="w-full h-full"></div>
               <div id="exChartAxisCountdown" class="pointer-events-none absolute top-2 end-2 z-10 inline-flex items-center gap-1 rounded-md bg-slate-950/80 border border-sky-400/40 px-1.5 py-0.5 text-[10px] font-num font-bold text-sky-300 backdrop-blur-sm">--:--</div>
             </div>
@@ -1207,7 +1234,11 @@
       chartType: 'candle',
       showEma9: true,
       showEma21: true,
+      showSma50: false,
+      showBB: false,
+      showSR: true,
       showVol: true,
+      chartExpanded: false,
       profile: loadStore('excora_profile', { name: '', handle: '@trader', style: 'Swing', balance: 5000, risk: 1.5 }),
       watchlist: loadStore('excora_wl', ['BTC', 'XAU', 'SPX', 'EURUSD']),
       notes: loadStore('excora_notes', {}),
@@ -1755,7 +1786,7 @@
       lwLastBar.volume = (lwLastBar.volume || 1) + Math.max(0.5, Math.abs(newPrice - prev) * 12);
 
       try {
-        if (state.chartType === 'area') {
+        if (state.chartType === 'area' || state.chartType === 'line') {
           lwMainSeries.update({ time: lwLastBar.time, value: newPrice });
         } else {
           lwMainSeries.update({
@@ -1826,6 +1857,32 @@
           } catch {}
         }, 3500);
       }
+    }
+
+    function calcSMA(candles, period) {
+      const out = [];
+      for (let i = period - 1; i < candles.length; i++) {
+        let sum = 0;
+        for (let j = i - period + 1; j <= i; j++) sum += candles[j].close;
+        out.push({ time: candles[i].time, value: sum / period });
+      }
+      return out;
+    }
+
+    function calcBollinger(candles, period = 20, mult = 2) {
+      const upper = [], mid = [], lower = [];
+      for (let i = period - 1; i < candles.length; i++) {
+        let sum = 0;
+        for (let j = i - period + 1; j <= i; j++) sum += candles[j].close;
+        const mean = sum / period;
+        let sq = 0;
+        for (let j = i - period + 1; j <= i; j++) sq += (candles[j].close - mean) ** 2;
+        const sd = Math.sqrt(sq / period);
+        upper.push({ time: candles[i].time, value: mean + mult * sd });
+        mid.push({ time: candles[i].time, value: mean });
+        lower.push({ time: candles[i].time, value: mean - mult * sd });
+      }
+      return { upper, mid, lower };
     }
 
     function calcEMA(closes, period) {
@@ -2340,6 +2397,13 @@
           priceFormat: pf
         });
         lwMainSeries.setData(candles.map(c => ({ time: c.time, value: c.close })));
+      } else if (state.chartType === 'line') {
+        lwMainSeries = lwChart.addLineSeries({
+          color: '#38BDF8',
+          lineWidth: 2.2,
+          priceFormat: pf
+        });
+        lwMainSeries.setData(candles.map(c => ({ time: c.time, value: c.close })));
       } else {
         lwMainSeries = lwChart.addCandlestickSeries({
           upColor: '#10B981',
@@ -2373,6 +2437,38 @@
       if (state.showEma21) {
         lwEma21 = lwChart.addLineSeries({ color: '#F59E0B', lineWidth: 1.6, priceLineVisible: false, lastValueVisible: false });
         lwEma21.setData(calcEMA(candles, 21));
+      }
+      if (state.showSma50 && candles.length >= 50) {
+        const sma50 = lwChart.addLineSeries({ color: '#A78BFA', lineWidth: 1.8, priceLineVisible: false, lastValueVisible: false });
+        sma50.setData(calcSMA(candles, 50));
+      }
+      if (state.showBB && candles.length >= 20) {
+        const bb = calcBollinger(candles, 20, 2);
+        const bbU = lwChart.addLineSeries({ color: 'rgba(34,211,238,0.55)', lineWidth: 1, lineStyle: 2, priceLineVisible: false, lastValueVisible: false });
+        const bbL = lwChart.addLineSeries({ color: 'rgba(34,211,238,0.55)', lineWidth: 1, lineStyle: 2, priceLineVisible: false, lastValueVisible: false });
+        bbU.setData(bb.upper);
+        bbL.setData(bb.lower);
+      }
+      if (state.showSR && candles.length >= 10) {
+        const rec = candles.slice(-30);
+        const supLvl = Math.min(...rec.map(c => c.low));
+        const resLvl = Math.max(...rec.map(c => c.high));
+        lwMainSeries.createPriceLine({ price: supLvl, color: '#10B981', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: state.lang === 'ar' ? 'دعم' : 'SUP' });
+        lwMainSeries.createPriceLine({ price: resLvl, color: '#F43F5E', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: state.lang === 'ar' ? 'مقاومة' : 'RES' });
+      }
+      if (candles.length >= 2) {
+        const rHi = Math.max(...candles.map(c => c.high));
+        const rLo = Math.min(...candles.map(c => c.low));
+        const rChg = ((candles[candles.length - 1].close - candles[0].open) / candles[0].open) * 100;
+        const hiEl = document.getElementById('exRangeHigh');
+        const loEl = document.getElementById('exRangeLow');
+        const chEl = document.getElementById('exRangeChg');
+        if (hiEl) hiEl.textContent = fmtPrice(rHi);
+        if (loEl) loEl.textContent = fmtPrice(rLo);
+        if (chEl) {
+          chEl.textContent = `${rChg >= 0 ? '+' : ''}${rChg.toFixed(2)}%`;
+          chEl.className = `font-bold ${rChg >= 0 ? 'text-upgreen' : 'text-downred'}`;
+        }
       }
 
       const ohlcEl = document.getElementById('exChartOhlc');
@@ -2804,6 +2900,61 @@
         document.getElementById('chartTypeAreaBtn').className = 'rounded px-2 py-1 text-[10.5px] font-bold bg-exblue text-white keep-white';
         document.getElementById('chartTypeCandleBtn').className = 'rounded px-2 py-1 text-[10.5px] text-txtmut hover:text-txtmain';
         renderChartTab();
+      });
+      const lineBtn = document.getElementById('chartTypeLineBtn');
+      const setTypeBtnClasses = (activeId) => {
+        ['chartTypeCandleBtn', 'chartTypeAreaBtn', 'chartTypeLineBtn'].forEach(bid => {
+          const el = document.getElementById(bid);
+          if (!el) return;
+          el.className = bid === activeId
+            ? 'rounded px-2 py-1 text-[10.5px] font-bold bg-exblue text-white keep-white'
+            : 'rounded px-2 py-1 text-[10.5px] text-txtmut hover:text-txtmain';
+        });
+      };
+      if (lineBtn) lineBtn.addEventListener('click', () => { state.chartType = 'line'; setTypeBtnClasses('chartTypeLineBtn'); renderChartTab(); });
+      document.getElementById('chartTypeCandleBtn')?.addEventListener('click', () => setTypeBtnClasses('chartTypeCandleBtn'));
+      document.getElementById('chartTypeAreaBtn')?.addEventListener('click', () => setTypeBtnClasses('chartTypeAreaBtn'));
+      document.getElementById('toggleSma50Btn')?.addEventListener('click', e => {
+        state.showSma50 = !state.showSma50;
+        e.currentTarget.style.opacity = state.showSma50 ? '1' : '0.45';
+        renderChartTab();
+      });
+      document.getElementById('toggleBbBtn')?.addEventListener('click', e => {
+        state.showBB = !state.showBB;
+        e.currentTarget.style.opacity = state.showBB ? '1' : '0.45';
+        renderChartTab();
+      });
+      document.getElementById('toggleSrBtn')?.addEventListener('click', e => {
+        state.showSR = !state.showSR;
+        e.currentTarget.style.opacity = state.showSR ? '1' : '0.45';
+        renderChartTab();
+      });
+      document.getElementById('fitChartBtn')?.addEventListener('click', () => {
+        try { lwChart?.timeScale().fitContent(); } catch {}
+      });
+      document.getElementById('expandChartBtn')?.addEventListener('click', e => {
+        state.chartExpanded = !state.chartExpanded;
+        const wrap = document.getElementById('exChartCanvasWrap');
+        if (wrap) {
+          wrap.classList.toggle('h-[380px]', !state.chartExpanded);
+          wrap.classList.toggle('sm:h-[440px]', !state.chartExpanded);
+          wrap.classList.toggle('h-[70vh]', state.chartExpanded);
+        }
+        const ic = e.currentTarget.querySelector('i');
+        if (ic) ic.setAttribute('data-lucide', state.chartExpanded ? 'minimize-2' : 'maximize-2');
+        if (window.lucide) lucide.createIcons();
+        setTimeout(() => { try { lwChart?.resize(document.getElementById('excoraChartContainer').clientWidth, document.getElementById('excoraChartContainer').clientHeight); } catch {} }, 180);
+      });
+      document.getElementById('snapChartBtn')?.addEventListener('click', () => {
+        try {
+          if (!lwChart || !lwChart.takeScreenshot) return;
+          const c = lwChart.takeScreenshot();
+          const a = document.createElement('a');
+          a.href = c.toDataURL('image/png');
+          a.download = `EXCORA_${state.assetId}_${state.tf}.png`;
+          a.click();
+          if (typeof toast === 'function') toast(state.lang === 'ar' ? 'تم حفظ صورة الشارت' : 'Chart snapshot saved', 'ok');
+        } catch {}
       });
       document.getElementById('toggleEma9Btn').addEventListener('click', e => {
         state.showEma9 = !state.showEma9;
