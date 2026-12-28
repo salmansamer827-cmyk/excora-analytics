@@ -232,6 +232,9 @@
           <i data-lucide="download" class="h-3.5 w-3.5"></i>
           <span data-i18n="install_btn">تثبيت</span>
         </button>
+        <button id="profileBtn" class="rounded-lg border border-line bg-surface p-1.5 text-slate-200 hover:border-skycore transition" aria-label="Profile" title="Profile">
+          <i data-lucide="user" class="h-3.5 w-3.5"></i>
+        </button>
         <button id="shareBtn" class="rounded-lg border border-line bg-surface p-1.5 text-slate-200 hover:border-skycore transition" aria-label="Share" title="Share">
           <i data-lucide="share-2" class="h-3.5 w-3.5"></i>
         </button>
@@ -651,6 +654,107 @@
       </div>
     </section>
 
+
+    <!-- USER PROFILE & WORKSPACE DASHBOARD TAB -->
+    <section id="tab-profile" class="tab-panel hidden fade-in space-y-4">
+      <!-- Profile Header Card -->
+      <div class="panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div id="profileAvatar" class="h-14 w-14 rounded-2xl bg-skycore/15 border border-skycore/30 flex items-center justify-center font-brand text-xl font-bold text-sky-400 shrink-0">EX</div>
+          <div class="space-y-0.5">
+            <h2 id="profileDisplayName" class="text-lg sm:text-xl font-bold text-white" data-i18n="prof_guest">متداول EXCORA</h2>
+            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+              <span id="profileHandle" class="font-num">@trader</span>
+              <span>·</span>
+              <span id="profileStyleBadge" class="rounded-full bg-card border border-line px-2 py-0.5 text-[10px] font-semibold text-slate-300">Swing</span>
+            </div>
+          </div>
+        </div>
+        <button id="backHomeFromProfile" class="rounded-xl border border-line bg-card px-4 py-2 text-xs font-semibold text-slate-200 hover:border-skycore transition self-start sm:self-center" data-i18n="prof_back">العودة للرئيسية</button>
+      </div>
+
+      <!-- Real Workspace Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+        <div class="panel rounded-2xl p-3.5">
+          <div class="text-[11px] text-slate-400" data-i18n="prof_wl">قائمة المراقبة</div>
+          <div id="profStatWl" class="font-num mt-0.5 text-xl font-bold text-white">0</div>
+        </div>
+        <div class="panel rounded-2xl p-3.5">
+          <div class="text-[11px] text-slate-400" data-i18n="prof_trades">الصفقات المسجلة</div>
+          <div id="profStatTrades" class="font-num mt-0.5 text-xl font-bold text-white">0</div>
+        </div>
+        <div class="panel rounded-2xl p-3.5">
+          <div class="text-[11px] text-slate-400" data-i18n="prof_notes">ملاحظات التحليل</div>
+          <div id="profStatNotes" class="font-num mt-0.5 text-xl font-bold text-white">0</div>
+        </div>
+        <div class="panel rounded-2xl p-3.5">
+          <div class="text-[11px] text-slate-400" data-i18n="prof_alerts">التنبيهات النشطة</div>
+          <div id="profStatAlerts" class="font-num mt-0.5 text-xl font-bold text-sky-400">0</div>
+        </div>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-12">
+        <!-- Edit Profile & Default Risk Settings -->
+        <div class="lg:col-span-7 panel rounded-2xl p-5 space-y-4">
+          <h3 class="text-sm font-bold text-white" data-i18n="prof_edit_title">بيانات الحساب وإعدادات التداول</h3>
+          <form id="profileForm" class="space-y-3 text-xs sm:text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1" data-i18n="prof_name_lbl">الاسم المعروض</label>
+                <input id="profNameInput" type="text" maxlength="40" data-i18n-ph="prof_name_ph" placeholder="الاسم الكامل" class="w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1" data-i18n="prof_handle_lbl">اسم المستخدم (@)</label>
+                <input id="profHandleInput" type="text" maxlength="24" placeholder="@trader" class="font-num w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none text-start" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1" data-i18n="prof_style_lbl">أسلوب التداول</label>
+                <select id="profStyleInput" class="w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none">
+                  <option value="Scalping">Scalping (مضاربة سريعة)</option>
+                  <option value="Day Trading">Day Trading (يومي)</option>
+                  <option value="Swing" selected>Swing (متأرجح)</option>
+                  <option value="Investing">Investing (استثمار طويل)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1" data-i18n="prof_bal_lbl">رأس المال الافتراضي (USD)</label>
+                <input id="profBalanceInput" type="number" min="1" step="100" value="5000" class="font-num w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none text-start" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1" data-i18n="prof_risk_lbl">نسبة المخاطرة الافتراضية (%)</label>
+                <input id="profRiskInput" type="number" min="0.1" max="50" step="0.1" value="1.5" class="font-num w-full rounded-xl border border-line bg-card px-3 py-2 text-white focus:border-skycore focus:outline-none text-start" />
+              </div>
+            </div>
+            <button type="submit" class="w-full sm:w-auto rounded-xl bg-skycore px-6 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-blue-500 transition" data-i18n="prof_save">حفظ الإعدادات ومزامنة الحاسبة</button>
+          </form>
+        </div>
+
+        <!-- Storage, Data & Cloud Sync Status -->
+        <div class="lg:col-span-5 panel rounded-2xl p-5 space-y-4">
+          <h3 class="text-sm font-bold text-white" data-i18n="prof_data_title">إدارة البيانات والتخزين</h3>
+          <div class="panel-soft rounded-xl p-3.5 text-xs text-slate-300 leading-relaxed space-y-1">
+            <div class="font-bold text-white" data-i18n="prof_local_title">وضع التخزين الحالي: محلي على هذا الجهاز</div>
+            <p class="text-[11px] text-slate-400" data-i18n="prof_local_desc">تُحفظ إعداداتك ودفتر صفقاتك وملاحظاتك محلياً في متصفحك. لتفعيل حسابات متعددة المستخدمين وتسجيل دخول حقيقي سحابياً، يمكن ربط المنصة لاحقاً بقاعدة بيانات Supabase أو Firebase.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button id="profBackupBtn" type="button" class="rounded-xl border border-line bg-card py-2.5 font-semibold text-slate-200 hover:border-skycore transition" data-i18n="prof_backup_btn">تصدير نسخة JSON</button>
+            <label class="rounded-xl border border-line bg-card py-2.5 font-semibold text-slate-200 hover:border-skycore transition text-center cursor-pointer">
+              <span data-i18n="prof_restore_btn">استرجاع نسخة</span>
+              <input id="profRestoreInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+          <button id="profResetToggleBtn" type="button" class="w-full rounded-xl border border-coralcore/40 bg-coralcore/10 py-2.5 text-xs font-bold text-coralcore hover:bg-coralcore hover:text-white transition" data-i18n="prof_clear_btn">مسح البيانات المحلية</button>
+          <div id="profResetConfirm" class="hidden rounded-xl border border-coralcore/50 bg-rose-950/30 p-3 space-y-2 text-xs">
+            <div class="text-slate-200" data-i18n="prof_clear_confirm_txt">هل أنت متأكد من حذف كل الصفقات والملاحظات والتنبيهات من هذا الجهاز؟</div>
+            <div class="flex gap-2">
+              <button id="profConfirmResetBtn" type="button" class="flex-1 rounded-lg bg-coralcore py-1.5 font-bold text-white" data-i18n="prof_yes_clear">نعم، امسح</button>
+              <button id="profCancelResetBtn" type="button" class="flex-1 rounded-lg border border-line bg-card py-1.5 font-semibold text-slate-200" data-i18n="prof_cancel">إلغاء</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="hidden md:block mt-auto border-t border-line bg-jet/80 py-4 px-4 text-center text-xs text-slate-400" data-i18n="footer_txt">
@@ -712,7 +816,7 @@
         id_title: 'الأفكار التحليلية', bias_bull: 'صعودي (Bullish)', bias_bear: 'هبوطي (Bearish)', bias_neutral: 'محايد (Neutral)',
         id_text_ph: 'اكتب فكرتك التحليلية ومستويات الدعم والمقاومة...', id_post: 'نشر الفكرة', cal_title: 'التقويم الاقتصادي (الأخبار المهمة)',
         open_chart_lbl: 'افتح الشارت ↗', in_chart_lbl: 'بالشارت', analyze_btn: 'تحليل',
-        sess_open: 'مفتوح', sess_closed: 'مغلق', sess_247: '24/7', pulse_top: 'الأعلى صعوداً', pulse_low: 'الأكثر تراجعاً', pulse_sessions: 'جلسات مفتوحة', rr_excellent: 'ممتاز', rr_good: 'جيد', rr_low: 'منخفض'
+        sess_open: 'مفتوح', sess_closed: 'مغلق', sess_247: '24/7', pulse_top: 'الأعلى صعوداً', pulse_low: 'الأكثر تراجعاً', pulse_sessions: 'جلسات مفتوحة', rr_excellent: 'ممتاز', rr_good: 'جيد', rr_low: 'منخفض', prof_guest: 'متداول EXCORA', prof_back: 'العودة للرئيسية', prof_wl: 'قائمة المراقبة', prof_trades: 'الصفقات المسجلة', prof_notes: 'ملاحظات التحليل', prof_alerts: 'التنبيهات النشطة', prof_edit_title: 'بيانات الحساب وإعدادات التداول', prof_name_lbl: 'الاسم المعروض', prof_name_ph: 'الاسم الكامل', prof_handle_lbl: 'اسم المستخدم (@)', prof_style_lbl: 'أسلوب التداول', prof_bal_lbl: 'رأس المال الافتراضي (USD)', prof_risk_lbl: 'نسبة المخاطرة الافتراضية (%)', prof_save: 'حفظ الإعدادات ومزامنة الحاسبة', prof_data_title: 'إدارة البيانات والتخزين', prof_local_title: 'وضع التخزين الحالي: محلي على هذا الجهاز', prof_local_desc: 'تُحفظ إعداداتك ودفتر صفقاتك وملاحظاتك محلياً في متصفحك. لتفعيل حسابات متعددة المستخدمين وتسجيل دخول حقيقي سحابياً، يمكن ربط المنصة لاحقاً بقاعدة بيانات Supabase أو Firebase.', prof_backup_btn: 'تصدير نسخة JSON', prof_restore_btn: 'استرجاع نسخة', prof_clear_btn: 'مسح البيانات المحلية', prof_clear_confirm_txt: 'هل أنت متأكد من حذف كل الصفقات والملاحظات والتنبيهات من هذا الجهاز؟', prof_yes_clear: 'نعم، امسح', prof_cancel: 'إلغاء'
       },
       en: {
         brand_sub: 'Global Market Analytics', install_btn: 'Install',
@@ -741,7 +845,7 @@
         id_title: 'Trade Ideas', bias_bull: 'Bullish', bias_bear: 'Bearish', bias_neutral: 'Neutral',
         id_text_ph: 'Share your chart thesis & key levels...', id_post: 'Post Idea', cal_title: 'Economic Calendar (Key Events)',
         open_chart_lbl: 'Open Chart ↗', in_chart_lbl: 'Chart', analyze_btn: 'Analyze',
-        sess_open: 'OPEN', sess_closed: 'CLOSED', sess_247: '24/7', pulse_top: 'Top Gainer', pulse_low: 'Top Mover', pulse_sessions: 'Open Sessions', rr_excellent: 'Strong', rr_good: 'Balanced', rr_low: 'Tight'
+        sess_open: 'OPEN', sess_closed: 'CLOSED', sess_247: '24/7', pulse_top: 'Top Gainer', pulse_low: 'Top Mover', pulse_sessions: 'Open Sessions', rr_excellent: 'Strong', rr_good: 'Balanced', rr_low: 'Tight', prof_guest: 'EXCORA Trader', prof_back: 'Back Home', prof_wl: 'Watchlist', prof_trades: 'Logged Trades', prof_notes: 'Analyst Notes', prof_alerts: 'Active Alerts', prof_edit_title: 'Profile & Trading Defaults', prof_name_lbl: 'Display Name', prof_name_ph: 'Your name', prof_handle_lbl: 'Handle (@)', prof_style_lbl: 'Trading Style', prof_bal_lbl: 'Default Balance (USD)', prof_risk_lbl: 'Default Risk (%)', prof_save: 'Save & Sync Calculator', prof_data_title: 'Data & Storage', prof_local_title: 'Storage Mode: Local on this device', prof_local_desc: 'Your profile, journal, and notes are stored locally in your browser. To enable real multi-user cloud accounts and login, connect Supabase or Firebase later.', prof_backup_btn: 'Export JSON', prof_restore_btn: 'Restore JSON', prof_clear_btn: 'Clear Local Data', prof_clear_confirm_txt: 'Delete all logged trades, notes, and alerts from this device?', prof_yes_clear: 'Yes, Clear', prof_cancel: 'Cancel'
       }
     };
 
@@ -784,6 +888,7 @@
       customTv: null,
       tf: 'D',
       chartMode: 'tv',
+      profile: loadStore('excora_profile', { name: '', handle: '@trader', style: 'Swing', balance: 5000, risk: 1.5 }),
       watchlist: loadStore('excora_wl', ['BTC', 'XAU', 'SPX', 'EURUSD']),
       notes: loadStore('excora_notes', {}),
       journal: loadStore('excora_journal', []),
@@ -1092,6 +1197,7 @@
         if (state.ideasSub === 'calendar' && !state.calendarMounted) mountEconomicCalendar();
       }
       if (tab === 'calc') calculateRisk();
+      if (tab === 'profile') renderProfile();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1478,6 +1584,29 @@
         </div>`).join('') : `<div class="text-xs text-slate-400 text-center py-4">${state.lang === 'ar' ? 'لا توجد أفكار بعد.' : 'No ideas posted yet.'}</div>`;
     }
 
+    function renderProfile() {
+      const p = state.profile || {};
+      const displayName = (p.name || '').trim() || t('prof_guest');
+      const handle = (p.handle || '@trader').trim() || '@trader';
+      document.getElementById('profileDisplayName').textContent = displayName;
+      document.getElementById('profileHandle').textContent = handle.startsWith('@') ? handle : '@' + handle;
+      document.getElementById('profileStyleBadge').textContent = p.style || 'Swing';
+      const initials = displayName.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'EX';
+      document.getElementById('profileAvatar').textContent = initials;
+
+      document.getElementById('profNameInput').value = p.name || '';
+      document.getElementById('profHandleInput').value = handle.startsWith('@') ? handle : '@' + handle;
+      document.getElementById('profStyleInput').value = p.style || 'Swing';
+      document.getElementById('profBalanceInput').value = p.balance || 5000;
+      document.getElementById('profRiskInput').value = p.risk || 1.5;
+
+      document.getElementById('profStatWl').textContent = state.watchlist.length;
+      document.getElementById('profStatTrades').textContent = state.journal.length;
+      document.getElementById('profStatNotes').textContent = Object.values(state.notes || {}).filter(Boolean).length;
+      document.getElementById('profStatAlerts').textContent = state.alerts.filter(a => !a.triggered).length;
+      document.getElementById('profResetConfirm').classList.add('hidden');
+    }
+
     function applyTheme(reRenderWidgets = false) {
       const isLight = state.theme === 'light';
       document.documentElement.classList.toggle('light', isLight);
@@ -1540,6 +1669,35 @@
 
       document.getElementById('brandBtn').addEventListener('click', () => switchTab('overview'));
       document.querySelectorAll('.nav-btn, .bnav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.getElementById('profileBtn').addEventListener('click', () => switchTab('profile'));
+      document.getElementById('backHomeFromProfile').addEventListener('click', () => switchTab('overview'));
+      document.getElementById('profBackupBtn').addEventListener('click', backupWorkspaceJSON);
+      document.getElementById('profRestoreInput').addEventListener('change', e => restoreWorkspaceJSON(e.target.files?.[0]));
+      document.getElementById('profResetToggleBtn').addEventListener('click', () => document.getElementById('profResetConfirm').classList.toggle('hidden'));
+      document.getElementById('profCancelResetBtn').addEventListener('click', () => document.getElementById('profResetConfirm').classList.add('hidden'));
+      document.getElementById('profConfirmResetBtn').addEventListener('click', () => {
+        state.journal = []; state.notes = {}; state.alerts = []; state.ideas = [];
+        saveStore('excora_journal', []); saveStore('excora_notes', {}); saveStore('excora_alerts', []); saveStore('excora_ideas', []);
+        renderProfile();
+        renderOverview();
+        toast(state.lang === 'ar' ? 'تم مسح البيانات المحلية.' : 'Local data cleared.', 'ok');
+      });
+      document.getElementById('profileForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.profile = {
+          name: document.getElementById('profNameInput').value.trim(),
+          handle: document.getElementById('profHandleInput').value.trim() || '@trader',
+          style: document.getElementById('profStyleInput').value,
+          balance: parseFloat(document.getElementById('profBalanceInput').value) || 5000,
+          risk: parseFloat(document.getElementById('profRiskInput').value) || 1.5
+        };
+        saveStore('excora_profile', state.profile);
+        document.getElementById('calcBalance').value = state.profile.balance;
+        document.getElementById('calcRiskPct').value = state.profile.risk;
+        calculateRisk();
+        renderProfile();
+        toast(state.lang === 'ar' ? 'تم حفظ الإعدادات ومزامنة الحاسبة.' : 'Profile saved & calculator synced.', 'ok');
+      });
       document.getElementById('shareBtn').addEventListener('click', shareApp);
       document.getElementById('themeBtn').addEventListener('click', () => {
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
