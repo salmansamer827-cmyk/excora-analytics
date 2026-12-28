@@ -1,9 +1,35 @@
+  <!-- EXCORA Floating Glass Navigation Dock -->
+  <div class="fixed bottom-3 inset-x-0 z-40 px-3 pointer-events-none bottom-nav-pad">
+    <nav class="dock-nav pointer-events-auto mx-auto max-w-md rounded-2xl p-1.5 grid grid-cols-5 gap-1">
+      <button data-tab="overview" class="bnav-btn bnav-active flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-bold text-txtmut">
+        <i data-lucide="compass" class="h-[18px] w-[18px]"></i>
+        <span data-i18n="bnav_home">الرئيسية</span>
+      </button>
+      <button data-tab="charts" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
+        <i data-lucide="candlestick-chart" class="h-[18px] w-[18px]"></i>
+        <span data-i18n="bnav_charts">الشارت</span>
+      </button>
+      <button data-tab="calc" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
+        <i data-lucide="sliders-horizontal" class="h-[18px] w-[18px]"></i>
+        <span data-i18n="bnav_calc">الحاسبة</span>
+      </button>
+      <button data-tab="journal" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
+        <i data-lucide="book-open-check" class="h-[18px] w-[18px]"></i>
+        <span data-i18n="bnav_journal">الدفتر</span>
+      </button>
+      <button data-tab="ideas" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
+        <i data-lucide="calendar-clock" class="h-[18px] w-[18px]"></i>
+        <span data-i18n="bnav_ideas">التقويم</span>
+      </button>
+    </nav>
+  </div>
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#181A20" />
+  <meta name="theme-color" content="#07090F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
@@ -20,15 +46,15 @@
       theme: {
         extend: {
           colors: {
-            bgmain: '#181A20',
-            bgcard: '#1E2329',
-            bgelev: '#2B3139',
-            line: '#2B3139',
-            txtmain: '#EAECEF',
-            txtmut: '#848E9C',
+            bgmain: '#07090F',
+            bgcard: '#0E121C',
+            bgelev: '#161C2B',
+            line: '#1F293D',
+            txtmain: '#F1F5F9',
+            txtmut: '#7C8BA1',
             exblue: '#3B82F6',
-            upgreen: '#0ECB81',
-            downred: '#F6465D',
+            upgreen: '#10B981',
+            downred: '#F43F5E',
           },
           fontFamily: {
             sans: ['IBM Plex Sans Arabic', 'Inter', 'sans-serif'],
@@ -41,8 +67,10 @@
   </script>
   <style>
     html, body {
-      background-color: #181A20;
-      color: #EAECEF;
+      background-color: #07090F;
+      background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(37, 99, 235, 0.12), transparent 65%);
+      background-attachment: fixed;
+      color: #F1F5F9;
       font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -55,104 +83,129 @@
       display: inline-block;
     }
     .ex-card {
-      background-color: #202630;
-      border: 1px solid rgba(255, 255, 255, 0.055);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+      background: linear-gradient(180deg, rgba(16, 22, 35, 0.94) 0%, rgba(12, 16, 26, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.10);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .ex-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0E1526 0%, #0B101D 55%, #091326 100%);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(125, 211, 252, 0.10);
+    }
+    .ex-hero::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: -40px;
+      top: -60px;
+      width: 210px;
+      height: 210px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.20) 0%, transparent 70%);
+      pointer-events: none;
     }
     .ex-bento {
-      background: linear-gradient(180deg, #242A34 0%, #1F252E 100%);
-      border: 1px solid rgba(255, 255, 255, 0.055);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
-      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease;
+      background: linear-gradient(180deg, #101726 0%, #0D1220 100%);
+      border: 1px solid rgba(148, 163, 184, 0.11);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
     }
     .ex-bento:active { transform: scale(0.975); }
-    .ex-bento:hover { border-color: rgba(59, 130, 246, 0.45); }
+    .ex-bento:hover { border-color: rgba(56, 189, 248, 0.42); }
     .ex-card-soft {
-      background-color: #2B3139;
+      background-color: #161C2B;
     }
-    .bnav-btn { position: relative; }
-    .bnav-active { color: #3B82F6 !important; font-weight: 700 !important; }
-    .bnav-active::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      inset-inline: 28%;
-      height: 2px;
-      border-radius: 0 0 9999px 9999px;
-      background: #3B82F6;
+    .dock-nav {
+      background: rgba(12, 16, 26, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
-    .seg-shell {
-      background-color: #252B34;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+    .bnav-btn { position: relative; border-radius: 14px; transition: all 0.18s ease; }
+    .bnav-active {
+      color: #60A5FA !important;
+      font-weight: 700 !important;
+      background: rgba(59, 130, 246, 0.14);
     }
-    .seg-active {
-      background-color: #363E4A !important;
-      color: #EAECEF !important;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+    .pill-track {
+      background: rgba(14, 18, 28, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.10);
+    }
+    .cat-btn {
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 600;
+      transition: all 0.16s ease;
     }
     .strip-active {
-      color: #EAECEF !important;
+      color: #FFFFFF !important;
+      background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+      box-shadow: 0 3px 12px rgba(37, 99, 235, 0.36);
       font-weight: 700;
-      position: relative;
-    }
-    .strip-active::after {
-      content: '';
-      position: absolute;
-      bottom: -9px;
-      inset-inline: 8%;
-      height: 2.5px;
-      border-radius: 9999px;
-      background: #3B82F6;
     }
     .bento-dots { display: flex; align-items: center; justify-content: center; gap: 4px; }
     .bento-dot {
       width: 4px;
       height: 4px;
       border-radius: 9999px;
-      background: rgba(132, 142, 156, 0.42);
+      background: rgba(148, 163, 184, 0.35);
       transition: all 0.2s ease;
     }
     .bento-dot.active {
-      width: 12px;
-      background: #EAECEF;
+      width: 14px;
+      background: #38BDF8;
     }
     .btn-primary-cta {
-      background: linear-gradient(180deg, #4B8DF8 0%, #2563EB 100%);
-      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.30);
+      background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.38);
     }
-    .btn-primary-cta:hover { background: linear-gradient(180deg, #60A5FA 0%, #3B82F6 100%); }
+    .btn-primary-cta:hover { filter: brightness(1.08); }
     .btn-soft-action {
-      background-color: #2B3139;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(22, 28, 43, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.16);
     }
-    .btn-soft-action:hover { border-color: rgba(59, 130, 246, 0.4); }
+    .btn-soft-action:hover { border-color: rgba(56, 189, 248, 0.45); }
     .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 34px;
-      width: 34px;
-      border-radius: 10px;
-      color: #A1AAB7;
-      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+      height: 36px;
+      width: 36px;
+      border-radius: 11px;
+      background: rgba(14, 18, 28, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      color: #94A3B8;
+      transition: border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
     }
-    .icon-btn:hover { background-color: #252B34; color: #EAECEF; }
-    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn:hover { border-color: rgba(56, 189, 248, 0.4); color: #F1F5F9; }
+    .icon-btn:active { transform: scale(0.93); }
     .chg-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-width: 72px;
-      border-radius: 7px;
-      padding: 6px 8px;
-      font-size: 11.5px;
+      border-radius: 9999px;
+      padding: 5px 10px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: -0.01em;
     }
+    .chg-up {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      color: #34D399 !important;
+    }
+    .chg-down {
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.34);
+      color: #FB7185 !important;
+    }
     .asset-badge {
-      height: 32px;
-      width: 32px;
-      border-radius: 9999px;
+      height: 34px;
+      width: 34px;
+      border-radius: 11px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -160,8 +213,15 @@
       font-size: 10px;
       font-weight: 700;
       flex-shrink: 0;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
+    .market-row { position: relative; }
+    .row-edge-up { box-shadow: inset -2.5px 0 0 rgba(16, 185, 129, 0.72); }
+    .row-edge-down { box-shadow: inset -2.5px 0 0 rgba(244, 63, 94, 0.72); }
+    html[dir="ltr"] .row-edge-up { box-shadow: inset 2.5px 0 0 rgba(16, 185, 129, 0.72); }
+    html[dir="ltr"] .row-edge-down { box-shadow: inset 2.5px 0 0 rgba(244, 63, 94, 0.72); }
+    .seg-shell { display: none; }
     .custom-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
     .custom-scroll::-webkit-scrollbar-thumb { background: #2B3139; border-radius: 9999px; }
     .no-scroll::-webkit-scrollbar { display: none; }
@@ -174,7 +234,7 @@
     @media (max-width: 640px) { .tv-frame { height: 410px; min-height: 360px; } }
     .tv-ta-frame { height: 400px; width: 100%; }
     .tv-cal-frame { height: 500px; width: 100%; }
-    .pb-safe-nav { padding-bottom: calc(4.8rem + env(safe-area-inset-bottom, 0px)); }
+    .pb-safe-nav { padding-bottom: calc(5.8rem + env(safe-area-inset-bottom, 0px)); }
     .bottom-nav-pad { padding-bottom: env(safe-area-inset-bottom, 0px); }
 
     /* Binance-style Launch Splash Screen */
@@ -195,34 +255,27 @@
     .splash-word-anim { opacity: 0; animation: splashPop 0.45s 0.12s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
     /* Light Mode Theme */
-    html.light, html.light body { background-color: #F5F7FA; color: #181A20; }
-    html.light header, html.light nav, html.light footer {
-      background-color: #FFFFFF !important;
-      border-color: #E6E8EA !important;
-    }
-    html.light .bg-bgmain { background-color: #F5F7FA !important; }
-    html.light .ex-card { background-color: #FFFFFF !important; border-color: #E6E8EA !important; }
-    html.light .ex-card-soft, html.light .bg-bgelev { background-color: #F0F2F5 !important; }
+    html.light, html.light body { background-color: #F4F6FA; background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(37, 99, 235, 0.07), transparent 65%); color: #0F172A; }
+    html.light header { background-color: rgba(255, 255, 255, 0.88) !important; border-color: #E2E8F0 !important; }
+    html.light .bg-bgmain { background-color: #F4F6FA !important; }
+    html.light .ex-card, html.light .ex-bento { background: #FFFFFF !important; border-color: #E2E8F0 !important; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important; }
+    html.light .ex-hero { background: linear-gradient(135deg, #FFFFFF 0%, #EEF4FF 100%) !important; border-color: rgba(37, 99, 235, 0.22) !important; box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07) !important; }
+    html.light .dock-nav { background: rgba(255, 255, 255, 0.90) !important; border-color: #E2E8F0 !important; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12) !important; }
+    html.light .pill-track { background: #EEF2F6 !important; border-color: #E2E8F0 !important; }
+    html.light .ex-card-soft, html.light .bg-bgelev { background-color: #EEF2F6 !important; }
     html.light .bg-bgcard { background-color: #FFFFFF !important; }
-    html.light .border-line, html.light .divide-line > :not([hidden]) ~ :not([hidden]) { border-color: #E6E8EA !important; }
-    html.light .text-txtmain, html.light .text-white:not(.bg-exblue):not(.keep-white) { color: #181A20 !important; }
-    html.light .text-txtmut { color: #707A8A !important; }
-    html.light .strip-active { color: #181A20 !important; }
-    html.light .seg-shell { background-color: #EAECEF !important; border-color: #DCE0E5 !important; }
-    html.light .seg-active { background-color: #FFFFFF !important; color: #181A20 !important; box-shadow: 0 1px 3px rgba(0,0,0,0.10); }
-    html.light .ex-bento { background: #FFFFFF !important; border-color: #E6E8EA !important; box-shadow: 0 2px 8px rgba(15,23,42,0.05); }
-    html.light .bento-dot.active { background: #181A20 !important; }
-    html.light .btn-soft-action { background-color: #EEF1F5 !important; border-color: #DDE1E6 !important; color: #181A20 !important; }
-    html.light .icon-btn { color: #5E6673 !important; }
-    html.light .icon-btn:hover { background-color: #EEF1F5 !important; color: #181A20 !important; }
-    html.light input, html.light select, html.light textarea {
-      background-color: #F5F7FA !important;
-      border-color: #D8DCE1 !important;
-      color: #181A20 !important;
-    }
+    html.light .border-line, html.light .divide-line > :not([hidden]) ~ :not([hidden]) { border-color: #E2E8F0 !important; }
+    html.light .text-txtmain, html.light .text-white:not(.bg-exblue):not(.keep-white):not(.strip-active) { color: #0F172A !important; }
+    html.light .text-txtmut { color: #64748B !important; }
+    html.light .strip-active { color: #FFFFFF !important; }
+    html.light .bnav-active { background: rgba(37, 99, 235, 0.10) !important; color: #2563EB !important; }
+    html.light .chg-up { color: #059669 !important; background: rgba(16, 185, 129, 0.10) !important; border-color: rgba(16, 185, 129, 0.30) !important; }
+    html.light .chg-down { color: #E11D48 !important; background: rgba(244, 63, 94, 0.10) !important; border-color: rgba(244, 63, 94, 0.30) !important; }
+    html.light .icon-btn, html.light .btn-soft-action { background: #F1F5F9 !important; border-color: #E2E8F0 !important; color: #334155 !important; }
+    html.light input, html.light select, html.light textarea { background-color: #FFFFFF !important; border-color: #CBD5E1 !important; color: #0F172A !important; }
     html.light #excoraSplash { background: #FFFFFF; }
-    html.light #excoraSplash .text-white { color: #181A20 !important; }
-    html.light #toast { background-color: #FFFFFF !important; color: #181A20 !important; border-color: #E6E8EA !important; }
+    html.light #excoraSplash .text-white { color: #0F172A !important; }
+    html.light #toast { background-color: #FFFFFF !important; color: #0F172A !important; border-color: #E2E8F0 !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -238,35 +291,30 @@
   <!-- Toast -->
   <div id="toast" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 md:translate-x-0 md:left-5 z-50 hidden w-[90%] max-w-sm rounded-xl border border-line bg-bgcard px-4 py-3 text-xs sm:text-sm font-semibold text-txtmain shadow-2xl text-center md:text-start"></div>
 
-  <!-- Binance-Style Top Header -->
-  <header class="sticky top-0 z-40 bg-bgmain/95 backdrop-blur-md border-b border-line/50">
-    <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3.5 py-2.5 sm:px-4">
-      <!-- Right (in RTL): Avatar + Brand + Alerts Shortcut -->
-      <div class="flex items-center gap-2">
-        <button id="profileBtn" class="relative h-9 w-9 rounded-full overflow-hidden bg-black border border-white/15 flex items-center justify-center shrink-0 ring-2 ring-transparent hover:ring-exblue/50 transition" aria-label="Profile">
-          <img src="icons/icon-512.png" alt="EXCORA" class="h-full w-full object-cover" />
-        </button>
+  <!-- EXCORA Signature Minimal Header -->
+  <header class="sticky top-0 z-40 bg-bgmain/80 backdrop-blur-xl border-b border-line/60">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-2.5 px-4 py-3">
+      <!-- Brand Identity -->
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 shrink-0">
+        <img src="icons/icon-512.png" alt="EXCORA" class="h-8 w-8 rounded-xl object-cover bg-black border border-white/10" />
+        <span class="font-brand text-[15px] font-bold tracking-[0.22em] text-txtmain">EXCORA</span>
+      </button>
+
+      <!-- Rounded-Square Utility Controls -->
+      <div class="flex items-center gap-1.5">
         <button id="hdrAlertsBtn" class="icon-btn relative" aria-label="Alerts">
-          <i data-lucide="bell" class="h-[18px] w-[18px]"></i>
-          <span id="hdrAlertBadge" class="hidden absolute top-0.5 end-0.5 min-w-[16px] h-4 px-1 rounded-full bg-exblue text-[9px] font-num font-bold text-white keep-white flex items-center justify-center leading-none">0</span>
+          <i data-lucide="bell" class="h-[17px] w-[17px]"></i>
+          <span id="hdrAlertBadge" class="hidden absolute -top-1 -end-1 min-w-[16px] h-4 px-1 rounded-full bg-exblue text-[9px] font-num font-bold text-white keep-white flex items-center justify-center leading-none">0</span>
         </button>
-        <span class="hidden sm:inline font-brand text-sm font-bold tracking-[0.2em] text-txtmain ps-1">EXCORA</span>
-      </div>
-
-      <!-- Center: Segmented Switch (Platform / Portfolio) -->
-      <div class="seg-shell flex items-center rounded-xl p-1 text-xs font-semibold">
-        <button id="segHomeBtn" class="seg-active rounded-lg px-4 py-1.5 text-txtmain transition" data-i18n="seg_platform">المنصة</button>
-        <button id="segWalletBtn" class="rounded-lg px-4 py-1.5 text-txtmut hover:text-txtmain transition" data-i18n="seg_portfolio">المحفظة</button>
-      </div>
-
-      <!-- Left (in RTL): Theme / Lang / Share -->
-      <div class="flex items-center gap-0.5">
         <button id="themeBtn" class="icon-btn" aria-label="Theme">
-          <i id="themeIcon" data-lucide="sun" class="h-[18px] w-[18px]"></i>
+          <i id="themeIcon" data-lucide="sun" class="h-[17px] w-[17px]"></i>
         </button>
-        <button id="langBtn" class="icon-btn font-num text-[11px] font-bold w-auto px-2">EN</button>
+        <button id="langBtn" class="icon-btn font-num text-[11px] font-bold w-auto px-2.5">EN</button>
         <button id="shareBtn" class="hidden sm:inline-flex icon-btn" aria-label="Share">
-          <i data-lucide="share-2" class="h-[17px] w-[17px]"></i>
+          <i data-lucide="share-2" class="h-[16px] w-[16px]"></i>
+        </button>
+        <button id="profileBtn" class="icon-btn border-exblue/30 bg-exblue/10 text-exblue" aria-label="Profile">
+          <i data-lucide="user" class="h-[17px] w-[17px]"></i>
         </button>
       </div>
     </div>
@@ -274,161 +322,146 @@
 
   <main class="mx-auto w-full max-w-5xl flex-1 px-3.5 py-3.5 sm:px-4 sm:py-5 space-y-4 pb-safe-nav md:pb-8">
 
-    <!-- HOME TAB (Binance-style Layout) -->
+    <!-- HOME TAB (EXCORA Signature Architecture) -->
     <section id="tab-overview" class="tab-panel fade-in space-y-4">
-      <!-- Search Bar (Binance-style pill with jump action) -->
-      <div class="relative flex items-center">
-        <i data-lucide="search" class="pointer-events-none absolute start-3.5 h-4 w-4 text-txtmut"></i>
-        <input id="homeSearchInput" type="search" data-i18n-ph="search_ph" placeholder="ابحث عن BTC, ذهب, SPX..." class="w-full rounded-xl bg-bgcard border border-line/80 py-2.5 ps-10 pe-11 text-xs sm:text-sm text-txtmain placeholder-txtmut focus:border-exblue focus:outline-none transition" />
-        <button id="searchJumpChartBtn" type="button" class="absolute end-2 h-7 w-7 rounded-lg flex items-center justify-center text-txtmut hover:bg-bgelev hover:text-exblue transition" aria-label="Open Chart">
-          <i data-lucide="scan-line" class="h-4 w-4"></i>
-        </button>
-      </div>
+      <!-- Signature Workspace Hero Card -->
+      <div class="ex-hero rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="relative z-10 flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-[11px] font-medium text-txtmut">
+              <span data-i18n="est_balance">صافي قيمة الدفتر (USD)</span>
+              <button id="toggleHideBalBtn" class="p-0.5 text-txtmut hover:text-txtmain transition" aria-label="Hide balance">
+                <i id="eyeBalIcon" data-lucide="eye" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+            <div class="flex items-baseline gap-2.5 flex-wrap">
+              <div id="homeBalanceVal" class="font-num text-[32px] sm:text-[38px] font-bold text-txtmain tracking-tight leading-none">5,000.00</div>
+              <button id="homePnlLine" type="button" class="inline-flex items-center gap-1 rounded-full bg-bgmain/50 border border-line px-2.5 py-0.5 text-[11px] hover:border-exblue/40 transition">
+                <span id="homePnlVal" class="font-num font-bold text-upgreen">+$0.00 (+0.00%)</span>
+              </button>
+            </div>
+            <div id="homeBalanceApprox" class="font-num text-[11px] text-txtmut">≈ $5,000.00</div>
+          </div>
 
-      <!-- Portfolio / Account Balance Hero (Binance Hierarchy) -->
-      <div class="flex items-start justify-between gap-3 px-0.5 pt-0.5">
-        <div class="space-y-0.5 min-w-0">
-          <div class="flex items-center gap-1.5 text-[11.5px] text-txtmut">
-            <span data-i18n="est_balance">القيمة التقديرية (USD)</span>
-            <button id="toggleHideBalBtn" class="p-0.5 text-txtmut hover:text-txtmain transition" aria-label="Hide balance">
-              <i id="eyeBalIcon" data-lucide="eye" class="h-3.5 w-3.5"></i>
+          <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+            <button id="quickLogTradeBtn" class="btn-primary-cta flex-1 sm:flex-initial rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold text-white keep-white transition inline-flex items-center justify-center gap-1.5 min-h-[42px]">
+              <i data-lucide="plus" class="h-4 w-4"></i>
+              <span data-i18n="log_trade_cta">صفقة جديدة</span>
+            </button>
+            <button id="quickCalcBtn" class="btn-soft-action flex-1 sm:flex-initial rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold text-txtmain transition inline-flex items-center justify-center gap-1.5 min-h-[42px]">
+              <i data-lucide="sliders-horizontal" class="h-4 w-4 text-sky-400"></i>
+              <span data-i18n="quick_calc_lbl">حاسبة المخاطر</span>
             </button>
           </div>
-          <div id="homeBalanceVal" class="font-num text-[32px] sm:text-4xl font-bold text-txtmain tracking-tight leading-[1.12]">5,000.00</div>
-          <div id="homeBalanceApprox" class="font-num text-[11.5px] text-txtmut">≈ $5,000.00</div>
-          <button id="homePnlLine" type="button" class="mt-0.5 inline-flex items-center gap-1.5 text-[11.5px] hover:opacity-85 transition">
-            <span class="text-txtmut underline decoration-txtmut/40 underline-offset-4" data-i18n="journal_pnl_lbl">أداء الدفتر</span>
-            <span id="homePnlVal" class="font-num font-semibold text-upgreen">+$0.00 (+0.00%)</span>
-          </button>
         </div>
 
-        <div class="flex flex-col items-end gap-2 shrink-0 pt-2">
-          <button id="quickLogTradeBtn" class="btn-primary-cta rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold text-white keep-white transition inline-flex items-center gap-1.5 min-h-[40px]">
-            <i data-lucide="plus" class="h-4 w-4"></i>
-            <span data-i18n="log_trade_cta">تسجيل صفقة</span>
-          </button>
-          <button id="quickCalcBtn" class="btn-soft-action rounded-xl px-3.5 py-1.5 text-[11px] font-semibold text-txtmain transition inline-flex items-center gap-1">
-            <i data-lucide="calculator" class="h-3.5 w-3.5 text-exblue"></i>
-            <span data-i18n="quick_calc_lbl">حاسبة المخاطر</span>
+        <!-- Integrated Command Search Inside Hero -->
+        <div class="relative z-10 flex items-center">
+          <i data-lucide="search" class="pointer-events-none absolute start-3.5 h-4 w-4 text-txtmut"></i>
+          <input id="homeSearchInput" type="search" data-i18n-ph="search_ph" placeholder="ابحث عن أصل أو رمز شارت..." class="w-full rounded-2xl bg-bgmain/70 border border-line py-2.5 ps-10 pe-11 text-xs sm:text-sm text-txtmain placeholder-txtmut focus:border-sky-400 focus:outline-none transition" />
+          <button id="searchJumpChartBtn" type="button" class="absolute end-2 h-7 w-7 rounded-xl flex items-center justify-center text-txtmut hover:bg-bgelev hover:text-sky-400 transition" aria-label="Open Chart">
+            <i data-lucide="arrow-up-left" class="h-4 w-4"></i>
           </button>
         </div>
       </div>
 
-      <!-- 2x2 Bento Grid (Binance Card Craft + Interactive Pager Dots) -->
-      <div class="grid grid-cols-2 gap-3">
-        <!-- Card 1: Top Movers (toggles Gainer / Loser via dots or arrow) -->
-        <div class="ex-bento rounded-2xl p-3.5 flex flex-col justify-between min-h-[144px] cursor-pointer" id="bentoTopCard">
-          <div class="flex items-center justify-between w-full">
-            <span id="bentoTopTitle" class="text-[11px] font-medium text-txtmut" data-i18n="bento_top">الأعلى صعوداً</span>
-            <i data-lucide="chevron-left" class="h-3.5 w-3.5 text-txtmut"></i>
-          </div>
-          <div class="flex items-center justify-between gap-2 my-1.5">
-            <div class="min-w-0">
-              <div id="bentoTopSym" class="font-num text-sm font-bold text-txtmain truncate">—</div>
-              <div id="bentoTopPrice" class="font-num text-[17px] sm:text-xl font-bold text-txtmain mt-0.5 leading-tight">—</div>
-            </div>
-            <div id="bentoTopBadgeIcon" class="asset-badge bg-upgreen/15 text-upgreen">▲</div>
-          </div>
+      <!-- Signature Horizontal Market Pulse Ribbon (NOT a 2x2 clone!) -->
+      <div class="flex gap-3 overflow-x-auto no-scroll pb-1 -mx-1 px-1 snap-x">
+        <!-- Ribbon 1: Top Mover (switchable Gainer / Loser) -->
+        <div id="bentoTopCard" class="ex-bento snap-start shrink-0 w-[186px] sm:w-auto sm:flex-1 rounded-2xl p-3.5 flex flex-col justify-between min-h-[124px] cursor-pointer">
           <div class="flex items-center justify-between gap-2">
-            <span id="bentoTopChg" class="rounded px-1.5 py-0.5 bg-upgreen/15 font-num text-[10.5px] font-bold text-upgreen">—</span>
+            <span id="bentoTopTitle" class="text-[11px] font-medium text-txtmut" data-i18n="bento_top">الأعلى صعوداً</span>
             <div class="bento-dots" id="bentoTopDots">
               <button type="button" data-idx="0" class="bento-dot active" aria-label="Top Gainer"></button>
               <button type="button" data-idx="1" class="bento-dot" aria-label="Top Loser"></button>
             </div>
           </div>
-        </div>
-
-        <!-- Card 2: Global Market Sessions -->
-        <div class="ex-bento rounded-2xl p-3.5 flex flex-col justify-between min-h-[144px] cursor-pointer" id="bentoSessionsBtn">
-          <div class="flex items-center justify-between w-full">
-            <span class="text-[11px] font-medium text-txtmut" data-i18n="bento_sessions">الجلسات العالمية</span>
-            <i data-lucide="chevron-left" class="h-3.5 w-3.5 text-txtmut"></i>
-          </div>
-          <div class="space-y-1.5 w-full my-1" id="bentoSessionsList"></div>
-          <div class="flex items-center justify-between w-full pt-0.5">
-            <span id="bentoUtc" class="font-num text-[10px] text-txtmut">--:-- UTC</span>
-            <div class="bento-dots">
-              <span class="bento-dot active"></span>
-              <span class="bento-dot"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3: Journal Performance + Sparkline -->
-        <div class="ex-bento rounded-2xl p-3.5 flex flex-col justify-between min-h-[144px] cursor-pointer" id="bentoJournalBtn">
-          <div class="flex items-center justify-between w-full">
-            <span class="text-[11px] font-medium text-txtmut" data-i18n="bento_journal">أداء الصفقات</span>
-            <span id="bentoWinRate" class="rounded bg-exblue/15 px-1.5 py-0.5 font-num text-[10px] font-bold text-exblue">0%</span>
-          </div>
-          <div class="w-full my-1">
-            <svg viewBox="0 0 120 30" class="w-full h-7 overflow-visible">
-              <polyline id="bentoSpark" fill="none" stroke="#0ECB81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="0,24 25,20 50,22 75,13 100,15 120,6" />
-            </svg>
-            <div id="bentoJournalPnl" class="font-num text-[17px] font-bold text-upgreen leading-tight mt-0.5">+$0.00</div>
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <div class="text-[10px] text-txtmut"><span data-i18n="bento_pf">عامل الربح</span>: <span id="bentoPF" class="font-num font-bold text-txtmain">—</span></div>
-            <div class="bento-dots">
-              <span class="bento-dot active"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 4: Watchlist Spotlight (cycles through pinned markets!) -->
-        <div class="ex-bento rounded-2xl p-3.5 flex flex-col justify-between min-h-[144px] cursor-pointer" id="bentoWatchCard">
-          <div class="flex items-center justify-between w-full">
-            <span class="text-[11px] font-medium text-txtmut" data-i18n="bento_watch">مراقبة سريعة</span>
-            <span class="rounded bg-upgreen/15 px-1.5 py-0.5 text-[10px] font-bold text-upgreen" id="bentoWatchBadge">—</span>
-          </div>
-          <div class="flex items-center justify-between gap-2 my-1.5">
+          <div class="flex items-center justify-between gap-2 my-2">
             <div class="min-w-0">
-              <div id="bentoWatchSym" class="font-num text-sm font-bold text-txtmain truncate">BTC/USDT</div>
-              <div id="bentoWatchPrice" class="font-num text-[17px] sm:text-xl font-bold text-txtmain mt-0.5 leading-tight">—</div>
+              <div id="bentoTopSym" class="font-num text-[13px] font-bold text-txtmain truncate">—</div>
+              <div id="bentoTopPrice" class="font-num text-base font-bold text-txtmain leading-tight mt-0.5">—</div>
+            </div>
+            <div id="bentoTopBadgeIcon" class="asset-badge bg-upgreen/15 text-upgreen">▲</div>
+          </div>
+          <span id="bentoTopChg" class="self-start chg-pill chg-up font-num text-[10.5px] py-0.5 min-w-0 px-2">—</span>
+        </div>
+
+        <!-- Ribbon 2: Pinned Watchlist Spotlight -->
+        <div id="bentoWatchCard" class="ex-bento snap-start shrink-0 w-[186px] sm:w-auto sm:flex-1 rounded-2xl p-3.5 flex flex-col justify-between min-h-[124px] cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-medium text-txtmut" data-i18n="bento_watch">مراقبة سريعة</span>
+            <div class="bento-dots" id="bentoWatchDots"></div>
+          </div>
+          <div class="flex items-center justify-between gap-2 my-2">
+            <div class="min-w-0">
+              <div id="bentoWatchSym" class="font-num text-[13px] font-bold text-txtmain truncate">BTC/USDT</div>
+              <div id="bentoWatchPrice" class="font-num text-base font-bold text-txtmain leading-tight mt-0.5">—</div>
             </div>
             <div id="bentoWatchAvatar" class="asset-badge bg-amber-500/15 text-amber-400">BTC</div>
           </div>
+          <span class="self-start rounded-full px-2 py-0.5 text-[10px] font-bold font-num bg-bgelev text-txtmut" id="bentoWatchBadge">—</span>
+        </div>
+
+        <!-- Ribbon 3: Journal Health -->
+        <div id="bentoJournalBtn" class="ex-bento snap-start shrink-0 w-[186px] sm:w-auto sm:flex-1 rounded-2xl p-3.5 flex flex-col justify-between min-h-[124px] cursor-pointer">
           <div class="flex items-center justify-between gap-2">
-            <span id="bentoWatchSub" class="text-[10px] text-txtmut" data-i18n="open_chart_lbl">افتح الشارت ↗</span>
-            <div class="bento-dots" id="bentoWatchDots"></div>
+            <span class="text-[11px] font-medium text-txtmut" data-i18n="bento_journal">أداء الدفتر</span>
+            <span id="bentoWinRate" class="rounded-full bg-exblue/15 px-2 py-0.5 font-num text-[10px] font-bold text-sky-400">0%</span>
           </div>
+          <svg viewBox="0 0 120 26" class="w-full h-6 overflow-visible my-1">
+            <polyline id="bentoSpark" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="0,22 25,18 50,20 75,11 100,13 120,5" />
+          </svg>
+          <div class="flex items-center justify-between gap-2">
+            <div id="bentoJournalPnl" class="font-num text-sm font-bold text-upgreen">+$0.00</div>
+            <div class="text-[10px] text-txtmut"><span data-i18n="bento_pf">PF</span> <span id="bentoPF" class="font-num font-bold text-txtmain">—</span></div>
+          </div>
+        </div>
+
+        <!-- Ribbon 4: Global Sessions -->
+        <div id="bentoSessionsBtn" class="ex-bento snap-start shrink-0 w-[186px] sm:w-auto sm:flex-1 rounded-2xl p-3.5 flex flex-col justify-between min-h-[124px] cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-medium text-txtmut" data-i18n="bento_sessions">الجلسات</span>
+            <span id="bentoUtc" class="font-num text-[10px] text-sky-400">--:-- UTC</span>
+          </div>
+          <div class="space-y-1.5 w-full mt-1" id="bentoSessionsList"></div>
         </div>
       </div>
 
-      <!-- Horizontal Discovery Strip + Sort Button (Exact Binance Anchor Bar) -->
-      <div class="flex items-center gap-2 pt-1.5 border-b border-line/70">
-        <div id="catStrip" class="flex-1 flex items-center gap-5 overflow-x-auto no-scroll pb-2.5 text-[13px] sm:text-sm text-txtmut">
-          <button data-cat="all" class="cat-btn strip-active shrink-0 pb-0.5" data-i18n="cat_discover">اكتشف</button>
-          <button data-cat="watchlist" class="cat-btn shrink-0 pb-0.5 hover:text-txtmain transition" data-i18n="cat_fav">المتابَعات</button>
-          <button data-cat="crypto" class="cat-btn shrink-0 pb-0.5 hover:text-txtmain transition" data-i18n="cat_crypto">كريبتو</button>
-          <button data-cat="indices" class="cat-btn shrink-0 pb-0.5 hover:text-txtmain transition" data-i18n="cat_indices">مؤشرات</button>
-          <button data-cat="commodities" class="cat-btn shrink-0 pb-0.5 hover:text-txtmain transition" data-i18n="cat_commodities">ذهب وسلع</button>
-          <button data-cat="stocks" class="cat-btn shrink-0 pb-0.5 hover:text-txtmain transition" data-i18n="cat_stocks">الأسهم</button>
-          <button data-cat="forex" class="cat-btn shrink-0 pb-0.5 hover:text-txtmain transition" data-i18n="cat_forex">فوركس</button>
+      <!-- Segmented Pill Category Bar + Sort Button -->
+      <div class="flex items-center gap-2">
+        <div id="catStrip" class="pill-track flex-1 flex items-center gap-1 overflow-x-auto no-scroll p-1 rounded-2xl text-xs text-txtmut">
+          <button data-cat="all" class="cat-btn strip-active shrink-0" data-i18n="cat_discover">اكتشف</button>
+          <button data-cat="watchlist" class="cat-btn shrink-0 hover:text-txtmain" data-i18n="cat_fav">المفضلة</button>
+          <button data-cat="crypto" class="cat-btn shrink-0 hover:text-txtmain" data-i18n="cat_crypto">كريبتو</button>
+          <button data-cat="indices" class="cat-btn shrink-0 hover:text-txtmain" data-i18n="cat_indices">مؤشرات</button>
+          <button data-cat="commodities" class="cat-btn shrink-0 hover:text-txtmain" data-i18n="cat_commodities">سلع</button>
+          <button data-cat="stocks" class="cat-btn shrink-0 hover:text-txtmain" data-i18n="cat_stocks">أسهم</button>
+          <button data-cat="forex" class="cat-btn shrink-0 hover:text-txtmain" data-i18n="cat_forex">فوركس</button>
         </div>
-        <button id="sortToggleBtn" type="button" class="mb-2 shrink-0 inline-flex items-center gap-1 rounded-lg bg-bgelev px-2 py-1 text-[10px] font-bold text-txtmut hover:text-txtmain transition" aria-label="Sort">
-          <i data-lucide="arrow-up-down" class="h-3 w-3"></i>
+        <button id="sortToggleBtn" type="button" class="icon-btn w-auto px-2.5 gap-1 text-[10.5px] font-bold shrink-0" aria-label="Sort">
+          <i data-lucide="arrow-up-down" class="h-3.5 w-3.5"></i>
           <span id="sortModeLabel" data-i18n="sort_default">الكل</span>
         </button>
       </div>
 
-      <!-- Clean Markets List -->
-      <div class="ex-card rounded-2xl overflow-hidden">
+      <!-- Signature Markets Table (Rounded-xl Monograms + Directional Edge Bars + Outlined Pills) -->
+      <div class="ex-card rounded-3xl overflow-hidden">
         <div class="overflow-x-auto custom-scroll">
           <table class="w-full text-xs sm:text-sm">
-            <thead class="text-[11px] text-txtmut border-b border-line">
+            <thead class="text-[11px] text-txtmut border-b border-line/80">
               <tr>
-                <th class="px-3.5 py-2.5 text-start font-medium" data-i18n="th_asset">الأصل</th>
-                <th class="px-2 py-2.5 text-end font-medium" data-i18n="th_price">السعر</th>
-                <th class="px-3 py-2.5 text-end font-medium" data-i18n="th_chg">24س</th>
-                <th class="px-2.5 py-2.5 text-center font-medium">★</th>
+                <th class="px-4 py-3 text-start font-medium" data-i18n="th_asset">الأصل</th>
+                <th class="px-2 py-3 text-end font-medium" data-i18n="th_price">السعر</th>
+                <th class="px-3 py-3 text-end font-medium" data-i18n="th_chg">24س</th>
+                <th class="px-3 py-3 text-center font-medium">★</th>
               </tr>
             </thead>
-            <tbody id="marketsBody" class="divide-y divide-line"></tbody>
+            <tbody id="marketsBody" class="divide-y divide-line/60"></tbody>
           </table>
         </div>
       </div>
 
-      <div class="text-center text-[11px] text-txtmut pt-1" data-i18n="notice_short">
+      <div class="text-center text-[11px] text-txtmut pt-0.5" data-i18n="notice_short">
         أدوات تحليل وملاحظات تداول فقط بدون إيداعات أو تنفيذ صفقات.
       </div>
     </section>
@@ -821,8 +854,8 @@
     const I18N = {
       ar: {
         seg_platform: 'المنصة', seg_portfolio: 'المحفظة',
-        bnav_home: 'الرئيسية', bnav_charts: 'الشارت', bnav_calc: 'الحاسبة', bnav_journal: 'المحفظة', bnav_ideas: 'التقويم',
-        search_ph: 'ابحث عن BTC, ذهب, SPX...', est_balance: 'القيمة التقديرية (USD)', journal_pnl_lbl: 'أداء الدفتر', log_trade_cta: 'تسجيل صفقة',
+        bnav_home: 'الرئيسية', bnav_charts: 'الشارت', bnav_calc: 'الحاسبة', bnav_journal: 'الدفتر', bnav_ideas: 'التقويم',
+        search_ph: 'ابحث عن BTC, ذهب, SPX...', est_balance: 'القيمة التقديرية (USD)', journal_pnl_lbl: 'أداء الدفتر', log_trade_cta: 'صفقة جديدة',
         bento_top: 'الأعلى صعوداً', bento_loser: 'الأكثر تراجعاً', quick_calc_lbl: 'حاسبة المخاطر', sort_default: 'الكل', sort_chg: 'التغيّر', bento_sessions: 'الجلسات العالمية', bento_journal: 'أداء الصفقات', bento_pf: 'عامل الربح', bento_watch: 'مراقبة سريعة',
         cat_discover: 'اكتشف', cat_fav: 'المتابَعات', cat_crypto: 'كريبتو', cat_indices: 'مؤشرات', cat_commodities: 'ذهب وسلع', cat_stocks: 'الأسهم', cat_forex: 'فوركس',
         th_asset: 'الأصل', th_price: 'السعر', th_chg: '24س', th_date: 'التاريخ', th_side: 'الاتجاه', th_pnl: 'النتيجة ($)', th_note: 'ملاحظة', th_del: 'حذف',
@@ -851,7 +884,7 @@
       },
       en: {
         seg_platform: 'Platform', seg_portfolio: 'Portfolio',
-        bnav_home: 'Home', bnav_charts: 'Chart', bnav_calc: 'Calc', bnav_journal: 'Portfolio', bnav_ideas: 'Calendar',
+        bnav_home: 'Home', bnav_charts: 'Chart', bnav_calc: 'Calc', bnav_journal: 'Journal', bnav_ideas: 'Calendar',
         search_ph: 'Search BTC, Gold, SPX...', est_balance: 'Est. Value (USD)', journal_pnl_lbl: 'Journal PnL', log_trade_cta: 'Log Trade',
         bento_top: 'Top Gainer', bento_loser: 'Top Mover ↓', quick_calc_lbl: 'Risk Calc', sort_default: 'All', sort_chg: '24h %', bento_sessions: 'Sessions', bento_journal: 'Performance', bento_pf: 'Profit Factor', bento_watch: 'Quick Watch',
         cat_discover: 'Discover', cat_fav: 'Favorites', cat_crypto: 'Crypto', cat_indices: 'Indices', cat_commodities: 'Commodities', cat_stocks: 'Stocks', cat_forex: 'Forex',
@@ -997,7 +1030,7 @@
         document.getElementById('bentoTopPrice').textContent = fmtPrice(picked.price);
         const ch = document.getElementById('bentoTopChg');
         ch.textContent = `${up ? '+' : ''}${picked.change.toFixed(2)}%`;
-        ch.className = `rounded px-1.5 py-0.5 font-num text-[10.5px] font-bold ${up ? 'bg-upgreen/15 text-upgreen' : 'bg-downred/15 text-downred'}`;
+        ch.className = `self-start chg-pill font-num text-[10.5px] py-0.5 min-w-0 px-2 ${up ? 'chg-up' : 'chg-down'}`;
         const bi = document.getElementById('bentoTopBadgeIcon');
         if (bi) {
           bi.textContent = up ? '▲' : '▼';
@@ -1122,7 +1155,7 @@
         const hasCh = a.change !== null && a.change !== undefined;
         const up = hasCh && a.change >= 0;
         const starred = state.watchlist.includes(a.id);
-        return `<tr data-open="${a.id}" class="market-row hover:bg-bgelev/45 active:bg-bgelev/70 cursor-pointer transition">
+        return `<tr data-open="${a.id}" class="market-row ${hasCh ? (up ? 'row-edge-up' : 'row-edge-down') : ''} hover:bg-bgelev/45 active:bg-bgelev/70 cursor-pointer transition">
           <td class="px-3.5 py-3">
             <div class="flex items-center gap-2.5">
               <span class="asset-badge ${badgeStyleFor(a)}">${a.id.slice(0, 3)}</span>
@@ -1134,7 +1167,7 @@
           </td>
           <td class="px-2 py-3 text-end font-num font-bold text-txtmain text-[13px] sm:text-sm">${a.price !== null ? fmtPrice(a.price) : `<span class="text-[11px] font-normal text-txtmut">${t('in_chart_lbl')}</span>`}</td>
           <td class="px-3 py-3 text-end">
-            ${hasCh ? `<span class="chg-pill font-num text-white keep-white ${up ? 'bg-upgreen' : 'bg-downred'}">${up ? '+' : ''}${a.change.toFixed(2)}%</span>` : `<span class="chg-pill bg-bgelev text-txtmut font-normal text-[10.5px]">${t('open_chart_lbl').replace(' ↗','')}</span>`}
+            ${hasCh ? `<span class="chg-pill font-num ${up ? 'chg-up' : 'chg-down'}">${up ? '+' : ''}${a.change.toFixed(2)}%</span>` : `<span class="chg-pill bg-bgelev text-txtmut font-normal text-[10.5px]">${t('open_chart_lbl').replace(' ↗','')}</span>`}
           </td>
           <td class="px-2.5 py-3 text-center">
             <button data-star="${a.id}" class="star-a h-8 w-8 rounded-lg inline-flex items-center justify-center text-base hover:bg-bgelev transition ${starred ? 'text-amber-400' : 'text-txtmut hover:text-amber-300'}">${starred ? '★' : '☆'}</button>
@@ -1213,15 +1246,7 @@
         if (b.dataset.tab === tab) b.classList.add('bnav-active');
         else b.classList.remove('bnav-active');
       });
-      const sh = document.getElementById('segHomeBtn');
-      const sw = document.getElementById('segWalletBtn');
-      if (tab === 'journal') {
-        sw.className = 'seg-active rounded-lg px-4 py-1.5 text-txtmain transition';
-        sh.className = 'rounded-lg px-4 py-1.5 text-txtmut hover:text-txtmain transition';
-      } else {
-        sh.className = 'seg-active rounded-lg px-4 py-1.5 text-txtmain transition';
-        sw.className = 'rounded-lg px-4 py-1.5 text-txtmut hover:text-txtmain transition';
-      }
+      // EXCORA floating dock highlights active tab automatically
       if (tab === 'overview') renderOverview();
       if (tab === 'charts') renderChartTab();
       if (tab === 'journal') renderJournal();
@@ -1260,7 +1285,7 @@
         autosize: true, symbol: tvSymbol, interval: state.tf, timezone: 'Asia/Baghdad',
         theme: state.theme === 'light' ? 'light' : 'dark', style: '1',
         locale: state.lang === 'ar' ? 'ar_AE' : 'en',
-        backgroundColor: state.theme === 'light' ? '#FFFFFF' : '#181A20',
+        backgroundColor: state.theme === 'light' ? '#FFFFFF' : '#07090F',
         gridColor: state.theme === 'light' ? 'rgba(203, 213, 225, 0.5)' : 'rgba(43, 49, 57, 0.6)',
         allow_symbol_change: true, calendar: false, support_host: 'https://www.tradingview.com'
       });
@@ -1449,7 +1474,7 @@
     }
 
     function backupWorkspaceJSON() {
-      const data = { app: 'EXCORA', version: 13, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, alerts: state.alerts, ideas: state.ideas };
+      const data = { app: 'EXCORA', version: 14, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, alerts: state.alerts, ideas: state.ideas };
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       a.download = `EXCORA_Backup_${new Date().toISOString().slice(0, 10)}.json`;
@@ -1560,7 +1585,7 @@
       const isLight = state.theme === 'light';
       document.documentElement.classList.toggle('light', isLight);
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', isLight ? '#FFFFFF' : '#181A20');
+      if (meta) meta.setAttribute('content', isLight ? '#FFFFFF' : '#07090F');
       const icon = document.getElementById('themeIcon');
       if (icon) { icon.setAttribute('data-lucide', isLight ? 'moon' : 'sun'); if (window.lucide) lucide.createIcons(); }
       if (reRender) {
@@ -1598,8 +1623,7 @@
       document.getElementById('profileBtn').addEventListener('click', () => switchTab('profile'));
       document.getElementById('backHomeFromProfile').addEventListener('click', () => switchTab('overview'));
       document.getElementById('hdrAlertsBtn').addEventListener('click', () => switchTab('ideas'));
-      document.getElementById('segHomeBtn').addEventListener('click', () => switchTab('overview'));
-      document.getElementById('segWalletBtn').addEventListener('click', () => switchTab('journal'));
+      document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab('overview'));
       document.getElementById('homePnlLine').addEventListener('click', () => switchTab('journal'));
       document.getElementById('quickLogTradeBtn').addEventListener('click', () => switchTab('journal'));
       document.getElementById('quickCalcBtn').addEventListener('click', () => switchTab('calc'));
