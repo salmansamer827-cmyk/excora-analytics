@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#07090F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="manifest.json?v=24" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/excora-bluebg-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/excora-bluebg-180.png" />
   <title>EXCORA</title>
@@ -1841,7 +1841,7 @@
     }
 
     function backupWorkspaceJSON() {
-      const data = { app: 'EXCORA', version: 23, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, alerts: state.alerts, ideas: state.ideas };
+      const data = { app: 'EXCORA', version: 24, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, alerts: state.alerts, ideas: state.ideas };
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       a.download = `EXCORA_Backup_${new Date().toISOString().slice(0, 10)}.json`;
@@ -2244,7 +2244,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', init);
-    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=23').catch(() => {}); }); }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=24').catch(() => {}); }); }
   </script>
 </body>
 </html>
