@@ -634,13 +634,23 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <!-- Native Timeframes -->
-          <div class="flex gap-1 rounded-xl pill-track p-1">
-            <button data-tf="15m" class="tf-btn rounded-lg px-2.5 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">15m</button>
-            <button data-tf="1h" class="tf-btn rounded-lg px-2.5 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1H</button>
-            <button data-tf="4h" class="tf-btn rounded-lg bg-exblue px-2.5 py-1 text-[11px] font-bold text-white keep-white font-num">4H</button>
-            <button data-tf="1d" class="tf-btn rounded-lg px-2.5 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1D</button>
-            <button data-tf="1w" class="tf-btn rounded-lg px-2.5 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1W</button>
+          <!-- Native Timeframes: 1m to Monthly (1M) -->
+          <div class="flex gap-1 rounded-xl pill-track p-1 max-w-full overflow-x-auto no-scrollbar">
+            <button data-tf="1m" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1m</button>
+            <button data-tf="3m" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">3m</button>
+            <button data-tf="5m" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">5m</button>
+            <button data-tf="15m" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">15m</button>
+            <button data-tf="30m" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">30m</button>
+            <button data-tf="1h" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1H</button>
+            <button data-tf="2h" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">2H</button>
+            <button data-tf="4h" class="tf-btn shrink-0 rounded-lg bg-exblue px-2 py-1 text-[11px] font-bold text-white keep-white font-num">4H</button>
+            <button data-tf="6h" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">6H</button>
+            <button data-tf="8h" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">8H</button>
+            <button data-tf="12h" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">12H</button>
+            <button data-tf="1d" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1D</button>
+            <button data-tf="3d" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">3D</button>
+            <button data-tf="1w" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1W</button>
+            <button data-tf="1M" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1M</button>
           </div>
 
           <!-- Native Indicator Toggles -->
@@ -1844,7 +1854,7 @@
     }
 
     function buildReferenceCandles(asset, tf) {
-      const stepSec = tf === '15m' ? 900 : tf === '1h' ? 3600 : tf === '4h' ? 14400 : tf === '1w' ? 604800 : 86400;
+      const stepMap = { '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '6h': 21600, '8h': 28800, '12h': 43200, '1d': 86400, '3d': 259200, '1w': 604800, '1M': 2592000 }; const stepSec = stepMap[tf] || 14400;
       const now = Math.floor(Date.now() / 1000);
       const anchor = asset.price || (asset.id === 'XAU' ? 2650 : asset.id === 'SPX' ? 5900 : asset.id === 'NDX' ? 20500 : asset.id === 'DJI' ? 43000 : asset.id === 'WTI' ? 72 : asset.id === 'XAG' ? 31 : 150);
       const count = 90;
@@ -2745,7 +2755,7 @@
       });
       document.querySelectorAll('.tf-btn').forEach(b => b.addEventListener('click', () => {
         state.tf = b.dataset.tf;
-        document.querySelectorAll('.tf-btn').forEach(x => x.className = x === b ? 'tf-btn rounded-lg bg-exblue px-2.5 py-1 text-[11px] font-bold text-white keep-white font-num' : 'tf-btn rounded-lg px-2.5 py-1 text-[11px] text-txtmut hover:text-txtmain font-num');
+        document.querySelectorAll('.tf-btn').forEach(x => x.className = x === b ? 'tf-btn shrink-0 rounded-lg bg-exblue px-2 py-1 text-[11px] font-bold text-white keep-white font-num' : 'tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num');
         renderChartTab();
       }));
       document.getElementById('sendToPortBtn').addEventListener('click', () => {
