@@ -654,14 +654,13 @@
             <button data-tf="1M" title="فريم شهري" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1M</button>
           </div>
 
-          <!-- Pro Indicator Toggles & Chart Controls (v38) -->
+          <!-- Unified Indicators & Analysis Button (v39) -->
           <div class="flex flex-wrap items-center gap-1.5">
-            <button id="toggleEma9Btn" type="button" class="ind-chip rounded-lg px-2 py-1 text-[10.5px] font-num font-bold bg-sky-500/20 border border-sky-400/40 text-sky-400 transition">EMA 9</button>
-            <button id="toggleEma21Btn" type="button" class="ind-chip rounded-lg px-2 py-1 text-[10.5px] font-num font-bold bg-amber-500/20 border border-amber-400/40 text-amber-400 transition">EMA 21</button>
-            <button id="toggleSma50Btn" type="button" class="ind-chip rounded-lg px-2 py-1 text-[10.5px] font-num font-bold bg-violet-500/15 border border-violet-400/35 text-violet-300 transition" style="opacity:0.45">SMA 50</button>
-            <button id="toggleBbBtn" type="button" class="ind-chip rounded-lg px-2 py-1 text-[10.5px] font-num font-bold bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 transition" style="opacity:0.45">BB</button>
-            <button id="toggleSrBtn" type="button" class="ind-chip rounded-lg px-2 py-1 text-[10.5px] font-num font-bold bg-rose-500/15 border border-rose-400/35 text-rose-300 transition">S/R</button>
-            <button id="toggleVolBtn" type="button" class="ind-chip rounded-lg px-2 py-1 text-[10.5px] font-num font-bold bg-emerald-500/15 border border-emerald-400/35 text-emerald-400 transition">VOL</button>
+            <button id="openIndicatorsBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 px-3 py-1.5 text-[11px] font-bold text-sky-300 transition">
+              <span class="font-num italic text-sky-400 text-xs leading-none">fx</span>
+              <span>المؤشرات</span>
+              <span id="indActiveCount" class="inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full bg-exblue text-white keep-white font-num text-[9.5px] font-bold px-1">5</span>
+            </button>
             <div class="flex gap-0.5 rounded-lg pill-track p-0.5">
               <button id="chartTypeCandleBtn" type="button" class="rounded px-2 py-1 text-[10.5px] font-bold bg-exblue text-white keep-white" data-i18n="type_candle">شموع</button>
               <button id="chartTypeAreaBtn" type="button" class="rounded px-2 py-1 text-[10.5px] text-txtmut hover:text-txtmain" data-i18n="type_area">مساحة</button>
@@ -1237,6 +1236,8 @@
       showSma50: false,
       showBB: false,
       showSR: true,
+      showTrendline: true,
+      showHL: false,
       showVol: true,
       chartExpanded: false,
       profile: loadStore('excora_profile', { name: '', handle: '@trader', style: 'Swing', balance: 5000, risk: 1.5 }),
@@ -2456,6 +2457,31 @@
         lwMainSeries.createPriceLine({ price: supLvl, color: '#10B981', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: state.lang === 'ar' ? 'دعم' : 'SUP' });
         lwMainSeries.createPriceLine({ price: resLvl, color: '#F43F5E', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: state.lang === 'ar' ? 'مقاومة' : 'RES' });
       }
+      if (state.showTrendline && candles.length >= 24) {
+        // Auto linear-regression trendline over the last 40 candles
+        const seg = candles.slice(-40);
+        const n = seg.length;
+        let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+        for (let i = 0; i < n; i++) {
+          const y = seg[i].close;
+          sumX += i; sumY += y; sumXY += i * y; sumXX += i * i;
+        }
+        const denom = (n * sumXX - sumX * sumX) || 1;
+        const slope = (n * sumXY - sumX * sumY) / denom;
+        const intercept = (sumY - slope * sumX) / n;
+        const tlColor = slope >= 0 ? '#34D399' : '#FB7185';
+        const tlSeries = lwChart.addLineSeries({ color: tlColor, lineWidth: 1.8, lineStyle: 2, priceLineVisible: false, lastValueVisible: false });
+        tlSeries.setData([
+          { time: seg[0].time, value: intercept },
+          { time: seg[n - 1].time, value: intercept + slope * (n - 1) }
+        ]);
+      }
+      if (state.showHL && candles.length >= 10) {
+        const pHi = Math.max(...candles.map(c => c.high));
+        const pLo = Math.min(...candles.map(c => c.low));
+        lwMainSeries.createPriceLine({ price: pHi, color: '#F59E0B', lineWidth: 1, lineStyle: 3, axisLabelVisible: true, title: state.lang === 'ar' ? 'قمة' : 'HI' });
+        lwMainSeries.createPriceLine({ price: pLo, color: '#38BDF8', lineWidth: 1, lineStyle: 3, axisLabelVisible: true, title: state.lang === 'ar' ? 'قاع' : 'LO' });
+      }
       if (candles.length >= 2) {
         const rHi = Math.max(...candles.map(c => c.high));
         const rLo = Math.min(...candles.map(c => c.low));
@@ -2914,6 +2940,58 @@
       if (lineBtn) lineBtn.addEventListener('click', () => { state.chartType = 'line'; setTypeBtnClasses('chartTypeLineBtn'); renderChartTab(); });
       document.getElementById('chartTypeCandleBtn')?.addEventListener('click', () => setTypeBtnClasses('chartTypeCandleBtn'));
       document.getElementById('chartTypeAreaBtn')?.addEventListener('click', () => setTypeBtnClasses('chartTypeAreaBtn'));
+      const IND_KEYS = ['showEma9', 'showEma21', 'showSma50', 'showBB', 'showVol', 'showTrendline', 'showSR', 'showHL'];
+      const syncIndicatorBadges = () => {
+        let activeCnt = 0;
+        IND_KEYS.forEach(k => {
+          const on = !!state[k];
+          if (on) activeCnt++;
+          const badge = document.querySelector(`[data-ind-badge="${k}"]`);
+          if (badge) {
+            badge.textContent = on ? (state.lang === 'ar' ? 'مفعّل' : 'ON') : (state.lang === 'ar' ? 'مخفي' : 'OFF');
+            badge.className = on
+              ? 'rounded-full px-2 py-0.5 text-[10px] font-bold bg-sky-500/20 text-sky-300'
+              : 'rounded-full px-2 py-0.5 text-[10px] font-bold bg-bgelev text-txtmut';
+          }
+        });
+        const cntEl = document.getElementById('indActiveCount');
+        if (cntEl) cntEl.textContent = String(activeCnt);
+      };
+      syncIndicatorBadges();
+
+      const indModal = document.getElementById('indicatorsModal');
+      document.getElementById('openIndicatorsBtn')?.addEventListener('click', () => {
+        syncIndicatorBadges();
+        indModal?.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      });
+      document.getElementById('closeIndicatorsBtn')?.addEventListener('click', () => indModal?.classList.add('hidden'));
+      indModal?.addEventListener('click', (e) => {
+        if (e.target === indModal) indModal.classList.add('hidden');
+      });
+      document.getElementById('toggleTrendlineBtn')?.addEventListener('click', () => {
+        state.showTrendline = !state.showTrendline;
+        syncIndicatorBadges();
+        renderChartTab();
+      });
+      document.getElementById('toggleHlBtn')?.addEventListener('click', () => {
+        state.showHL = !state.showHL;
+        syncIndicatorBadges();
+        renderChartTab();
+      });
+      document.getElementById('indEnableAllBtn')?.addEventListener('click', () => {
+        IND_KEYS.forEach(k => state[k] = true);
+        syncIndicatorBadges();
+        renderChartTab();
+      });
+      document.getElementById('indDisableAllBtn')?.addEventListener('click', () => {
+        IND_KEYS.forEach(k => state[k] = false);
+        syncIndicatorBadges();
+        renderChartTab();
+      });
+      ['toggleEma9Btn', 'toggleEma21Btn', 'toggleSma50Btn', 'toggleBbBtn', 'toggleSrBtn', 'toggleVolBtn'].forEach(bid => {
+        document.getElementById(bid)?.addEventListener('click', () => setTimeout(syncIndicatorBadges, 10));
+      });
       document.getElementById('toggleSma50Btn')?.addEventListener('click', e => {
         state.showSma50 = !state.showSma50;
         e.currentTarget.style.opacity = state.showSma50 ? '1' : '0.45';
@@ -3088,5 +3166,76 @@
 
     setTimeout(() => { document.querySelectorAll('#excoraSplash').forEach(sp => sp.classList.add('splash-hide')); }, 1500);
   </script>
+
+  <!-- EXCORA UNIFIED INDICATORS & TREND TOOLS DRAWER (v39) -->
+  <div id="indicatorsModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4">
+    <div id="indicatorsPanel" class="w-full sm:max-w-md ex-card rounded-t-3xl sm:rounded-3xl p-4 sm:p-5 space-y-4 max-h-[85vh] overflow-y-auto border border-sky-400/25 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-line/60">
+        <div class="flex items-center gap-2">
+          <span class="h-8 w-8 rounded-xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center font-num italic font-bold text-sky-400 text-sm">fx</span>
+          <div>
+            <h3 class="text-sm font-bold text-txtmain leading-tight">المؤشرات وأدوات التحليل</h3>
+            <p class="text-[10.5px] text-txtmut">فعّل أو أوقف المؤشرات وخطوط الترند مباشرةً على الشارت</p>
+          </div>
+        </div>
+        <button id="closeIndicatorsBtn" type="button" class="icon-btn !h-8 !w-8" aria-label="Close">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <!-- Technical Indicators -->
+      <div class="space-y-2">
+        <div class="text-[11px] font-bold text-sky-400 px-0.5">المؤشرات الفنية</div>
+        <div class="grid grid-cols-1 gap-1.5">
+          <button id="toggleEma9Btn" type="button" class="ind-row-btn w-full flex items-center justify-between rounded-2xl ex-card-soft px-3 py-2.5 text-xs border border-line/70 hover:border-sky-400/40 transition">
+            <span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-sky-400"></span><span class="font-bold text-txtmain">EMA 9</span><span class="text-[10.5px] text-txtmut">متوسط أسي سريع</span></span>
+            <span data-ind-badge="showEma9" class="rounded-full px-2 py-0.5 text-[10px] font-bold bg-sky-500/20 text-sky-300">مفعّل</span>
+          </button>
+          <button id="toggleEma21Btn" type="button" class="ind-row-btn w-full flex items-center justify-between rounded-2xl ex-card-soft px-3 py-2.5 text-xs border border-line/70 hover:border-amber-400/40 transition">
+            <span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span><span class="font-bold text-txtmain">EMA 21</span><span class="text-[10.5px] text-txtmut">متوسط أسي متوسط</span></span>
+            <span data-ind-badge="showEma21" class="rounded-full px-2 py-0.5 text-[10px] font-bold bg-amber-500/20 text-amber-300">مفعّل</span>
+          </button>
+          <button id="toggleSma50Btn" type="button" class="ind-row-btn w-full flex items-center justify-between rounded-2xl ex-card-soft px-3 py-2.5 text-xs border border-line/70 hover:border-violet-400/40 transition">
+            <span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-violet-400"></span><span class="font-bold text-txtmain">SMA 50</span><span class="text-[10.5px] text-txtmut">متوسط بسيط للاتجاه</span></span>
+            <span data-ind-badge="showSma50" class="rounded-full px-2 py-0.5 text-[10px] font-bold bg-bgelev text-txtmut">مخفي</span>
+          </button>
+          <button id="toggleBbBtn" type="button" class="ind-row-btn w-full flex items-center justify-between rounded-2xl ex-card-soft px-3 py-2.5 text-xs border border-line/70 hover:border-cyan-400/40 transition">
+            <span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-cyan-400"></span><span class="font-bold text-txtmain">Bollinger Bands</span><span class="text-[10.5px] text-txtmut">نطاق التقلب (20,2)</span></span>
+            <span data-ind-badge="showBB" class="rounded-full px-2 py-0.5 text-[10px] font-bold bg-bgelev text-txtmut">مخفي</span>
+          </button>
+          <button id="toggleVolBtn" type="button" class="ind-row-btn w-full flex items-center justify-between rounded-2xl ex-card-soft px-3 py-2.5 text-xs border border-line/70 hover:border-emerald-400/40 transition">
+            <span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span><span class="font-bold text-txtmain">Volume (VOL)</span><span class="text-[10.5px] text-txtmut">أحجام التداول</span></span>
+            <span data-ind-badge="showVol" class="rounded-full px-2 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-300">مفعّل</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Trend Lines & Price Levels -->
+      <div class="space-y-2">
+        <div class="text-[11px] font-bold text-rose-300 px-0.5">خطوط الترند ومستويات السعر</div>
+        <div class="grid grid-cols-1 gap-1.5">
+          <button id="toggleTrendlineBtn" type="button" class="ind-row-btn w-full flex items-center justify-between rounded-2xl ex-card-soft px-3 py-2.5 text-xs border border-line/70 hover:border-sky-400/40 transition">
+            <span class="flex items-center gap-2"><i data-lucide="trending-up" class="h-3.5 w-3.5 text-sky-400"></i><span class="font-bold text-txtmain">خط الترند التلقائي</span><span class="text-[10.5px] text-txtmut">Auto Trendline</span></span>
+            <span data-ind-badge="showTrendline" class="rounded-full px-2 py-0.5 text-[10px] font-bold bg-sky-500/20 text-sky-300">مفعّل</span>
+          </button>
+          <button id="toggleSrBtn" type="button" class="ind-row-btn w-full flex items-center justify-between rounded-2xl ex-card-soft px-3 py-2.5 text-xs border border-line/70 hover:border-rose-400/40 transition">
+            <span class="flex items-center gap-2"><i data-lucide="git-commit-horizontal" class="h-3.5 w-3.5 text-rose-400"></i><span class="font-bold text-txtmain">الدعم والمقاومة (S/R)</span><span class="text-[10.5px] text-txtmut">خطوط أفقية</span></span>
+            <span data-ind-badge="showSR" class="rounded-full px-2 py-0.5 text-[10px] font-bold bg-rose-500/20 text-rose-300">مفعّل</span>
+          </button>
+          <button id="toggleHlBtn" type="button" class="ind-row-btn w-full flex items-center justify-between rounded-2xl ex-card-soft px-3 py-2.5 text-xs border border-line/70 hover:border-amber-400/40 transition">
+            <span class="flex items-center gap-2"><i data-lucide="arrow-up-down" class="h-3.5 w-3.5 text-amber-400"></i><span class="font-bold text-txtmain">أعلى / أدنى الفترة</span><span class="text-[10.5px] text-txtmut">Period H/L</span></span>
+            <span data-ind-badge="showHL" class="rounded-full px-2 py-0.5 text-[10px] font-bold bg-bgelev text-txtmut">مخفي</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Bulk Actions -->
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="indEnableAllBtn" type="button" class="btn-primary-cta rounded-2xl py-2.5 text-xs font-bold text-white keep-white transition">تفعيل الكل</button>
+        <button id="indDisableAllBtn" type="button" class="btn-soft-action rounded-2xl py-2.5 text-xs font-bold text-txtmain transition">إخفاء الكل</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
