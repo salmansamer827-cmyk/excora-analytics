@@ -1,29 +1,3 @@
-  <!-- EXCORA Floating Glass Navigation Dock -->
-  <div class="fixed bottom-3 inset-x-0 z-40 px-3 pointer-events-none bottom-nav-pad">
-    <nav class="dock-nav pointer-events-auto mx-auto max-w-md rounded-2xl p-1.5 grid grid-cols-5 gap-1">
-      <button data-tab="overview" class="bnav-btn bnav-active flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-bold text-txtmut">
-        <i data-lucide="compass" class="h-[18px] w-[18px]"></i>
-        <span data-i18n="bnav_home">الرئيسية</span>
-      </button>
-      <button data-tab="charts" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
-        <i data-lucide="candlestick-chart" class="h-[18px] w-[18px]"></i>
-        <span data-i18n="bnav_charts">الشارت</span>
-      </button>
-      <button data-tab="calc" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
-        <i data-lucide="sliders-horizontal" class="h-[18px] w-[18px]"></i>
-        <span data-i18n="bnav_calc">الحاسبة</span>
-      </button>
-      <button data-tab="journal" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
-        <i data-lucide="book-open-check" class="h-[18px] w-[18px]"></i>
-        <span data-i18n="bnav_journal">الدفتر</span>
-      </button>
-      <button data-tab="ideas" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
-        <i data-lucide="calendar-clock" class="h-[18px] w-[18px]"></i>
-        <span data-i18n="bnav_ideas">التقويم</span>
-      </button>
-    </nav>
-  </div>
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -824,6 +798,33 @@
 
   </main>
 
+  <!-- EXCORA Floating Glass Navigation Dock -->
+  <div class="fixed bottom-3 inset-x-0 z-40 px-3 pointer-events-none bottom-nav-pad">
+    <nav class="dock-nav pointer-events-auto mx-auto max-w-md rounded-2xl p-1.5 grid grid-cols-5 gap-1">
+      <button data-tab="overview" class="bnav-btn bnav-active flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-bold text-txtmut">
+        <i data-lucide="compass" class="h-[18px] w-[18px]"></i>
+        <span data-i18n="bnav_home">الرئيسية</span>
+      </button>
+      <button data-tab="charts" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
+        <i data-lucide="candlestick-chart" class="h-[18px] w-[18px]"></i>
+        <span data-i18n="bnav_charts">الشارت</span>
+      </button>
+      <button data-tab="calc" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
+        <i data-lucide="sliders-horizontal" class="h-[18px] w-[18px]"></i>
+        <span data-i18n="bnav_calc">الحاسبة</span>
+      </button>
+      <button data-tab="journal" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
+        <i data-lucide="book-open-check" class="h-[18px] w-[18px]"></i>
+        <span data-i18n="bnav_journal">الدفتر</span>
+      </button>
+      <button data-tab="ideas" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold text-txtmut">
+        <i data-lucide="calendar-clock" class="h-[18px] w-[18px]"></i>
+        <span data-i18n="bnav_ideas">التقويم</span>
+      </button>
+    </nav>
+  </div>
+
+
   <!-- Binance-Style 5-Tab Bottom Navigation Bar -->
   <nav class="fixed bottom-0 inset-x-0 z-40 border-t border-line bg-bgmain bottom-nav-pad">
     <div class="mx-auto max-w-5xl grid grid-cols-5 h-16">
@@ -1472,7 +1473,7 @@
     }
 
     function backupWorkspaceJSON() {
-      const data = { app: 'EXCORA', version: 18, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, alerts: state.alerts, ideas: state.ideas };
+      const data = { app: 'EXCORA', version: 19, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, alerts: state.alerts, ideas: state.ideas };
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       a.download = `EXCORA_Backup_${new Date().toISOString().slice(0, 10)}.json`;
@@ -1786,7 +1787,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', init);
-    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=18').catch(() => {}); }); }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=19').catch(() => {}); }); }
   </script>
 </body>
 </html>
