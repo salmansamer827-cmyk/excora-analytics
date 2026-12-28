@@ -14,6 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
     tailwind.config = {
@@ -534,38 +535,41 @@
       </div>
     </section>
 
-    <!-- CHARTS & ANALYSIS TAB -->
+    <!-- EXCORA NATIVE CHARTS & ANALYSIS TAB -->
     <section id="tab-charts" class="tab-panel hidden fade-in space-y-3.5">
-      <div class="ex-card rounded-2xl p-3.5 space-y-3">
+      <div class="ex-card rounded-3xl p-3.5 sm:p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
-          <div class="flex items-center gap-2">
-            <select id="assetSelect" class="rounded-xl border border-line bg-bgmain px-2.5 py-2 text-xs sm:text-sm font-bold text-txtmain focus:border-exblue focus:outline-none"></select>
-            <button id="toggleStarChartBtn" class="rounded-xl border border-line bg-bgmain p-2 text-txtmut hover:text-amber-400 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="chartAssetLogo" class="shrink-0"></div>
+            <select id="assetSelect" class="rounded-xl border border-line bg-bgmain px-3 py-2 text-xs sm:text-sm font-bold text-txtmain focus:border-sky-400 focus:outline-none"></select>
+            <button id="toggleStarChartBtn" class="icon-btn shrink-0" aria-label="Watchlist">
               <i data-lucide="star" class="h-4 w-4"></i>
             </button>
           </div>
           <div class="text-end">
-            <div id="chartAssetPrice" class="font-num text-base sm:text-lg font-bold text-txtmain leading-tight">--</div>
+            <div id="chartAssetPrice" class="font-num text-lg sm:text-xl font-bold text-txtmain leading-tight">--</div>
             <div id="chartAssetChange" class="font-num text-[11px] font-semibold text-txtmut">--</div>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <form id="customSymbolForm" class="flex items-center gap-1.5 flex-1 min-w-[190px]">
-            <input id="customSymbolInput" type="text" placeholder="BINANCE:XRPUSDT" class="font-num w-full sm:w-48 rounded-lg border border-line bg-bgmain px-2.5 py-1.5 text-xs text-txtmain placeholder-txtmut focus:border-exblue focus:outline-none text-start" />
-            <button type="submit" class="rounded-lg bg-exblue/15 border border-exblue/40 px-3 py-1.5 font-bold text-exblue hover:bg-exblue hover:text-white transition shrink-0" data-i18n="open_symbol">عرض</button>
-          </form>
+          <!-- Native Timeframes -->
+          <div class="flex gap-1 rounded-xl pill-track p-1">
+            <button data-tf="15m" class="tf-btn rounded-lg px-2.5 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">15m</button>
+            <button data-tf="1h" class="tf-btn rounded-lg px-2.5 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1H</button>
+            <button data-tf="4h" class="tf-btn rounded-lg bg-exblue px-2.5 py-1 text-[11px] font-bold text-white keep-white font-num">4H</button>
+            <button data-tf="1d" class="tf-btn rounded-lg px-2.5 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1D</button>
+            <button data-tf="1w" class="tf-btn rounded-lg px-2.5 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1W</button>
+          </div>
 
-          <div class="flex items-center gap-1.5">
-            <div class="flex gap-0.5 rounded-lg bg-bgelev p-0.5">
-              <button id="modeTvBtn" class="rounded px-2 py-1 text-[11px] font-bold bg-exblue text-white keep-white" data-i18n="mode_tv">Pro</button>
-              <button id="modeLiteBtn" class="rounded px-2 py-1 text-[11px] text-txtmut hover:text-txtmain" data-i18n="mode_lite">SMA</button>
-            </div>
-            <div class="flex gap-0.5 rounded-lg bg-bgelev p-0.5">
-              <button data-tf="60" class="tf-btn rounded px-2 py-1 text-[11px] text-txtmut hover:text-txtmain">1H</button>
-              <button data-tf="240" class="tf-btn rounded px-2 py-1 text-[11px] text-txtmut hover:text-txtmain">4H</button>
-              <button data-tf="D" class="tf-btn rounded bg-exblue px-2 py-1 text-[11px] font-bold text-white keep-white">1D</button>
-              <button data-tf="W" class="tf-btn rounded px-2 py-1 text-[11px] text-txtmut hover:text-txtmain">1W</button>
+          <!-- Native Indicator Toggles -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="toggleEma9Btn" type="button" class="ind-chip rounded-lg px-2.5 py-1 text-[11px] font-num font-bold bg-sky-500/20 border border-sky-400/40 text-sky-400 transition">EMA 9</button>
+            <button id="toggleEma21Btn" type="button" class="ind-chip rounded-lg px-2.5 py-1 text-[11px] font-num font-bold bg-amber-500/20 border border-amber-400/40 text-amber-400 transition">EMA 21</button>
+            <button id="toggleVolBtn" type="button" class="ind-chip rounded-lg px-2.5 py-1 text-[11px] font-num font-bold bg-emerald-500/15 border border-emerald-400/35 text-emerald-400 transition">VOL</button>
+            <div class="flex gap-0.5 rounded-lg pill-track p-0.5">
+              <button id="chartTypeCandleBtn" type="button" class="rounded px-2 py-1 text-[10.5px] font-bold bg-exblue text-white keep-white" data-i18n="type_candle">شموع</button>
+              <button id="chartTypeAreaBtn" type="button" class="rounded px-2 py-1 text-[10.5px] text-txtmut hover:text-txtmain" data-i18n="type_area">مساحة</button>
             </div>
           </div>
         </div>
@@ -573,60 +577,68 @@
 
       <div class="grid gap-4 lg:grid-cols-12">
         <div class="lg:col-span-8 space-y-4">
-          <div class="ex-card rounded-2xl p-2 sm:p-3 overflow-hidden">
-            <div id="tvChartWrapper">
-              <div id="tvChartContainer" class="tv-frame rounded-xl overflow-hidden bg-bgmain"></div>
-              <div class="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-txtmut">
-                <span id="tvSymbolLabel" class="font-num text-txtmain">OANDA:XAUUSD</span>
-                <a id="tvExternalLink" href="https://www.tradingview.com/" target="_blank" rel="noopener" class="text-exblue hover:underline" data-i18n="tv_attr">الرسوم البيانية بواسطة TradingView</a>
+          <!-- EXCORA Native Chart Canvas -->
+          <div class="ex-card rounded-3xl p-3 sm:p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] px-1">
+              <div class="flex items-center gap-2">
+                <span class="font-brand font-bold tracking-[0.16em] text-sky-400">EXCORA</span>
+                <span id="exChartSymLabel" class="font-num font-bold text-txtmain">BTC/USDT</span>
+                <span id="exChartOhlc" class="font-num text-txtmut hidden sm:inline"></span>
               </div>
+              <span id="exChartDataTag" class="rounded-full bg-bgelev px-2 py-0.5 text-[10px] text-txtmut">—</span>
             </div>
-
-            <div id="liteChartWrapper" class="hidden p-2 space-y-3">
-              <div class="flex flex-wrap items-center gap-2 text-xs">
-                <label class="flex items-center gap-1.5 rounded-lg bg-bgelev px-2.5 py-1.5 cursor-pointer">
-                  <input id="toggleSma10" type="checkbox" checked class="accent-blue-500" />
-                  <span class="font-num text-exblue font-semibold">SMA 10</span>
-                </label>
-                <label class="flex items-center gap-1.5 rounded-lg bg-bgelev px-2.5 py-1.5 cursor-pointer">
-                  <input id="toggleSma20" type="checkbox" checked class="accent-amber-400" />
-                  <span class="font-num text-amber-400 font-semibold">SMA 20</span>
-                </label>
-              </div>
-              <div class="relative h-72 w-full"><canvas id="analysisChart"></canvas></div>
-            </div>
+            <div id="excoraChartContainer" class="relative w-full h-[380px] sm:h-[440px] rounded-2xl overflow-hidden bg-bgmain/60 border border-line/60"></div>
           </div>
 
-          <div class="ex-card rounded-2xl p-3 sm:p-4 space-y-2 overflow-hidden">
-            <h3 class="text-xs sm:text-sm font-bold text-txtmain" data-i18n="ta_title">مؤشر الإشارات الفنية (شراء / بيع)</h3>
-            <div id="tvTaContainer" class="tv-ta-frame rounded-xl overflow-hidden bg-bgmain"></div>
+          <!-- EXCORA Native Technical Signal Panel (computed from live candles!) -->
+          <div class="ex-card rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-bold text-txtmain" data-i18n="ta_title">التحليل الفني الفوري — EXCORA</h3>
+              <span id="nativeSignalBadge" class="rounded-full px-3 py-1 text-[11px] font-bold bg-bgelev text-txtmut">—</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="rounded-2xl ex-card-soft p-3">
+                <div class="text-[10px] text-txtmut font-num">RSI (14)</div>
+                <div id="indRsi" class="mt-1 font-num text-base font-bold text-txtmain">—</div>
+                <div id="indRsiLbl" class="text-[10px] text-txtmut mt-0.5">—</div>
+              </div>
+              <div class="rounded-2xl ex-card-soft p-3">
+                <div class="text-[10px] text-txtmut font-num">EMA 9 / 21</div>
+                <div id="indEmaCross" class="mt-1 text-sm font-bold text-txtmain">—</div>
+                <div id="indEmaVals" class="text-[10px] font-num text-txtmut mt-0.5">—</div>
+              </div>
+              <div class="rounded-2xl ex-card-soft p-3">
+                <div class="text-[10px] text-txtmut" data-i18n="ind_support">الدعم القريب</div>
+                <div id="indSupport" class="mt-1 font-num text-base font-bold text-upgreen">—</div>
+              </div>
+              <div class="rounded-2xl ex-card-soft p-3">
+                <div class="text-[10px] text-txtmut" data-i18n="ind_resist">المقاومة القريبة</div>
+                <div id="indResist" class="mt-1 font-num text-base font-bold text-downred">—</div>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="lg:col-span-4 space-y-3.5">
-          <div class="ex-card rounded-2xl p-3.5 space-y-2.5">
-            <h3 class="text-xs sm:text-sm font-bold text-txtmain" data-i18n="ind_title">معلومات الأصل</h3>
-            <div class="rounded-xl bg-bgmain border border-line p-2.5 text-xs">
-              <div class="text-[10px] text-txtmut" data-i18n="ind_symbol">الرمز</div>
-              <div id="techSymbol" class="mt-0.5 font-num font-bold text-exblue truncate">--</div>
-            </div>
-            <div id="liteStatsBox" class="hidden grid grid-cols-2 gap-2 text-xs">
-              <div class="rounded-xl bg-bgmain border border-line p-2.5">
+          <div class="ex-card rounded-3xl p-4 space-y-3">
+            <h3 class="text-xs sm:text-sm font-bold text-txtmain" data-i18n="ind_title">ملخص الأصل</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="rounded-2xl ex-card-soft p-2.5">
+                <div class="text-[10px] text-txtmut" data-i18n="ind_symbol">الرمز</div>
+                <div id="techSymbol" class="mt-0.5 font-num font-bold text-sky-400 truncate">—</div>
+              </div>
+              <div class="rounded-2xl ex-card-soft p-2.5">
                 <div class="text-[10px] text-txtmut" data-i18n="trend_lbl">الاتجاه</div>
-                <div id="techTrend" class="mt-0.5 font-bold text-upgreen">--</div>
-              </div>
-              <div class="rounded-xl bg-bgmain border border-line p-2.5">
-                <div class="text-[10px] text-txtmut font-num">SMA 10 / 20</div>
-                <div id="techSmaPair" class="mt-0.5 font-num font-bold text-txtmain">--</div>
+                <div id="techTrend" class="mt-0.5 font-bold text-txtmain">—</div>
               </div>
             </div>
-            <button id="sendToCalcBtn" class="w-full rounded-xl bg-bgelev py-2 text-xs font-semibold text-txtmain hover:bg-exblue hover:text-white transition" data-i18n="use_in_calc">حساب المخاطر لهذا الأصل</button>
+            <button id="sendToCalcBtn" class="w-full btn-soft-action rounded-2xl py-2.5 text-xs font-bold text-txtmain transition" data-i18n="use_in_calc">حساب المخاطر لهذا الأصل</button>
           </div>
 
-          <div class="ex-card rounded-2xl p-3.5 space-y-2">
+          <div class="ex-card rounded-3xl p-4 space-y-2.5">
             <h3 class="text-xs sm:text-sm font-bold text-txtmain" data-i18n="note_title">ملاحظة المحلّل</h3>
-            <textarea id="assetNoteInput" rows="4" data-i18n-ph="note_ph" placeholder="الدعم والمقاومة أو خطة الدخول..." class="w-full rounded-xl border border-line bg-bgmain p-2.5 text-xs text-txtmain placeholder-txtmut focus:border-exblue focus:outline-none"></textarea>
-            <button id="saveAssetNoteBtn" class="w-full rounded-xl bg-exblue py-2 text-xs font-bold text-white keep-white hover:bg-blue-500 transition" data-i18n="save_note">حفظ الملاحظة</button>
+            <textarea id="assetNoteInput" rows="5" data-i18n-ph="note_ph" placeholder="الدعم والمقاومة أو خطة الدخول..." class="w-full rounded-2xl border border-line bg-bgmain/70 p-3 text-xs text-txtmain placeholder-txtmut focus:border-sky-400 focus:outline-none"></textarea>
+            <button id="saveAssetNoteBtn" class="w-full btn-primary-cta rounded-2xl py-2.5 text-xs font-bold text-white keep-white transition" data-i18n="save_note">حفظ الملاحظة</button>
           </div>
         </div>
       </div>
@@ -826,9 +838,15 @@
         </div>
       </div>
 
-      <div id="sub-calendar" class="hidden ex-card rounded-2xl p-3 sm:p-4 space-y-2 overflow-hidden">
-        <h2 class="text-sm sm:text-base font-bold text-txtmain" data-i18n="cal_title">التقويم الاقتصادي</h2>
-        <div id="tvCalendarContainer" class="tv-cal-frame rounded-xl overflow-hidden bg-bgmain"></div>
+      <div id="sub-calendar" class="hidden ex-card rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-bold text-txtmain" data-i18n="cal_title">الجلسات والأجندة اليومية — EXCORA</h2>
+          <span id="calUtcNow" class="font-num text-xs font-bold text-sky-400">--:-- UTC</span>
+        </div>
+        <div id="nativeSessionsGrid" class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4"></div>
+        <div class="rounded-2xl ex-card-soft p-3.5 text-xs text-txtmut leading-relaxed" data-i18n="cal_note">
+          أوقات التداول العالمية القياسية بتوقيت UTC (الأسبوع من الإثنين للجمعة). أعلى سيولة عادةً أثناء تداخل لندن ونيويورك (13:30–17:00 UTC).
+        </div>
       </div>
     </section>
 
@@ -1013,7 +1031,7 @@
         cat_discover: 'اكتشف', cat_fav: 'المتابَعات', cat_crypto: 'كريبتو', cat_indices: 'مؤشرات', cat_commodities: 'ذهب وسلع', cat_stocks: 'الأسهم', cat_forex: 'فوركس',
         th_asset: 'الأصل', th_price: 'السعر', th_chg: '24س', th_date: 'التاريخ', th_side: 'الاتجاه', th_pnl: 'النتيجة ($)', th_note: 'ملاحظة', th_del: 'حذف',
         notice_short: 'أدوات تحليل وملاحظات تداول فقط بدون إيداعات أو تنفيذ صفقات.',
-        open_symbol: 'عرض', mode_tv: 'Pro', mode_lite: 'SMA', tv_attr: 'الرسوم البيانية بواسطة TradingView',
+        open_symbol: 'عرض', type_candle: 'شموع', type_area: 'مساحة', ind_support: 'الدعم القريب', ind_resist: 'المقاومة القريبة', cal_note: 'أوقات التداول العالمية القياسية بتوقيت UTC (الأسبوع من الإثنين للجمعة). أعلى سيولة عادةً أثناء تداخل لندن ونيويورك (13:30–17:00 UTC).',
         ta_title: 'مؤشر الإشارات الفنية (شراء / بيع)', ind_title: 'معلومات الأصل', ind_symbol: 'الرمز', trend_lbl: 'الاتجاه',
         use_in_calc: 'حساب المخاطر لهذا الأصل', note_title: 'ملاحظة المحلّل', note_ph: 'الدعم والمقاومة أو خطة الدخول...', save_note: 'حفظ الملاحظة',
         calc_title: 'حاسبة المخاطر وحجم الصفقة', calc_sub: 'اختر أصلاً للتعبئة السريعة أو أدخل القيم يدوياً',
@@ -1043,7 +1061,7 @@
         cat_discover: 'Discover', cat_fav: 'Favorites', cat_crypto: 'Crypto', cat_indices: 'Indices', cat_commodities: 'Commodities', cat_stocks: 'Stocks', cat_forex: 'Forex',
         th_asset: 'Asset', th_price: 'Price', th_chg: '24h', th_date: 'Date', th_side: 'Side', th_pnl: 'PnL ($)', th_note: 'Note', th_del: 'Del',
         notice_short: 'Market analytics and trader notes only — no deposits or trade execution.',
-        open_symbol: 'Go', mode_tv: 'Pro', mode_lite: 'SMA', tv_attr: 'Charts by TradingView',
+        open_symbol: 'Go', type_candle: 'Candles', type_area: 'Area', ind_support: 'Near Support', ind_resist: 'Near Resist', cal_note: 'Standard global market hours in UTC (Mon–Fri). Peak liquidity usually occurs during the London–New York overlap (13:30–17:00 UTC).',
         ta_title: 'Technical Rating (Buy / Sell)', ind_title: 'Asset Info', ind_symbol: 'Symbol', trend_lbl: 'Trend',
         use_in_calc: 'Use in Risk Calculator', note_title: 'Analyst Note', note_ph: 'Support, resistance, or trade plan...', save_note: 'Save Note',
         calc_title: 'Risk & Position Size Calculator', calc_sub: 'Pick a quick asset or enter your values manually',
@@ -1108,10 +1126,13 @@
       sortMode: 'default',
       bentoTopIdx: 0,
       bentoWatchIdx: 0,
-      assetId: 'XAU',
+      assetId: 'BTC',
       customTv: null,
-      tf: 'D',
-      chartMode: 'tv',
+      tf: '4h',
+      chartType: 'candle',
+      showEma9: true,
+      showEma21: true,
+      showVol: true,
       profile: loadStore('excora_profile', { name: '', handle: '@trader', style: 'Swing', balance: 5000, risk: 1.5 }),
       watchlist: loadStore('excora_wl', ['BTC', 'XAU', 'SPX', 'EURUSD']),
       notes: loadStore('excora_notes', {}),
@@ -1188,8 +1209,8 @@
         ch.className = `self-start chg-pill font-num text-[10.5px] py-0.5 min-w-0 px-2 ${up ? 'chg-up' : 'chg-down'}`;
         const bi = document.getElementById('bentoTopBadgeIcon');
         if (bi) {
-          bi.textContent = up ? '▲' : '▼';
-          bi.className = `asset-badge ${up ? 'bg-upgreen/15 text-upgreen' : 'bg-downred/15 text-downred'}`;
+          bi.innerHTML = assetLogoSvg(picked, 34);
+          bi.className = 'shrink-0 inline-flex';
         }
         document.getElementById('bentoTopCard').dataset.targetAsset = picked.id;
         document.querySelectorAll('#bentoTopDots .bento-dot').forEach((d, idx) => d.classList.toggle('active', idx === (isLoser ? 1 : 0)));
@@ -1257,9 +1278,8 @@
       document.getElementById('bentoWatchPrice').textContent = watchAsset.price !== null ? fmtPrice(watchAsset.price) : t('in_chart_lbl');
       const wa = document.getElementById('bentoWatchAvatar');
       if (wa) {
-        const style = badgeStyleFor(watchAsset);
-        wa.textContent = watchAsset.id.slice(0, 3);
-        wa.className = `asset-badge ${style}`;
+        wa.innerHTML = assetLogoSvg(watchAsset, 34);
+        wa.className = 'shrink-0 inline-flex';
       }
       const wb = document.getElementById('bentoWatchBadge');
       if (watchAsset.change !== null && watchAsset.change !== undefined) {
@@ -1280,6 +1300,32 @@
           updateBentoCards();
         }));
       }
+    }
+
+    function assetLogoSvg(a, size = 34) {
+      const id = (a && a.id) || 'BTC';
+      const s = `width="${size}" height="${size}" viewBox="0 0 36 36"`;
+      const map = {
+        BTC: `<svg ${s}><rect width="36" height="36" rx="11" fill="#F7931A" fill-opacity="0.18"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#F7931A" stroke-opacity="0.45"/><path d="M19.8 11.2v-2h-1.6v2h-1.5v-2h-1.6v2h-2.5v1.7h1.1c.5 0 .8.3.8.8v8.6c0 .5-.3.8-.8.8h-1.1v1.7h2.5v2h1.6v-2h1.5v2h1.6v-2c2.5-.2 4.1-1.4 4.1-3.6 0-1.6-.9-2.7-2.4-3.1 1.1-.5 1.8-1.5 1.8-2.8 0-1.9-1.4-3-3.5-3.3zm-2.4 2.1h1.5c1.1 0 1.8.6 1.8 1.6s-.7 1.6-1.8 1.6h-1.5v-3.2zm1.8 8.7h-1.8v-3.5h1.8c1.3 0 2 .6 2 1.8s-.7 1.7-2 1.7z" fill="#F7931A"/></svg>`,
+        ETH: `<svg ${s}><rect width="36" height="36" rx="11" fill="#627EEA" fill-opacity="0.18"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#627EEA" stroke-opacity="0.45"/><path d="M18 7.5l-6.3 10.6L18 22l6.3-3.9L18 7.5z" fill="#A5B4FC"/><path d="M18 23.3l-6.3-3.8L18 28.5l6.3-9L18 23.3z" fill="#627EEA"/></svg>`,
+        SOL: `<svg ${s}><rect width="36" height="36" rx="11" fill="#9945FF" fill-opacity="0.18"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#14F195" stroke-opacity="0.42"/><path d="M10.5 22.8l2-2.2h13l-2 2.2h-13zm0-4.9l2-2.2h13l-2 2.2h-13zm13-4.9l2 2.2h-13l-2-2.2h13z" fill="#14F195"/></svg>`,
+        BNB: `<svg ${s}><rect width="36" height="36" rx="11" fill="#F3BA2F" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#F3BA2F" stroke-opacity="0.45"/><path d="M18 9l3.3 3.3-1.7 1.7L18 12.4 16.4 14l-1.7-1.7L18 9zm-6 6l1.7-1.7 1.7 1.7-1.7 1.7L12 15zm6 12l-3.3-3.3 1.7-1.7 1.6 1.6 1.6-1.6 1.7 1.7L18 27zm6-12l-1.7 1.7-1.7-1.7 1.7-1.7L24 15zm-6 1.3l1.7 1.7-1.7 1.7-1.7-1.7 1.7-1.7z" fill="#F3BA2F"/></svg>`,
+        XRP: `<svg ${s}><rect width="36" height="36" rx="11" fill="#94A3B8" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#CBD5E1" stroke-opacity="0.4"/><path d="M10.2 10.5h2.7l3.7 3.7c.8.8 2 .8 2.8 0l3.7-3.7h2.7l-5 5c-1.5 1.5-4.1 1.5-5.6 0l-5-5zm15.6 15h-2.7l-3.7-3.7c-.8-.8-2-.8-2.8 0l-3.7 3.7h-2.7l5-5c1.5-1.5 4.1-1.5 5.6 0l5 5z" fill="#E2E8F0"/></svg>`,
+        XAU: `<svg ${s}><rect width="36" height="36" rx="11" fill="#EAB308" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#FACC15" stroke-opacity="0.45"/><path d="M11 22.5l2.2-5.5h9.6l2.2 5.5H11zm3.4-7l1.8-4h3.6l1.8 4h-7.2z" fill="#FACC15"/></svg>`,
+        XAG: `<svg ${s}><rect width="36" height="36" rx="11" fill="#94A3B8" fill-opacity="0.18"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#CBD5E1" stroke-opacity="0.4"/><path d="M10.5 22.5l2.5-6h10l2.5 6h-15z" fill="#CBD5E1"/><path d="M14 14.5l1.5-3.5h5l1.5 3.5h-8z" fill="#E2E8F0"/></svg>`,
+        WTI: `<svg ${s}><rect width="36" height="36" rx="11" fill="#F97316" fill-opacity="0.18"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#FB923C" stroke-opacity="0.45"/><path d="M18 8.5s6.5 7.2 6.5 11.7a6.5 6.5 0 11-13 0C11.5 15.7 18 8.5 18 8.5z" fill="#FB923C"/></svg>`,
+        NVDA: `<svg ${s}><rect width="36" height="36" rx="11" fill="#76B900" fill-opacity="0.18"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#84CC16" stroke-opacity="0.45"/><path d="M9.5 18c2.2-4.2 5.8-6.2 9.8-6.2 3.4 0 6.2 1.6 7.5 4.2-2.2 4.3-5.8 6.4-9.8 6.4-3.3 0-6-1.7-7.5-4.4zm9.3-3a3 3 0 100 6 3 3 0 000-6z" fill="#84CC16"/></svg>`,
+        AAPL: `<svg ${s}><rect width="36" height="36" rx="11" fill="#E2E8F0" fill-opacity="0.14"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#E2E8F0" stroke-opacity="0.38"/><path d="M21.8 18.6c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7c-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2s1.4-.6 2.6-.6 1.5.6 2.6.6 1.7-1 2.4-2c.8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3zm-2-5.9c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z" fill="#F1F5F9"/></svg>`,
+        TSLA: `<svg ${s}><rect width="36" height="36" rx="11" fill="#EF4444" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#F87171" stroke-opacity="0.45"/><path d="M18 13.8l-1.9-2.1c2.4-.2 4.8-.2 7.2 0l-1.9 2.1L18 26.5l-2.3-10.2c-2.2-.1-4.3-.4-6.2-1l1.1-1.6c1.9.5 3.9.8 6 .9L18 13.8zm0-4.3c3.5 0 6.8.5 9.8 1.4l-.8 1.4c-2.8-.8-5.8-1.2-9-1.2s-6.2.4-9 1.2l-.8-1.4c3-.9 6.3-1.4 9.8-1.4z" fill="#F87171"/></svg>`,
+        MSFT: `<svg ${s}><rect width="36" height="36" rx="11" fill="#38BDF8" fill-opacity="0.14"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#38BDF8" stroke-opacity="0.38"/><rect x="10" y="10" width="7" height="7" rx="1" fill="#F25022"/><rect x="19" y="10" width="7" height="7" rx="1" fill="#7FBA00"/><rect x="10" y="19" width="7" height="7" rx="1" fill="#00A4EF"/><rect x="19" y="19" width="7" height="7" rx="1" fill="#FFB900"/></svg>`,
+        SPX: `<svg ${s}><rect width="36" height="36" rx="11" fill="#38BDF8" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#38BDF8" stroke-opacity="0.45"/><text x="18" y="21.5" text-anchor="middle" fill="#7DD3FC" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">500</text></svg>`,
+        NDX: `<svg ${s}><rect width="36" height="36" rx="11" fill="#0EA5E9" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#38BDF8" stroke-opacity="0.45"/><text x="18" y="21.5" text-anchor="middle" fill="#38BDF8" font-family="Space Grotesk, sans-serif" font-size="9.5" font-weight="700">NDX</text></svg>`,
+        DJI: `<svg ${s}><rect width="36" height="36" rx="11" fill="#2563EB" fill-opacity="0.18"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#60A5FA" stroke-opacity="0.45"/><text x="18" y="21.5" text-anchor="middle" fill="#93C5FD" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700">US30</text></svg>`,
+        EURUSD: `<svg ${s}><rect width="36" height="36" rx="11" fill="#14B8A6" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#2DD4BF" stroke-opacity="0.42"/><text x="18" y="21.5" text-anchor="middle" fill="#5EEAD4" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">€ / $</text></svg>`,
+        GBPUSD: `<svg ${s}><rect width="36" height="36" rx="11" fill="#10B981" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#34D399" stroke-opacity="0.42"/><text x="18" y="21.5" text-anchor="middle" fill="#6EE7B7" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">£ / $</text></svg>`,
+        USDJPY: `<svg ${s}><rect width="36" height="36" rx="11" fill="#06B6D4" fill-opacity="0.16"/><rect x=".5" y=".5" width="35" height="35" rx="10.5" fill="none" stroke="#22D3EE" stroke-opacity="0.42"/><text x="18" y="21.5" text-anchor="middle" fill="#67E8F9" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">$ / ¥</text></svg>`
+      };
+      return map[id] || `<svg ${s}><rect width="36" height="36" rx="11" fill="#3B82F6" fill-opacity="0.18"/><text x="18" y="21.5" text-anchor="middle" fill="#93C5FD" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700">${id.slice(0,3)}</text></svg>`;
     }
 
     function badgeStyleFor(a) {
@@ -1311,7 +1357,7 @@
         return `<tr data-open="${a.id}" class="market-row ${hasCh ? (up ? 'row-edge-up' : 'row-edge-down') : ''} hover:bg-bgelev/45 active:bg-bgelev/70 cursor-pointer transition">
           <td class="px-3.5 py-3">
             <div class="flex items-center gap-2.5">
-              <span class="asset-badge ${badgeStyleFor(a)}">${a.id.slice(0, 3)}</span>
+              <span class="shrink-0 inline-flex">${assetLogoSvg(a, 34)}</span>
               <div class="min-w-0">
                 <div class="font-num font-bold text-txtmain text-[13px] sm:text-sm leading-tight">${a.symbol}</div>
                 <div class="text-[10.5px] text-txtmut truncate">${assetName(a)}</div>
@@ -1421,96 +1467,209 @@
       updateChartStar();
     }
 
-    function mountTradingViewChart(tvSymbol) {
-      const host = document.getElementById('tvChartContainer');
-      if (!host) return;
-      host.innerHTML = '';
-      const inner = document.createElement('div');
-      inner.className = 'tradingview-widget-container';
-      inner.style.height = '100%'; inner.style.width = '100%';
-      const widgetDiv = document.createElement('div');
-      widgetDiv.className = 'tradingview-widget-container__widget';
-      widgetDiv.style.height = '100%'; widgetDiv.style.width = '100%';
-      inner.appendChild(widgetDiv);
-      const script = document.createElement('script');
-      script.type = 'text/javascript'; script.async = true;
-      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
-      script.text = JSON.stringify({
-        autosize: true, symbol: tvSymbol, interval: state.tf, timezone: 'Asia/Baghdad',
-        theme: state.theme === 'light' ? 'light' : 'dark', style: '1',
-        locale: state.lang === 'ar' ? 'ar_AE' : 'en',
-        backgroundColor: state.theme === 'light' ? '#FFFFFF' : '#07090F',
-        gridColor: state.theme === 'light' ? 'rgba(203, 213, 225, 0.5)' : 'rgba(43, 49, 57, 0.6)',
-        allow_symbol_change: true, calendar: false, support_host: 'https://www.tradingview.com'
-      });
-      inner.appendChild(script);
-      host.appendChild(inner);
-      document.getElementById('tvSymbolLabel').textContent = tvSymbol;
-      document.getElementById('tvExternalLink').href = 'https://www.tradingview.com/symbols/' + encodeURIComponent(tvSymbol.replace(':', '-')) + '/';
+    let lwChart = null;
+    let lwMainSeries = null;
+    let lwVolSeries = null;
+    let lwEma9 = null;
+    let lwEma21 = null;
+    let lwResizeObs = null;
+
+    function calcEMA(closes, period) {
+      const k = 2 / (period + 1);
+      const out = [];
+      let prev = null;
+      for (let i = 0; i < closes.length; i++) {
+        const v = closes[i].close;
+        prev = prev === null ? v : (v * k + prev * (1 - k));
+        if (i >= period - 1) out.push({ time: closes[i].time, value: Number(prev.toFixed(v < 10 ? 5 : 2)) });
+      }
+      return out;
     }
 
-    function mountTechnicalGauge(tvSymbol) {
-      const host = document.getElementById('tvTaContainer');
-      if (!host) return;
-      host.innerHTML = '';
-      const inner = document.createElement('div');
-      inner.className = 'tradingview-widget-container';
-      inner.style.height = '100%'; inner.style.width = '100%';
-      const widgetDiv = document.createElement('div');
-      widgetDiv.className = 'tradingview-widget-container__widget';
-      inner.appendChild(widgetDiv);
-      const tfMap = { '60': '1h', '240': '4h', 'D': '1D', 'W': '1W' };
-      const script = document.createElement('script');
-      script.type = 'text/javascript'; script.async = true;
-      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js';
-      script.text = JSON.stringify({
-        interval: tfMap[state.tf] || '1D', width: '100%', isTransparent: true, height: '100%',
-        symbol: tvSymbol, showIntervalTabs: true, displayMode: 'single',
-        locale: state.lang === 'ar' ? 'ar_AE' : 'en',
-        colorTheme: state.theme === 'light' ? 'light' : 'dark'
-      });
-      inner.appendChild(script);
-      host.appendChild(inner);
+    function calcRSI(candles, period = 14) {
+      if (candles.length <= period) return null;
+      let gains = 0, losses = 0;
+      for (let i = 1; i <= period; i++) {
+        const d = candles[i].close - candles[i - 1].close;
+        if (d >= 0) gains += d; else losses += Math.abs(d);
+      }
+      let avgG = gains / period, avgL = losses / period;
+      for (let i = period + 1; i < candles.length; i++) {
+        const d = candles[i].close - candles[i - 1].close;
+        avgG = (avgG * (period - 1) + (d > 0 ? d : 0)) / period;
+        avgL = (avgL * (period - 1) + (d < 0 ? -d : 0)) / period;
+      }
+      if (avgL === 0) return 100;
+      return 100 - (100 / (1 + avgG / avgL));
+    }
+
+    function buildReferenceCandles(asset, tf) {
+      const stepSec = tf === '15m' ? 900 : tf === '1h' ? 3600 : tf === '4h' ? 14400 : tf === '1w' ? 604800 : 86400;
+      const now = Math.floor(Date.now() / 1000);
+      const anchor = asset.price || (asset.id === 'XAU' ? 2650 : asset.id === 'SPX' ? 5900 : asset.id === 'NDX' ? 20500 : asset.id === 'DJI' ? 43000 : asset.id === 'WTI' ? 72 : asset.id === 'XAG' ? 31 : 150);
+      const count = 90;
+      const out = [];
+      let cur = anchor * 0.965;
+      let seed = asset.id.split('').reduce((s, c) => s + c.charCodeAt(0), 0) * 1.37;
+      for (let i = count; i > 0; i--) {
+        seed = (seed * 9301 + 49297) % 233280;
+        const rnd = (seed / 233280) - 0.49;
+        const o = cur;
+        const drift = (anchor - cur) * 0.035;
+        const c = Math.max(0.0001, o * (1 + rnd * 0.016) + drift);
+        const hi = Math.max(o, c) * (1 + Math.abs(rnd) * 0.009 + 0.001);
+        const lo = Math.min(o, c) * (1 - Math.abs(rnd) * 0.009 - 0.001);
+        const tSec = Math.floor((now - i * stepSec) / stepSec) * stepSec;
+        const dec = anchor < 10 ? 4 : 2;
+        out.push({
+          time: tSec,
+          open: Number(o.toFixed(dec)),
+          high: Number(hi.toFixed(dec)),
+          low: Number(lo.toFixed(dec)),
+          close: Number(c.toFixed(dec)),
+          volume: Math.round(1000 + Math.abs(rnd) * 5500)
+        });
+        cur = c;
+      }
+      if (out.length) {
+        out[out.length - 1].close = Number(anchor.toFixed(anchor < 10 ? 4 : 2));
+        out[out.length - 1].high = Math.max(out[out.length - 1].high, out[out.length - 1].close);
+        out[out.length - 1].low = Math.min(out[out.length - 1].low, out[out.length - 1].close);
+      }
+      return out;
+    }
+
+    async function loadCandlesForAsset(asset, tf) {
+      if (asset.binance) {
+        try {
+          const url = `https://api.binance.com/api/v3/klines?symbol=${asset.binance}&interval=${tf}&limit=120`;
+          const res = await fetch(url);
+          if (res.ok) {
+            const raw = await res.json();
+            if (Array.isArray(raw) && raw.length > 5) {
+              return {
+                source: 'live',
+                candles: raw.map(k => ({
+                  time: Math.floor(k[0] / 1000),
+                  open: parseFloat(k[1]),
+                  high: parseFloat(k[2]),
+                  low: parseFloat(k[3]),
+                  close: parseFloat(k[4]),
+                  volume: parseFloat(k[5])
+                }))
+              };
+            }
+          }
+        } catch {}
+      }
+      return { source: 'ref', candles: buildReferenceCandles(asset, tf) };
+    }
+
+    function updateNativeIndicators(asset, candles) {
+      if (!candles.length) return;
+      const rsi = calcRSI(candles, 14);
+      const e9 = calcEMA(candles, 9);
+      const e21 = calcEMA(candles, 21);
+      const l9 = e9.length ? e9[e9.length - 1].value : null;
+      const l21 = e21.length ? e21[e21.length - 1].value : null;
+      const last = candles[candles.length - 1];
+      const recent = candles.slice(-30);
+      const sup = Math.min(...recent.map(c => c.low));
+      const res = Math.max(...recent.map(c => c.high));
+
+      const rsiEl = document.getElementById('indRsi');
+      const rsiLbl = document.getElementById('indRsiLbl');
+      if (rsiEl && rsi !== null) {
+        rsiEl.textContent = rsi.toFixed(1);
+        rsiEl.className = 'mt-1 font-num text-base font-bold ' + (rsi >= 70 ? 'text-downred' : rsi <= 30 ? 'text-upgreen' : 'text-sky-400');
+        rsiLbl.textContent = rsi >= 70 ? (state.lang === 'ar' ? 'تشبع شرائي' : 'Overbought') : (rsi <= 30 ? (state.lang === 'ar' ? 'تشبع بيعي' : 'Oversold') : (state.lang === 'ar' ? 'منطقة متوازنة' : 'Neutral'));
+      }
+
+      const bullCross = l9 !== null && l21 !== null && l9 >= l21;
+      const ec = document.getElementById('indEmaCross');
+      const ev = document.getElementById('indEmaVals');
+      if (ec) {
+        ec.textContent = bullCross ? (state.lang === 'ar' ? 'إيجابي (صعود)' : 'Bullish') : (state.lang === 'ar' ? 'سلبي (هبوط)' : 'Bearish');
+        ec.className = 'mt-1 text-sm font-bold ' + (bullCross ? 'text-upgreen' : 'text-downred');
+      }
+      if (ev && l9 !== null && l21 !== null) ev.textContent = `${fmtPrice(l9)} / ${fmtPrice(l21)}`;
+
+      document.getElementById('indSupport').textContent = fmtPrice(sup);
+      document.getElementById('indResist').textContent = fmtPrice(res);
+
+      const tr = document.getElementById('techTrend');
+      if (tr) {
+        tr.textContent = bullCross ? (state.lang === 'ar' ? 'صعودي' : 'Bullish') : (state.lang === 'ar' ? 'هبوطي' : 'Bearish');
+        tr.className = 'mt-0.5 font-bold ' + (bullCross ? 'text-upgreen' : 'text-downred');
+      }
+
+      let score = 0;
+      if (bullCross) score += 1; else score -= 1;
+      if (rsi !== null) { if (rsi > 55) score += 1; else if (rsi < 45) score -= 1; }
+      if (l21 !== null && last.close > l21) score += 1; else score -= 1;
+
+      const sb = document.getElementById('nativeSignalBadge');
+      if (sb) {
+        if (score >= 2) {
+          sb.textContent = state.lang === 'ar' ? 'شراء قوي' : 'Strong Buy';
+          sb.className = 'rounded-full px-3 py-1 text-[11px] font-bold bg-upgreen/20 border border-upgreen/40 text-upgreen';
+        } else if (score === 1) {
+          sb.textContent = state.lang === 'ar' ? 'ميل شرائي' : 'Buy Bias';
+          sb.className = 'rounded-full px-3 py-1 text-[11px] font-bold bg-upgreen/15 text-upgreen';
+        } else if (score <= -2) {
+          sb.textContent = state.lang === 'ar' ? 'بيع قوي' : 'Strong Sell';
+          sb.className = 'rounded-full px-3 py-1 text-[11px] font-bold bg-downred/20 border border-downred/40 text-downred';
+        } else if (score === -1) {
+          sb.textContent = state.lang === 'ar' ? 'ميل بيعي' : 'Sell Bias';
+          sb.className = 'rounded-full px-3 py-1 text-[11px] font-bold bg-downred/15 text-downred';
+        } else {
+          sb.textContent = state.lang === 'ar' ? 'محايد' : 'Neutral';
+          sb.className = 'rounded-full px-3 py-1 text-[11px] font-bold bg-bgelev text-txtmut';
+        }
+      }
     }
 
     function mountEconomicCalendar() {
-      const host = document.getElementById('tvCalendarContainer');
-      if (!host) return;
-      host.innerHTML = '';
-      const inner = document.createElement('div');
-      inner.className = 'tradingview-widget-container';
-      inner.style.height = '100%'; inner.style.width = '100%';
-      const widgetDiv = document.createElement('div');
-      widgetDiv.className = 'tradingview-widget-container__widget';
-      inner.appendChild(widgetDiv);
-      const script = document.createElement('script');
-      script.type = 'text/javascript'; script.async = true;
-      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-events.js';
-      script.text = JSON.stringify({
-        colorTheme: state.theme === 'light' ? 'light' : 'dark', isTransparent: true,
-        width: '100%', height: '100%', locale: state.lang === 'ar' ? 'ar_AE' : 'en',
-        importanceFilter: '0,1', countryFilter: 'us,eu,gb,jp'
-      });
-      inner.appendChild(script);
-      host.appendChild(inner);
+      const grid = document.getElementById('nativeSessionsGrid');
+      const clk = document.getElementById('calUtcNow');
+      if (!grid) return;
+      const now = new Date();
+      if (clk) clk.textContent = now.toISOString().slice(11, 16) + ' UTC';
+      const day = now.getUTCDay();
+      const mins = now.getUTCHours() * 60 + now.getUTCMinutes();
+      const wknd = day === 0 || day === 6;
+      const sessions = [
+        { name: state.lang === 'ar' ? 'سيدني' : 'Sydney', hrs: '22:00 – 07:00 UTC', open: !wknd && (mins >= 1320 || mins < 420) },
+        { name: state.lang === 'ar' ? 'طوكيو' : 'Tokyo', hrs: '00:00 – 09:00 UTC', open: !wknd && mins >= 0 && mins < 540 },
+        { name: state.lang === 'ar' ? 'لندن' : 'London', hrs: '08:00 – 17:00 UTC', open: !wknd && mins >= 480 && mins < 1020 },
+        { name: state.lang === 'ar' ? 'نيويورك' : 'New York', hrs: '13:30 – 20:00 UTC', open: !wknd && mins >= 810 && mins < 1200 }
+      ];
+      grid.innerHTML = sessions.map(s => `
+        <div class="ex-bento rounded-2xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-txtmain">${s.name}</span>
+            <span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${s.open ? 'bg-upgreen/15 text-upgreen' : 'bg-bgelev text-txtmut'}">
+              <span class="h-1.5 w-1.5 rounded-full ${s.open ? 'bg-upgreen' : 'bg-txtmut'}"></span>
+              ${s.open ? (state.lang === 'ar' ? 'مفتوح' : 'Open') : (state.lang === 'ar' ? 'مغلق' : 'Closed')}
+            </span>
+          </div>
+          <div class="font-num text-[11px] text-txtmut">${s.hrs}</div>
+        </div>`).join('');
       state.calendarMounted = true;
     }
 
     function updateChartStar() {
       const btn = document.getElementById('toggleStarChartBtn');
       const starred = state.watchlist.includes(state.assetId);
-      btn.className = 'rounded-xl border border-line bg-bgmain p-2 transition ' + (starred ? 'text-amber-400' : 'text-txtmut hover:text-amber-300');
+      btn.className = 'icon-btn shrink-0 ' + (starred ? 'text-amber-400 border-amber-400/40' : '');
     }
 
     function updateChartHeaderOnly() {
       const asset = getAsset(state.assetId);
-      const tvSym = state.customTv || asset.tv;
-      document.getElementById('techSymbol').textContent = tvSym;
-      if (state.customTv) {
-        document.getElementById('chartAssetPrice').textContent = state.customTv;
-        document.getElementById('chartAssetChange').textContent = '';
-        return;
-      }
+      const logoHost = document.getElementById('chartAssetLogo');
+      if (logoHost) logoHost.innerHTML = assetLogoSvg(asset, 36);
+      document.getElementById('techSymbol').textContent = asset.symbol;
+      document.getElementById('exChartSymLabel').textContent = asset.symbol;
       document.getElementById('chartAssetPrice').textContent = asset.price !== null ? fmtPrice(asset.price) : asset.symbol;
       const ch = document.getElementById('chartAssetChange');
       if (asset.change !== null && asset.change !== undefined) {
@@ -1519,68 +1678,122 @@
       } else ch.textContent = '';
     }
 
-    function genSeries(base, tf) {
-      const safeBase = base || 100;
-      const seed = safeBase * (tf === '60' ? 1.15 : tf === '240' ? 1.35 : tf === 'W' ? 1.75 : 1.5);
-      const pts = []; let cur = safeBase * 0.985;
-      for (let i = 0; i < 40; i++) { cur = cur * (1 + Math.sin(i * 0.45 + seed) * 0.008 + Math.cos(i * 0.25) * 0.004); pts.push(Number(cur.toFixed(safeBase < 10 ? 4 : 2))); }
-      pts[pts.length - 1] = safeBase;
-      return pts;
-    }
-
-    function calcSMA(arr, p) {
-      return arr.map((_, i) => i < p - 1 ? null : Number((arr.slice(i - p + 1, i + 1).reduce((a, b) => a + b, 0) / p).toFixed(4)));
-    }
-
-    function renderLiteChart(asset) {
-      const data = genSeries(asset.price || 100, state.tf);
-      const sma10 = calcSMA(data, 10), sma20 = calcSMA(data, 20);
-      const l10 = sma10[sma10.length - 1], l20 = sma20[sma20.length - 1];
-      const bull = l10 && l20 && l10 >= l20;
-      const tr = document.getElementById('techTrend');
-      tr.textContent = bull ? (state.lang === 'ar' ? 'صعودي' : 'Bullish') : (state.lang === 'ar' ? 'هبوطي' : 'Bearish');
-      tr.className = 'mt-0.5 font-bold ' + (bull ? 'text-upgreen' : 'text-downred');
-      document.getElementById('techSmaPair').textContent = `${l10 ? fmtPrice(l10) : '--'} / ${l20 ? fmtPrice(l20) : '--'}`;
-
-      const datasets = [{ label: asset.symbol, data, borderColor: '#3B82F6', backgroundColor: 'rgba(59,130,246,0.12)', borderWidth: 2, fill: true, tension: 0.28, pointRadius: 0 }];
-      if (document.getElementById('toggleSma10').checked) datasets.push({ label: 'SMA 10', data: sma10, borderColor: '#38BDF8', borderWidth: 1.5, pointRadius: 0, fill: false });
-      if (document.getElementById('toggleSma20').checked) datasets.push({ label: 'SMA 20', data: sma20, borderColor: '#FBBF24', borderWidth: 1.5, borderDash: [4, 3], pointRadius: 0, fill: false });
-
-      if (analysisChart) analysisChart.destroy();
-      analysisChart = new Chart(document.getElementById('analysisChart').getContext('2d'), {
-        type: 'line', data: { labels: data.map((_, i) => i + 1), datasets },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: state.theme === 'light' ? '#181A20' : '#EAECEF', boxWidth: 12 } } },
-          scales: {
-            x: { grid: { color: state.theme === 'light' ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)' }, ticks: { color: '#848E9C', maxTicksLimit: 8 } },
-            y: { position: 'right', grid: { color: state.theme === 'light' ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)' }, ticks: { color: '#848E9C' } }
-          }
-        }
-      });
-    }
-
-    function renderChartTab() {
+    async function renderChartTab() {
       const sel = document.getElementById('assetSelect');
       sel.innerHTML = ASSETS.map(a => `<option value="${a.id}">${a.symbol} — ${assetName(a)}</option>`).join('');
       sel.value = state.assetId;
       updateChartStar();
       updateChartHeaderOnly();
       const asset = getAsset(state.assetId);
-      const tvSym = state.customTv || asset.tv;
-      document.getElementById('assetNoteInput').value = state.notes[state.customTv || asset.id] || '';
-      if (state.chartMode === 'tv') {
-        document.getElementById('tvChartWrapper').classList.remove('hidden');
-        document.getElementById('liteChartWrapper').classList.add('hidden');
-        document.getElementById('liteStatsBox').classList.add('hidden');
-        mountTradingViewChart(tvSym);
-      } else {
-        document.getElementById('tvChartWrapper').classList.add('hidden');
-        document.getElementById('liteChartWrapper').classList.remove('hidden');
-        document.getElementById('liteStatsBox').classList.remove('hidden');
-        renderLiteChart(asset);
+      document.getElementById('assetNoteInput').value = state.notes[asset.id] || '';
+
+      const host = document.getElementById('excoraChartContainer');
+      if (!host) return;
+      if (!window.LightweightCharts) {
+        host.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-txtmut">${state.lang === 'ar' ? 'جاري تحميل محرك شارت EXCORA...' : 'Loading EXCORA chart engine...'}</div>`;
+        return;
       }
-      mountTechnicalGauge(tvSym);
+
+      const { source, candles } = await loadCandlesForAsset(asset, state.tf);
+      updateNativeIndicators(asset, candles);
+
+      const tag = document.getElementById('exChartDataTag');
+      if (tag) {
+        tag.textContent = source === 'live'
+          ? (state.lang === 'ar' ? 'شموع سوق حية' : 'Market Candles')
+          : (state.lang === 'ar' ? 'سلسلة مرجعية للعرض' : 'Reference Series');
+      }
+
+      const isLight = state.theme === 'light';
+      if (lwResizeObs) { try { lwResizeObs.disconnect(); } catch {} }
+      host.innerHTML = '';
+
+      lwChart = LightweightCharts.createChart(host, {
+        width: host.clientWidth || 320,
+        height: host.clientHeight || 380,
+        layout: {
+          background: { type: 'solid', color: 'transparent' },
+          textColor: isLight ? '#475569' : '#94A3B8',
+          fontFamily: 'Inter, IBM Plex Sans Arabic, sans-serif',
+          fontSize: 11
+        },
+        grid: {
+          vertLines: { color: isLight ? 'rgba(15,23,42,0.06)' : 'rgba(148,163,184,0.08)' },
+          horzLines: { color: isLight ? 'rgba(15,23,42,0.06)' : 'rgba(148,163,184,0.08)' }
+        },
+        rightPriceScale: { borderColor: isLight ? 'rgba(15,23,42,0.12)' : 'rgba(148,163,184,0.14)' },
+        timeScale: { borderColor: isLight ? 'rgba(15,23,42,0.12)' : 'rgba(148,163,184,0.14)', timeVisible: true, secondsVisible: false },
+        crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+        attributionLogo: false
+      });
+
+      const last = candles[candles.length - 1];
+      const dec = (last && last.close < 10) ? 4 : 2;
+      const pf = { type: 'price', precision: dec, minMove: dec === 4 ? 0.0001 : 0.01 };
+
+      if (state.chartType === 'area') {
+        lwMainSeries = lwChart.addAreaSeries({
+          lineColor: '#38BDF8',
+          topColor: 'rgba(56,189,248,0.30)',
+          bottomColor: 'rgba(37,99,235,0.02)',
+          lineWidth: 2,
+          priceFormat: pf
+        });
+        lwMainSeries.setData(candles.map(c => ({ time: c.time, value: c.close })));
+      } else {
+        lwMainSeries = lwChart.addCandlestickSeries({
+          upColor: '#10B981',
+          downColor: '#F43F5E',
+          borderUpColor: '#10B981',
+          borderDownColor: '#F43F5E',
+          wickUpColor: '#34D399',
+          wickDownColor: '#FB7185',
+          priceFormat: pf
+        });
+        lwMainSeries.setData(candles);
+      }
+
+      if (state.showVol) {
+        lwVolSeries = lwChart.addHistogramSeries({
+          priceFormat: { type: 'volume' },
+          priceScaleId: '',
+          scaleMargins: { top: 0.78, bottom: 0 }
+        });
+        lwVolSeries.setData(candles.map(c => ({
+          time: c.time,
+          value: c.volume,
+          color: c.close >= c.open ? 'rgba(16,185,129,0.28)' : 'rgba(244,63,94,0.28)'
+        })));
+      }
+
+      if (state.showEma9) {
+        lwEma9 = lwChart.addLineSeries({ color: '#38BDF8', lineWidth: 1.6, priceLineVisible: false, lastValueVisible: false });
+        lwEma9.setData(calcEMA(candles, 9));
+      }
+      if (state.showEma21) {
+        lwEma21 = lwChart.addLineSeries({ color: '#F59E0B', lineWidth: 1.6, priceLineVisible: false, lastValueVisible: false });
+        lwEma21.setData(calcEMA(candles, 21));
+      }
+
+      const ohlcEl = document.getElementById('exChartOhlc');
+      if (ohlcEl && last) {
+        ohlcEl.textContent = `O ${fmtPrice(last.open)}  H ${fmtPrice(last.high)}  L ${fmtPrice(last.low)}  C ${fmtPrice(last.close)}`;
+      }
+      lwChart.subscribeCrosshairMove(param => {
+        if (!ohlcEl || !param || !param.seriesData) return;
+        const d = param.seriesData.get(lwMainSeries);
+        if (d && d.open !== undefined) {
+          ohlcEl.textContent = `O ${fmtPrice(d.open)}  H ${fmtPrice(d.high)}  L ${fmtPrice(d.low)}  C ${fmtPrice(d.close)}`;
+        } else if (d && d.value !== undefined) {
+          ohlcEl.textContent = `P ${fmtPrice(d.value)}`;
+        }
+      });
+
+      lwChart.timeScale().fitContent();
+      lwResizeObs = new ResizeObserver(() => {
+        if (lwChart && host.clientWidth > 0) lwChart.applyOptions({ width: host.clientWidth, height: host.clientHeight });
+      });
+      lwResizeObs.observe(host);
     }
 
     function calculateRisk() {
@@ -1628,7 +1841,7 @@
     }
 
     function backupWorkspaceJSON() {
-      const data = { app: 'EXCORA', version: 21, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, alerts: state.alerts, ideas: state.ideas };
+      const data = { app: 'EXCORA', version: 22, exportedAt: new Date().toISOString(), profile: state.profile, watchlist: state.watchlist, notes: state.notes, journal: state.journal, alerts: state.alerts, ideas: state.ideas };
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       a.download = `EXCORA_Backup_${new Date().toISOString().slice(0, 10)}.json`;
@@ -1904,19 +2117,38 @@
         renderOverview();
       }));
 
-      document.getElementById('assetSelect').addEventListener('change', e => { state.customTv = null; state.assetId = e.target.value; renderChartTab(); });
-      document.getElementById('customSymbolForm').addEventListener('submit', e => {
-        e.preventDefault(); const raw = document.getElementById('customSymbolInput').value.trim().toUpperCase();
-        if (raw) { state.customTv = raw; state.chartMode = 'tv'; renderChartTab(); }
-      });
-      document.getElementById('modeTvBtn').addEventListener('click', () => { state.chartMode = 'tv'; renderChartTab(); });
-      document.getElementById('modeLiteBtn').addEventListener('click', () => { state.chartMode = 'lite'; renderChartTab(); });
+      document.getElementById('assetSelect').addEventListener('change', e => { state.assetId = e.target.value; renderChartTab(); });
       document.getElementById('toggleStarChartBtn').addEventListener('click', () => toggleWatchlist(state.assetId));
-      document.getElementById('toggleSma10').addEventListener('change', () => { if (state.chartMode === 'lite') renderLiteChart(getAsset(state.assetId)); });
-      document.getElementById('toggleSma20').addEventListener('change', () => { if (state.chartMode === 'lite') renderLiteChart(getAsset(state.assetId)); });
+      document.getElementById('chartTypeCandleBtn').addEventListener('click', () => {
+        state.chartType = 'candle';
+        document.getElementById('chartTypeCandleBtn').className = 'rounded px-2 py-1 text-[10.5px] font-bold bg-exblue text-white keep-white';
+        document.getElementById('chartTypeAreaBtn').className = 'rounded px-2 py-1 text-[10.5px] text-txtmut hover:text-txtmain';
+        renderChartTab();
+      });
+      document.getElementById('chartTypeAreaBtn').addEventListener('click', () => {
+        state.chartType = 'area';
+        document.getElementById('chartTypeAreaBtn').className = 'rounded px-2 py-1 text-[10.5px] font-bold bg-exblue text-white keep-white';
+        document.getElementById('chartTypeCandleBtn').className = 'rounded px-2 py-1 text-[10.5px] text-txtmut hover:text-txtmain';
+        renderChartTab();
+      });
+      document.getElementById('toggleEma9Btn').addEventListener('click', e => {
+        state.showEma9 = !state.showEma9;
+        e.currentTarget.style.opacity = state.showEma9 ? '1' : '0.4';
+        renderChartTab();
+      });
+      document.getElementById('toggleEma21Btn').addEventListener('click', e => {
+        state.showEma21 = !state.showEma21;
+        e.currentTarget.style.opacity = state.showEma21 ? '1' : '0.4';
+        renderChartTab();
+      });
+      document.getElementById('toggleVolBtn').addEventListener('click', e => {
+        state.showVol = !state.showVol;
+        e.currentTarget.style.opacity = state.showVol ? '1' : '0.4';
+        renderChartTab();
+      });
       document.querySelectorAll('.tf-btn').forEach(b => b.addEventListener('click', () => {
         state.tf = b.dataset.tf;
-        document.querySelectorAll('.tf-btn').forEach(x => x.className = x === b ? 'tf-btn rounded bg-exblue px-2 py-1 text-[11px] font-bold text-white keep-white' : 'tf-btn rounded px-2 py-1 text-[11px] text-txtmut hover:text-txtmain');
+        document.querySelectorAll('.tf-btn').forEach(x => x.className = x === b ? 'tf-btn rounded-lg bg-exblue px-2.5 py-1 text-[11px] font-bold text-white keep-white font-num' : 'tf-btn rounded-lg px-2.5 py-1 text-[11px] text-txtmut hover:text-txtmain font-num');
         renderChartTab();
       }));
       document.getElementById('sendToCalcBtn').addEventListener('click', () => {
@@ -2012,7 +2244,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', init);
-    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=21').catch(() => {}); }); }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=22').catch(() => {}); }); }
   </script>
 </body>
 </html>
