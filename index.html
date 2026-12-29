@@ -382,12 +382,6 @@
       box-shadow: 0 0 11px rgba(81,170,250,0.85);
       flex-shrink: 0;
     }
-    html.light #heroPnlBadge,
-    [data-theme="light"] #heroPnlBadge {
-      background: rgba(16,185,129,0.14) !important;
-      color: #047857 !important;
-      border: 1px solid rgba(16,185,129,0.32) !important;
-    }
   
     /* === TRANSPARENT KNOT ICON (v43) === */
     .ex-knot-icon {
@@ -456,7 +450,7 @@
               </button>
             </div>
             <div class="flex items-baseline gap-2.5 flex-wrap">
-              <div id="homeBalanceVal" class="font-num text-[32px] sm:text-[38px] font-bold text-txtmain tracking-tight leading-none">5,000.00</div>
+              <div id="homeBalanceVal" class="font-num text-[32px] sm:text-[38px] font-bold text-txtmain tracking-tight leading-none">0.00</div>
               <button id="homePnlLine" type="button" class="inline-flex items-center gap-1 rounded-full bg-bgmain/50 border border-line px-2.5 py-0.5 text-[11px] hover:border-exblue/40 transition">
                 <span id="homePnlVal" class="font-num font-bold text-upgreen">+$0.00 (+0.00%)</span>
               </button>
@@ -465,6 +459,7 @@
           </div>
 
 
+        
         </div>
 
         <!-- Integrated Command Search Inside Hero -->
@@ -1106,7 +1101,7 @@
                 <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_name_lbl">الاسم المعروض</label><input id="profNameInput" type="text" maxlength="40" class="w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none" /></div>
                 <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_handle_lbl">اسم المستخدم (@)</label><input id="profHandleInput" type="text" maxlength="24" placeholder="@trader" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" /></div>
                 <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_style_lbl">أسلوب التداول</label><select id="profStyleInput" class="w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none"><option value="Scalping">Scalping</option><option value="Day Trading">Day Trading</option><option value="Swing" selected>Swing</option><option value="Investing">Investing</option></select></div>
-                <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_bal_lbl">رأس المال الافتراضي (USD)</label><input id="profBalanceInput" type="number" min="1" step="100" value="5000" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" /></div>
+                <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_bal_lbl">رأس المال الافتراضي (USD)</label><input id="profBalanceInput" type="number" min="1" step="100" value="0" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" /></div>
                 <div><label class="block text-[11px] text-txtmut mb-1" data-i18n="prof_risk_lbl">نسبة المخاطرة (%)</label><input id="profRiskInput" type="number" min="0.1" max="50" step="0.1" value="1.5" class="font-num w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain focus:border-exblue focus:outline-none text-start" /></div>
               </div>
               <button type="submit" class="w-full sm:w-auto btn-primary-cta rounded-xl px-6 py-2.5 text-xs sm:text-sm font-bold text-white keep-white" data-i18n="prof_save">حفظ ومزامنة الحاسبة</button>
@@ -1134,6 +1129,62 @@
     </section>
 
   
+  
+    <!-- EXCORA FACEBOOK-STYLE COMMUNITY FEED TAB (v46) -->
+    <section id="tab-community" class="tab-panel hidden fade-in space-y-4">
+      <div class="ex-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="h-10 w-10 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center shrink-0">
+              <i data-lucide="users" class="h-5 w-5 text-sky-400"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-base sm:text-lg font-bold text-txtmain">مجتمع EXCORA</h2>
+              <p class="text-[11px] text-txtmut">انشر أفكارك وتحليلاتك وتفاعل مع المنشورات بالتعليقات والإعجاب</p>
+            </div>
+          </div>
+          <button id="commBackHomeBtn" type="button" class="btn-soft-action rounded-xl px-3 py-1.5 text-xs font-bold text-txtmain inline-flex items-center gap-1.5">
+            <i data-lucide="arrow-right" class="h-3.5 w-3.5 text-sky-400"></i>
+            <span>الرئيسية</span>
+          </button>
+        </div>
+
+        <!-- Post Composer -->
+        <div class="rounded-2xl ex-card-soft border border-line/70 p-3.5 space-y-3">
+          <div class="flex items-start gap-2.5">
+            <div id="commComposerAvatar" class="h-9 w-9 rounded-full bg-exblue text-white keep-white font-bold text-sm flex items-center justify-center shrink-0">E</div>
+            <textarea id="commPostInput" rows="3" placeholder="بم تفكّر في السوق اليوم؟ شارك تحليلاً أو فكرة تداول..." class="w-full rounded-xl border border-line bg-bgmain/70 p-2.5 text-xs sm:text-sm text-txtmain placeholder-txtmut focus:border-sky-400 focus:outline-none resize-none"></textarea>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <select id="commAssetSelect" class="rounded-xl border border-line bg-bgmain/80 px-2.5 py-1.5 text-[11px] font-bold text-txtmain focus:border-sky-400 focus:outline-none"></select>
+              <select id="commMoodSelect" class="rounded-xl border border-line bg-bgmain/80 px-2.5 py-1.5 text-[11px] font-bold text-txtmain focus:border-sky-400 focus:outline-none">
+                <option value="neutral">محايد •</option>
+                <option value="bull">صاعد ↗</option>
+                <option value="bear">هابط ↘</option>
+              </select>
+            </div>
+            <button id="commPublishBtn" type="button" class="btn-primary-cta rounded-xl px-5 py-2 text-xs font-bold text-white keep-white inline-flex items-center gap-1.5 transition">
+              <i data-lucide="send" class="h-3.5 w-3.5"></i>
+              <span>نشر</span>
+            </button>
+          </div>
+          <p class="text-[10.5px] text-txtmut">ملاحظة: المنشورات والتعليقات محفوظة محلياً في متصفحك (للمزامنة العامة بين كل المستخدمين يلزم ربط قاعدة بيانات مثل Firebase لاحقاً).</p>
+        </div>
+
+        <!-- Feed Filters -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" data-cfilter="all" class="comm-filter-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold bg-exblue text-white keep-white transition">الكل</button>
+          <button type="button" data-cfilter="bull" class="comm-filter-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold pill-track text-txtmut hover:text-txtmain transition">↗ صاعد</button>
+          <button type="button" data-cfilter="bear" class="comm-filter-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold pill-track text-txtmut hover:text-txtmain transition">↘ هابط</button>
+          <button type="button" data-cfilter="saved" class="comm-filter-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold pill-track text-txtmut hover:text-txtmain transition">🔖 المحفوظة</button>
+        </div>
+      </div>
+
+      <!-- Posts Feed -->
+      <div id="commFeedList" class="space-y-3"></div>
+    </section>
+
   </main>
 
   <!-- EXCORA Floating Glass Navigation Dock (4 Tabs) -->
@@ -1316,10 +1367,10 @@
       const j = state.journal;
       const hasPf = Array.isArray(state.portfolio) && state.portfolio.length > 0;
       const pfSum = hasPf ? computePortfolioSummary() : null;
-      const baseBal = parseFloat(state.profile?.balance) || 5000;
-      const net = hasPf ? pfSum.net : j.reduce((a, b) => a + b.pnl, 0);
-      const totalEq = hasPf ? pfSum.totalVal : (baseBal + net);
-      const pct = hasPf ? pfSum.netPct : (baseBal > 0 ? (net / baseBal) * 100 : 0);
+      const journalNet = j.reduce((a, b) => a + b.pnl, 0);
+      const totalEq = hasPf ? pfSum.totalVal : (j.length ? journalNet : 0);
+      const net = hasPf ? pfSum.net : journalNet;
+      const pct = hasPf ? pfSum.netPct : 0;
 
       // Header Alert Count Badge
       const activeAlerts = state.alerts.filter(a => !a.triggered).length;
@@ -1334,14 +1385,24 @@
       const approxEl = document.getElementById('homeBalanceApprox');
       const pnlEl = document.getElementById('homePnlVal');
       if (balEl) balEl.textContent = state.hideBal ? '••••••' : totalEq.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      if (approxEl) approxEl.textContent = state.hideBal ? '≈ ••••' : '≈ ' + fmtUsd(totalEq);
+      if (approxEl) {
+        if (state.hideBal) approxEl.textContent = '≈ ••••';
+        else if (hasPf) approxEl.textContent = (state.lang === 'ar' ? `قيمة المحفظة المباشرة • ${state.portfolio.length} أصل` : `Live portfolio • ${state.portfolio.length} assets`);
+        else if (j.length) approxEl.textContent = (state.lang === 'ar' ? 'صافي سجل التداول' : 'Net journal PnL');
+        else approxEl.textContent = (state.lang === 'ar' ? 'أضف أصولك في المحفظة لحساب القيمة المباشرة' : 'Add assets in Portfolio for live valuation');
+      }
       if (pnlEl) {
         if (state.hideBal) {
           pnlEl.textContent = '••••';
           pnlEl.className = 'font-num font-semibold text-txtmut';
         } else {
-          pnlEl.textContent = `${net >= 0 ? '+' : ''}${fmtUsd(net)} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)`;
-          pnlEl.className = 'font-num font-semibold ' + (net >= 0 ? 'text-upgreen' : 'text-downred');
+          if (Math.abs(net) < 0.005 && !hasPf) {
+            pnlEl.textContent = '$0.00 (0.00%)';
+            pnlEl.className = 'font-num font-semibold text-txtmut';
+          } else {
+            pnlEl.textContent = `${net >= 0 ? '+' : ''}${fmtUsd(net)} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)`;
+            pnlEl.className = 'font-num font-semibold ' + (net > 0 ? 'text-upgreen' : (net < 0 ? 'text-downred' : 'text-txtmut'));
+          }
         }
       }
 
@@ -1775,6 +1836,216 @@
       }
     }
 
+    // === EXCORA FACEBOOK-STYLE COMMUNITY MODULE (v46) ===
+    let commPosts = loadStore('excora_comm_posts', []);
+    let commFilter = 'all';
+    let commOpenComments = {};
+    let commBound = false;
+
+    function commAuthorName() {
+      return (state.profile && state.profile.name && state.profile.name.trim()) ? state.profile.name.trim() : 'متداول EXCORA';
+    }
+
+    function commTimeAgo(ts) {
+      const diff = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diff < 60) return 'الآن';
+      if (diff < 3600) return `منذ ${Math.floor(diff / 60)} د`;
+      if (diff < 86400) return `منذ ${Math.floor(diff / 3600)} س`;
+      return `منذ ${Math.floor(diff / 86400)} ي`;
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function bindCommunityEvents() {
+      if (commBound) return;
+      commBound = true;
+
+      document.getElementById('commPublishBtn')?.addEventListener('click', () => {
+        const inp = document.getElementById('commPostInput');
+        const text = (inp?.value || '').trim();
+        if (!text) {
+          toast('اكتب نص المنشور أولاً', 'warn');
+          return;
+        }
+        const assetId = document.getElementById('commAssetSelect')?.value || '';
+        const mood = document.getElementById('commMoodSelect')?.value || 'neutral';
+        commPosts.unshift({
+          id: 'p_' + Date.now(),
+          author: commAuthorName(),
+          text,
+          assetId,
+          mood,
+          ts: Date.now(),
+          likes: 0,
+          liked: false,
+          saved: false,
+          comments: []
+        });
+        saveStore('excora_comm_posts', commPosts);
+        if (inp) inp.value = '';
+        toast('تم نشر منشورك في المجتمع', 'ok');
+        renderCommunity();
+      });
+
+      document.querySelectorAll('.comm-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          commFilter = btn.dataset.cfilter;
+          document.querySelectorAll('.comm-filter-btn').forEach(b => {
+            b.className = b.dataset.cfilter === commFilter
+              ? 'comm-filter-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold bg-exblue text-white keep-white transition'
+              : 'comm-filter-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold pill-track text-txtmut hover:text-txtmain transition';
+          });
+          renderCommunity();
+        });
+      });
+    }
+
+    function renderCommunity() {
+      bindCommunityEvents();
+      const av = document.getElementById('commComposerAvatar');
+      const author = commAuthorName();
+      if (av) av.textContent = (author.charAt(0) || 'E').toUpperCase();
+
+      const sel = document.getElementById('commAssetSelect');
+      if (sel && !sel.options.length) {
+        sel.innerHTML = `<option value="">بدون أصل</option>` + ASSETS.map(a => `<option value="${a.id}">${a.symbol}</option>`).join('');
+      }
+
+      const listEl = document.getElementById('commFeedList');
+      if (!listEl) return;
+
+      const filtered = commPosts.filter(p => {
+        if (commFilter === 'saved') return !!p.saved;
+        if (commFilter === 'bull' || commFilter === 'bear') return p.mood === commFilter;
+        return true;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="ex-card rounded-3xl p-8 text-center space-y-2">
+          <div class="text-sm font-bold text-txtmain">${commFilter === 'saved' ? 'لا توجد منشورات محفوظة بعد' : 'لا توجد منشورات في هذا القسم بعد'}</div>
+          <div class="text-xs text-txtmut">اكتب أول منشور أو تحليل لك من الصندوق أعلاه!</div>
+        </div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => {
+        const asset = p.assetId ? ASSETS.find(a => a.id === p.assetId) : null;
+        const moodBadge = p.mood === 'bull'
+          ? '<span class="rounded-full bg-emerald-500/15 border border-emerald-400/35 px-2 py-0.5 text-[10px] font-bold text-upgreen">صاعد ↗</span>'
+          : p.mood === 'bear'
+            ? '<span class="rounded-full bg-rose-500/15 border border-rose-400/35 px-2 py-0.5 text-[10px] font-bold text-downred">هابط ↘</span>'
+            : '';
+        const assetChip = asset
+          ? `<button type="button" data-comm-chart="${asset.id}" class="inline-flex items-center gap-1.5 rounded-full bg-bgmain/70 border border-line/70 hover:border-sky-400/50 px-2 py-0.5 text-[10px] font-num font-bold text-txtmain transition">${assetLogoSvg(asset, 16)}<span>${asset.symbol}</span></button>`
+          : '';
+        const openC = !!commOpenComments[p.id];
+        const commentsHtml = (p.comments || []).map(c => `
+          <div class="flex items-start gap-2 rounded-xl bg-bgmain/55 border border-line/50 p-2">
+            <div class="h-6 w-6 rounded-full bg-sky-500/20 text-sky-300 font-bold text-[10px] flex items-center justify-center shrink-0">${escapeHtml((c.author || 'U').charAt(0).toUpperCase())}</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-txtmain truncate">${escapeHtml(c.author)}</span>
+                <span class="text-[9.5px] text-txtmut shrink-0">${commTimeAgo(c.ts)}</span>
+              </div>
+              <p class="text-[11.5px] text-txtmain/90 mt-0.5 break-words">${escapeHtml(c.text)}</p>
+            </div>
+          </div>
+        `).join('');
+
+        return `<article class="ex-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="h-9 w-9 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 text-white keep-white font-bold text-sm flex items-center justify-center shrink-0">${escapeHtml((p.author || 'E').charAt(0).toUpperCase())}</div>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-bold text-txtmain truncate">${escapeHtml(p.author)}</div>
+                <div class="text-[10px] text-txtmut">${commTimeAgo(p.ts)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${moodBadge}
+              <button type="button" data-comm-del="${p.id}" class="p-1.5 rounded-lg text-txtmut hover:text-rose-400 hover:bg-rose-500/10 transition" title="حذف">
+                <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-txtmain leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(p.text)}</p>
+          ${assetChip ? `<div>${assetChip}</div>` : ''}
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-line/60 text-[11px] font-semibold">
+            <button type="button" data-comm-like="${p.id}" class="flex-1 flex items-center justify-center gap-1.5 rounded-xl py-1.5 hover:bg-white/5 transition ${p.liked ? 'text-rose-400' : 'text-txtmut'}">
+              <i data-lucide="heart" class="h-3.5 w-3.5" ${p.liked ? 'fill="currentColor"' : ''}></i>
+              <span class="font-num">${p.likes || 0}</span>
+              <span>إعجاب</span>
+            </button>
+            <button type="button" data-comm-ctog="${p.id}" class="flex-1 flex items-center justify-center gap-1.5 rounded-xl py-1.5 hover:bg-white/5 transition text-txtmut">
+              <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
+              <span class="font-num">${(p.comments || []).length}</span>
+              <span>تعليق</span>
+            </button>
+            <button type="button" data-comm-save="${p.id}" class="flex-1 flex items-center justify-center gap-1.5 rounded-xl py-1.5 hover:bg-white/5 transition ${p.saved ? 'text-amber-400' : 'text-txtmut'}">
+              <i data-lucide="bookmark" class="h-3.5 w-3.5" ${p.saved ? 'fill="currentColor"' : ''}></i>
+              <span>${p.saved ? 'محفوظ' : 'حفظ'}</span>
+            </button>
+          </div>
+
+          ${openC ? `<div class="space-y-2 pt-1">
+            ${commentsHtml}
+            <div class="flex items-center gap-2">
+              <input type="text" data-comm-cinp="${p.id}" placeholder="اكتب تعليقاً..." class="flex-1 rounded-xl border border-line bg-bgmain/70 px-3 py-1.5 text-xs text-txtmain placeholder-txtmut focus:border-sky-400 focus:outline-none" />
+              <button type="button" data-comm-csend="${p.id}" class="btn-primary-cta rounded-xl px-3 py-1.5 text-[11px] font-bold text-white keep-white">إرسال</button>
+            </div>
+          </div>` : ''}
+        </article>`;
+      }).join('');
+
+      listEl.querySelectorAll('[data-comm-chart]').forEach(b => b.addEventListener('click', () => {
+        state.assetId = b.dataset.commChart;
+        switchTab('charts');
+      }));
+      listEl.querySelectorAll('[data-comm-like]').forEach(b => b.addEventListener('click', () => {
+        const post = commPosts.find(x => x.id === b.dataset.commLike);
+        if (!post) return;
+        post.liked = !post.liked;
+        post.likes = Math.max(0, (post.likes || 0) + (post.liked ? 1 : -1));
+        saveStore('excora_comm_posts', commPosts);
+        renderCommunity();
+      }));
+      listEl.querySelectorAll('[data-comm-save]').forEach(b => b.addEventListener('click', () => {
+        const post = commPosts.find(x => x.id === b.dataset.commSave);
+        if (!post) return;
+        post.saved = !post.saved;
+        saveStore('excora_comm_posts', commPosts);
+        renderCommunity();
+      }));
+      listEl.querySelectorAll('[data-comm-del]').forEach(b => b.addEventListener('click', () => {
+        commPosts = commPosts.filter(x => x.id !== b.dataset.commDel);
+        saveStore('excora_comm_posts', commPosts);
+        renderCommunity();
+      }));
+      listEl.querySelectorAll('[data-comm-ctog]').forEach(b => b.addEventListener('click', () => {
+        const pid = b.dataset.commCtog;
+        commOpenComments[pid] = !commOpenComments[pid];
+        renderCommunity();
+      }));
+      listEl.querySelectorAll('[data-comm-csend]').forEach(b => b.addEventListener('click', () => {
+        const pid = b.dataset.commCsend;
+        const inp = listEl.querySelector(`[data-comm-cinp="${pid}"]`);
+        const txt = (inp?.value || '').trim();
+        if (!txt) return;
+        const post = commPosts.find(x => x.id === pid);
+        if (!post) return;
+        post.comments = post.comments || [];
+        post.comments.push({ author: commAuthorName(), text: txt, ts: Date.now() });
+        saveStore('excora_comm_posts', commPosts);
+        renderCommunity();
+      }));
+
+      if (window.lucide) lucide.createIcons();
+    }
+
     function switchTab(tab) {
       state.tab = tab;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
@@ -1793,6 +2064,7 @@
       }
       if (tab === 'portfolio') renderPortfolio();
       if (tab === 'profile') renderProfile();
+      if (tab === 'community' && typeof renderCommunity === 'function') renderCommunity();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2805,7 +3077,7 @@
       document.getElementById('profNameInput').value = p.name || '';
       document.getElementById('profHandleInput').value = handle.startsWith('@') ? handle : '@' + handle;
       document.getElementById('profStyleInput').value = p.style || 'Swing';
-      document.getElementById('profBalanceInput').value = p.balance || 5000;
+      document.getElementById('profBalanceInput').value = p.balance || 0;
       document.getElementById('profRiskInput').value = p.risk || 1.5;
       document.getElementById('profStatWl').textContent = state.watchlist.length;
       document.getElementById('profStatTrades').textContent = state.journal.length;
@@ -2897,6 +3169,7 @@
       document.getElementById('hdrAlertsBtn').addEventListener('click', () => switchTab('ideas'));
       document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab(state.tab === 'profile' ? 'overview' : 'profile'));
       document.getElementById('homePnlLine').addEventListener('click', () => switchTab(state.portfolio.length ? 'portfolio' : 'journal'));
+      document.getElementById('commBackHomeBtn')?.addEventListener('click', () => switchTab('overview'));
       document.getElementById('searchJumpChartBtn').addEventListener('click', () => {
         const raw = document.getElementById('homeSearchInput').value.trim().toUpperCase();
         if (raw) {
@@ -3182,7 +3455,7 @@
           name: document.getElementById('profNameInput').value.trim(),
           handle: document.getElementById('profHandleInput').value.trim() || '@trader',
           style: document.getElementById('profStyleInput').value,
-          balance: parseFloat(document.getElementById('profBalanceInput').value) || 5000,
+          balance: parseFloat(document.getElementById('profBalanceInput').value) || 0,
           risk: parseFloat(document.getElementById('profRiskInput').value) || 1.5
         };
         saveStore('excora_profile', state.profile);
