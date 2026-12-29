@@ -902,9 +902,6 @@
 
       <!-- EXCORA LIVE MARKET TICKER TAPE (v56) -->
       <div class="ex-tape-wrap rounded-2xl px-2 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <span class="shrink-0 inline-flex items-center gap-1 text-[9.5px] font-bold text-[#0ECB81] px-1.5">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#0ECB81] animate-pulse"></span>LIVE
-        </span>
         <div id="exLiveTickerTape" class="flex items-center gap-1.5 shrink-0"></div>
       </div>
 
@@ -952,7 +949,7 @@
               <div id="mktStatTotal" class="font-num text-xs font-bold text-txtmain mt-0.5">18</div>
             </div>
             <div class="rounded-xl ex-card-soft px-1.5 py-1.5">
-              <div class="text-[9px] text-txtmut leading-tight truncate">الحيّة</div>
+              <div class="text-[9px] text-txtmut leading-tight truncate">المتاحة</div>
               <div id="mktStatLive" class="font-num text-xs font-bold text-emerald-400 mt-0.5">—</div>
             </div>
             <div class="rounded-xl ex-card-soft px-1.5 py-1.5">
@@ -1194,7 +1191,7 @@
               <div id="obAsksList" class="space-y-0.5 font-num"></div>
             </div>
           </div>
-          <div id="obEmptyMsg" class="hidden text-center text-[10.5px] text-[#848E9C] py-4">عمق السوق المباشر متاح للأصول الرقمية والذهب الحي (Binance Depth)</div>
+          <div id="obEmptyMsg" class="hidden text-center text-[10.5px] text-[#848E9C] py-4">عمق السوق المحدّث متاح للأصول الرقمية والذهب الحي (Binance Depth)</div>
         </div>
 
         <!-- Recent Live Trades Content -->
@@ -1205,7 +1202,7 @@
             <span class="text-end">الوقت</span>
           </div>
           <div id="obTradesList" class="space-y-0.5 font-num max-h-[190px] overflow-y-auto no-scrollbar"></div>
-          <div id="obTradesEmpty" class="hidden text-center text-[10.5px] text-[#848E9C] py-4">سجل الصفقات المباشر متاح للأصول الرقمية والذهب الحي</div>
+          <div id="obTradesEmpty" class="hidden text-center text-[10.5px] text-[#848E9C] py-4">سجل الصفقات المحدّث متاح للأصول الرقمية والذهب الحي</div>
         </div>
       </div>
     </section>
@@ -1220,21 +1217,15 @@
             <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-l from-[#0B1020]/70 via-transparent to-transparent pointer-events-none"></div>
           </div>
           <div class="sm:col-span-7 p-4 space-y-2">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#0ECB81]/15 border border-[#0ECB81]/35 px-2.5 py-0.5 text-[10px] font-bold text-[#0ECB81]">
-                <span class="h-1.5 w-1.5 rounded-full bg-[#0ECB81] animate-pulse"></span>
-                بيانات أسعار حيّة
-              </span>
-              <span id="pfLastSyncBadge" class="font-num text-[10px] text-[#848E9C]">مباشر الآن</span>
-            </div>
-            <h2 class="text-base sm:text-lg font-extrabold text-txtmain leading-snug">المحفظة الاستثمارية الحقيقية</h2>
+
+            <h2 class="text-base sm:text-lg font-extrabold text-txtmain leading-snug">المحفظة الاستثمارية</h2>
             <p class="text-[11px] text-txtmut leading-relaxed">
-              تُحسب قيمة أصولك وربحك أو خسارتك تلقائياً لحظة بلحظة من الأسعار الفعلية للسوق (<span class="font-num">الكمية × السعر الحي</span>) دون أي أرقام افتراضية.
+              متابعة قيمة أصولك والربح والخسارة وتوزيع المحفظة بسهولة ووضوح.
             </p>
             <div class="flex items-center gap-2 pt-0.5">
               <button id="pfLiveSyncBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-exblue hover:bg-sky-500 px-3 py-1.5 text-[11px] font-bold text-white keep-white transition">
                 <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
-                <span>تحديث الأسعار الحيّة</span>
+                <span>تحديث</span>
               </button>
             </div>
           </div>
@@ -1267,7 +1258,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-xs font-bold text-[#EAECEF]">توزيع الأصول</span>
-            <span id="exPfAllocNote" class="text-[10px] text-[#848E9C] truncate">حسب السعر الحي</span>
+            <span id="exPfAllocNote" class="text-[10px] text-[#848E9C] truncate">نسب التوزيع</span>
           </div>
           <button id="exportPfCsvBtn" type="button" class="shrink-0 inline-flex items-center gap-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 px-2.5 py-1 text-[10.5px] font-bold text-sky-400 transition">
             <i data-lucide="download" class="h-3 w-3"></i>
@@ -1310,7 +1301,7 @@
             <span>العائد المرجّح (ROI)</span>
           </div>
           <div id="pfWeightedRoi" class="font-num text-sm font-bold text-amber-400">0.00%</div>
-          <div class="text-[10px] text-txtmut">إجمالي حقيقي</div>
+          <div class="text-[10px] text-txtmut">إجمالي المحفظة</div>
         </div>
       </div>
 
@@ -1366,7 +1357,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <i data-lucide="bar-chart-3" class="h-4 w-4 text-sky-400"></i>
-            <h3 class="text-sm font-bold text-txtmain">التكلفة مقابل القيمة الحية</h3>
+            <h3 class="text-sm font-bold text-txtmain">التكلفة مقابل القيمة</h3>
           </div>
           <span class="text-[10px] font-num text-[#848E9C]">USD • Real-Time</span>
         </div>
@@ -1374,7 +1365,7 @@
           <canvas id="portfolioBarChart"></canvas>
           <div id="pfEmptyBar" class="absolute inset-0 flex flex-col items-center justify-center text-center text-xs text-txtmut pointer-events-none">
             <i data-lucide="bar-chart-2" class="h-7 w-7 mb-1.5 opacity-40"></i>
-            <span>أضف أصلاً لمقارنة تكلفة الشراء بالقيمة الحيّة</span>
+            <span>أضف أصلاً لعرض مقارنة التكلفة والقيمة</span>
           </div>
         </div>
       </div>
@@ -1965,9 +1956,9 @@
       if (balEl) balEl.textContent = state.hideBal ? '••••••' : totalEq.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       if (approxEl) {
         if (state.hideBal) approxEl.textContent = '≈ ••••';
-        else if (hasPf) approxEl.textContent = (state.lang === 'ar' ? `قيمة المحفظة المباشرة • ${state.portfolio.length} أصل` : `Live portfolio • ${state.portfolio.length} assets`);
+        else if (hasPf) approxEl.textContent = (state.lang === 'ar' ? `قيمة المحفظة المحدّثة • ${state.portfolio.length} أصل` : `Live portfolio • ${state.portfolio.length} assets`);
         else if (j.length) approxEl.textContent = (state.lang === 'ar' ? 'صافي سجل التداول' : 'Net journal PnL');
-        else approxEl.textContent = (state.lang === 'ar' ? 'أضف أصولك في المحفظة لحساب القيمة المباشرة' : 'Add assets in Portfolio for live valuation');
+        else approxEl.textContent = (state.lang === 'ar' ? 'أضف أصولك في المحفظة لحساب القيمة المحدّثة' : 'Add assets in Portfolio for live valuation');
       }
       if (pnlEl) {
         if (state.hideBal) {
@@ -2236,7 +2227,7 @@
       const liveCnt = ASSETS.filter(a => a.price !== null && a.price !== undefined && !Number.isNaN(a.price)).length;
       const tStr = lastLiveSyncAt ? lastLiveSyncAt.toLocaleTimeString('en-GB', { hour12: false }) : '--:--:--';
       if (exWsConnected) {
-        el.innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 live-pulse"></span><span>${isAr ? `بث مباشر • ${liveCnt} / ${ASSETS.length} أصل حي • ${tStr}` : `LIVE Stream • ${liveCnt} / ${ASSETS.length} live • ${tStr}`}</span></span>`;
+        el.innerHTML = `<span class="inline-flex items-center gap-1.5"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 live-pulse"></span><span>${isAr ? `متصل • ${liveCnt} / ${ASSETS.length} أصل حي • ${tStr}` : `LIVE Stream • ${liveCnt} / ${ASSETS.length} live • ${tStr}`}</span></span>`;
       } else {
         el.textContent = isAr
           ? `${liveCnt} / ${ASSETS.length} أصل حي • آخر تحديث ${tStr}`
@@ -4726,7 +4717,7 @@
         const total = rows.reduce((s, r) => s + r.val, 0);
         if (!rows.length || total <= 0) {
           bar.innerHTML = '';
-          leg.innerHTML = '<span class="text-[#848E9C] font-sans">أضف أصولاً إلى محفظتك لعرض نسب التوزيع الحيّة</span>';
+          leg.innerHTML = '<span class="text-[#848E9C] font-sans">أضف أصولاً إلى محفظتك لعرض نسب التوزيع المتاحة</span>';
           if (note) note.textContent = '0.00';
           return;
         }
@@ -5107,7 +5098,7 @@
                 barPercentage: 0.72
               },
               {
-                label: 'القيمة الحية ($)',
+                label: 'القيمة ($)',
                 data: liveVals,
                 backgroundColor: '#3B9EFF',
                 borderRadius: 6,
@@ -5133,10 +5124,7 @@
         });
       };
 
-      const stampSync = () => {
-        const el = document.getElementById('pfLastSyncBadge');
-        if (el) el.textContent = `تحديث ${new Date().toTimeString().slice(0, 8)}`;
-      };
+      const stampSync = () => {};
 
       document.getElementById('pfLiveSyncBtn')?.addEventListener('click', async () => {
         const btn = document.getElementById('pfLiveSyncBtn');
@@ -5146,7 +5134,7 @@
           if (typeof renderPortfolio === 'function') renderPortfolio();
           window.renderPortfolioBarChart();
           stampSync();
-          if (typeof toast === 'function') toast('تم تحديث أسعار المحفظة الحيّة', 'ok');
+          if (typeof toast === 'function') toast('تم تحديث المحفظة', 'ok');
         } finally {
           if (btn) btn.disabled = false;
         }
@@ -5238,7 +5226,7 @@
           <span class="h-8 w-8 rounded-xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center font-num italic font-bold text-sky-400 text-sm">fx</span>
           <div>
             <h3 class="text-sm font-bold text-txtmain leading-tight">المؤشرات وأدوات التحليل</h3>
-            <p class="text-[10.5px] text-txtmut">فعّل أو أوقف المؤشرات وخطوط الترند مباشرةً على الشارت</p>
+            <p class="text-[10.5px] text-txtmut">فعّل أو أوقف المؤشرات وخطوط الترند محدّثةً على الشارت</p>
           </div>
         </div>
         <button id="closeIndicatorsBtn" type="button" class="icon-btn !h-8 !w-8" aria-label="Close">
@@ -5310,7 +5298,7 @@
             <i data-lucide="bell-ring" class="h-4 w-4 text-sky-400"></i>
           </div>
           <div>
-            <h3 class="text-sm font-bold text-[#EAECEF] leading-tight">تنبيه سعر مباشر</h3>
+            <h3 class="text-sm font-bold text-[#EAECEF] leading-tight">تنبيه سعر محدّث</h3>
             <p id="qaAssetLabel" class="text-[10.5px] font-num text-[#848E9C]">BTC/USDT</p>
           </div>
         </div>
