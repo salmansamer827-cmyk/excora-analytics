@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://s3-symbol-logo.tradingview.com https:; connect-src 'self' https://api.binance.com wss://stream.binance.com:9443 https://open.er-api.com https://api.gold-api.com; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://s3-symbol-logo.tradingview.com https:; connect-src 'self' https://api.binance.com wss://stream.binance.com:9443 https://open.er-api.com https://api.gold-api.com https://api.alternative.me; object-src 'none'; base-uri 'self';" />
   <link rel="manifest" href="manifest.json?v=49" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/excora-bluebg-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/excora-bluebg-180.png" />
@@ -662,6 +662,55 @@
     .ob-bar-bid { background: rgba(14, 203, 129, 0.16); }
     .ob-bar-ask { background: rgba(246, 70, 93, 0.16); }
 
+  
+    /* === v61 EXCORA Global Institutional Edition === */
+    .ex-session-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      border: 1px solid #2B3139;
+      background: rgba(24, 26, 32, 0.85);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ex-session-chip.is-open {
+      border-color: rgba(14, 203, 129, 0.45);
+      background: rgba(14, 203, 129, 0.10);
+      color: #EAECEF;
+    }
+    .ex-session-chip.is-overlap {
+      border-color: rgba(81, 170, 250, 0.55);
+      background: rgba(81, 170, 250, 0.14);
+      color: #EAECEF;
+    }
+    html[data-theme="light"] .ex-session-chip {
+      background: #FFFFFF;
+      border-color: #E2E8F0;
+      color: #334155;
+    }
+    html[data-theme="light"] .ex-session-chip.is-open {
+      background: rgba(16, 185, 129, 0.10);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #0F172A;
+    }
+    .ex-cmd-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      text-align: start;
+      transition: background 0.12s ease;
+    }
+    .ex-cmd-item:hover {
+      background: rgba(81, 170, 250, 0.12);
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -688,6 +737,9 @@
 
       <!-- Rounded-Square Utility Controls -->
       <div class="flex items-center gap-1.5">
+        <button id="hdrCmdBtn" type="button" class="icon-btn" title="البحث السريع والأوامر (Ctrl+K)" aria-label="Command Palette">
+          <i data-lucide="search" class="h-[17px] w-[17px]"></i>
+        </button>
         <button id="hdrAlertsBtn" class="icon-btn relative" aria-label="Alerts">
           <i data-lucide="bell" class="h-[17px] w-[17px]"></i>
           <span id="hdrAlertBadge" class="hidden absolute -top-1 -end-1 min-w-[16px] h-4 px-1 rounded-full bg-exblue text-[9px] font-num font-bold text-white keep-white items-center justify-center leading-none">0</span>
@@ -844,6 +896,12 @@
 
     <!-- EXCORA NATIVE CHARTS & ANALYSIS TAB -->
     <section id="tab-charts" class="tab-panel hidden fade-in space-y-3.5">
+      <!-- EXCORA GLOBAL MARKET SESSIONS CLOCK BAR (v61 — Bloomberg Style) -->
+      <div id="exSessionsBar" class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <div id="exSessionsChips" class="flex items-center gap-1.5 shrink-0"></div>
+        <span id="exUtcClock" class="shrink-0 font-num text-[10px] font-bold text-[#848E9C] px-2 py-1 rounded-full bg-[#181A20]/80 border border-[#2B3139] tabular-nums">UTC --:--</span>
+      </div>
+
       <!-- EXCORA LIVE MARKET TICKER TAPE (v56) -->
       <div class="ex-tape-wrap rounded-2xl px-2 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
         <span class="shrink-0 inline-flex items-center gap-1 text-[9.5px] font-bold text-[#0ECB81] px-1.5">
@@ -1099,7 +1157,13 @@
             <button id="obTabBookBtn" type="button" class="ob-tab-btn ob-tab-active">دفتر الأوامر</button>
             <button id="obTabTradesBtn" type="button" class="ob-tab-btn">الصفقات المنفذة</button>
           </div>
-          <span id="obSpreadBadge" class="font-num text-[10px] text-[#848E9C] whitespace-nowrap">Spread: —</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="obSpreadBadge" class="font-num text-[10px] text-[#848E9C] whitespace-nowrap">Spread: —</span>
+            <button id="zenFocusBtn" type="button" class="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-bold border border-[#2B3139] text-[#848E9C] hover:text-sky-400 hover:border-sky-400/40 transition" title="وضع التركيز (Z)">
+              <i data-lucide="minimize-2" class="h-3 w-3"></i>
+              <span>تركيز</span>
+            </button>
+          </div>
         </div>
 
         <!-- Buy/Sell Pressure Ratio Bar (matches Binance screenshot!) -->
@@ -4645,6 +4709,188 @@
       });
     })();
 
+  
+    // === v59 TRADER TOOLKIT & ZEN FOCUS RUNTIME ===
+    (function initV59Toolkit() {
+      // 1. Zen Focus Mode toggle (hides Markets Explorer & Live Tape for pure Chart + Order Book focus)
+      let zenOn = false;
+      const toggleZen = () => {
+        zenOn = !zenOn;
+        const exp = document.getElementById('exMarketsExplorer');
+        const tapeWrap = document.getElementById('exLiveTickerTape')?.parentElement;
+        if (exp) exp.classList.toggle('hidden', zenOn);
+        if (tapeWrap) tapeWrap.classList.toggle('hidden', zenOn);
+        const btn = document.getElementById('zenFocusBtn');
+        if (btn) {
+          btn.classList.toggle('border-sky-400', zenOn);
+          btn.classList.toggle('text-sky-400', zenOn);
+          btn.querySelector('span').textContent = zenOn ? 'إظهار' : 'تركيز';
+        }
+        if (typeof lwChart !== 'undefined' && lwChart) {
+          const host = document.getElementById('excoraChartContainer');
+          if (host) lwChart.resize(host.clientWidth, host.clientHeight);
+        }
+      };
+      document.getElementById('zenFocusBtn')?.addEventListener('click', toggleZen);
+      document.addEventListener('keydown', e => {
+        const tag = (e.target?.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === 'z' || e.key === 'Z') {
+          const chartTab = document.getElementById('tab-charts');
+          if (chartTab && !chartTab.classList.contains('hidden')) toggleZen();
+        }
+      });
+
+    })();
+
+  
+    // === v61 EXCORA GLOBAL INSTITUTIONAL RUNTIME ===
+    (function initV61Global() {
+      // 1. Live Global Market Sessions Clock (Real UTC hours)
+      const SESSIONS = [
+        { key: 'asia', name: 'آسيا', start: 0, end: 9 },
+        { key: 'london', name: 'لندن', start: 8, end: 17 },
+        { key: 'ny', name: 'نيويورك', start: 13, end: 22 }
+      ];
+      function updateGlobalSessions() {
+        const host = document.getElementById('exSessionsChips');
+        const clock = document.getElementById('exUtcClock');
+        if (!host) return;
+        const now = new Date();
+        const utcMin = now.getUTCHours() * 60 + now.getUTCMinutes();
+        const hh = String(now.getUTCHours()).padStart(2, '0');
+        const mm = String(now.getUTCMinutes()).padStart(2, '0');
+        if (clock) clock.textContent = `UTC ${hh}:${mm}`;
+
+        const dow = now.getUTCDay(); // 0=Sun, 6=Sat
+        const isWeekend = (dow === 6) || (dow === 0 && now.getUTCHours() < 22);
+
+        const chips = SESSIONS.map(s => {
+          const startM = s.start * 60;
+          const endM = s.end * 60;
+          const isOpen = !isWeekend && utcMin >= startM && utcMin < endM;
+          let meta = '';
+          if (isWeekend) {
+            meta = 'عطلة';
+          } else if (isOpen) {
+            const rem = endM - utcMin;
+            meta = `${Math.floor(rem / 60)}س ${rem % 60}د`;
+          } else {
+            let until = startM - utcMin;
+            if (until < 0) until += 1440;
+            meta = `يفتح ${Math.floor(until / 60)}س`;
+          }
+          return `<span class="ex-session-chip ${isOpen ? 'is-open' : ''}">
+            <span class="h-1.5 w-1.5 rounded-full ${isOpen ? 'bg-[#0ECB81] animate-pulse' : 'bg-[#474D57]'}"></span>
+            <span class="font-bold">${s.name}</span>
+            <span class="font-num text-[9.5px] text-[#848E9C]">${meta}</span>
+          </span>`;
+        });
+
+        const overlapOpen = !isWeekend && utcMin >= 13 * 60 && utcMin < 17 * 60;
+        if (overlapOpen) {
+          chips.unshift(`<span class="ex-session-chip is-overlap">
+            <span class="h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+            <span class="font-bold text-sky-400">تداخل لندن/نيويورك • سيولة قصوى</span>
+          </span>`);
+        }
+        host.innerHTML = chips.join('');
+      }
+      updateGlobalSessions();
+      setInterval(updateGlobalSessions, 30000);
+
+      // 2. Global Command Palette (Ctrl+K / '/' / Search Icon)
+      const cmdModal = document.getElementById('exCmdModal');
+      const cmdInput = document.getElementById('exCmdInput');
+      const cmdRes = document.getElementById('exCmdResults');
+
+      const buildCmdItems = (q) => {
+        const query = (q || '').trim().toLowerCase();
+        const items = [];
+        // Quick Actions
+        const actions = [
+          { label: 'الرئيسية', sub: 'تبويب', tag: 'HOME', run: () => switchTab?.('home') },
+          { label: 'الأسواق والشارت', sub: 'تبويب', tag: 'CHART', run: () => switchTab?.('charts') },
+          { label: 'التداول والسجل', sub: 'تبويب', tag: 'TRADE', run: () => switchTab?.('journal') },
+          { label: 'المحفظة الاستثمارية', sub: 'تبويب', tag: 'PORTFOLIO', run: () => switchTab?.('portfolio') },
+          { label: 'وضع التركيز (Zen Mode)', sub: 'إجراء', tag: 'Z', run: () => { switchTab?.('charts'); document.getElementById('zenFocusBtn')?.click(); } },
+          { label: 'تصدير المحفظة CSV', sub: 'إجراء', tag: 'CSV', run: () => document.getElementById('exportPfCsvBtn')?.click() },
+          { label: 'رسم مستويات Entry / SL / TP', sub: 'إجراء', tag: 'R', run: () => { switchTab?.('charts'); document.getElementById('chartQuickRRBtn')?.click(); } },
+          { label: 'تنبيه سعر سريع', sub: 'إجراء', tag: 'A', run: () => { switchTab?.('charts'); document.getElementById('chartQuickAlertBtn')?.click(); } }
+        ];
+        actions.forEach(ac => {
+          if (!query || ac.label.toLowerCase().includes(query) || ac.tag.toLowerCase().includes(query)) items.push(ac);
+        });
+        // Assets
+        if (Array.isArray(ASSETS)) {
+          ASSETS.forEach(a => {
+            const name = typeof assetName === 'function' ? assetName(a) : a.id;
+            const hay = `${a.id} ${a.symbol} ${name}`.toLowerCase();
+            if (!query || hay.includes(query)) {
+              const chg = Number(a.change24h || 0);
+              items.push({
+                label: `${a.symbol} — ${name}`,
+                sub: a.price != null ? fmtPrice(a.price) : '—',
+                tag: `${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%`,
+                tagCls: chg >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]',
+                run: () => {
+                  state.assetId = a.id;
+                  if (typeof switchTab === 'function') switchTab('charts');
+                  renderChartTab();
+                }
+              });
+            }
+          });
+        }
+        return items.slice(0, 14);
+      };
+
+      const renderCmd = (q) => {
+        if (!cmdRes) return;
+        const list = buildCmdItems(q);
+        if (!list.length) {
+          cmdRes.innerHTML = '<div class="text-center text-xs text-[#848E9C] py-6">لا توجد نتائج مطابقة</div>';
+          return;
+        }
+        cmdRes.innerHTML = list.map((it, i) => `
+          <button type="button" data-cmd-idx="${i}" class="ex-cmd-item">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[#EAECEF] truncate">${it.label}</div>
+              <div class="text-[10px] text-[#848E9C] font-num">${it.sub}</div>
+            </div>
+            <span class="shrink-0 font-num text-[10.5px] font-bold ${it.tagCls || 'text-sky-400'}">${it.tag}</span>
+          </button>
+        `).join('');
+        cmdRes.querySelectorAll('[data-cmd-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = list[parseInt(btn.dataset.cmdIdx, 10)];
+            cmdModal?.classList.add('hidden');
+            it?.run();
+          });
+        });
+      };
+
+      const openCmd = () => {
+        if (!cmdModal) return;
+        cmdModal.classList.remove('hidden');
+        if (cmdInput) { cmdInput.value = ''; setTimeout(() => cmdInput.focus(), 40); }
+        renderCmd('');
+        if (window.lucide) lucide.createIcons();
+      };
+      document.getElementById('hdrCmdBtn')?.addEventListener('click', openCmd);
+      document.getElementById('closeCmdBtn')?.addEventListener('click', () => cmdModal?.classList.add('hidden'));
+      cmdModal?.addEventListener('click', e => { if (e.target === cmdModal) cmdModal.classList.add('hidden'); });
+      cmdInput?.addEventListener('input', e => renderCmd(e.target.value));
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+          e.preventDefault();
+          openCmd();
+        } else if (e.key === 'Escape' && cmdModal && !cmdModal.classList.contains('hidden')) {
+          cmdModal.classList.add('hidden');
+        }
+      });
+    })();
+
   </script>
 
   <!-- EXCORA UNIFIED INDICATORS & TREND TOOLS DRAWER (v39) -->
@@ -4789,6 +5035,57 @@
         <button id="rrApplyBtn" type="button" class="rounded-xl bg-exblue hover:bg-sky-500 py-2 text-xs font-bold text-white keep-white transition">رسم على الشارت</button>
       </div>
       <button id="rrClearBtn" type="button" class="w-full rounded-xl border border-[#F6465D]/30 bg-[#F6465D]/10 py-1.5 text-[11px] font-bold text-[#F6465D] hover:bg-[#F6465D]/20 transition">مسح الخطوط من الشارت</button>
+    </div>
+  </div>
+      </div>
+
+      <!-- Live Currency Converter View -->
+      <div id="pcFxView" class="hidden space-y-3">
+        <div class="space-y-1">
+          <label class="text-[11px] text-[#848E9C]">المبلغ</label>
+          <input id="fxAmtInput" type="number" step="any" value="100" class="w-full rounded-xl border border-[#2B3139] bg-[#0B0E11] px-3 py-2.5 font-num text-sm font-bold text-[#EAECEF] focus:border-sky-400 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+          <select id="fxFromSel" class="rounded-xl border border-[#2B3139] bg-[#0B0E11] px-2.5 py-2.5 font-num text-xs font-bold text-[#EAECEF] focus:border-sky-400 focus:outline-none">
+            <option value="USD" selected>USD — دولار أمريكي</option>
+            <option value="IQD">IQD — دينار عراقي</option>
+            <option value="EUR">EUR — يورو</option>
+            <option value="GBP">GBP — جنيه إسترليني</option>
+            <option value="AED">AED — درهم إماراتي</option>
+            <option value="SAR">SAR — ريال سعودي</option>
+            <option value="TRY">TRY — ليرة تركية</option>
+            <option value="JPY">JPY — ين ياباني</option>
+          </select>
+          <button id="fxSwapBtn" type="button" class="h-9 w-9 rounded-xl bg-[#1E2329] border border-[#2B3139] text-sky-400 font-bold hover:border-sky-400/50 transition" title="عكس العملات">⇄</button>
+          <select id="fxToSel" class="rounded-xl border border-[#2B3139] bg-[#0B0E11] px-2.5 py-2.5 font-num text-xs font-bold text-[#EAECEF] focus:border-sky-400 focus:outline-none">
+            <option value="USD">USD — دولار أمريكي</option>
+            <option value="IQD" selected>IQD — دينار عراقي</option>
+            <option value="EUR">EUR — يورو</option>
+            <option value="GBP">GBP — جنيه إسترليني</option>
+            <option value="AED">AED — درهم إماراتي</option>
+            <option value="SAR">SAR — ريال سعودي</option>
+            <option value="TRY">TRY — ليرة تركية</option>
+            <option value="JPY">JPY — ين ياباني</option>
+          </select>
+        </div>
+        <div class="rounded-2xl bg-[#1E2329] border border-[#2B3139] p-3.5 text-center space-y-1">
+          <div id="fxResultVal" class="font-num text-xl font-extrabold text-[#0ECB81] tabular-nums">—</div>
+          <div id="fxRateNote" class="text-[10px] font-num text-[#848E9C]">جاري جلب سعر الصرف الرسمي الحي...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- EXCORA COMMAND PALETTE MODAL (v61 — Linear / Bloomberg Quick Jump) -->
+  <div id="exCmdModal" class="hidden fixed inset-0 z-50 flex items-start justify-center bg-black/65 backdrop-blur-sm pt-16 px-3 sm:px-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#181A20] border border-[#2B3139] shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-2.5 px-3.5 py-3 border-b border-[#2B3139]">
+        <i data-lucide="search" class="h-4 w-4 text-sky-400 shrink-0"></i>
+        <input id="exCmdInput" type="text" autocomplete="off" placeholder="ابحث عن أصل، فريم، أو أمر سريع (مثل: BTC، ذهب، 4H، تركيز)..." class="w-full bg-transparent text-xs sm:text-sm text-[#EAECEF] placeholder-[#848E9C] focus:outline-none" />
+        <button id="closeCmdBtn" type="button" class="text-[10px] font-num font-bold text-[#848E9C] hover:text-[#EAECEF] px-1.5 py-0.5 rounded border border-[#2B3139]">ESC</button>
+      </div>
+      <div id="exCmdResults" class="max-h-[340px] overflow-y-auto no-scrollbar p-2 space-y-0.5"></div>
     </div>
   </div>
 
