@@ -464,16 +464,7 @@
             <div id="homeBalanceApprox" class="font-num text-[11px] text-txtmut">≈ $5,000.00</div>
           </div>
 
-          <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
-            <button id="quickLogTradeBtn" class="btn-primary-cta flex-1 sm:flex-initial rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold text-white keep-white transition inline-flex items-center justify-center gap-1.5 min-h-[42px]">
-              <i data-lucide="plus" class="h-4 w-4"></i>
-              <span data-i18n="log_trade_cta">صفقة جديدة</span>
-            </button>
-            <button id="quickPortfolioBtn" class="btn-soft-action flex-1 sm:flex-initial rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold text-txtmain transition inline-flex items-center justify-center gap-1.5 min-h-[42px]">
-              <i data-lucide="briefcase" class="h-4 w-4 text-sky-400"></i>
-              <span data-i18n="quick_port_lbl">المحفظة</span>
-            </button>
-          </div>
+
         </div>
 
         <!-- Integrated Command Search Inside Hero -->
@@ -1142,6 +1133,7 @@
       </div>
     </section>
 
+  
   </main>
 
   <!-- EXCORA Floating Glass Navigation Dock (4 Tabs) -->
@@ -2905,8 +2897,6 @@
       document.getElementById('hdrAlertsBtn').addEventListener('click', () => switchTab('ideas'));
       document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab(state.tab === 'profile' ? 'overview' : 'profile'));
       document.getElementById('homePnlLine').addEventListener('click', () => switchTab(state.portfolio.length ? 'portfolio' : 'journal'));
-      document.getElementById('quickLogTradeBtn').addEventListener('click', () => switchTab('journal'));
-      document.getElementById('quickPortfolioBtn').addEventListener('click', () => switchTab('portfolio'));
       document.getElementById('searchJumpChartBtn').addEventListener('click', () => {
         const raw = document.getElementById('homeSearchInput').value.trim().toUpperCase();
         if (raw) {
