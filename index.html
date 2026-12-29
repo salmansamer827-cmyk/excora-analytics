@@ -622,6 +622,46 @@
       flex: 1 0 auto;
     }
 
+  
+    /* === v57 Quant & Orderflow Terminal === */
+    .ob-tab-btn {
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #848E9C;
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .ob-tab-btn.ob-tab-active {
+      color: #EAECEF;
+      border-bottom-color: #51AAFA;
+    }
+    html[data-theme="light"] .ob-tab-btn.ob-tab-active {
+      color: #0F172A;
+      border-bottom-color: #0EA5E9;
+    }
+    .ob-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 3px 8px;
+      font-size: 10.5px;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .ob-bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      inset-inline-end: 0;
+      pointer-events: none;
+      transition: width 0.25s ease;
+    }
+    .ob-bar-bid { background: rgba(14, 203, 129, 0.16); }
+    .ob-bar-ask { background: rgba(246, 70, 93, 0.16); }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -837,6 +877,18 @@
         </div>
 
         <div id="marketsBoardBody" class="space-y-2.5">
+          <!-- Market Breadth Bar (v57: Advancing vs Declining) -->
+          <div id="exBreadthWrap" class="px-0.5 space-y-1">
+            <div class="flex items-center justify-between text-[9.5px] font-num">
+              <span id="exBreadthUp" class="text-[#0ECB81] font-semibold">صاعد: —</span>
+              <span class="text-[#848E9C] font-sans">توازن السوق</span>
+              <span id="exBreadthDown" class="text-[#F6465D] font-semibold">هابط: —</span>
+            </div>
+            <div class="w-full h-1 rounded-full bg-[#2B3139] overflow-hidden flex">
+              <div id="exBreadthUpBar" class="h-full bg-[#0ECB81] transition-all duration-300" style="width:50%"></div>
+              <div id="exBreadthDownBar" class="h-full bg-[#F6465D] transition-all duration-300" style="width:50%"></div>
+            </div>
+          </div>
           <!-- Slim 4-column live KPI strip -->
           <div class="grid grid-cols-4 gap-1.5 text-center">
             <div class="rounded-xl ex-card-soft px-1.5 py-1.5">
@@ -901,6 +953,9 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <span id="exChartDataTag" class="rounded bg-[#2B3139]/80 px-2 py-0.5 text-[9.5px] font-semibold text-[#848E9C] whitespace-nowrap">—</span>
+            <button id="chartQuickRRBtn" type="button" class="h-8 w-8 rounded-lg flex items-center justify-center text-[#848E9C] hover:text-amber-400 transition shrink-0" title="رسم مستويات Entry / SL / TP على الشارت (R)" aria-label="Risk Reward levels">
+              <i data-lucide="crosshair" class="h-4 w-4"></i>
+            </button>
             <button id="chartQuickAlertBtn" type="button" class="h-8 w-8 rounded-lg flex items-center justify-center text-[#848E9C] hover:text-sky-400 transition shrink-0" title="تنبيه سعر سريع (A)" aria-label="Quick price alert">
               <i data-lucide="bell-plus" class="h-4 w-4"></i>
             </button>
@@ -1034,6 +1089,61 @@
             <span class="text-[9.5px] text-[#848E9C]">الزخم</span>
             <span id="exPerfMom" class="font-bold text-[#848E9C] mt-0.5 whitespace-nowrap">—</span>
           </div>
+        </div>
+      </div>
+
+      <!-- LIVE ORDER BOOK & RECENT TRADES PANEL (v57 - Real Binance Depth) -->
+      <div id="exOrderBookCard" class="bn-flat-terminal rounded-2xl overflow-hidden mb-2">
+        <div class="flex items-center justify-between gap-2 px-3 border-b border-[#2B3139]/80">
+          <div class="flex items-center gap-1">
+            <button id="obTabBookBtn" type="button" class="ob-tab-btn ob-tab-active">دفتر الأوامر</button>
+            <button id="obTabTradesBtn" type="button" class="ob-tab-btn">الصفقات المنفذة</button>
+          </div>
+          <span id="obSpreadBadge" class="font-num text-[10px] text-[#848E9C] whitespace-nowrap">Spread: —</span>
+        </div>
+
+        <!-- Buy/Sell Pressure Ratio Bar (matches Binance screenshot!) -->
+        <div id="obRatioWrap" class="px-3 pt-2.5 pb-1.5 space-y-1">
+          <div class="flex items-center justify-between text-[10px] font-num font-bold">
+            <span id="obBidPct" class="text-[#0ECB81]">—% شراء</span>
+            <span id="obAskPct" class="text-[#F6465D]">—% بيع</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-[#2B3139] overflow-hidden flex">
+            <div id="obBidBar" class="h-full bg-[#0ECB81] transition-all duration-300" style="width:50%"></div>
+            <div id="obAskBar" class="h-full bg-[#F6465D] transition-all duration-300" style="width:50%"></div>
+          </div>
+        </div>
+
+        <!-- Order Book Content -->
+        <div id="obBookView" class="px-3 pb-3 pt-1">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <div class="flex items-center justify-between text-[9.5px] text-[#848E9C] px-2 pb-1">
+                <span>السعر</span>
+                <span>الكمية (شراء)</span>
+              </div>
+              <div id="obBidsList" class="space-y-0.5 font-num"></div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-[9.5px] text-[#848E9C] px-2 pb-1">
+                <span>السعر</span>
+                <span>الكمية (بيع)</span>
+              </div>
+              <div id="obAsksList" class="space-y-0.5 font-num"></div>
+            </div>
+          </div>
+          <div id="obEmptyMsg" class="hidden text-center text-[10.5px] text-[#848E9C] py-4">عمق السوق المباشر متاح للأصول الرقمية والذهب الحي (Binance Depth)</div>
+        </div>
+
+        <!-- Recent Live Trades Content -->
+        <div id="obTradesView" class="hidden px-3 pb-3 pt-1">
+          <div class="grid grid-cols-3 text-[9.5px] text-[#848E9C] px-2 pb-1">
+            <span>السعر</span>
+            <span class="text-center">الكمية</span>
+            <span class="text-end">الوقت</span>
+          </div>
+          <div id="obTradesList" class="space-y-0.5 font-num max-h-[190px] overflow-y-auto no-scrollbar"></div>
+          <div id="obTradesEmpty" class="hidden text-center text-[10.5px] text-[#848E9C] py-4">سجل الصفقات المباشر متاح للأصول الرقمية والذهب الحي</div>
         </div>
       </div>
     </section>
@@ -4161,6 +4271,256 @@
       });
     })();
 
+  
+    // === v57 QUANT & ORDERFLOW RUNTIME ===
+    (function initV57Orderflow() {
+      const BN_DEPTH_MAP = {
+        BTC: 'BTCUSDT',
+        ETH: 'ETHUSDT',
+        SOL: 'SOLUSDT',
+        BNB: 'BNBUSDT',
+        XRP: 'XRPUSDT',
+        XAU: 'PAXGUSDT'
+      };
+      let obActiveTab = 'book';
+      let rrPriceLines = [];
+      let rrState = { entry: null, sl: null, tp: null, assetId: null };
+
+      // Market Breadth bar updater
+      window.updateMarketBreadth = function updateMarketBreadth() {
+        if (!Array.isArray(ASSETS)) return;
+        const valid = ASSETS.filter(a => Number.isFinite(Number(a.change24h)));
+        const up = valid.filter(a => Number(a.change24h) >= 0).length;
+        const dn = valid.length - up;
+        const upPct = valid.length ? (up / valid.length) * 100 : 50;
+        const upEl = document.getElementById('exBreadthUp');
+        const dnEl = document.getElementById('exBreadthDown');
+        const uBar = document.getElementById('exBreadthUpBar');
+        const dBar = document.getElementById('exBreadthDownBar');
+        if (upEl) upEl.textContent = `صاعد: ${up} (${upPct.toFixed(0)}%)`;
+        if (dnEl) dnEl.textContent = `هابط: ${dn} (${(100 - upPct).toFixed(0)}%)`;
+        if (uBar) uBar.style.width = `${upPct}%`;
+        if (dBar) dBar.style.width = `${100 - upPct}%`;
+      };
+
+      // Order Book & Trades Tabs
+      const bookBtn = document.getElementById('obTabBookBtn');
+      const trdBtn = document.getElementById('obTabTradesBtn');
+      const bookView = document.getElementById('obBookView');
+      const trdView = document.getElementById('obTradesView');
+      const ratioWrap = document.getElementById('obRatioWrap');
+      const syncObTabs = () => {
+        bookBtn?.classList.toggle('ob-tab-active', obActiveTab === 'book');
+        trdBtn?.classList.toggle('ob-tab-active', obActiveTab === 'trades');
+        bookView?.classList.toggle('hidden', obActiveTab !== 'book');
+        trdView?.classList.toggle('hidden', obActiveTab !== 'trades');
+        ratioWrap?.classList.toggle('hidden', obActiveTab !== 'book');
+      };
+      bookBtn?.addEventListener('click', () => { obActiveTab = 'book'; syncObTabs(); fetchOrderflow(); });
+      trdBtn?.addEventListener('click', () => { obActiveTab = 'trades'; syncObTabs(); fetchOrderflow(); });
+
+      const fmtQty = (q) => {
+        const n = parseFloat(q);
+        if (!Number.isFinite(n)) return '—';
+        if (n >= 1000) return `${(n / 1000).toFixed(2)}K`;
+        if (n >= 1) return n.toFixed(3);
+        return n.toFixed(4);
+      };
+
+      async function fetchOrderflow() {
+        const chartTab = document.getElementById('tab-charts');
+        if (!chartTab || chartTab.classList.contains('hidden')) return;
+        const sym = BN_DEPTH_MAP[state.assetId];
+        const emptyBook = document.getElementById('obEmptyMsg');
+        const emptyTrd = document.getElementById('obTradesEmpty');
+        const bidsList = document.getElementById('obBidsList');
+        const asksList = document.getElementById('obAsksList');
+        const trdList = document.getElementById('obTradesList');
+        const spreadEl = document.getElementById('obSpreadBadge');
+
+        if (!sym) {
+          if (bidsList) bidsList.innerHTML = '';
+          if (asksList) asksList.innerHTML = '';
+          if (trdList) trdList.innerHTML = '';
+          if (spreadEl) spreadEl.textContent = 'مرجعي';
+          emptyBook?.classList.remove('hidden');
+          emptyTrd?.classList.remove('hidden');
+          return;
+        }
+        emptyBook?.classList.add('hidden');
+        emptyTrd?.classList.add('hidden');
+
+        try {
+          if (obActiveTab === 'book') {
+            const r = await fetch(`https://api.binance.com/api/v3/depth?symbol=${sym}&limit=6`);
+            if (!r.ok) return;
+            const d = await r.json();
+            const bids = (d.bids || []).slice(0, 6);
+            const asks = (d.asks || []).slice(0, 6);
+            const bVol = bids.reduce((s, x) => s + parseFloat(x[1]), 0);
+            const aVol = asks.reduce((s, x) => s + parseFloat(x[1]), 0);
+            const maxB = Math.max(...bids.map(x => parseFloat(x[1])), 0.0001);
+            const maxA = Math.max(...asks.map(x => parseFloat(x[1])), 0.0001);
+            const total = bVol + aVol || 1;
+            const bPct = (bVol / total) * 100;
+            const aPct = 100 - bPct;
+            const bp = document.getElementById('obBidPct');
+            const ap = document.getElementById('obAskPct');
+            const bb = document.getElementById('obBidBar');
+            const ab = document.getElementById('obAskBar');
+            if (bp) bp.textContent = `${bPct.toFixed(1)}% شراء`;
+            if (ap) ap.textContent = `${aPct.toFixed(1)}% بيع`;
+            if (bb) bb.style.width = `${bPct}%`;
+            if (ab) ab.style.width = `${aPct}%`;
+
+            if (bids.length && asks.length && spreadEl) {
+              const bestBid = parseFloat(bids[0][0]);
+              const bestAsk = parseFloat(asks[0][0]);
+              const spr = bestAsk - bestBid;
+              const sprPct = bestBid ? (spr / bestBid) * 100 : 0;
+              spreadEl.textContent = `Spread: ${fmtPrice(spr)} (${sprPct.toFixed(3)}%)`;
+            }
+            if (bidsList) {
+              bidsList.innerHTML = bids.map(([p, q]) => {
+                const w = (parseFloat(q) / maxB) * 100;
+                return `<div class="ob-row">
+                  <div class="ob-bar ob-bar-bid" style="width:${w.toFixed(1)}%"></div>
+                  <span class="relative z-10 text-[#0ECB81] font-semibold tabular-nums">${fmtPrice(parseFloat(p))}</span>
+                  <span class="relative z-10 text-end text-[#EAECEF] tabular-nums">${fmtQty(q)}</span>
+                </div>`;
+              }).join('');
+            }
+            if (asksList) {
+              asksList.innerHTML = asks.map(([p, q]) => {
+                const w = (parseFloat(q) / maxA) * 100;
+                return `<div class="ob-row">
+                  <div class="ob-bar ob-bar-ask" style="width:${w.toFixed(1)}%"></div>
+                  <span class="relative z-10 text-[#F6465D] font-semibold tabular-nums">${fmtPrice(parseFloat(p))}</span>
+                  <span class="relative z-10 text-end text-[#EAECEF] tabular-nums">${fmtQty(q)}</span>
+                </div>`;
+              }).join('');
+            }
+          } else {
+            const r = await fetch(`https://api.binance.com/api/v3/trades?symbol=${sym}&limit=12`);
+            if (!r.ok) return;
+            const trades = await r.json();
+            if (trdList) {
+              trdList.innerHTML = trades.reverse().map(t => {
+                const isSell = !!t.isBuyerMaker;
+                const dt = new Date(t.time);
+                const ts = dt.toTimeString().slice(0, 8);
+                return `<div class="grid grid-cols-3 px-2 py-0.5 text-[10.5px] rounded hover:bg-[#2B3139]/40">
+                  <span class="${isSell ? 'text-[#F6465D]' : 'text-[#0ECB81]'} font-semibold tabular-nums">${fmtPrice(parseFloat(t.price))}</span>
+                  <span class="text-center text-[#EAECEF] tabular-nums">${fmtQty(t.qty)}</span>
+                  <span class="text-end text-[#848E9C] tabular-nums">${ts}</span>
+                </div>`;
+              }).join('');
+            }
+          }
+        } catch (err) { /* silent network hiccup */ }
+      }
+
+      // Interactive R:R Overlay Price Lines on Lightweight Charts
+      function clearRRLines() {
+        if (typeof lwMainSeries !== 'undefined' && lwMainSeries) {
+          rrPriceLines.forEach(pl => { try { lwMainSeries.removePriceLine(pl); } catch {} });
+        }
+        rrPriceLines = [];
+      }
+      function drawRRLines() {
+        clearRRLines();
+        if (typeof lwMainSeries === 'undefined' || !lwMainSeries) return;
+        if (rrState.assetId !== state.assetId) return;
+        if (Number.isFinite(rrState.entry)) {
+          rrPriceLines.push(lwMainSeries.createPriceLine({
+            price: rrState.entry, color: '#51AAFA', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: 'ENTRY'
+          }));
+        }
+        if (Number.isFinite(rrState.sl)) {
+          rrPriceLines.push(lwMainSeries.createPriceLine({
+            price: rrState.sl, color: '#F6465D', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: 'SL'
+          }));
+        }
+        if (Number.isFinite(rrState.tp)) {
+          rrPriceLines.push(lwMainSeries.createPriceLine({
+            price: rrState.tp, color: '#0ECB81', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: 'TP'
+          }));
+        }
+      }
+      const rrModal = document.getElementById('quickRRModal');
+      const rrEntry = document.getElementById('rrEntryInput');
+      const rrSl = document.getElementById('rrSlInput');
+      const rrTp = document.getElementById('rrTpInput');
+      const rrRatio = document.getElementById('rrRatioVal');
+      const calcRatioUI = () => {
+        const e = parseFloat(rrEntry?.value), s = parseFloat(rrSl?.value), t = parseFloat(rrTp?.value);
+        if (!Number.isFinite(e) || !Number.isFinite(s) || !Number.isFinite(t) || Math.abs(e - s) === 0) {
+          if (rrRatio) rrRatio.textContent = '—';
+          return;
+        }
+        const rr = Math.abs(t - e) / Math.abs(e - s);
+        if (rrRatio) {
+          rrRatio.textContent = `1 : ${rr.toFixed(2)}`;
+          rrRatio.className = `font-bold ${rr >= 2 ? 'text-[#0ECB81]' : rr >= 1 ? 'text-amber-400' : 'text-[#F6465D]'}`;
+        }
+      };
+      const fillAutoRR = () => {
+        const a = getAsset(state.assetId);
+        if (!a || a.price == null) return;
+        const p = Number(a.price);
+        const dec = p < 10 ? 4 : 2;
+        if (rrEntry) rrEntry.value = p.toFixed(dec);
+        if (rrSl) rrSl.value = (p * 0.985).toFixed(dec);
+        if (rrTp) rrTp.value = (p * 1.030).toFixed(dec);
+        calcRatioUI();
+      };
+      const openRR = () => {
+        const a = getAsset(state.assetId);
+        if (!a || !rrModal) return;
+        const sub = document.getElementById('rrAssetSub');
+        if (sub) sub.textContent = `${a.symbol} • ${a.price != null ? fmtPrice(a.price) : '—'}`;
+        if (!rrEntry?.value || rrState.assetId !== state.assetId) fillAutoRR();
+        rrModal.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      };
+      document.getElementById('chartQuickRRBtn')?.addEventListener('click', openRR);
+      document.getElementById('closeRRBtn')?.addEventListener('click', () => rrModal?.classList.add('hidden'));
+      rrModal?.addEventListener('click', e => { if (e.target === rrModal) rrModal.classList.add('hidden'); });
+      [rrEntry, rrSl, rrTp].forEach(inp => inp?.addEventListener('input', calcRatioUI));
+      document.getElementById('rrAutoBtn')?.addEventListener('click', fillAutoRR);
+      document.getElementById('rrApplyBtn')?.addEventListener('click', () => {
+        rrState = {
+          entry: parseFloat(rrEntry?.value),
+          sl: parseFloat(rrSl?.value),
+          tp: parseFloat(rrTp?.value),
+          assetId: state.assetId
+        };
+        drawRRLines();
+        rrModal?.classList.add('hidden');
+        if (typeof toast === 'function') toast('تم رسم مستويات الصفقة على الشارت', 'ok');
+      });
+      document.getElementById('rrClearBtn')?.addEventListener('click', () => {
+        rrState = { entry: null, sl: null, tp: null, assetId: null };
+        clearRRLines();
+        rrModal?.classList.add('hidden');
+      });
+
+      // Keyboard shortcut 'R' for R:R levels
+      document.addEventListener('keydown', e => {
+        const tag = (e.target?.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === 'r' || e.key === 'R') {
+          const chartTab = document.getElementById('tab-charts');
+          if (chartTab && !chartTab.classList.contains('hidden')) openRR();
+        }
+      });
+
+      // Poll live orderflow & breadth cleanly
+      setTimeout(() => { window.updateMarketBreadth(); fetchOrderflow(); }, 700);
+      setInterval(() => { window.updateMarketBreadth(); fetchOrderflow(); }, 3500);
+      document.getElementById('assetSelect')?.addEventListener('change', () => setTimeout(fetchOrderflow, 150));
+    })();
+
   </script>
 
   <!-- EXCORA UNIFIED INDICATORS & TREND TOOLS DRAWER (v39) -->
@@ -4261,6 +4621,50 @@
       </div>
       <button id="qaSaveBtn" type="button" class="w-full rounded-xl bg-exblue hover:bg-sky-500 py-2.5 text-xs font-bold text-white keep-white transition">حفظ وتفعيل التنبيه</button>
       <div id="qaActiveList" class="space-y-1.5 max-h-[140px] overflow-y-auto no-scrollbar pt-1"></div>
+    </div>
+  </div>
+
+
+  <!-- QUICK R:R CHART OVERLAY MODAL (v57) -->
+  <div id="quickRRModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl bg-[#181A20] border border-[#2B3139] p-4 sm:p-5 space-y-3.5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[#2B3139] pb-2.5">
+        <div class="flex items-center gap-2">
+          <div class="h-8 w-8 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center">
+            <i data-lucide="crosshair" class="h-4 w-4 text-amber-400"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-[#EAECEF] leading-tight">مستويات الصفقة على الشارت</h3>
+            <p id="rrAssetSub" class="text-[10.5px] font-num text-[#848E9C]">BTC/USDT</p>
+          </div>
+        </div>
+        <button id="closeRRBtn" type="button" class="h-8 w-8 rounded-lg flex items-center justify-center text-[#848E9C] hover:text-[#EAECEF]">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-[10.5px]">
+        <div class="space-y-1">
+          <label class="text-sky-400 font-bold">دخول (Entry)</label>
+          <input id="rrEntryInput" type="number" step="any" class="w-full rounded-lg border border-[#2B3139] bg-[#0B0E11] px-2 py-2 font-num text-xs font-bold text-[#EAECEF] focus:border-sky-400 focus:outline-none" />
+        </div>
+        <div class="space-y-1">
+          <label class="text-[#F6465D] font-bold">وقف (SL)</label>
+          <input id="rrSlInput" type="number" step="any" class="w-full rounded-lg border border-[#2B3139] bg-[#0B0E11] px-2 py-2 font-num text-xs font-bold text-[#EAECEF] focus:border-[#F6465D] focus:outline-none" />
+        </div>
+        <div class="space-y-1">
+          <label class="text-[#0ECB81] font-bold">هدف (TP)</label>
+          <input id="rrTpInput" type="number" step="any" class="w-full rounded-lg border border-[#2B3139] bg-[#0B0E11] px-2 py-2 font-num text-xs font-bold text-[#EAECEF] focus:border-[#0ECB81] focus:outline-none" />
+        </div>
+      </div>
+      <div class="flex items-center justify-between rounded-xl bg-[#1E2329] px-3 py-2 text-xs font-num">
+        <span class="text-[#848E9C] font-sans">نسبة العائد إلى المخاطرة</span>
+        <span id="rrRatioVal" class="font-bold text-amber-400">1 : 2.00</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="rrAutoBtn" type="button" class="rounded-xl border border-[#2B3139] bg-[#1E2329] hover:border-amber-400/50 py-2 text-xs font-bold text-[#EAECEF] transition">تلقائي 1:2</button>
+        <button id="rrApplyBtn" type="button" class="rounded-xl bg-exblue hover:bg-sky-500 py-2 text-xs font-bold text-white keep-white transition">رسم على الشارت</button>
+      </div>
+      <button id="rrClearBtn" type="button" class="w-full rounded-xl border border-[#F6465D]/30 bg-[#F6465D]/10 py-1.5 text-[11px] font-bold text-[#F6465D] hover:bg-[#F6465D]/20 transition">مسح الخطوط من الشارت</button>
     </div>
   </div>
 
