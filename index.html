@@ -712,6 +712,82 @@
     }
 
     
+  
+    /* === v76 EXCORA Obsidian Liquid Glass Pro Chart Edition === */
+    #exBinanceChartTerminal.bn-flat-terminal,
+    #exOrderBookCard.bn-flat-terminal {
+      position: relative;
+      border-radius: 24px !important;
+      background:
+        radial-gradient(520px 240px at 85% 0%, rgba(81, 170, 250, 0.14), transparent 65%),
+        radial-gradient(420px 220px at 12% 100%, rgba(14, 203, 129, 0.08), transparent 65%),
+        linear-gradient(160deg, rgba(20, 27, 43, 0.72) 0%, rgba(10, 14, 23, 0.64) 100%) !important;
+      backdrop-filter: blur(26px) saturate(175%) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(175%) !important;
+      border: 1px solid rgba(148, 163, 184, 0.18) !important;
+      border-top-color: rgba(255, 255, 255, 0.22) !important;
+      box-shadow:
+        0 24px 56px -22px rgba(0, 0, 0, 0.82),
+        0 0 0 1px rgba(255, 255, 255, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    }
+    html[data-theme="light"] #exBinanceChartTerminal.bn-flat-terminal,
+    html[data-theme="light"] #exOrderBookCard.bn-flat-terminal {
+      background:
+        radial-gradient(480px 220px at 85% 0%, rgba(14, 165, 233, 0.12), transparent 65%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 245, 249, 0.78) 100%) !important;
+      border: 1px solid rgba(15, 23, 42, 0.10) !important;
+      border-top-color: rgba(255, 255, 255, 0.98) !important;
+      box-shadow:
+        0 18px 44px -20px rgba(15, 23, 42, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    }
+    #exChartCanvasWrap {
+      background: transparent !important;
+    }
+    #exBinanceChartTerminal .bn-ohlc-bar {
+      background: rgba(10, 14, 23, 0.42) !important;
+      backdrop-filter: blur(12px);
+      border-color: rgba(255, 255, 255, 0.06) !important;
+    }
+    html[data-theme="light"] #exBinanceChartTerminal .bn-ohlc-bar {
+      background: rgba(248, 250, 252, 0.72) !important;
+      border-color: rgba(15, 23, 42, 0.06) !important;
+    }
+    .ex-ch-ctrl {
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #CBD5E1;
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1;
+      backdrop-filter: blur(10px);
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .ex-ch-ctrl:hover {
+      background: rgba(81, 170, 250, 0.16);
+      border-color: rgba(81, 170, 250, 0.42);
+      color: #FFFFFF;
+    }
+    .ex-ch-ctrl.is-on {
+      background: rgba(81, 170, 250, 0.22);
+      border-color: rgba(81, 170, 250, 0.55);
+      color: #51AAFA;
+      box-shadow: 0 0 10px rgba(81, 170, 250, 0.24);
+    }
+    html[data-theme="light"] .ex-ch-ctrl {
+      background: rgba(15, 23, 42, 0.05);
+      border-color: rgba(15, 23, 42, 0.10);
+      color: #334155;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1077,6 +1153,8 @@
             <button id="chZoomOutBtn" type="button" class="h-5 w-5 rounded bg-[#2B3139]/75 hover:bg-[#363D47] text-[#EAECEF] font-bold text-xs leading-none flex items-center justify-center" title="تصغير الشارت (−)">−</button>
             <button id="chScaleModeBtn" type="button" class="h-5 px-1.5 rounded bg-[#2B3139]/75 hover:bg-[#363D47] text-[#848E9C] hover:text-sky-400 font-num font-bold text-[9.5px] leading-none" title="تبديل مقياس السعر: عادي / لوغاريتمي / نسبة">LIN</button>
             <button id="chMagnetBtn" type="button" class="h-5 px-1.5 rounded bg-[#2B3139]/75 hover:bg-[#363D47] text-[#848E9C] hover:text-amber-400 font-bold text-[9.5px] leading-none" title="تفعيل/إيقاف المغناطيس على الشموع">مغناطيس</button>
+            <button id="chGridToggleBtn" type="button" class="ex-ch-ctrl is-on" title="إظهار/إخفاء شبكة الشارت">شبكة</button>
+            <button id="chAutoScaleBtn" type="button" class="ex-ch-ctrl is-on" title="تفعيل/إيقاف المقياس التلقائي">تلقائي</button>
             <button id="chResetViewBtn" type="button" class="h-5 px-1.5 rounded bg-[#2B3139]/75 hover:bg-[#363D47] text-[#848E9C] hover:text-[#EAECEF] font-bold text-[9.5px] leading-none" title="إعادة ضبط العرض">↺</button>
             <span id="exChartAxisCountdown" class="shrink-0 font-num font-semibold text-sky-400 text-[10px] ps-1">--:--</span>
           </div>
@@ -5279,6 +5357,33 @@
         lwChart.timeScale().fitContent();
         lwChart.timeScale().scrollToRealTime();
         if (typeof toast === 'function') toast('تمت إعادة ضبط الشارت', 'ok');
+      });
+    })();
+
+  
+    // === v76 GLASS CHART EXTRA CONTROLS (GRID + AUTO-SCALE) ===
+    (function initV76GlassControls() {
+      let gridVisible = true;
+      let autoScaleOn = true;
+      ['chZoomInBtn','chZoomOutBtn','chScaleModeBtn','chMagnetBtn','chResetViewBtn'].forEach(id => {
+        document.getElementById(id)?.classList.add('ex-ch-ctrl');
+      });
+      document.getElementById('chGridToggleBtn')?.addEventListener('click', () => {
+        if (typeof lwChart === 'undefined' || !lwChart) return;
+        gridVisible = !gridVisible;
+        lwChart.applyOptions({
+          grid: {
+            vertLines: { visible: gridVisible },
+            horzLines: { visible: gridVisible }
+          }
+        });
+        document.getElementById('chGridToggleBtn')?.classList.toggle('is-on', gridVisible);
+      });
+      document.getElementById('chAutoScaleBtn')?.addEventListener('click', () => {
+        if (typeof lwChart === 'undefined' || !lwChart) return;
+        autoScaleOn = !autoScaleOn;
+        lwChart.priceScale('right').applyOptions({ autoScale: autoScaleOn });
+        document.getElementById('chAutoScaleBtn')?.classList.toggle('is-on', autoScaleOn);
       });
     })();
 
