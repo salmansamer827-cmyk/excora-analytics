@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#07090F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="manifest.json?v=29" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://s3-symbol-logo.tradingview.com https:; connect-src 'self' https://api.binance.com wss://stream.binance.com:9443 https://open.er-api.com https://api.gold-api.com; object-src 'none'; base-uri 'self';" />
+  <link rel="manifest" href="manifest.json?v=49" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/excora-bluebg-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/excora-bluebg-180.png" />
   <title>EXCORA</title>
@@ -1124,6 +1127,71 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    
+      <!-- EXCORA SECURITY SHIELD & POST-QUANTUM-READY VAULT (v49) -->
+      <div class="ex-card rounded-3xl p-4 sm:p-5 space-y-4 border border-emerald-400/25">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="h-5 w-5 text-emerald-400"></i>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-txtmain">درع الأمان والتشفير الكمومي الجاهز</h3>
+              <p class="text-[11px] text-txtmut">AES-256-GCM + PBKDF2-SHA256 (310,000 دورة) • مقاومة كمومية للبيانات المخزّنة</p>
+            </div>
+          </div>
+          <button id="secRunAuditBtn" type="button" class="btn-soft-action rounded-xl px-3 py-1.5 text-xs font-bold text-emerald-400 border border-emerald-400/30 inline-flex items-center gap-1.5">
+            <i data-lucide="scan-eye" class="h-3.5 w-3.5"></i>
+            <span>فحص الأمان</span>
+          </button>
+        </div>
+
+        <!-- Live Security Diagnostics -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          <div class="rounded-2xl ex-card-soft p-3 border border-line/60">
+            <div class="text-[10px] text-txtmut">بروتوكول الاتصال</div>
+            <div id="secDiagHttps" class="font-num font-bold mt-0.5 text-emerald-400">—</div>
+          </div>
+          <div class="rounded-2xl ex-card-soft p-3 border border-line/60">
+            <div class="text-[10px] text-txtmut">سياسة CSP</div>
+            <div id="secDiagCsp" class="font-num font-bold mt-0.5 text-emerald-400">—</div>
+          </div>
+          <div class="rounded-2xl ex-card-soft p-3 border border-line/60">
+            <div class="text-[10px] text-txtmut">محرك Web Crypto</div>
+            <div id="secDiagCrypto" class="font-num font-bold mt-0.5 text-emerald-400">—</div>
+          </div>
+          <div class="rounded-2xl ex-card-soft p-3 border border-line/60">
+            <div class="text-[10px] text-txtmut">الحماية الكمومية</div>
+            <div class="font-num font-bold mt-0.5 text-sky-400">PQC-Ready</div>
+          </div>
+        </div>
+
+        <!-- Honest SHA-256 Fingerprint -->
+        <div class="rounded-2xl bg-bgmain/60 border border-line/60 px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
+          <span class="text-txtmut">بصمة سلامة البيانات المحلية (SHA-256):</span>
+          <span id="secShaFingerprint" class="font-num font-bold text-sky-300 truncate max-w-full">اضغط "فحص الأمان"</span>
+        </div>
+
+        <!-- Real AES-256-GCM Encrypted Backup & Restore -->
+        <div class="rounded-2xl ex-card-soft p-3.5 space-y-2.5 border border-line/60">
+          <div class="text-xs font-bold text-txtmain">نسخة احتياطية مشفّرة (AES-256-GCM)</div>
+          <input id="secPassphraseInput" type="password" autocomplete="new-password" placeholder="أدخل عبارة مرور قوية (8 أحرف على الأقل)..." class="w-full rounded-xl border border-line bg-bgmain/70 px-3 py-2 text-xs text-txtmain placeholder-txtmut focus:border-emerald-400 focus:outline-none" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button id="secExportEncBtn" type="button" class="btn-primary-cta rounded-xl py-2.5 text-xs font-bold text-white keep-white inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="lock" class="h-3.5 w-3.5"></i>
+              <span>تصدير نسخة مشفّرة</span>
+            </button>
+            <label class="cursor-pointer btn-soft-action rounded-xl py-2.5 text-xs font-bold text-txtmain inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="unlock" class="h-3.5 w-3.5 text-emerald-400"></i>
+              <span>استعادة نسخة مشفّرة</span>
+              <input id="secImportEncInput" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+          <p class="text-[10.5px] text-txtmut leading-relaxed">
+            ملاحظة شفافة حول الحوسبة الكمومية: مفتاح <b>AES-256-GCM</b> متماثل ومقاوم عملياً لخوارزمية البحث الكمومي <b>Grover</b> (بقوة فعلية ~128 بت آمنة). أما خوارزميات ما بعد الكم لتبادل المفاتيح (<b>ML-KEM / Kyber</b> و<b>ML-DSA</b>) فتتطلب خادماً خلفياً أو مكتبة WASM عند التوسّع لمستخدمين متعددين.
+          </p>
         </div>
       </div>
     </section>
@@ -3066,7 +3134,197 @@
       if (slb) slb.textContent = state.lang === 'ar' ? 'EN' : 'AR';
     }
 
+    // === EXCORA SECURITY SHIELD & AES-256-GCM VAULT (v49) ===
+    let secBound = false;
+
+    function bufToB64(buf) {
+      const bytes = new Uint8Array(buf);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function b64ToBuf(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    async function sha256Hex(text) {
+      const enc = new TextEncoder().encode(text);
+      const hash = await crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function deriveAesKey(passphrase, saltBytes) {
+      const baseKey = await crypto.subtle.importKey(
+        'raw',
+        new TextEncoder().encode(passphrase),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: saltBytes, iterations: 310000, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    function collectVaultPayload() {
+      return {
+        version: 'EXCORA-VAULT-1',
+        scheme: 'AES-256-GCM / PBKDF2-SHA256-310K',
+        exportedAt: new Date().toISOString(),
+        data: {
+          profile: state.profile,
+          portfolio: state.portfolio,
+          journal: state.journal,
+          watchlist: state.watchlist,
+          alerts: state.alerts,
+          notes: state.notes,
+          community: (typeof commPosts !== 'undefined') ? commPosts : []
+        }
+      };
+    }
+
+    async function runSecurityAudit() {
+      const hEl = document.getElementById('secDiagHttps');
+      const cEl = document.getElementById('secDiagCsp');
+      const wEl = document.getElementById('secDiagCrypto');
+      const fpEl = document.getElementById('secShaFingerprint');
+
+      const isHttps = location.protocol === 'https:' || location.hostname === 'localhost';
+      if (hEl) {
+        hEl.textContent = isHttps ? 'HTTPS نشط' : 'محلي / معاينة';
+        hEl.className = 'font-num font-bold mt-0.5 ' + (isHttps ? 'text-emerald-400' : 'text-amber-400');
+      }
+      const hasCsp = !!document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+      if (cEl) {
+        cEl.textContent = hasCsp ? 'مفعّل' : 'غير موجود';
+        cEl.className = 'font-num font-bold mt-0.5 ' + (hasCsp ? 'text-emerald-400' : 'text-rose-400');
+      }
+      const hasSubtle = !!(window.crypto && window.crypto.subtle);
+      if (wEl) {
+        wEl.textContent = hasSubtle ? 'AES-256 جاهز' : 'غير مدعوم';
+        wEl.className = 'font-num font-bold mt-0.5 ' + (hasSubtle ? 'text-emerald-400' : 'text-rose-400');
+      }
+      if (fpEl && hasSubtle) {
+        try {
+          const digest = await sha256Hex(JSON.stringify(collectVaultPayload().data));
+          fpEl.textContent = `${digest.slice(0, 16)}…${digest.slice(-12)}`;
+        } catch {}
+      }
+    }
+
+    function bindSecurityEvents() {
+      if (secBound) return;
+      secBound = true;
+
+      document.getElementById('secRunAuditBtn')?.addEventListener('click', async () => {
+        await runSecurityAudit();
+        toast('اكتمل فحص الأمان وسلامة البيانات', 'ok');
+      });
+
+      document.getElementById('secExportEncBtn')?.addEventListener('click', async () => {
+        const pass = (document.getElementById('secPassphraseInput')?.value || '');
+        if (pass.length < 8) {
+          toast('أدخل عبارة مرور من 8 أحرف على الأقل', 'warn');
+          return;
+        }
+        if (!(window.crypto && window.crypto.subtle)) {
+          toast('المتصفح لا يدعم Web Crypto في هذا السياق', 'warn');
+          return;
+        }
+        try {
+          const plainStr = JSON.stringify(collectVaultPayload());
+          const integrity = await sha256Hex(plainStr);
+          const salt = crypto.getRandomValues(new Uint8Array(16));
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const key = await deriveAesKey(pass, salt);
+          const cipherBuf = await crypto.subtle.encrypt(
+            { name: 'AES-GCM', iv },
+            key,
+            new TextEncoder().encode(plainStr)
+          );
+          const outObj = {
+            app: 'EXCORA',
+            algo: 'AES-256-GCM',
+            kdf: 'PBKDF2-SHA256',
+            iterations: 310000,
+            pqcClass: 'Grover-Resistant-Symmetric-256',
+            salt: bufToB64(salt),
+            iv: bufToB64(iv),
+            sha256: integrity,
+            ciphertext: bufToB64(cipherBuf)
+          };
+          const blob = new Blob([JSON.stringify(outObj, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `EXCORA_Encrypted_Backup_${new Date().toISOString().slice(0,10)}.excora.enc.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          toast('تم تصدير النسخة المشفّرة بنجاح (AES-256-GCM)', 'ok');
+        } catch {
+          toast('تعذّر إنشاء النسخة المشفّرة', 'warn');
+        }
+      });
+
+      document.getElementById('secImportEncInput')?.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        const pass = (document.getElementById('secPassphraseInput')?.value || '');
+        if (pass.length < 8) {
+          toast('أدخل عبارة المرور المستخدمة عند التشفير أولاً', 'warn');
+          return;
+        }
+        try {
+          const obj = JSON.parse(await file.text());
+          if (!obj || obj.algo !== 'AES-256-GCM' || !obj.salt || !obj.iv || !obj.ciphertext) {
+            toast('صيغة الملف المشفّر غير صالحة', 'warn');
+            return;
+          }
+          const salt = new Uint8Array(b64ToBuf(obj.salt));
+          const iv = new Uint8Array(b64ToBuf(obj.iv));
+          const key = await deriveAesKey(pass, salt);
+          const plainBuf = await crypto.subtle.decrypt(
+            { name: 'AES-GCM', iv },
+            key,
+            b64ToBuf(obj.ciphertext)
+          );
+          const plainStr = new TextDecoder().decode(plainBuf);
+          const checkHash = await sha256Hex(plainStr);
+          if (obj.sha256 && checkHash !== obj.sha256) {
+            toast('تحذير: فشل التحقق من سلامة الملف (SHA-256)', 'warn');
+            return;
+          }
+          const parsed = JSON.parse(plainStr);
+          const d = parsed && parsed.data;
+          if (!d) throw new Error('bad payload');
+          if (d.profile) { state.profile = d.profile; saveStore('excora_profile', d.profile); }
+          if (Array.isArray(d.portfolio)) { state.portfolio = d.portfolio; saveStore('excora_portfolio', d.portfolio); }
+          if (Array.isArray(d.journal)) { state.journal = d.journal; saveStore('excora_journal', d.journal); }
+          if (Array.isArray(d.watchlist)) { state.watchlist = d.watchlist; saveStore('excora_wl', d.watchlist); }
+          if (Array.isArray(d.alerts)) { state.alerts = d.alerts; saveStore('excora_alerts', d.alerts); }
+          if (d.notes && typeof d.notes === 'object') { state.notes = d.notes; saveStore('excora_notes', d.notes); }
+          if (Array.isArray(d.community) && typeof commPosts !== 'undefined') { commPosts = d.community; saveStore('excora_comm_posts', commPosts); }
+          renderOverview();
+          renderProfile();
+          runSecurityAudit();
+          toast('تم فك التشفير واستعادة جميع البيانات بنجاح', 'ok');
+        } catch {
+          toast('عبارة المرور غير صحيحة أو الملف تالف', 'warn');
+        }
+      });
+    }
+
     function renderProfile() {
+      if (typeof bindSecurityEvents === 'function') { bindSecurityEvents(); runSecurityAudit(); }
       const p = state.profile || {};
       const name = (p.name || '').trim() || t('prof_guest');
       const handle = (p.handle || '@trader').trim() || '@trader';
