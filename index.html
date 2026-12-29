@@ -399,6 +399,229 @@
   
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
+  
+    /* === v53 Binance Pro Chart Terminal === */
+    .bn-tf-btn {
+      position: relative;
+      flex-shrink: 0;
+      padding: 6px 8px 7px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted, #94a3b8);
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .bn-tf-btn:hover { color: var(--text, #f8fafc); }
+    .bn-tf-btn.bn-tf-active {
+      color: #51AAFA;
+      font-weight: 700;
+      border-bottom-color: #51AAFA;
+    }
+    .bn-qind-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted, #94a3b8);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .bn-qind-btn:hover {
+      color: var(--text, #f8fafc);
+      background: rgba(148, 163, 184, 0.08);
+    }
+    .bn-qind-btn.bn-qind-active {
+      color: #e2e8f0;
+      background: rgba(81, 170, 250, 0.14);
+      border-color: rgba(81, 170, 250, 0.32);
+    }
+    html[data-theme="light"] .bn-qind-btn.bn-qind-active {
+      color: #0f172a;
+      background: rgba(14, 165, 233, 0.12);
+      border-color: rgba(14, 165, 233, 0.35);
+    }
+    .bn-ohlc-bar::-webkit-scrollbar { display: none; }
+    .bn-ohlc-bar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  
+    /* === v54 Ultra-Luxury Obsidian Binance Pro Terminal === */
+    #exBinanceChartTerminal {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(5, 10, 22, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 18px 48px -20px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    html[data-theme="light"] #exBinanceChartTerminal {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.98) 100%);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 14px 36px -18px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .bn-tf-btn {
+      padding: 8px 10px 8px;
+      font-size: 11px;
+      letter-spacing: 0.01em;
+    }
+    .bn-tf-btn.bn-tf-active {
+      color: #51AAFA;
+      border-bottom-color: #51AAFA;
+      text-shadow: 0 0 12px rgba(81, 170, 250, 0.35);
+    }
+    .bn-tool-sep {
+      width: 1px;
+      height: 14px;
+      background: rgba(148, 163, 184, 0.16);
+      flex-shrink: 0;
+    }
+    /* Ensure TradingView attribution watermark stays cleanly hidden inside our native chart host */
+    #excoraChartContainer a[href*="tradingview"] {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+  
+    /* === v55 Exact Binance Dark Terminal Style === */
+    #exBinanceChartTerminal.bn-flat-terminal {
+      background: #181A20;
+      border: 1px solid #2B3139;
+      border-radius: 18px;
+      box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.85);
+    }
+    html[data-theme="light"] #exBinanceChartTerminal.bn-flat-terminal {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.14);
+    }
+    .bn-flat-select {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 2px !important;
+      font-size: 16px !important;
+      font-weight: 800 !important;
+      color: #EAECEF;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+    html[data-theme="light"] .bn-flat-select { color: #0F172A; }
+    .bn-flat-select option { background: #1E2329; color: #EAECEF; }
+    html[data-theme="light"] .bn-flat-select option { background: #FFFFFF; color: #0F172A; }
+    .bn-flat-tf {
+      flex-shrink: 0;
+      padding: 7px 7px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #848E9C;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease;
+      white-space: nowrap;
+    }
+    .bn-flat-tf:hover { color: #EAECEF; }
+    .bn-flat-tf.bn-tf-active {
+      color: #EAECEF !important;
+      font-weight: 700 !important;
+      border-bottom-color: #51AAFA !important;
+      text-shadow: none !important;
+    }
+    html[data-theme="light"] .bn-flat-tf.bn-tf-active {
+      color: #0F172A !important;
+      border-bottom-color: #0EA5E9 !important;
+    }
+    .bn-flat-ind {
+      flex-shrink: 0;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #848E9C;
+      background: transparent;
+      border: none;
+      transition: color 0.15s ease;
+      white-space: nowrap;
+    }
+    .bn-flat-ind:hover { color: #EAECEF; }
+    .bn-flat-ind.bn-qind-active {
+      color: #EAECEF !important;
+      background: transparent !important;
+      border-color: transparent !important;
+    }
+    html[data-theme="light"] .bn-flat-ind.bn-qind-active {
+      color: #0F172A !important;
+    }
+    .bn-flat-ind.bn-qind-active::after {
+      content: '';
+      display: block;
+      height: 2px;
+      margin-top: 1px;
+      border-radius: 2px;
+      background: #51AAFA;
+    }
+    .bn-watermark {
+      position: absolute;
+      bottom: 42px;
+      inset-inline-start: 14px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      font-size: 18px;
+      color: rgba(234, 236, 239, 0.09);
+    }
+    html[data-theme="light"] .bn-watermark {
+      color: rgba(15, 23, 42, 0.06);
+    }
+
+  
+    /* === v56 Institutional Terminal Upgrades === */
+    .ex-tape-wrap {
+      background: linear-gradient(90deg, rgba(15,23,42,0.75), rgba(24,26,32,0.92), rgba(15,23,42,0.75));
+      border: 1px solid #2B3139;
+    }
+    html[data-theme="light"] .ex-tape-wrap {
+      background: #FFFFFF;
+      border-color: #E2E8F0;
+    }
+    .ex-tape-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      background: rgba(43,49,57,0.45);
+      border: 1px solid rgba(148,163,184,0.12);
+      transition: border-color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+    .ex-tape-item:hover {
+      border-color: rgba(81,170,250,0.5);
+      background: rgba(81,170,250,0.10);
+    }
+    .ex-tape-item.active-tape {
+      border-color: #51AAFA;
+      background: rgba(81,170,250,0.14);
+    }
+    html[data-theme="light"] .ex-tape-item {
+      background: #F8FAFC;
+      border-color: #E2E8F0;
+    }
+    .ex-perf-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 4px;
+      min-width: 62px;
+      flex: 1 0 auto;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -581,6 +804,14 @@
 
     <!-- EXCORA NATIVE CHARTS & ANALYSIS TAB -->
     <section id="tab-charts" class="tab-panel hidden fade-in space-y-3.5">
+      <!-- EXCORA LIVE MARKET TICKER TAPE (v56) -->
+      <div class="ex-tape-wrap rounded-2xl px-2 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <span class="shrink-0 inline-flex items-center gap-1 text-[9.5px] font-bold text-[#0ECB81] px-1.5">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#0ECB81] animate-pulse"></span>LIVE
+        </span>
+        <div id="exLiveTickerTape" class="flex items-center gap-1.5 shrink-0"></div>
+      </div>
+
       <!-- EXCORA FULL MARKETS EXPLORER (v51 CLEAN & COMPACT) -->
       <div id="exMarketsExplorer" class="ex-card rounded-3xl p-3 sm:p-4 space-y-2.5">
         <!-- Single-row crisp header -->
@@ -657,100 +888,153 @@
         </div>
       </div>
 
-      <div class="ex-card rounded-3xl p-3.5 sm:p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
-          <div class="flex items-center gap-2.5 min-w-0">
+      <!-- EXCORA BINANCE EXACT FLAT TERMINAL (v55) -->
+      <div id="exBinanceChartTerminal" class="bn-flat-terminal overflow-hidden mb-2">
+        <!-- 1. Flat Pair Header (like Binance top bar) -->
+        <div class="flex items-center justify-between gap-2 px-3.5 pt-3 pb-2 border-b border-[#2B3139]/70 flex-nowrap">
+          <div class="flex items-center gap-2 min-w-0">
             <div id="chartAssetLogo" class="shrink-0"></div>
-            <select id="assetSelect" class="rounded-xl border border-line bg-bgmain px-3 py-2 text-xs sm:text-sm font-bold text-txtmain focus:border-sky-400 focus:outline-none"></select>
-            <button id="toggleStarChartBtn" class="icon-btn shrink-0" aria-label="Watchlist">
+            <div class="min-w-0">
+              <select id="assetSelect" class="bn-flat-select max-w-[185px] sm:max-w-[260px] truncate"></select>
+              <div id="exChartSymLabel" class="text-[10px] font-num text-[#848E9C] leading-none mt-0.5 truncate">BTC/USDT</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="exChartDataTag" class="rounded bg-[#2B3139]/80 px-2 py-0.5 text-[9.5px] font-semibold text-[#848E9C] whitespace-nowrap">—</span>
+            <button id="chartQuickAlertBtn" type="button" class="h-8 w-8 rounded-lg flex items-center justify-center text-[#848E9C] hover:text-sky-400 transition shrink-0" title="تنبيه سعر سريع (A)" aria-label="Quick price alert">
+              <i data-lucide="bell-plus" class="h-4 w-4"></i>
+            </button>
+            <button id="quickTradeChartBtn" type="button" class="h-8 px-2 rounded-lg bg-[#0ECB81]/15 hover:bg-[#0ECB81]/25 border border-[#0ECB81]/35 text-[#0ECB81] text-[10px] font-bold flex items-center gap-1 transition shrink-0 whitespace-nowrap" title="فتح صفقة جديدة بهذا الأصل">
+              <i data-lucide="zap" class="h-3 w-3"></i>
+              <span class="hidden sm:inline">تداول</span>
+            </button>
+            <button id="toggleStarChartBtn" class="h-8 w-8 rounded-lg flex items-center justify-center text-[#848E9C] hover:text-amber-400 transition shrink-0" aria-label="Watchlist">
               <i data-lucide="star" class="h-4 w-4"></i>
             </button>
           </div>
-          <div class="text-end">
-            <div id="chartAssetPrice" class="font-num text-lg sm:text-xl font-bold text-txtmain leading-tight">--</div>
-            <div id="chartAssetChange" class="font-num text-[11px] font-semibold text-txtmut">--</div>
-            <div id="exTfCountdown" class="mt-0.5 inline-flex items-center gap-1 rounded-md bg-sky-500/15 border border-sky-400/35 px-1.5 py-0.5 text-[10px] font-num font-bold text-sky-400 leading-none" title="الوقت المتبقي لإغلاق الشمعة الحالية">4H • --:--</div>
+        </div>
+
+        <!-- 2. Exact Binance 2-Column Price + 4-Row Stats Split -->
+        <div class="flex items-center justify-between gap-3 px-3.5 py-3 flex-nowrap">
+          <!-- Primary Price Side -->
+          <div class="min-w-0 space-y-1">
+            <div id="chartAssetPrice" class="font-num text-[28px] sm:text-[34px] font-bold text-[#EAECEF] leading-none tracking-tight tabular-nums">--</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="chartAssetChange" class="font-num text-[12px] font-semibold text-[#0ECB81]">--</span>
+              <span id="exTfCountdown" class="inline-flex items-center gap-1 text-[10px] font-num font-semibold text-sky-400 whitespace-nowrap" title="الوقت المتبقي لإغلاق الشمعة الحالية">4H • --:--</span>
+            </div>
+          </div>
+
+          <!-- Flat Borderless Stats Column -->
+          <div class="shrink-0 min-w-[132px] sm:min-w-[158px] space-y-1 text-[10.5px] font-num">
+            <div class="flex items-center justify-between gap-3 whitespace-nowrap">
+              <span class="text-[#848E9C] font-sans">أعلى الفترة</span>
+              <span id="exRangeHigh" class="font-semibold text-[#EAECEF] tabular-nums">—</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 whitespace-nowrap">
+              <span class="text-[#848E9C] font-sans">أدنى الفترة</span>
+              <span id="exRangeLow" class="font-semibold text-[#EAECEF] tabular-nums">—</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 whitespace-nowrap">
+              <span class="text-[#848E9C] font-sans">تغيّر الفترة</span>
+              <span id="exRangeChg" class="font-semibold text-[#0ECB81] tabular-nums">—</span>
+            </div>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <!-- Native Timeframes: 1m to Monthly (1M) -->
-          <div class="flex gap-1 rounded-xl pill-track p-1 max-w-full overflow-x-auto no-scrollbar">
-            <button data-tf="1m" title="فريم دقيقة واحدة" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1m</button>
-            <button data-tf="3m" title="فريم 3 دقائق" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">3m</button>
-            <button data-tf="5m" title="فريم 5 دقائق" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">5m</button>
-            <button data-tf="15m" title="فريم 15 دقيقة" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">15m</button>
-            <button data-tf="30m" title="فريم 30 دقيقة" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">30m</button>
-            <button data-tf="1h" title="فريم ساعة واحدة" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1H</button>
-            <button data-tf="2h" title="فريم ساعتين" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">2H</button>
-            <button data-tf="4h" title="فريم 4 ساعات" class="tf-btn shrink-0 rounded-lg bg-exblue px-2 py-1 text-[11px] font-bold text-white keep-white font-num">4H</button>
-            <button data-tf="6h" title="فريم 6 ساعات" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">6H</button>
-            <button data-tf="8h" title="فريم 8 ساعات" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">8H</button>
-            <button data-tf="12h" title="فريم 12 ساعة" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">12H</button>
-            <button data-tf="1d" title="فريم يومي" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1D</button>
-            <button data-tf="3d" title="فريم 3 أيام" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">3D</button>
-            <button data-tf="1w" title="فريم أسبوعي" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1W</button>
-            <button data-tf="1M" title="فريم شهري" class="tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num">1M</button>
+        <!-- 3. Flat Binance Timeframe Bar + Compact Icons -->
+        <div class="flex items-center justify-between gap-1.5 px-2 sm:px-3 border-y border-[#2B3139]/80 flex-nowrap">
+          <div class="flex items-center overflow-x-auto no-scrollbar min-w-0 flex-1">
+            <button data-tf="1m" title="فريم دقيقة واحدة" class="tf-btn bn-flat-tf font-num">1m</button>
+            <button data-tf="3m" title="فريم 3 دقائق" class="tf-btn bn-flat-tf font-num">3m</button>
+            <button data-tf="5m" title="فريم 5 دقائق" class="tf-btn bn-flat-tf font-num">5m</button>
+            <button data-tf="15m" title="فريم 15 دقيقة" class="tf-btn bn-flat-tf font-num">15m</button>
+            <button data-tf="30m" title="فريم 30 دقيقة" class="tf-btn bn-flat-tf font-num">30m</button>
+            <button data-tf="1h" title="فريم ساعة واحدة" class="tf-btn bn-flat-tf font-num">1H</button>
+            <button data-tf="2h" title="فريم ساعتين" class="tf-btn bn-flat-tf font-num">2H</button>
+            <button data-tf="4h" title="فريم 4 ساعات" class="tf-btn bn-flat-tf bn-tf-active font-num">4H</button>
+            <button data-tf="6h" title="فريم 6 ساعات" class="tf-btn bn-flat-tf font-num">6H</button>
+            <button data-tf="8h" title="فريم 8 ساعات" class="tf-btn bn-flat-tf font-num">8H</button>
+            <button data-tf="12h" title="فريم 12 ساعة" class="tf-btn bn-flat-tf font-num">12H</button>
+            <button data-tf="1d" title="فريم يومي" class="tf-btn bn-flat-tf font-num">1D</button>
+            <button data-tf="3d" title="فريم 3 أيام" class="tf-btn bn-flat-tf font-num">3D</button>
+            <button data-tf="1w" title="فريم أسبوعي" class="tf-btn bn-flat-tf font-num">1W</button>
+            <button data-tf="1M" title="فريم شهري" class="tf-btn bn-flat-tf font-num">1M</button>
           </div>
-
-          <!-- Unified Indicators & Analysis Button (v39) -->
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button id="openIndicatorsBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 px-3 py-1.5 text-[11px] font-bold text-sky-300 transition">
-              <span class="font-num italic text-sky-400 text-xs leading-none">fx</span>
-              <span>المؤشرات</span>
-              <span id="indActiveCount" class="inline-flex items-center justify-center min-w-[18px] h-[18px] rounded-full bg-exblue text-white keep-white font-num text-[9.5px] font-bold px-1">5</span>
-            </button>
-            <div class="flex gap-0.5 rounded-lg pill-track p-0.5">
-              <button id="chartTypeCandleBtn" type="button" class="rounded px-2 py-1 text-[10.5px] font-bold bg-exblue text-white keep-white" data-i18n="type_candle">شموع</button>
-              <button id="chartTypeAreaBtn" type="button" class="rounded px-2 py-1 text-[10.5px] text-txtmut hover:text-txtmain" data-i18n="type_area">مساحة</button>
-              <button id="chartTypeLineBtn" type="button" class="rounded px-2 py-1 text-[10.5px] text-txtmut hover:text-txtmain">خط</button>
-            </div>
-            <button id="fitChartBtn" type="button" class="icon-btn !h-7 !w-7" title="ملاءمة العرض" aria-label="Fit chart">
+          <div class="flex items-center gap-0.5 shrink-0 ps-1.5 border-s border-[#2B3139]">
+            <button id="chartTypeCandleBtn" type="button" class="rounded px-1.5 py-0.5 text-[10px] font-bold bg-exblue text-white keep-white whitespace-nowrap" data-i18n="type_candle">شموع</button>
+            <button id="chartTypeAreaBtn" type="button" class="rounded px-1.5 py-0.5 text-[10px] text-[#848E9C] hover:text-[#EAECEF] whitespace-nowrap" data-i18n="type_area">مساحة</button>
+            <button id="chartTypeLineBtn" type="button" class="rounded px-1.5 py-0.5 text-[10px] text-[#848E9C] hover:text-[#EAECEF] whitespace-nowrap">خط</button>
+            <button id="fitChartBtn" type="button" class="h-6 w-6 rounded flex items-center justify-center text-[#848E9C] hover:text-[#EAECEF] shrink-0" title="ملاءمة العرض" aria-label="Fit chart">
               <i data-lucide="scan" class="h-3.5 w-3.5"></i>
             </button>
-            <button id="expandChartBtn" type="button" class="icon-btn !h-7 !w-7" title="توسيع الشارت" aria-label="Expand chart">
-              <i data-lucide="maximize-2" class="h-3.5 w-3.5"></i>
-            </button>
-            <button id="snapChartBtn" type="button" class="icon-btn !h-7 !w-7" title="حفظ صورة للشارت" aria-label="Screenshot chart">
+            <button id="snapChartBtn" type="button" class="h-6 w-6 rounded flex items-center justify-center text-[#848E9C] hover:text-[#EAECEF] shrink-0" title="حفظ صورة للشارت" aria-label="Screenshot chart">
               <i data-lucide="camera" class="h-3.5 w-3.5"></i>
             </button>
           </div>
         </div>
-      </div>
 
-      <div class="grid gap-4 lg:grid-cols-12">
-        <div class="lg:col-span-12 space-y-4">
-          <!-- EXCORA Native Chart Canvas -->
-          <div class="ex-card rounded-3xl p-3 sm:p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] px-1">
-              <div class="flex items-center gap-2">
-                <span class="font-brand font-bold tracking-[0.16em] text-sky-400">EXCORA</span>
-                <span id="exChartSymLabel" class="font-num font-bold text-txtmain">BTC/USDT</span>
-                <span id="exChartOhlc" class="font-num text-txtmut hidden sm:inline"></span>
-              </div>
-              <span id="exChartDataTag" class="rounded-full bg-bgelev px-2 py-0.5 text-[10px] text-txtmut">—</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2 text-[10.5px] font-num">
-              <div class="rounded-xl bg-bgmain/55 border border-line/50 px-2.5 py-1.5 flex items-center justify-between">
-                <span class="text-txtmut font-sans">أعلى الفترة</span>
-                <span id="exRangeHigh" class="font-bold text-upgreen">—</span>
-              </div>
-              <div class="rounded-xl bg-bgmain/55 border border-line/50 px-2.5 py-1.5 flex items-center justify-between">
-                <span class="text-txtmut font-sans">أدنى الفترة</span>
-                <span id="exRangeLow" class="font-bold text-downred">—</span>
-              </div>
-              <div class="rounded-xl bg-bgmain/55 border border-line/50 px-2.5 py-1.5 flex items-center justify-between">
-                <span class="text-txtmut font-sans">تغيّر الفترة</span>
-                <span id="exRangeChg" class="font-bold text-txtmain">—</span>
-              </div>
-            </div>
-            <div id="exChartCanvasWrap" class="relative w-full h-[380px] sm:h-[440px] rounded-2xl overflow-hidden bg-bgmain/60 border border-line/60 transition-all duration-300">
-              <div id="excoraChartContainer" class="w-full h-full"></div>
-              <div id="exChartAxisCountdown" class="pointer-events-none absolute top-2 end-2 z-10 inline-flex items-center gap-1 rounded-md bg-slate-950/80 border border-sky-400/40 px-1.5 py-0.5 text-[10px] font-num font-bold text-sky-300 backdrop-blur-sm">--:--</div>
-            </div>
-          </div>
+        <!-- 4. Ultra-Slim OHLC Readout Inside Chart Top -->
+        <div class="bn-ohlc-bar flex items-center justify-between gap-2 px-3 py-1 text-[10px] overflow-x-auto bg-[#181A20]/95">
+          <span id="exChartOhlc" class="font-num text-[#848E9C] whitespace-nowrap"></span>
+          <span id="exChartAxisCountdown" class="shrink-0 font-num font-semibold text-sky-400 text-[10px]">--:--</span>
+        </div>
 
+        <!-- 5. Pure Edge-to-Edge Binance Flat Chart Canvas -->
+        <div id="exChartCanvasWrap" class="relative w-full h-[400px] sm:h-[490px] overflow-hidden bg-[#181A20] transition-all duration-300">
+          <div id="excoraChartContainer" class="w-full h-full"></div>
+          <div class="bn-watermark font-brand">EXCORA</div>
+          <!-- Binance-style floating bottom-start expand button -->
+          <button id="expandChartBtn" type="button" class="absolute bottom-8 start-2.5 z-10 h-7 w-7 rounded-md bg-[#2B3139]/85 hover:bg-[#363D47] border border-[#474D57]/60 flex items-center justify-center text-[#EAECEF] backdrop-blur-sm transition" title="توسيع الشارت" aria-label="Expand chart">
+            <i data-lucide="maximize-2" class="h-3.5 w-3.5"></i>
+          </button>
+        </div>
+
+        <!-- 6. Exact Binance Flat Bottom Indicator Strip -->
+        <div class="flex items-center justify-between gap-1 px-2 sm:px-3 py-1.5 border-t border-[#2B3139]/85 bg-[#181A20] flex-nowrap">
+          <div class="flex items-center gap-0.5 overflow-x-auto no-scrollbar min-w-0 flex-1">
+            <button type="button" data-qind="showEma9" class="bn-flat-ind font-num">EMA9</button>
+            <button type="button" data-qind="showEma21" class="bn-flat-ind font-num">EMA21</button>
+            <button type="button" data-qind="showSma50" class="bn-flat-ind font-num">SMA50</button>
+            <button type="button" data-qind="showBB" class="bn-flat-ind font-num">BOLL</button>
+            <button type="button" data-qind="showVol" class="bn-flat-ind font-num">VOL</button>
+            <button type="button" data-qind="showTrendline" class="bn-flat-ind font-num">TREND</button>
+            <button type="button" data-qind="showSR" class="bn-flat-ind font-num">S/R</button>
+            <button type="button" data-qind="showHL" class="bn-flat-ind font-num">H/L</button>
           </div>
+          <button id="openIndicatorsBtn" type="button" class="shrink-0 inline-flex items-center gap-1 rounded px-2 py-1 text-[10.5px] font-bold text-[#848E9C] hover:text-[#EAECEF] transition">
+            <span class="font-num italic text-sky-400 text-xs leading-none">fx</span>
+            <span id="indActiveCount" class="inline-flex items-center justify-center min-w-[16px] h-[16px] rounded-full bg-exblue text-white keep-white font-num text-[9px] font-bold px-1">5</span>
+          </button>
+        </div>
+
+        <!-- 7. Real Multi-Period Performance & Momentum Strip (v56) -->
+        <div id="exPerfStrip" class="flex items-stretch divide-x divide-x-reverse divide-[#2B3139]/80 border-t border-[#2B3139]/85 bg-[#181A20]/95 overflow-x-auto no-scrollbar text-[10.5px]">
+          <div class="ex-perf-cell">
+            <span class="text-[9.5px] text-[#848E9C]">7 شموع</span>
+            <span id="exPerf7" class="font-num font-bold text-[#EAECEF] mt-0.5 tabular-nums">—</span>
+          </div>
+          <div class="ex-perf-cell">
+            <span class="text-[9.5px] text-[#848E9C]">30 شمعة</span>
+            <span id="exPerf30" class="font-num font-bold text-[#EAECEF] mt-0.5 tabular-nums">—</span>
+          </div>
+          <div class="ex-perf-cell">
+            <span class="text-[9.5px] text-[#848E9C]">90 شمعة</span>
+            <span id="exPerf90" class="font-num font-bold text-[#EAECEF] mt-0.5 tabular-nums">—</span>
+          </div>
+          <div class="ex-perf-cell">
+            <span class="text-[9.5px] text-[#848E9C]">RSI (14)</span>
+            <span id="exPerfRsi" class="font-num font-bold text-sky-400 mt-0.5 tabular-nums">—</span>
+          </div>
+          <div class="ex-perf-cell">
+            <span class="text-[9.5px] text-[#848E9C]">التذبذب</span>
+            <span id="exPerfVol" class="font-num font-bold text-[#EAECEF] mt-0.5 tabular-nums">—</span>
+          </div>
+          <div class="ex-perf-cell">
+            <span class="text-[9.5px] text-[#848E9C]">الزخم</span>
+            <span id="exPerfMom" class="font-bold text-[#848E9C] mt-0.5 whitespace-nowrap">—</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2705,15 +2989,15 @@
         height: host.clientHeight || 380,
         layout: {
           background: { type: 'solid', color: 'transparent' },
-          textColor: isLight ? '#475569' : '#94A3B8',
+          textColor: isLight ? '#475569' : '#848E9C',
           fontFamily: 'Inter, IBM Plex Sans Arabic, sans-serif',
           fontSize: 11
         },
         grid: {
-          vertLines: { color: isLight ? 'rgba(15,23,42,0.06)' : 'rgba(148,163,184,0.08)' },
-          horzLines: { color: isLight ? 'rgba(15,23,42,0.06)' : 'rgba(148,163,184,0.08)' }
+          vertLines: { color: isLight ? 'rgba(15,23,42,0.05)' : '#2B3139' },
+          horzLines: { color: isLight ? 'rgba(15,23,42,0.05)' : '#2B3139' }
         },
-        rightPriceScale: { borderColor: isLight ? 'rgba(15,23,42,0.12)' : 'rgba(148,163,184,0.14)' },
+        rightPriceScale: { borderColor: isLight ? 'rgba(15,23,42,0.08)' : 'rgba(148,163,184,0.10)', scaleMargins: { top: 0.14, bottom: 0.22 } },
         timeScale: { borderColor: isLight ? 'rgba(15,23,42,0.12)' : 'rgba(148,163,184,0.14)', timeVisible: true, secondsVisible: false },
         crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
         attributionLogo: false
@@ -2741,10 +3025,10 @@
         lwMainSeries.setData(candles.map(c => ({ time: c.time, value: c.close })));
       } else {
         lwMainSeries = lwChart.addCandlestickSeries({
-          upColor: '#10B981',
-          downColor: '#F43F5E',
-          borderUpColor: '#10B981',
-          borderDownColor: '#F43F5E',
+          upColor: '#0ECB81',
+          downColor: '#F6465D',
+          borderUpColor: '#0ECB81',
+          borderDownColor: '#F6465D',
           wickUpColor: '#34D399',
           wickDownColor: '#FB7185',
           priceFormat: pf
@@ -2756,21 +3040,21 @@
         lwVolSeries = lwChart.addHistogramSeries({
           priceFormat: { type: 'volume' },
           priceScaleId: '',
-          scaleMargins: { top: 0.78, bottom: 0 }
+          scaleMargins: { top: 0.82, bottom: 0 }
         });
         lwVolSeries.setData(candles.map(c => ({
           time: c.time,
           value: c.volume,
-          color: c.close >= c.open ? 'rgba(16,185,129,0.28)' : 'rgba(244,63,94,0.28)'
+          color: c.close >= c.open ? 'rgba(14,203,129,0.26)' : 'rgba(246,70,93,0.26)'
         })));
       }
 
       if (state.showEma9) {
-        lwEma9 = lwChart.addLineSeries({ color: '#38BDF8', lineWidth: 1.6, priceLineVisible: false, lastValueVisible: false });
+        lwEma9 = lwChart.addLineSeries({ color: '#38BDF8', lineWidth: 1.4, priceLineVisible: false, lastValueVisible: false });
         lwEma9.setData(calcEMA(candles, 9));
       }
       if (state.showEma21) {
-        lwEma21 = lwChart.addLineSeries({ color: '#F59E0B', lineWidth: 1.6, priceLineVisible: false, lastValueVisible: false });
+        lwEma21 = lwChart.addLineSeries({ color: '#F59E0B', lineWidth: 1.4, priceLineVisible: false, lastValueVisible: false });
         lwEma21.setData(calcEMA(candles, 21));
       }
       if (state.showSma50 && candles.length >= 50) {
@@ -2828,6 +3112,51 @@
         if (chEl) {
           chEl.textContent = `${rChg >= 0 ? '+' : ''}${rChg.toFixed(2)}%`;
           chEl.className = `font-bold ${rChg >= 0 ? 'text-upgreen' : 'text-downred'}`;
+        }
+        // v56 Multi-Period Performance & Momentum Strip
+        const setPerfPct = (id, bars) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (candles.length <= bars) { el.textContent = '—'; el.className = 'font-num font-bold text-[#848E9C] mt-0.5 tabular-nums'; return; }
+          const ref = candles[candles.length - 1 - bars].open;
+          const cur = candles[candles.length - 1].close;
+          const pct = ref ? ((cur - ref) / ref) * 100 : 0;
+          el.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
+          el.className = `font-num font-bold mt-0.5 tabular-nums ${pct >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]'}`;
+        };
+        setPerfPct('exPerf7', 7);
+        setPerfPct('exPerf30', 30);
+        setPerfPct('exPerf90', 90);
+        const rsiEl = document.getElementById('exPerfRsi');
+        if (rsiEl && typeof calcRSI === 'function') {
+          const rsiVal = calcRSI(candles.map(c => c.close), 14);
+          if (Number.isFinite(rsiVal)) {
+            rsiEl.textContent = rsiVal.toFixed(1);
+            rsiEl.className = `font-num font-bold mt-0.5 tabular-nums ${rsiVal >= 70 ? 'text-[#F6465D]' : rsiVal <= 30 ? 'text-[#0ECB81]' : 'text-sky-400'}`;
+          }
+        }
+        const volEl = document.getElementById('exPerfVol');
+        if (volEl && candles.length >= 14) {
+          const slice = candles.slice(-20);
+          const rets = [];
+          for (let i = 1; i < slice.length; i++) {
+            rets.push((slice[i].close - slice[i-1].close) / slice[i-1].close);
+          }
+          const mean = rets.reduce((a,b) => a+b, 0) / rets.length;
+          const variance = rets.reduce((a,b) => a + (b-mean)*(b-mean), 0) / rets.length;
+          volEl.textContent = `${(Math.sqrt(variance) * 100).toFixed(2)}%`;
+        }
+        const momEl = document.getElementById('exPerfMom');
+        if (momEl && typeof calcEMA === 'function') {
+          const e9 = calcEMA(candles, 9);
+          const e21 = calcEMA(candles, 21);
+          const l9 = e9[e9.length - 1]?.value;
+          const l21 = e21[e21.length - 1]?.value;
+          if (l9 && l21) {
+            const bull = l9 >= l21;
+            momEl.textContent = bull ? 'صعودي ▲' : 'هابط ▼';
+            momEl.className = `font-bold mt-0.5 whitespace-nowrap ${bull ? 'text-[#0ECB81]' : 'text-[#F6465D]'}`;
+          }
         }
       }
 
@@ -3440,14 +3769,14 @@
       document.getElementById('toggleStarChartBtn').addEventListener('click', () => toggleWatchlist(state.assetId));
       document.getElementById('chartTypeCandleBtn').addEventListener('click', () => {
         state.chartType = 'candle';
-        document.getElementById('chartTypeCandleBtn').className = 'rounded px-2 py-1 text-[10.5px] font-bold bg-exblue text-white keep-white';
-        document.getElementById('chartTypeAreaBtn').className = 'rounded px-2 py-1 text-[10.5px] text-txtmut hover:text-txtmain';
+        document.getElementById('chartTypeCandleBtn').className = 'rounded px-1.5 py-0.5 text-[10px] font-bold bg-exblue text-white keep-white';
+        document.getElementById('chartTypeAreaBtn').className = 'rounded px-1.5 py-0.5 text-[10px] text-txtmut hover:text-txtmain';
         renderChartTab();
       });
       document.getElementById('chartTypeAreaBtn').addEventListener('click', () => {
         state.chartType = 'area';
-        document.getElementById('chartTypeAreaBtn').className = 'rounded px-2 py-1 text-[10.5px] font-bold bg-exblue text-white keep-white';
-        document.getElementById('chartTypeCandleBtn').className = 'rounded px-2 py-1 text-[10.5px] text-txtmut hover:text-txtmain';
+        document.getElementById('chartTypeAreaBtn').className = 'rounded px-1.5 py-0.5 text-[10px] font-bold bg-exblue text-white keep-white';
+        document.getElementById('chartTypeCandleBtn').className = 'rounded px-1.5 py-0.5 text-[10px] text-txtmut hover:text-txtmain';
         renderChartTab();
       });
       const lineBtn = document.getElementById('chartTypeLineBtn');
@@ -3456,8 +3785,8 @@
           const el = document.getElementById(bid);
           if (!el) return;
           el.className = bid === activeId
-            ? 'rounded px-2 py-1 text-[10.5px] font-bold bg-exblue text-white keep-white'
-            : 'rounded px-2 py-1 text-[10.5px] text-txtmut hover:text-txtmain';
+            ? 'rounded px-1.5 py-0.5 text-[10px] font-bold bg-exblue text-white keep-white'
+            : 'rounded px-1.5 py-0.5 text-[10px] text-txtmut hover:text-txtmain';
         });
       };
       if (lineBtn) lineBtn.addEventListener('click', () => { state.chartType = 'line'; setTypeBtnClasses('chartTypeLineBtn'); renderChartTab(); });
@@ -3477,10 +3806,22 @@
               : 'rounded-full px-2 py-0.5 text-[10px] font-bold bg-bgelev text-txtmut';
           }
         });
+        document.querySelectorAll('[data-qind]').forEach(btn => {
+          btn.classList.toggle('bn-qind-active', !!state[btn.dataset.qind]);
+        });
         const cntEl = document.getElementById('indActiveCount');
         if (cntEl) cntEl.textContent = String(activeCnt);
       };
       syncIndicatorBadges();
+      document.querySelectorAll('[data-qind]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.qind;
+          if (!(k in state)) return;
+          state[k] = !state[k];
+          syncIndicatorBadges();
+          renderChartTab();
+        });
+      });
 
       const indModal = document.getElementById('indicatorsModal');
       document.getElementById('openIndicatorsBtn')?.addEventListener('click', () => {
@@ -3574,7 +3915,7 @@
       });
       document.querySelectorAll('.tf-btn').forEach(b => b.addEventListener('click', () => {
         state.tf = b.dataset.tf;
-        document.querySelectorAll('.tf-btn').forEach(x => x.className = x === b ? 'tf-btn shrink-0 rounded-lg bg-exblue px-2 py-1 text-[11px] font-bold text-white keep-white font-num' : 'tf-btn shrink-0 rounded-lg px-2 py-1 text-[11px] text-txtmut hover:text-txtmain font-num');
+        document.querySelectorAll('.tf-btn').forEach(x => x.classList.toggle('bn-tf-active', x === b));
         updateTfCountdown();
         renderChartTab();
       }));
@@ -3688,6 +4029,138 @@
     if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=29').catch(() => {}); }); }
 
     setTimeout(() => { document.querySelectorAll('#excoraSplash').forEach(sp => sp.classList.add('splash-hide')); }, 1500);
+  
+    // === v56 INSTITUTIONAL TERMINAL RUNTIME ===
+    (function initV56Institutional() {
+      const TAPE_IDS = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP', 'XAU', 'XAG', 'EURUSD', 'NVDA', 'SPX'];
+      window.renderLiveTickerTape = function renderLiveTickerTape() {
+        const tape = document.getElementById('exLiveTickerTape');
+        if (!tape || !Array.isArray(ASSETS)) return;
+        const items = TAPE_IDS.map(id => ASSETS.find(a => a.id === id)).filter(Boolean);
+        tape.innerHTML = items.map(a => {
+          const chg = Number(a.change24h || 0);
+          const cls = chg >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]';
+          const act = a.id === state.assetId ? 'active-tape' : '';
+          const pr = a.price != null ? fmtPrice(a.price) : '—';
+          return `<button type="button" data-tape-id="${a.id}" class="ex-tape-item ${act} font-num">
+            <span class="font-bold text-txtmain">${a.id}</span>
+            <span class="text-txtmut tabular-nums">${pr}</span>
+            <span class="font-semibold ${cls} tabular-nums">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</span>
+          </button>`;
+        }).join('');
+        tape.querySelectorAll('[data-tape-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.assetId = btn.dataset.tapeId;
+            renderChartTab();
+            renderLiveTickerTape();
+          });
+        });
+      };
+      setTimeout(() => window.renderLiveTickerTape(), 400);
+      setInterval(() => window.renderLiveTickerTape(), 4000);
+
+      // Quick Trade button -> jump straight to Trade Journal pre-filled
+      document.getElementById('quickTradeChartBtn')?.addEventListener('click', () => {
+        const a = getAsset(state.assetId);
+        if (!a) return;
+        if (typeof switchTab === 'function') switchTab('journal');
+        const jA = document.getElementById('jAsset');
+        const jE = document.getElementById('jEntry');
+        if (jA) jA.value = a.symbol;
+        if (jE && a.price != null) jE.value = a.price;
+        if (typeof toast === 'function') toast(`جاهز لإدخال صفقة ${a.symbol}`, 'ok');
+      });
+
+      // Quick Price Alert Modal
+      let qaCond = 'above';
+      const qaModal = document.getElementById('quickAlertModal');
+      const qaPrice = document.getElementById('qaPriceInput');
+      const qaLabel = document.getElementById('qaAssetLabel');
+      const qaList = document.getElementById('qaActiveList');
+      const syncQaCond = () => {
+        const up = document.getElementById('qaCondAbove');
+        const dn = document.getElementById('qaCondBelow');
+        if (up) up.className = qaCond === 'above'
+          ? 'qa-cond-btn rounded-xl py-2 text-xs font-bold border border-[#0ECB81]/50 bg-[#0ECB81]/15 text-[#0ECB81]'
+          : 'qa-cond-btn rounded-xl py-2 text-xs font-bold border border-[#2B3139] bg-[#1E2329] text-[#848E9C]';
+        if (dn) dn.className = qaCond === 'below'
+          ? 'qa-cond-btn rounded-xl py-2 text-xs font-bold border border-[#F6465D]/50 bg-[#F6465D]/15 text-[#F6465D]'
+          : 'qa-cond-btn rounded-xl py-2 text-xs font-bold border border-[#2B3139] bg-[#1E2329] text-[#848E9C]';
+      };
+      const renderQaList = () => {
+        if (!qaList) return;
+        const a = getAsset(state.assetId);
+        const list = (state.alerts || []).filter(x => x.asset === a?.symbol && !x.triggered);
+        if (!list.length) {
+          qaList.innerHTML = '<div class="text-center text-[10.5px] text-[#848E9C] py-1">لا توجد تنبيهات نشطة لهذا الأصل</div>';
+          return;
+        }
+        qaList.innerHTML = list.map((al, i) => `
+          <div class="flex items-center justify-between rounded-lg bg-[#1E2329] px-2.5 py-1.5 text-[11px] font-num">
+            <span class="${al.cond === 'above' ? 'text-[#0ECB81]' : 'text-[#F6465D]'} font-bold">${al.cond === 'above' ? '▲ أعلى من' : '▼ أقل من'} ${fmtPrice(parseFloat(al.price))}</span>
+            <button type="button" data-qa-del="${al.id || al.price}" class="text-[#848E9C] hover:text-[#F6465D] text-xs px-1">×</button>
+          </div>
+        `).join('');
+        qaList.querySelectorAll('[data-qa-del]').forEach(b => {
+          b.addEventListener('click', () => {
+            const key = b.dataset.qaDel;
+            state.alerts = state.alerts.filter(x => String(x.id || x.price) !== key || x.asset !== a.symbol);
+            saveStore('excora_alerts', state.alerts);
+            renderQaList();
+          });
+        });
+      };
+      const openQa = () => {
+        const a = getAsset(state.assetId);
+        if (!a || !qaModal) return;
+        if (qaLabel) qaLabel.textContent = `${a.symbol} • السعر الحالي ${a.price != null ? fmtPrice(a.price) : '—'}`;
+        if (qaPrice && a.price != null) qaPrice.value = Number(a.price).toFixed(a.price < 10 ? 4 : 2);
+        syncQaCond();
+        renderQaList();
+        qaModal.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      };
+      document.getElementById('chartQuickAlertBtn')?.addEventListener('click', openQa);
+      document.getElementById('closeQuickAlertBtn')?.addEventListener('click', () => qaModal?.classList.add('hidden'));
+      qaModal?.addEventListener('click', e => { if (e.target === qaModal) qaModal.classList.add('hidden'); });
+      document.getElementById('qaCondAbove')?.addEventListener('click', () => { qaCond = 'above'; syncQaCond(); });
+      document.getElementById('qaCondBelow')?.addEventListener('click', () => { qaCond = 'below'; syncQaCond(); });
+      document.getElementById('qaSaveBtn')?.addEventListener('click', () => {
+        const a = getAsset(state.assetId);
+        const val = parseFloat(qaPrice?.value);
+        if (!a || !Number.isFinite(val) || val <= 0) {
+          if (typeof toast === 'function') toast('أدخل سعراً صحيحاً', 'err');
+          return;
+        }
+        state.alerts.push({ id: Date.now().toString(36), asset: a.symbol, cond: qaCond, price: val, triggered: false });
+        saveStore('excora_alerts', state.alerts);
+        if (typeof checkAlerts === 'function') checkAlerts();
+        renderQaList();
+        if (typeof toast === 'function') toast(`تم تفعيل تنبيه ${a.symbol} @ ${fmtPrice(val)}`, 'ok');
+      });
+
+      // Pro Keyboard Shortcuts on Chart Tab
+      const tfMap = { '1': '15m', '2': '1h', '3': '4h', '4': '1d', '5': '1w' };
+      document.addEventListener('keydown', e => {
+        const tag = (e.target?.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.ctrlKey || e.metaKey || e.altKey) return;
+        const chartTab = document.getElementById('tab-charts');
+        if (!chartTab || chartTab.classList.contains('hidden')) return;
+        if (tfMap[e.key]) {
+          const btn = document.querySelector(`.tf-btn[data-tf="${tfMap[e.key]}"]`);
+          btn?.click();
+        } else if (e.key === 'f' || e.key === 'F') {
+          document.getElementById('fitChartBtn')?.click();
+        } else if (e.key === 'e' || e.key === 'E') {
+          document.getElementById('expandChartBtn')?.click();
+        } else if (e.key === 's' || e.key === 'S') {
+          document.getElementById('snapChartBtn')?.click();
+        } else if (e.key === 'a' || e.key === 'A') {
+          openQa();
+        }
+      });
+    })();
+
   </script>
 
   <!-- EXCORA UNIFIED INDICATORS & TREND TOOLS DRAWER (v39) -->
@@ -3757,6 +4230,37 @@
         <button id="indEnableAllBtn" type="button" class="btn-primary-cta rounded-2xl py-2.5 text-xs font-bold text-white keep-white transition">تفعيل الكل</button>
         <button id="indDisableAllBtn" type="button" class="btn-soft-action rounded-2xl py-2.5 text-xs font-bold text-txtmain transition">إخفاء الكل</button>
       </div>
+    </div>
+  </div>
+
+
+  <!-- QUICK PRICE ALERT MODAL (v56) -->
+  <div id="quickAlertModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl bg-[#181A20] border border-[#2B3139] p-4 sm:p-5 space-y-3.5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[#2B3139] pb-2.5">
+        <div class="flex items-center gap-2">
+          <div class="h-8 w-8 rounded-xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center">
+            <i data-lucide="bell-ring" class="h-4 w-4 text-sky-400"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-[#EAECEF] leading-tight">تنبيه سعر مباشر</h3>
+            <p id="qaAssetLabel" class="text-[10.5px] font-num text-[#848E9C]">BTC/USDT</p>
+          </div>
+        </div>
+        <button id="closeQuickAlertBtn" type="button" class="h-8 w-8 rounded-lg flex items-center justify-center text-[#848E9C] hover:text-[#EAECEF]">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="qaCondAbove" class="qa-cond-btn rounded-xl py-2 text-xs font-bold border border-[#0ECB81]/50 bg-[#0ECB81]/15 text-[#0ECB81]">أعلى من ▲</button>
+        <button type="button" id="qaCondBelow" class="qa-cond-btn rounded-xl py-2 text-xs font-bold border border-[#2B3139] bg-[#1E2329] text-[#848E9C]">أقل من ▼</button>
+      </div>
+      <div class="space-y-1">
+        <label class="text-[10.5px] text-[#848E9C]">السعر المستهدف</label>
+        <input id="qaPriceInput" type="number" step="any" class="w-full rounded-xl border border-[#2B3139] bg-[#0B0E11] px-3 py-2.5 font-num text-sm font-bold text-[#EAECEF] focus:border-sky-400 focus:outline-none" />
+      </div>
+      <button id="qaSaveBtn" type="button" class="w-full rounded-xl bg-exblue hover:bg-sky-500 py-2.5 text-xs font-bold text-white keep-white transition">حفظ وتفعيل التنبيه</button>
+      <div id="qaActiveList" class="space-y-1.5 max-h-[140px] overflow-y-auto no-scrollbar pt-1"></div>
     </div>
   </div>
 
