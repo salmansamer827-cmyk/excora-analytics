@@ -881,7 +881,7 @@
           <div id="exBreadthWrap" class="px-0.5 space-y-1">
             <div class="flex items-center justify-between text-[9.5px] font-num">
               <span id="exBreadthUp" class="text-[#0ECB81] font-semibold">صاعد: —</span>
-              <span class="text-[#848E9C] font-sans">توازن السوق</span>
+              <span id="exFearGreedPill" class="inline-flex items-center gap-1 rounded-full bg-[#2B3139]/70 px-2 py-0.5 text-[9.5px] font-semibold text-[#848E9C] whitespace-nowrap">توازن السوق</span>
               <span id="exBreadthDown" class="text-[#F6465D] font-semibold">هابط: —</span>
             </div>
             <div class="w-full h-1 rounded-full bg-[#2B3139] overflow-hidden flex">
@@ -1169,6 +1169,22 @@
           <div class="text-[11px] text-txtmut" data-i18n="pf_holdings_cnt">الأصول المملوكة</div>
           <div id="pfCount" class="font-num mt-1 text-lg sm:text-xl font-bold text-sky-400">0</div>
         </div>
+      </div>
+
+      <!-- Live Portfolio Allocation Bar + CSV Export (v58) -->
+      <div id="exPfAllocCard" class="bn-flat-terminal rounded-2xl px-3.5 py-2.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-xs font-bold text-[#EAECEF]">توزيع الأصول</span>
+            <span id="exPfAllocNote" class="text-[10px] text-[#848E9C] truncate">حسب السعر الحي</span>
+          </div>
+          <button id="exportPfCsvBtn" type="button" class="shrink-0 inline-flex items-center gap-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 px-2.5 py-1 text-[10.5px] font-bold text-sky-400 transition">
+            <i data-lucide="download" class="h-3 w-3"></i>
+            <span>CSV</span>
+          </button>
+        </div>
+        <div id="exPfAllocBar" class="w-full h-2 rounded-full bg-[#2B3139] overflow-hidden flex"></div>
+        <div id="exPfAllocLegend" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-num text-[#848E9C]"></div>
       </div>
 
       <div class="grid gap-4 lg:grid-cols-12">
@@ -4519,6 +4535,114 @@
       setTimeout(() => { window.updateMarketBreadth(); fetchOrderflow(); }, 700);
       setInterval(() => { window.updateMarketBreadth(); fetchOrderflow(); }, 3500);
       document.getElementById('assetSelect')?.addEventListener('change', () => setTimeout(fetchOrderflow, 150));
+    })();
+
+  
+    // === v58 PRO ANALYTICS, SENTIMENT & EXPORT RUNTIME ===
+    (function initV58Pro() {
+      // 1. Live Crypto Fear & Greed Index (Alternative.me — free CORS API)
+      async function fetchFearGreed() {
+        const el = document.getElementById('exFearGreedPill');
+        if (!el) return;
+        try {
+          const r = await fetch('https://api.alternative.me/fng/?limit=1');
+          if (!r.ok) return;
+          const d = await r.json();
+          const item = d?.data?.[0];
+          if (!item) return;
+          const val = parseInt(item.value, 10);
+          if (!Number.isFinite(val)) return;
+          const lbl = val >= 75 ? 'طمع شديد' : val >= 55 ? 'طمع' : val >= 45 ? 'محايد' : val >= 25 ? 'خوف' : 'خوف شديد';
+          const cls = val >= 55 ? 'text-[#0ECB81]' : val >= 45 ? 'text-amber-400' : 'text-[#F6465D]';
+          el.textContent = `الخوف والطمع: ${val} • ${lbl}`;
+          el.className = `inline-flex items-center gap-1 rounded-full bg-[#2B3139]/80 px-2 py-0.5 text-[9.5px] font-bold whitespace-nowrap ${cls}`;
+        } catch (err) { /* keep silent fallback */ }
+      }
+      setTimeout(fetchFearGreed, 800);
+      setInterval(fetchFearGreed, 300000);
+
+      // 2. Live Portfolio Allocation Stacked Bar
+      const ALLOC_COLORS = ['#51AAFA', '#0ECB81', '#F59E0B', '#A855F7', '#F6465D', '#14B8A6', '#EC4899', '#64748B'];
+      window.renderPortfolioAllocation = function renderPortfolioAllocation() {
+        const bar = document.getElementById('exPfAllocBar');
+        const leg = document.getElementById('exPfAllocLegend');
+        const note = document.getElementById('exPfAllocNote');
+        if (!bar || !leg) return;
+        const holdings = Array.isArray(state.portfolio) ? state.portfolio : [];
+        const rows = holdings.map(h => {
+          const a = ASSETS.find(x => x.id === h.assetId || x.symbol === h.symbol);
+          const price = a?.price != null ? Number(a.price) : Number(h.avgPrice || h.buyPrice || 0);
+          const qty = Number(h.qty || 0);
+          return { sym: a?.id || h.assetId || h.symbol || '?', val: Math.max(0, qty * price) };
+        }).filter(r => r.val > 0);
+        const total = rows.reduce((s, r) => s + r.val, 0);
+        if (!rows.length || total <= 0) {
+          bar.innerHTML = '';
+          leg.innerHTML = '<span class="text-[#848E9C] font-sans">أضف أصولاً إلى محفظتك لعرض نسب التوزيع الحيّة</span>';
+          if (note) note.textContent = '0.00';
+          return;
+        }
+        rows.sort((a, b) => b.val - a.val);
+        bar.innerHTML = rows.map((r, i) => {
+          const pct = (r.val / total) * 100;
+          const col = ALLOC_COLORS[i % ALLOC_COLORS.length];
+          return `<div style="width:${pct.toFixed(2)}%;background:${col}" class="h-full transition-all duration-300" title="${r.sym}: ${pct.toFixed(1)}%"></div>`;
+        }).join('');
+        leg.innerHTML = rows.map((r, i) => {
+          const pct = (r.val / total) * 100;
+          const col = ALLOC_COLORS[i % ALLOC_COLORS.length];
+          return `<span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full" style="background:${col}"></span><span class="font-bold text-[#EAECEF]">${r.sym}</span><span>${pct.toFixed(1)}%</span></span>`;
+        }).join('');
+        if (note) note.textContent = `$${total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      };
+      setTimeout(() => window.renderPortfolioAllocation(), 600);
+      setInterval(() => window.renderPortfolioAllocation(), 4000);
+
+      // 3. Real UTF-8 BOM CSV Download Helper
+      function downloadCsv(filename, headers, rows) {
+        const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const lines = [headers.map(esc).join(','), ...rows.map(r => r.map(esc).join(','))];
+        const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+      }
+
+      document.getElementById('exportPfCsvBtn')?.addEventListener('click', () => {
+        const holdings = Array.isArray(state.portfolio) ? state.portfolio : [];
+        if (!holdings.length) {
+          if (typeof toast === 'function') toast('المحفظة فارغة حالياً', 'err');
+          return;
+        }
+        const rows = holdings.map(h => {
+          const a = ASSETS.find(x => x.id === h.assetId || x.symbol === h.symbol);
+          const qty = Number(h.qty || 0);
+          const cost = Number(h.avgPrice || h.buyPrice || 0);
+          const live = a?.price != null ? Number(a.price) : cost;
+          const val = qty * live;
+          const pnl = val - qty * cost;
+          return [a?.symbol || h.assetId || '', qty, cost.toFixed(4), live.toFixed(4), val.toFixed(2), pnl.toFixed(2)];
+        });
+        downloadCsv(`EXCORA_Portfolio_${new Date().toISOString().slice(0,10)}.csv`,
+          ['الأصل', 'الكمية', 'سعر الشراء', 'السعر الحي', 'القيمة الحالية', 'الربح / الخسارة'], rows);
+        if (typeof toast === 'function') toast('تم تصدير المحفظة بصيغة CSV', 'ok');
+      });
+
+      document.getElementById('exportJournalCsvBtn')?.addEventListener('click', () => {
+        const list = Array.isArray(state.journal) ? state.journal : [];
+        if (!list.length) {
+          if (typeof toast === 'function') toast('سجل الصفقات فارغ حالياً', 'err');
+          return;
+        }
+        const rows = list.map(t => [t.date || '', t.asset || '', t.dir || t.side || '', t.entry || '', t.exit || '', t.pnl ?? '', t.note || '']);
+        downloadCsv(`EXCORA_Trades_${new Date().toISOString().slice(0,10)}.csv`,
+          ['التاريخ', 'الأصل', 'الاتجاه', 'الدخول', 'الخروج', 'الربح / الخسارة', 'ملاحظة'], rows);
+        if (typeof toast === 'function') toast('تم تصدير سجل الصفقات بصيغة CSV', 'ok');
+      });
     })();
 
   </script>
