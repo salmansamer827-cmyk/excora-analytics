@@ -1005,7 +1005,7 @@
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <span id="exChartDataTag" class="rounded bg-[#2B3139]/80 px-2 py-0.5 text-[9.5px] font-semibold text-[#848E9C] whitespace-nowrap">—</span>
+            <span id="exChartDataTag" class="hidden sm:inline-block rounded bg-[#2B3139]/80 px-2 py-0.5 text-[9.5px] font-semibold text-[#848E9C] whitespace-nowrap">—</span>
             <button id="chartQuickRRBtn" type="button" class="h-8 w-8 rounded-lg flex items-center justify-center text-[#848E9C] hover:text-amber-400 transition shrink-0" title="رسم مستويات Entry / SL / TP على الشارت (R)" aria-label="Risk Reward levels">
               <i data-lucide="crosshair" class="h-4 w-4"></i>
             </button>
@@ -3067,7 +3067,7 @@
         elTopLbl.textContent = top.change >= 0 ? (isAr ? 'الأعلى صعوداً' : 'Top Gainer') : (isAr ? 'الأقل تراجعاً' : 'Least Down');
         const sign = top.change >= 0 ? '+' : '';
         elTopVal.textContent = `${top.id} ${sign}${top.change.toFixed(2)}%`;
-        elTopVal.className = `font-num text-[11px] font-bold mt-0.5 truncate ${top.change >= 0 ? 'text-upgreen' : 'text-downred'}`;
+        elTopVal.className = `font-num text-[10px] font-bold mt-0.5 truncate leading-tight ${top.change >= 0 ? 'text-upgreen' : 'text-downred'}`;
       }
 
       let list = ASSETS.filter(a => {
@@ -3117,7 +3117,10 @@
               <div class="text-[10.5px] text-txtmut truncate">${assetName(a)} · ${mktCatLabel(a.cat)}</div>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="shrink-0 opacity-95" style="transform:scale(0.84);transform-origin:center">
+              ${typeof window.exSparkSvg === 'function' ? window.exSparkSvg(a, hasChg && a.change >= 0, hasChg) : ''}
+            </div>
             <div class="text-end">
               <div data-mkt-price="${a.id}" class="font-num text-xs font-bold text-txtmain leading-tight">${hasLive ? fmtPrice(a.price) : '—'}</div>
               <span data-mkt-chg="${a.id}" class="inline-block mt-0.5 rounded-md border px-1.5 py-0.2 font-num text-[9.5px] font-bold ${chgCls}">${chgTxt}</span>
@@ -4303,7 +4306,7 @@
         if (!tape || !Array.isArray(ASSETS)) return;
         const items = TAPE_IDS.map(id => ASSETS.find(a => a.id === id)).filter(Boolean);
         tape.innerHTML = items.map(a => {
-          const chg = Number(a.change24h || 0);
+          const chg = Number((a.change ?? a.change24h) || 0);
           const cls = chg >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]';
           const act = a.id === state.assetId ? 'active-tape' : '';
           const pr = a.price != null ? fmtPrice(a.price) : '—';
@@ -4444,8 +4447,8 @@
       // Market Breadth bar updater
       window.updateMarketBreadth = function updateMarketBreadth() {
         if (!Array.isArray(ASSETS)) return;
-        const valid = ASSETS.filter(a => Number.isFinite(Number(a.change24h)));
-        const up = valid.filter(a => Number(a.change24h) >= 0).length;
+        const valid = ASSETS.filter(a => Number.isFinite(Number(a.change ?? a.change24h)));
+        const up = valid.filter(a => Number(a.change ?? a.change24h) >= 0).length;
         const dn = valid.length - up;
         const upPct = valid.length ? (up / valid.length) * 100 : 50;
         const upEl = document.getElementById('exBreadthUp');
@@ -4902,7 +4905,7 @@
             const name = typeof assetName === 'function' ? assetName(a) : a.id;
             const hay = `${a.id} ${a.symbol} ${name}`.toLowerCase();
             if (!query || hay.includes(query)) {
-              const chg = Number(a.change24h || 0);
+              const chg = Number((a.change ?? a.change24h) || 0);
               items.push({
                 label: `${a.symbol} — ${name}`,
                 sub: a.price != null ? fmtPrice(a.price) : '—',
@@ -5014,7 +5017,7 @@
         const linePath = coords.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
         const areaPath = `${linePath} L${w},${h} L0,${h} Z`;
         const col = !hasCh ? '#64748B' : (up ? '#0ECB81' : '#F6465D');
-        const gid = `spg_${a.id.replace(/[^a-zA-Z0-9]/g, '')}`;
+        const gid = `spg_${a.id.replace(/[^a-zA-Z0-9]/g, '')}_${(window._spgSeq = (window._spgSeq||0)+1)}`;
         return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="overflow-visible block" aria-hidden="true">
           <defs>
             <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
