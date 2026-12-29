@@ -388,6 +388,17 @@
       color: #047857 !important;
       border: 1px solid rgba(16,185,129,0.32) !important;
     }
+  
+    /* === TRANSPARENT KNOT ICON (v43) === */
+    .ex-knot-icon {
+      filter: drop-shadow(0 2px 10px rgba(81,170,250,0.35));
+      transition: filter .2s ease;
+    }
+    html.light .ex-knot-icon,
+    body.light .ex-knot-icon,
+    [data-theme="light"] .ex-knot-icon {
+      filter: brightness(0) saturate(100%) invert(11%) sepia(25%) saturate(1600%) hue-rotate(192deg) brightness(95%) contrast(96%);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -395,7 +406,7 @@
   <!-- Launch Splash Screen -->
   <div id="excoraSplash" aria-hidden="true">
     <div class="flex flex-col items-center gap-4">
-      <img src="icons/excora-bluebg-512.png" alt="EXCORA" class="splash-logo-anim h-24 w-24 sm:h-28 sm:w-28 rounded-3xl object-cover shadow-2xl" style="background:#51AAFA" />
+      <img src="icons/excora-knot-white.png" alt="EXCORA" class="h-20 w-20 object-contain drop-shadow-[0_8px_24px_rgba(81,170,250,0.45)]" />
       <div class="splash-word-anim font-brand text-xl sm:text-2xl font-bold tracking-[0.26em] text-white pl-[0.26em]">EXCORA</div>
     </div>
   </div>
@@ -408,7 +419,7 @@
     <div class="mx-auto flex max-w-5xl items-center justify-between gap-2.5 px-4 py-3">
       <!-- Brand Identity (opens User Panel & Settings) -->
       <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 shrink-0 rounded-xl pe-2 py-0.5 hover:bg-white/5 transition" aria-label="User Panel & Settings">
-        <img src="icons/excora-bluebg-512.png" alt="EXCORA" class="h-9 w-9 rounded-xl object-cover border border-sky-400/30 shadow-md shrink-0" style="background:#51AAFA" />
+        <img src="icons/excora-knot-white.png" alt="EXCORA" class="ex-knot-icon h-8 w-8 object-contain shrink-0" />
         <span class="ex-brand-apple">EXCORA<span class="ex-brand-dot"></span></span>
       </button>
 
@@ -1166,7 +1177,8 @@
         cat_discover: 'اكتشف', cat_fav: 'المتابَعات', cat_crypto: 'كريبتو', cat_indices: 'مؤشرات', cat_commodities: 'ذهب وسلع', cat_stocks: 'الأسهم', cat_forex: 'فوركس',
         th_asset: 'الأصل', th_price: 'السعر', th_chg: '24س', th_date: 'التاريخ', th_side: 'الاتجاه', th_pnl: 'النتيجة ($)', th_note: 'ملاحظة', th_del: 'حذف',
         notice_short: 'أدوات تحليل وملاحظات تداول فقط بدون إيداعات أو تنفيذ صفقات.',
-        open_symbol: 'عرض', type_candle: 'شموع', type_area: 'مساحة', ind_support: 'الدعم القريب', ind_resist: 'المقاومة القريبة', cal_note: 'أوقات التداول العالمية القياسية بتوقيت UTC (الأسبوع من الإثنين للجمعة). أعلى سيولة عادةً أثناء تداخل لندن ونيويورك (13:30–17:00 UTC).',
+        open_symbol: 'عرض', type_candle: 'شموع',
+        mkt_title: 'الأسواق العالمية', type_area: 'مساحة', ind_support: 'الدعم القريب', ind_resist: 'المقاومة القريبة', cal_note: 'أوقات التداول العالمية القياسية بتوقيت UTC (الأسبوع من الإثنين للجمعة). أعلى سيولة عادةً أثناء تداخل لندن ونيويورك (13:30–17:00 UTC).',
         ta_title: 'مؤشر الإشارات الفنية (شراء / بيع)', ind_title: 'معلومات الأصل', ind_symbol: 'الرمز', trend_lbl: 'الاتجاه',
         use_in_calc: 'حساب المخاطر لهذا الأصل', note_title: 'ملاحظة المحلّل', note_ph: 'الدعم والمقاومة أو خطة الدخول...', save_note: 'حفظ الملاحظة',
         calc_title: 'حاسبة المخاطر وحجم الصفقة', calc_sub: 'اختر أصلاً للتعبئة السريعة أو أدخل القيم يدوياً',
@@ -1196,7 +1208,8 @@
         cat_discover: 'Discover', cat_fav: 'Favorites', cat_crypto: 'Crypto', cat_indices: 'Indices', cat_commodities: 'Commodities', cat_stocks: 'Stocks', cat_forex: 'Forex',
         th_asset: 'Asset', th_price: 'Price', th_chg: '24h', th_date: 'Date', th_side: 'Side', th_pnl: 'PnL ($)', th_note: 'Note', th_del: 'Del',
         notice_short: 'Market analytics and trader notes only — no deposits or trade execution.',
-        open_symbol: 'Go', type_candle: 'Candles', type_area: 'Area', ind_support: 'Near Support', ind_resist: 'Near Resist', cal_note: 'Standard global market hours in UTC (Mon–Fri). Peak liquidity usually occurs during the London–New York overlap (13:30–17:00 UTC).',
+        open_symbol: 'Go', type_candle: 'Candles',
+        mkt_title: 'Global Markets', type_area: 'Area', ind_support: 'Near Support', ind_resist: 'Near Resist', cal_note: 'Standard global market hours in UTC (Mon–Fri). Peak liquidity usually occurs during the London–New York overlap (13:30–17:00 UTC).',
         ta_title: 'Technical Rating (Buy / Sell)', ind_title: 'Asset Info', ind_symbol: 'Symbol', trend_lbl: 'Trend',
         use_in_calc: 'Use in Risk Calculator', note_title: 'Analyst Note', note_ph: 'Support, resistance, or trade plan...', save_note: 'Save Note',
         calc_title: 'Risk & Position Size Calculator', calc_sub: 'Pick a quick asset or enter your values manually',
