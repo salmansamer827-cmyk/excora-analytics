@@ -788,6 +788,44 @@
       color: #334155;
     }
 
+  
+    /* === v77 EXCORA Pro Trading Execution Desk === */
+    .trd-glass-card {
+      background:
+        radial-gradient(460px 220px at 88% 0%, rgba(81, 170, 250, 0.12), transparent 65%),
+        linear-gradient(160deg, rgba(20, 27, 43, 0.72) 0%, rgba(10, 14, 23, 0.64) 100%);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-top-color: rgba(255, 255, 255, 0.20);
+      box-shadow: 0 18px 46px -22px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    html[data-theme="light"] .trd-glass-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.90) 0%, rgba(241, 245, 249, 0.80) 100%);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 14px 36px -20px rgba(15, 23, 42, 0.16);
+    }
+    .trd-side-buy {
+      background: linear-gradient(135deg, #0ECB81, #059669);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px -8px rgba(14, 203, 129, 0.55);
+    }
+    .trd-side-sell {
+      background: linear-gradient(135deg, #F6465D, #DC2626);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px -8px rgba(246, 70, 93, 0.55);
+    }
+    .trd-side-idle {
+      background: rgba(255, 255, 255, 0.04);
+      color: #848E9C;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    html[data-theme="light"] .trd-side-idle {
+      background: rgba(15, 23, 42, 0.04);
+      color: #64748B;
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1468,71 +1506,174 @@
     </section>
 
     <!-- PORTFOLIO / JOURNAL TAB -->
-    <section id="tab-journal" class="tab-panel hidden fade-in space-y-4">
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-        <div class="ex-card rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="j_trades">الصفقات</div><div id="jTotal" class="font-num mt-0.5 text-xl font-bold text-txtmain">0</div></div>
-        <div class="ex-card rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="j_winrate">النجاح</div><div id="jWinRate" class="font-num mt-0.5 text-xl font-bold text-exblue">0%</div></div>
-        <div class="ex-card rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="j_net">صافي النتيجة</div><div id="jNetPnl" class="font-num mt-0.5 text-xl font-bold text-upgreen">$0.00</div></div>
-        <div class="ex-card rounded-2xl p-3.5"><div class="text-[11px] text-txtmut" data-i18n="j_pf">عامل الربح</div><div id="jProfitFactor" class="font-num mt-0.5 text-xl font-bold text-txtmain">—</div></div>
-        <div class="ex-card rounded-2xl p-3.5 col-span-2 sm:col-span-1"><div class="text-[11px] text-txtmut" data-i18n="j_best">أفضل صفقة</div><div id="jBest" class="font-num mt-0.5 text-xl font-bold text-txtmain">$0.00</div></div>
-      </div>
-
-      <div class="grid gap-4 lg:grid-cols-12">
-        <div class="lg:col-span-5 ex-card rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-txtmain" data-i18n="j_add_title">تسجيل صفقة جديدة</h3>
-            <div class="flex items-center gap-1.5">
-              <button id="exportJournalCsvBtn" class="rounded-lg bg-bgelev px-2 py-1 text-[10px] font-semibold text-txtmain hover:bg-exblue hover:text-white transition">CSV</button>
-              <button id="backupJsonBtn" class="rounded-lg bg-bgelev px-2 py-1 text-[10px] font-semibold text-txtmain hover:bg-exblue hover:text-white transition" data-i18n="backup_btn">نسخة</button>
-              <label class="rounded-lg bg-bgelev px-2 py-1 text-[10px] font-semibold text-txtmain hover:bg-exblue hover:text-white transition cursor-pointer">
-                <span data-i18n="restore_btn">استرجاع</span>
-                <input id="restoreJsonInput" type="file" accept=".json,application/json" class="hidden" />
-              </label>
+    <section id="tab-journal" class="tab-panel hidden fade-in space-y-3.5">
+      <!-- 1. Pro Trading Pair Bar (Header) -->
+      <div class="trd-glass-card rounded-3xl p-3.5 flex items-center justify-between gap-2.5 flex-wrap">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="trdAssetLogo" class="shrink-0"></div>
+          <div class="min-w-0">
+            <select id="trdAssetPicker" class="bg-transparent text-sm sm:text-base font-extrabold text-txtmain focus:outline-none truncate max-w-[180px]"></select>
+            <div class="flex items-center gap-2 font-num text-[11px] mt-0.5">
+              <span id="trdLivePrice" class="font-bold text-txtmain tabular-nums">—</span>
+              <span id="trdLiveChg" class="font-bold text-[#0ECB81] tabular-nums">—</span>
             </div>
           </div>
-          <form id="journalForm" class="space-y-2.5 text-xs">
-            <div class="grid grid-cols-2 gap-2">
-              <input id="jAsset" type="text" required placeholder="XAUUSD" class="font-num rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain text-start" />
-              <select id="jSide" class="rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain">
-                <option value="Buy" data-i18n="side_buy">شراء (Long)</option>
-                <option value="Sell" data-i18n="side_sell">بيع (Short)</option>
-              </select>
+        </div>
+        <button id="trdOpenChartBtn" type="button" class="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 px-3 py-2 text-[11px] font-bold text-sky-400 transition">
+          <i data-lucide="candlestick-chart" class="h-3.5 w-3.5"></i>
+          <span>الشارت</span>
+        </button>
+      </div>
+
+      <!-- 2. Split Pro Execution Ticket + Equity Curve -->
+      <div class="grid gap-3.5 lg:grid-cols-12">
+        <!-- Execution Ticket -->
+        <div class="lg:col-span-5 trd-glass-card rounded-3xl p-4 space-y-3.5">
+          <!-- Buy / Sell Toggle -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/25 border border-white/10">
+            <button id="trdBuyTabBtn" type="button" class="rounded-xl py-2 text-xs font-extrabold trd-side-buy transition">شراء</button>
+            <button id="trdSellTabBtn" type="button" class="rounded-xl py-2 text-xs font-extrabold trd-side-idle transition">بيع</button>
+          </div>
+
+          <!-- Order Type Pills -->
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center gap-1">
+              <button type="button" data-trd-type="Market" class="trd-type-btn rounded-lg px-2.5 py-1 font-bold bg-sky-500/20 text-sky-400 border border-sky-400/35">سوق</button>
+              <button type="button" data-trd-type="Limit" class="trd-type-btn rounded-lg px-2.5 py-1 font-semibold text-txtmut border border-transparent hover:text-txtmain">معلّق</button>
             </div>
-            <div class="grid grid-cols-2 gap-2">
-              <input id="jPnl" type="number" step="0.01" required data-i18n-ph="j_pnl_ph" placeholder="النتيجة USD" class="font-num rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain text-start" />
-              <input id="jDate" type="date" required class="font-num rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain text-start" />
+            <button id="trdFillPriceBtn" type="button" class="text-[10.5px] font-bold text-sky-400 hover:underline">السعر الحالي</button>
+          </div>
+
+          <!-- Actual journalForm (keeps ALL original IDs intact for seamless compatibility!) -->
+          <form id="journalForm" class="space-y-3 text-xs">
+            <input id="jAsset" type="hidden" value="BTC/USDT" />
+            <input id="jSide" type="hidden" value="Long" />
+
+            <!-- Entry / SL / TP Pro Inputs -->
+            <div class="grid grid-cols-3 gap-2">
+              <div class="space-y-1">
+                <label class="text-[10px] text-sky-400 font-bold">الدخول</label>
+                <input id="trdEntryInput" type="number" step="any" placeholder="0.00" class="font-num w-full rounded-xl border border-line/70 bg-bgmain/75 px-2.5 py-2 text-xs font-bold text-txtmain focus:border-sky-400 focus:outline-none" />
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] text-[#F6465D] font-bold">وقف (SL)</label>
+                <input id="trdSlInput" type="number" step="any" placeholder="0.00" class="font-num w-full rounded-xl border border-line/70 bg-bgmain/75 px-2.5 py-2 text-xs font-bold text-txtmain focus:border-[#F6465D] focus:outline-none" />
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] text-[#0ECB81] font-bold">هدف (TP)</label>
+                <input id="trdTpInput" type="number" step="any" placeholder="0.00" class="font-num w-full rounded-xl border border-line/70 bg-bgmain/75 px-2.5 py-2 text-xs font-bold text-txtmain focus:border-[#0ECB81] focus:outline-none" />
+              </div>
             </div>
-            <textarea id="jNote" rows="2" data-i18n-ph="j_note_ph" placeholder="سبب الدخول أو الدرس المستفاد..." class="w-full rounded-xl border border-line bg-bgmain px-3 py-2 text-txtmain"></textarea>
-            <button type="submit" class="w-full rounded-xl bg-exblue py-2.5 text-sm font-bold text-white keep-white hover:bg-blue-500 transition" data-i18n="j_submit">إضافة للدفتر</button>
+
+            <!-- Live R:R Preview Strip -->
+            <div class="flex items-center justify-between rounded-xl bg-white/5 border border-white/10 px-3 py-1.5 text-[10.5px] font-num">
+              <span class="text-txtmut font-sans">نسبة العائد إلى المخاطرة (R:R)</span>
+              <span id="trdRrBadge" class="font-bold text-amber-400">—</span>
+            </div>
+
+            <!-- Result PnL + Date -->
+            <div class="grid grid-cols-2 gap-2">
+              <div class="space-y-1">
+                <label class="text-[10px] text-txtmut font-bold">الربح / الخسارة ($)</label>
+                <input id="jPnl" type="number" step="any" required placeholder="+120 / -50" class="font-num w-full rounded-xl border border-line/70 bg-bgmain/75 px-3 py-2 text-xs font-bold text-txtmain focus:border-sky-400 focus:outline-none" />
+              </div>
+              <div class="space-y-1">
+                <label class="text-[10px] text-txtmut font-bold">التاريخ</label>
+                <input id="jDate" type="date" class="font-num w-full rounded-xl border border-line/70 bg-bgmain/75 px-2.5 py-2 text-xs text-txtmain focus:border-sky-400 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Symmetric 4-col Quick PnL Presets (v78) -->
+            <div class="grid grid-cols-4 gap-1.5 text-[10.5px] font-num">
+              <button type="button" data-pnl-q="50" class="rounded-lg bg-[#0ECB81]/12 border border-[#0ECB81]/25 py-1.5 font-bold text-[#0ECB81] hover:bg-[#0ECB81]/22 transition">+50</button>
+              <button type="button" data-pnl-q="100" class="rounded-lg bg-[#0ECB81]/12 border border-[#0ECB81]/25 py-1.5 font-bold text-[#0ECB81] hover:bg-[#0ECB81]/22 transition">+100</button>
+              <button type="button" data-pnl-q="-50" class="rounded-lg bg-[#F6465D]/12 border border-[#F6465D]/25 py-1.5 font-bold text-[#F6465D] hover:bg-[#F6465D]/22 transition">-50</button>
+              <button type="button" data-pnl-q="-100" class="rounded-lg bg-[#F6465D]/12 border border-[#F6465D]/25 py-1.5 font-bold text-[#F6465D] hover:bg-[#F6465D]/22 transition">-100</button>
+            </div>
+
+            <input id="jNote" type="text" placeholder="ملاحظة مختصرة عن سبب الدخول..." class="w-full rounded-xl border border-line/70 bg-bgmain/75 px-3 py-2 text-xs text-txtmain placeholder-txtmut focus:border-sky-400 focus:outline-none" />
+
+            <button id="trdSubmitBtn" type="submit" class="w-full rounded-2xl py-2.5 text-sm font-extrabold trd-side-buy transition active:scale-[0.99]">
+              تنفيذ وتوثيق صفقة شراء
+            </button>
           </form>
         </div>
 
-        <div class="lg:col-span-7 ex-card rounded-2xl p-4 space-y-2.5">
-          <h3 class="text-sm font-bold text-txtmain" data-i18n="j_curve">منحنى الأداء التراكمي</h3>
-          <div class="relative h-52 w-full"><canvas id="equityChart"></canvas></div>
+        <!-- Performance Stats + Live Equity Curve -->
+        <div class="lg:col-span-7 space-y-3.5 flex flex-col">
+          <!-- 4 Sleek Glass KPI Tiles -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="trd-glass-card rounded-2xl p-3 text-center">
+              <div class="text-[10px] text-txtmut">الصفقات</div>
+              <div id="jTotal" class="font-num text-lg font-extrabold text-txtmain mt-0.5">0</div>
+            </div>
+            <div class="trd-glass-card rounded-2xl p-3 text-center">
+              <div class="text-[10px] text-txtmut">نسبة الفوز</div>
+              <div id="jWinRate" class="font-num text-lg font-extrabold text-sky-400 mt-0.5">0%</div>
+            </div>
+            <div class="trd-glass-card rounded-2xl p-3 text-center">
+              <div class="text-[10px] text-txtmut">صافي الربح</div>
+              <div id="jNetPnl" class="font-num text-lg font-extrabold text-[#0ECB81] mt-0.5">$0.00</div>
+            </div>
+            <div class="trd-glass-card rounded-2xl p-3 text-center">
+              <div class="text-[10px] text-txtmut">معامل الربح</div>
+              <div id="jProfitFactor" class="font-num text-lg font-extrabold text-amber-400 mt-0.5">—</div>
+            </div>
+          </div>
+          <span id="jBest" class="hidden">$0.00</span>
+
+          <!-- Equity Curve Glass Card -->
+          <div class="trd-glass-card rounded-3xl p-4 flex-1 flex flex-col space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="line-chart" class="h-4 w-4 text-sky-400"></i>
+                <h3 class="text-sm font-bold text-txtmain">منحنى نمو الحساب (Equity Curve)</h3>
+              </div>
+              <button id="exportJournalCsvBtn" type="button" class="shrink-0 inline-flex items-center gap-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 px-2.5 py-1 text-[10.5px] font-bold text-sky-400 transition">
+                <i data-lucide="download" class="h-3 w-3"></i>
+                <span>CSV</span>
+              </button>
+            </div>
+            <div class="relative flex-1 min-h-[190px]">
+              <canvas id="equityChart"></canvas>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="ex-card rounded-2xl overflow-hidden">
+      <!-- 3. Clean Trade Execution Ledger -->
+      <div class="trd-glass-card rounded-3xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <i data-lucide="scroll-text" class="h-4 w-4 text-sky-400"></i>
+            <h3 class="text-sm font-bold text-txtmain">سجل الصفقات</h3>
+          </div>
+          <div class="inline-flex items-center gap-1 rounded-xl bg-white/5 border border-white/10 p-1 text-[10px]">
+            <button id="backupJsonBtn" type="button" class="rounded-lg px-2 py-1 font-bold text-txtmut hover:text-txtmain hover:bg-white/10 transition">JSON</button>
+            <label class="cursor-pointer rounded-lg px-2 py-1 font-bold text-txtmut hover:text-txtmain hover:bg-white/10 transition">
+              استعادة
+              <input id="restoreJsonInput" type="file" accept="application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
         <div class="overflow-x-auto custom-scroll">
-          <table class="w-full text-xs">
-            <thead class="text-txtmut border-b border-line">
+          <table class="w-full text-xs sm:text-sm">
+            <thead class="text-[11px] text-txtmut border-b border-white/10">
               <tr>
-                <th class="px-3.5 py-2.5 text-start font-medium" data-i18n="th_date">التاريخ</th>
-                <th class="px-3 py-2.5 text-start font-medium" data-i18n="th_asset">الأصل</th>
-                <th class="px-2 py-2.5 text-center font-medium" data-i18n="th_side">الاتجاه</th>
-                <th class="px-3 py-2.5 text-end font-medium" data-i18n="th_pnl">النتيجة ($)</th>
-                <th class="hidden sm:table-cell px-3 py-2.5 text-start font-medium" data-i18n="th_note">ملاحظة</th>
-                <th class="px-2 py-2.5 text-center font-medium" data-i18n="th_del">حذف</th>
+                <th class="px-4 py-2.5 text-start font-medium">التاريخ</th>
+                <th class="px-2 py-2.5 text-start font-medium">الأصل</th>
+                <th class="px-2 py-2.5 text-center font-medium">الاتجاه</th>
+                <th class="px-3 py-2.5 text-end font-medium">الربح/الخسارة</th>
+                <th class="px-3 py-2.5 text-start font-medium hidden sm:table-cell">ملاحظة</th>
+                <th class="px-2.5 py-2.5 text-center font-medium">✕</th>
               </tr>
             </thead>
-            <tbody id="journalBody" class="divide-y divide-line"></tbody>
+            <tbody id="journalBody" class="divide-y divide-white/5"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ALERTS & ECONOMIC CALENDAR TAB -->
     <section id="tab-ideas" class="tab-panel hidden fade-in space-y-4">
       <div class="flex gap-1.5 rounded-xl bg-bgelev p-1 w-full sm:w-fit">
         <button data-sub="alerts" class="sub-btn flex-1 sm:flex-initial rounded-lg bg-exblue px-3.5 py-1.5 text-xs font-bold text-white keep-white transition" data-i18n="sub_alerts">التنبيهات والأفكار</button>
@@ -5385,6 +5526,117 @@
         lwChart.priceScale('right').applyOptions({ autoScale: autoScaleOn });
         document.getElementById('chAutoScaleBtn')?.classList.toggle('is-on', autoScaleOn);
       });
+    })();
+
+  
+    // === v77 PRO TRADING EXECUTION DESK RUNTIME ===
+    (function initV77TradingDesk() {
+      let side = 'Long';
+      const picker = document.getElementById('trdAssetPicker');
+      const logoHost = document.getElementById('trdAssetLogo');
+      const priceEl = document.getElementById('trdLivePrice');
+      const chgEl = document.getElementById('trdLiveChg');
+      const jAsset = document.getElementById('jAsset');
+      const jSide = document.getElementById('jSide');
+      const eInp = document.getElementById('trdEntryInput');
+      const sInp = document.getElementById('trdSlInput');
+      const tInp = document.getElementById('trdTpInput');
+      const rrEl = document.getElementById('trdRrBadge');
+      const buyBtn = document.getElementById('trdBuyTabBtn');
+      const sellBtn = document.getElementById('trdSellTabBtn');
+      const subBtn = document.getElementById('trdSubmitBtn');
+
+      const syncPicker = () => {
+        if (!picker || !Array.isArray(ASSETS)) return;
+        if (!picker.options.length) {
+          picker.innerHTML = ASSETS.map(a => `<option value="${a.id}">${a.symbol} — ${typeof assetName === 'function' ? assetName(a) : a.id}</option>`).join('');
+          picker.value = state.assetId || 'BTC';
+        }
+        const a = ASSETS.find(x => x.id === picker.value) || ASSETS[0];
+        if (!a) return;
+        if (jAsset) jAsset.value = a.symbol;
+        if (logoHost && typeof assetLogoSvg === 'function') logoHost.innerHTML = assetLogoSvg(a, 38);
+        if (priceEl) priceEl.textContent = a.price != null ? fmtPrice(a.price) : '—';
+        if (chgEl) {
+          const c = Number((a.change ?? a.change24h) || 0);
+          chgEl.textContent = `${c >= 0 ? '+' : ''}${c.toFixed(2)}%`;
+          chgEl.className = `font-bold tabular-nums ${c >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]'}`;
+        }
+      };
+
+      const calcRR = () => {
+        const e = parseFloat(eInp?.value), s = parseFloat(sInp?.value), t = parseFloat(tInp?.value);
+        if (!Number.isFinite(e) || !Number.isFinite(s) || !Number.isFinite(t) || Math.abs(e - s) === 0) {
+          if (rrEl) rrEl.textContent = '—';
+          return;
+        }
+        const rr = Math.abs(t - e) / Math.abs(e - s);
+        if (rrEl) {
+          rrEl.textContent = `1 : ${rr.toFixed(2)}`;
+          rrEl.className = `font-bold ${rr >= 2 ? 'text-[#0ECB81]' : rr >= 1 ? 'text-amber-400' : 'text-[#F6465D]'}`;
+        }
+      };
+
+      const setSide = (next) => {
+        side = next;
+        if (jSide) jSide.value = next;
+        const isBuy = next === 'Long';
+        if (buyBtn) buyBtn.className = `rounded-xl py-2 text-xs font-extrabold transition ${isBuy ? 'trd-side-buy' : 'trd-side-idle'}`;
+        if (sellBtn) sellBtn.className = `rounded-xl py-2 text-xs font-extrabold transition ${!isBuy ? 'trd-side-sell' : 'trd-side-idle'}`;
+        if (subBtn) {
+          subBtn.textContent = isBuy ? 'تنفيذ وتوثيق صفقة شراء' : 'تنفيذ وتوثيق صفقة بيع';
+          subBtn.className = `w-full rounded-2xl py-2.5 text-sm font-extrabold transition active:scale-[0.99] ${isBuy ? 'trd-side-buy' : 'trd-side-sell'}`;
+        }
+      };
+
+      buyBtn?.addEventListener('click', () => setSide('Long'));
+      sellBtn?.addEventListener('click', () => setSide('Short'));
+      picker?.addEventListener('change', () => {
+        syncPicker();
+        const a = ASSETS.find(x => x.id === picker.value);
+        if (a && a.price != null && eInp) {
+          const dec = a.price < 10 ? 4 : 2;
+          eInp.value = Number(a.price).toFixed(dec);
+          calcRR();
+        }
+      });
+      document.getElementById('trdFillPriceBtn')?.addEventListener('click', () => {
+        const a = ASSETS.find(x => x.id === (picker?.value || state.assetId));
+        if (!a || a.price == null || !eInp) return;
+        const dec = a.price < 10 ? 4 : 2;
+        eInp.value = Number(a.price).toFixed(dec);
+        if (sInp && !sInp.value) sInp.value = (Number(a.price) * (side === 'Long' ? 0.985 : 1.015)).toFixed(dec);
+        if (tInp && !tInp.value) tInp.value = (Number(a.price) * (side === 'Long' ? 1.030 : 0.970)).toFixed(dec);
+        calcRR();
+      });
+      document.getElementById('trdOpenChartBtn')?.addEventListener('click', () => {
+        if (picker?.value) state.assetId = picker.value;
+        if (typeof switchTab === 'function') switchTab('charts');
+        if (typeof renderChartTab === 'function') renderChartTab();
+      });
+      document.querySelectorAll('.trd-type-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.trd-type-btn').forEach(x => {
+            x.className = x === b
+              ? 'trd-type-btn rounded-lg px-2.5 py-1 font-bold bg-sky-500/20 text-sky-400 border border-sky-400/35'
+              : 'trd-type-btn rounded-lg px-2.5 py-1 font-semibold text-txtmut border border-transparent hover:text-txtmain';
+          });
+        });
+      });
+      document.querySelectorAll('[data-pnl-q]').forEach(b => {
+        b.addEventListener('click', () => {
+          const jp = document.getElementById('jPnl');
+          if (jp) jp.value = b.dataset.pnlQ;
+        });
+      });
+      [eInp, sInp, tInp].forEach(el => el?.addEventListener('input', calcRR));
+
+      if (window.lucide) lucide.createIcons();
+      setTimeout(syncPicker, 400);
+      setInterval(() => {
+        const jt = document.getElementById('tab-journal');
+        if (jt && !jt.classList.contains('hidden')) syncPicker();
+      }, 3000);
     })();
 
   </script>
