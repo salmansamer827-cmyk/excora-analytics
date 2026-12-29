@@ -710,7 +710,9 @@
     .ex-cmd-item:hover {
       background: rgba(81, 170, 250, 0.12);
     }
-</style>
+
+    
+  </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -852,7 +854,7 @@
       </div>
 
       <!-- Segmented Pill Category Bar + Sort Button -->
-      <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2">
         <div id="catStrip" class="pill-track flex-1 flex items-center gap-1 overflow-x-auto no-scroll p-1 rounded-2xl text-xs text-txtmut">
           <button data-cat="all" class="cat-btn strip-active shrink-0" data-i18n="cat_discover">اكتشف</button>
           <button data-cat="watchlist" class="cat-btn shrink-0 hover:text-txtmain" data-i18n="cat_fav">المفضلة</button>
@@ -2114,8 +2116,11 @@
             </div>
           </td>
           <td class="px-2 py-3 text-end font-num font-bold text-txtmain text-[13px] sm:text-sm">${a.price !== null ? fmtPrice(a.price) : `<span class="text-[11px] font-normal text-txtmut">${t('in_chart_lbl')}</span>`}</td>
-          <td class="px-3 py-3 text-end">
-            ${hasCh ? `<span class="chg-pill font-num ${up ? 'chg-up' : 'chg-down'}">${up ? '+' : ''}${a.change.toFixed(2)}%</span>` : `<span class="chg-pill bg-bgelev text-txtmut font-normal text-[10.5px]">${t('open_chart_lbl').replace(' ↗','')}</span>`}
+          <td class="px-2.5 py-2 text-end">
+            <div class="inline-flex flex-col items-end gap-0.5 min-w-[68px]">
+              ${typeof window.exSparkSvg === 'function' ? window.exSparkSvg(a, up, hasCh) : ''}
+              ${hasCh ? `<span class="font-num text-[10.5px] font-bold leading-none ${up ? 'text-[#0ECB81]' : 'text-[#F6465D]'}">${Math.abs(a.change).toFixed(2)}% ${up ? '▲' : '▼'}</span>` : `<span class="text-[9.5px] text-txtmut leading-none">${t('open_chart_lbl').replace(' ↗','')}</span>`}
+            </div>
           </td>
           <td class="px-2.5 py-3 text-center">
             <button data-star="${a.id}" class="star-a h-8 w-8 rounded-lg inline-flex items-center justify-center text-base hover:bg-bgelev transition ${starred ? 'text-amber-400' : 'text-txtmut hover:text-amber-300'}">${starred ? '★' : '☆'}</button>
@@ -4889,7 +4894,91 @@
 
   
     
-    </script>
+    
+    
+    // === v69 COINMARKETCAP-STYLE SPARKLINE CHARTS IN HOME TABLE ===
+    (function initV69Sparklines() {
+      const BN_SPARK_MAP = {
+        BTC: 'BTCUSDT',
+        ETH: 'ETHUSDT',
+        SOL: 'SOLUSDT',
+        BNB: 'BNBUSDT',
+        XRP: 'XRPUSDT',
+        XAU: 'PAXGUSDT'
+      };
+      const sparkCache = window._exSparkCache || (window._exSparkCache = {});
+
+      const fallbackSeries = (id, chg) => {
+        let seed = 0;
+        for (let i = 0; i < id.length; i++) seed = ((seed << 5) - seed + id.charCodeAt(i)) | 0;
+        const rnd = (i) => {
+          const x = Math.sin(seed + i * 12.9898) * 43758.5453;
+          return x - Math.floor(x);
+        };
+        const n = 20;
+        const pts = [100];
+        const drift = (Number(chg || 0) / n) * 0.85;
+        for (let i = 1; i < n; i++) {
+          const prev = pts[i - 1];
+          const noise = (rnd(i) - 0.48) * Math.max(0.45, Math.abs(Number(chg || 1)) * 0.35);
+          pts.push(prev + drift + noise);
+        }
+        return pts;
+      };
+
+      window.exSparkSvg = function exSparkSvg(a, up, hasCh) {
+        const series = sparkCache[a.id] || fallbackSeries(a.id, hasCh ? a.change : 0);
+        const w = 68, h = 24, pad = 2;
+        const min = Math.min(...series);
+        const max = Math.max(...series);
+        const span = max - min || 1;
+        const coords = series.map((v, i) => {
+          const x = (i / (series.length - 1)) * w;
+          const y = h - pad - ((v - min) / span) * (h - pad * 2);
+          return [x, y];
+        });
+        const linePath = coords.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+        const areaPath = `${linePath} L${w},${h} L0,${h} Z`;
+        const col = !hasCh ? '#64748B' : (up ? '#0ECB81' : '#F6465D');
+        const gid = `spg_${a.id.replace(/[^a-zA-Z0-9]/g, '')}`;
+        return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="overflow-visible block" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${col}" stop-opacity="0.26"/>
+              <stop offset="100%" stop-color="${col}" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="${areaPath}" fill="url(#${gid})"/>
+          <path d="${linePath}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      };
+
+      async function fetchRealSparklines() {
+        const entries = Object.entries(BN_SPARK_MAP);
+        let updated = false;
+        await Promise.all(entries.map(async ([id, sym]) => {
+          try {
+            const r = await fetch(`https://api.binance.com/api/v3/klines?symbol=${sym}&interval=1h&limit=24`);
+            if (!r.ok) return;
+            const d = await r.json();
+            if (Array.isArray(d) && d.length >= 4) {
+              sparkCache[id] = d.map(k => parseFloat(k[4])).filter(Number.isFinite);
+              updated = true;
+            }
+          } catch {}
+        }));
+        if (updated && typeof renderOverview === 'function') {
+          renderOverview();
+        }
+      }
+
+      fetchRealSparklines();
+      setInterval(fetchRealSparklines, 180000);
+      // Re-render once right after helper attaches so initial paint includes sparklines immediately
+      if (typeof renderOverview === 'function') setTimeout(() => renderOverview(), 50);
+    })();
+
+  </script>
 
   <!-- EXCORA UNIFIED INDICATORS & TREND TOOLS DRAWER (v39) -->
   <div id="indicatorsModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4">
