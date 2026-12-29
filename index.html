@@ -1069,10 +1069,17 @@
           </div>
         </div>
 
-        <!-- 4. Ultra-Slim OHLC Readout Inside Chart Top -->
-        <div class="bn-ohlc-bar flex items-center justify-between gap-2 px-3 py-1 text-[10px] overflow-x-auto bg-[#181A20]/95">
+        <!-- 4. Ultra-Slim OHLC Readout + Pro Chart Control Bar (v75) -->
+        <div class="bn-ohlc-bar flex items-center justify-between gap-2 px-2.5 py-1 text-[10px] overflow-x-auto bg-[#181A20]/95 border-b border-[#2B3139]/50">
           <span id="exChartOhlc" class="font-num text-[#848E9C] whitespace-nowrap"></span>
-          <span id="exChartAxisCountdown" class="shrink-0 font-num font-semibold text-sky-400 text-[10px]">--:--</span>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="chZoomInBtn" type="button" class="h-5 w-5 rounded bg-[#2B3139]/75 hover:bg-[#363D47] text-[#EAECEF] font-bold text-xs leading-none flex items-center justify-center" title="تكبير الشارت (+)">+</button>
+            <button id="chZoomOutBtn" type="button" class="h-5 w-5 rounded bg-[#2B3139]/75 hover:bg-[#363D47] text-[#EAECEF] font-bold text-xs leading-none flex items-center justify-center" title="تصغير الشارت (−)">−</button>
+            <button id="chScaleModeBtn" type="button" class="h-5 px-1.5 rounded bg-[#2B3139]/75 hover:bg-[#363D47] text-[#848E9C] hover:text-sky-400 font-num font-bold text-[9.5px] leading-none" title="تبديل مقياس السعر: عادي / لوغاريتمي / نسبة">LIN</button>
+            <button id="chMagnetBtn" type="button" class="h-5 px-1.5 rounded bg-[#2B3139]/75 hover:bg-[#363D47] text-[#848E9C] hover:text-amber-400 font-bold text-[9.5px] leading-none" title="تفعيل/إيقاف المغناطيس على الشموع">مغناطيس</button>
+            <button id="chResetViewBtn" type="button" class="h-5 px-1.5 rounded bg-[#2B3139]/75 hover:bg-[#363D47] text-[#848E9C] hover:text-[#EAECEF] font-bold text-[9.5px] leading-none" title="إعادة ضبط العرض">↺</button>
+            <span id="exChartAxisCountdown" class="shrink-0 font-num font-semibold text-sky-400 text-[10px] ps-1">--:--</span>
+          </div>
         </div>
 
         <!-- 5. Pure Edge-to-Edge Binance Flat Chart Canvas -->
@@ -1080,6 +1087,7 @@
           <div id="excoraChartContainer" class="w-full h-full"></div>
           <div class="bn-watermark font-brand">EXCORA</div>
           <!-- Binance-style floating bottom-start expand button -->
+          <button id="chJumpLatestBtn" type="button" class="absolute bottom-8 end-16 z-10 h-7 px-2 rounded-md bg-[#2B3139]/85 hover:bg-[#363D47] border border-[#474D57]/60 text-[10px] font-bold text-sky-400 backdrop-blur-sm transition" title="الانتقال إلى آخر شمعة">آخر شمعة ⇥</button>
           <button id="expandChartBtn" type="button" class="absolute bottom-8 start-2.5 z-10 h-7 w-7 rounded-md bg-[#2B3139]/85 hover:bg-[#363D47] border border-[#474D57]/60 flex items-center justify-center text-[#EAECEF] backdrop-blur-sm transition" title="توسيع الشارت" aria-label="Expand chart">
             <i data-lucide="maximize-2" class="h-3.5 w-3.5"></i>
           </button>
@@ -5204,6 +5212,74 @@
         const pfTab = document.getElementById('tab-portfolio');
         if (pfTab && !pfTab.classList.contains('hidden')) window.renderPortfolioProMetrics();
       }, 4000);
+    })();
+
+  
+    // === v75 PRO CHART CONTROL SUITE ===
+    (function initV75ChartControls() {
+      let scaleMode = 0; // 0=Normal(LIN), 1=Logarithmic(LOG), 2=Percentage(%)
+      let magnetOn = false;
+      const modeLabels = ['LIN', 'LOG', '%'];
+
+      const getBarSpacing = () => {
+        try { return lwChart?.timeScale().options().barSpacing || 8; } catch { return 8; }
+      };
+      document.getElementById('chZoomInBtn')?.addEventListener('click', () => {
+        if (typeof lwChart === 'undefined' || !lwChart) return;
+        const next = Math.min(36, getBarSpacing() * 1.28);
+        lwChart.timeScale().applyOptions({ barSpacing: next });
+      });
+      document.getElementById('chZoomOutBtn')?.addEventListener('click', () => {
+        if (typeof lwChart === 'undefined' || !lwChart) return;
+        const next = Math.max(2, getBarSpacing() / 1.28);
+        lwChart.timeScale().applyOptions({ barSpacing: next });
+      });
+      document.getElementById('chScaleModeBtn')?.addEventListener('click', () => {
+        if (typeof lwChart === 'undefined' || !lwChart) return;
+        scaleMode = (scaleMode + 1) % 3;
+        lwChart.priceScale('right').applyOptions({ mode: scaleMode });
+        const b = document.getElementById('chScaleModeBtn');
+        if (b) {
+          b.textContent = modeLabels[scaleMode];
+          b.className = scaleMode === 0
+            ? 'h-5 px-1.5 rounded bg-[#2B3139]/75 hover:bg-[#363D47] text-[#848E9C] hover:text-sky-400 font-num font-bold text-[9.5px] leading-none'
+            : 'h-5 px-1.5 rounded bg-sky-500/20 border border-sky-400/40 text-sky-400 font-num font-bold text-[9.5px] leading-none';
+        }
+        if (typeof toast === 'function') toast(`مقياس السعر: ${modeLabels[scaleMode]}`, 'ok');
+      });
+      document.getElementById('chMagnetBtn')?.addEventListener('click', () => {
+        if (typeof lwChart === 'undefined' || !lwChart || typeof LightweightCharts === 'undefined') return;
+        magnetOn = !magnetOn;
+        lwChart.applyOptions({
+          crosshair: {
+            mode: magnetOn ? LightweightCharts.CrosshairMode.Magnet : LightweightCharts.CrosshairMode.Normal
+          }
+        });
+        const b = document.getElementById('chMagnetBtn');
+        if (b) {
+          b.className = magnetOn
+            ? 'h-5 px-1.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-400 font-bold text-[9.5px] leading-none'
+            : 'h-5 px-1.5 rounded bg-[#2B3139]/75 hover:bg-[#363D47] text-[#848E9C] hover:text-amber-400 font-bold text-[9.5px] leading-none';
+        }
+      });
+      document.getElementById('chJumpLatestBtn')?.addEventListener('click', () => {
+        if (typeof lwChart === 'undefined' || !lwChart) return;
+        lwChart.timeScale().scrollToRealTime();
+      });
+      document.getElementById('chResetViewBtn')?.addEventListener('click', () => {
+        if (typeof lwChart === 'undefined' || !lwChart) return;
+        scaleMode = 0;
+        const sb = document.getElementById('chScaleModeBtn');
+        if (sb) {
+          sb.textContent = 'LIN';
+          sb.className = 'h-5 px-1.5 rounded bg-[#2B3139]/75 hover:bg-[#363D47] text-[#848E9C] hover:text-sky-400 font-num font-bold text-[9.5px] leading-none';
+        }
+        lwChart.priceScale('right').applyOptions({ mode: 0, autoScale: true });
+        lwChart.timeScale().applyOptions({ barSpacing: 8 });
+        lwChart.timeScale().fitContent();
+        lwChart.timeScale().scrollToRealTime();
+        if (typeof toast === 'function') toast('تمت إعادة ضبط الشارت', 'ok');
+      });
     })();
 
   </script>
