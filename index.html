@@ -915,16 +915,11 @@
             </div>
             <div class="min-w-0">
               <h2 class="text-sm font-bold text-txtmain leading-tight truncate" data-i18n="mkt_title">الأسواق العالمية</h2>
-              <p id="marketsStatusLine" class="text-[10px] text-txtmut font-num truncate">18 أصل • جاري التحديث...</p>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="marketsRefreshBtn" type="button" class="icon-btn !h-8 !w-8 shrink-0" title="تحديث الأسعار" aria-label="Refresh markets">
               <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
-            </button>
-            <button id="toggleMarketsBoardBtn" type="button" class="rounded-xl border border-line bg-bgelev/80 px-2.5 h-8 text-[11px] font-bold text-txtmain hover:border-sky-400/40 transition inline-flex items-center gap-1 shrink-0">
-              <i data-lucide="chevrons-up" id="toggleMarketsBoardIcon" class="h-3.5 w-3.5 text-sky-400"></i>
-              <span id="toggleMarketsBoardLabel">طي</span>
             </button>
           </div>
         </div>
@@ -942,23 +937,15 @@
               <div id="exBreadthDownBar" class="h-full bg-[#F6465D] transition-all duration-300" style="width:50%"></div>
             </div>
           </div>
-          <!-- Slim 4-column live KPI strip -->
-          <div class="grid grid-cols-4 gap-1.5 text-center">
-            <div class="rounded-xl ex-card-soft px-1.5 py-1.5">
-              <div class="text-[9px] text-txtmut leading-tight truncate">الأصول</div>
-              <div id="mktStatTotal" class="font-num text-xs font-bold text-txtmain mt-0.5">18</div>
+          <!-- Clean 2-column KPI strip (v74) -->
+          <div class="grid grid-cols-2 gap-1.5 text-center">
+            <div class="rounded-xl ex-card-soft px-2 py-1.5 flex items-center justify-between">
+              <span class="text-[10px] text-txtmut">المفضلة</span>
+              <span id="mktStatFav" class="font-num text-xs font-bold text-amber-400">0</span>
             </div>
-            <div class="rounded-xl ex-card-soft px-1.5 py-1.5">
-              <div class="text-[9px] text-txtmut leading-tight truncate">المتاحة</div>
-              <div id="mktStatLive" class="font-num text-xs font-bold text-emerald-400 mt-0.5">—</div>
-            </div>
-            <div class="rounded-xl ex-card-soft px-1.5 py-1.5">
-              <div class="text-[9px] text-txtmut leading-tight truncate">المفضلة</div>
-              <div id="mktStatFav" class="font-num text-xs font-bold text-amber-400 mt-0.5">0</div>
-            </div>
-            <div class="rounded-xl ex-card-soft px-1.5 py-1.5">
-              <div id="mktStatTopLbl" class="text-[9px] text-txtmut leading-tight truncate">الأعلى</div>
-              <div id="mktStatTopVal" class="font-num text-[11px] font-bold text-txtmain mt-0.5 truncate">—</div>
+            <div class="rounded-xl ex-card-soft px-2 py-1.5 flex items-center justify-between gap-2 min-w-0">
+              <span id="mktStatTopLbl" class="text-[10px] text-txtmut shrink-0">الأعلى</span>
+              <span id="mktStatTopVal" class="font-num text-[10.5px] font-bold text-txtmain truncate">—</span>
             </div>
           </div>
 
