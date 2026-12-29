@@ -1212,6 +1212,35 @@
 
     <!-- INVESTMENT PORTFOLIO TAB -->
     <section id="tab-portfolio" class="tab-panel hidden fade-in space-y-4">
+      <!-- EXCORA LIVE PORTFOLIO HERO BANNER (v70) -->
+      <div id="exPfHeroBanner" class="ex-card rounded-3xl overflow-hidden border border-sky-400/20">
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-0">
+          <div class="sm:col-span-5 relative h-[155px] sm:h-[175px] overflow-hidden bg-[#0B2A5B]">
+            <img src="icons/pf_analytics_3d.jpg" alt="تحليل المحفظة الاستثمارية" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-l from-[#0B1020]/70 via-transparent to-transparent pointer-events-none"></div>
+          </div>
+          <div class="sm:col-span-7 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-[#0ECB81]/15 border border-[#0ECB81]/35 px-2.5 py-0.5 text-[10px] font-bold text-[#0ECB81]">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#0ECB81] animate-pulse"></span>
+                بيانات أسعار حيّة
+              </span>
+              <span id="pfLastSyncBadge" class="font-num text-[10px] text-[#848E9C]">مباشر الآن</span>
+            </div>
+            <h2 class="text-base sm:text-lg font-extrabold text-txtmain leading-snug">المحفظة الاستثمارية الحقيقية</h2>
+            <p class="text-[11px] text-txtmut leading-relaxed">
+              تُحسب قيمة أصولك وربحك أو خسارتك تلقائياً لحظة بلحظة من الأسعار الفعلية للسوق (<span class="font-num">الكمية × السعر الحي</span>) دون أي أرقام افتراضية.
+            </p>
+            <div class="flex items-center gap-2 pt-0.5">
+              <button id="pfLiveSyncBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-exblue hover:bg-sky-500 px-3 py-1.5 text-[11px] font-bold text-white keep-white transition">
+                <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+                <span>تحديث الأسعار الحيّة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Portfolio Hero KPIs -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <div class="ex-bento rounded-2xl p-3.5">
@@ -1247,6 +1276,42 @@
         </div>
         <div id="exPfAllocBar" class="w-full h-2 rounded-full bg-[#2B3139] overflow-hidden flex"></div>
         <div id="exPfAllocLegend" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-num text-[#848E9C]"></div>
+      </div>
+
+      <!-- Institutional Portfolio Intelligence Strip (v71) -->
+      <div id="exPfProMetrics" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+        <div class="ex-card rounded-2xl p-3 space-y-1 border border-line/60">
+          <div class="flex items-center gap-1.5 text-[10px] text-txtmut">
+            <i data-lucide="award" class="h-3.5 w-3.5 text-[#0ECB81]"></i>
+            <span>أفضل أصل أداءً</span>
+          </div>
+          <div id="pfBestAsset" class="font-num text-sm font-bold text-[#0ECB81]">—</div>
+          <div id="pfBestPct" class="font-num text-[10px] text-txtmut">—</div>
+        </div>
+        <div class="ex-card rounded-2xl p-3 space-y-1 border border-line/60">
+          <div class="flex items-center gap-1.5 text-[10px] text-txtmut">
+            <i data-lucide="arrow-down-right" class="h-3.5 w-3.5 text-[#F6465D]"></i>
+            <span>الأضعف أداءً</span>
+          </div>
+          <div id="pfWorstAsset" class="font-num text-sm font-bold text-[#F6465D]">—</div>
+          <div id="pfWorstPct" class="font-num text-[10px] text-txtmut">—</div>
+        </div>
+        <div class="ex-card rounded-2xl p-3 space-y-1 border border-line/60">
+          <div class="flex items-center gap-1.5 text-[10px] text-txtmut">
+            <i data-lucide="shield-check" class="h-3.5 w-3.5 text-sky-400"></i>
+            <span>درجة التنوع</span>
+          </div>
+          <div id="pfDivScore" class="font-num text-sm font-bold text-sky-400">—</div>
+          <div id="pfDivLabel" class="text-[10px] text-txtmut">أضف أصولاً</div>
+        </div>
+        <div class="ex-card rounded-2xl p-3 space-y-1 border border-line/60">
+          <div class="flex items-center gap-1.5 text-[10px] text-txtmut">
+            <i data-lucide="percent" class="h-3.5 w-3.5 text-amber-400"></i>
+            <span>العائد المرجّح (ROI)</span>
+          </div>
+          <div id="pfWeightedRoi" class="font-num text-sm font-bold text-amber-400">0.00%</div>
+          <div class="text-[10px] text-txtmut">إجمالي حقيقي</div>
+        </div>
       </div>
 
       <div class="grid gap-4 lg:grid-cols-12">
@@ -1293,6 +1358,24 @@
             </div>
           </div>
           <div id="pfAllocLegend" class="flex flex-wrap gap-2 text-[11px]"></div>
+        </div>
+      </div>
+
+      <!-- Cost vs Live Value Real-Data Bar Chart (v70) -->
+      <div id="exPfBarCard" class="ex-card rounded-3xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="bar-chart-3" class="h-4 w-4 text-sky-400"></i>
+            <h3 class="text-sm font-bold text-txtmain">التكلفة مقابل القيمة الحية</h3>
+          </div>
+          <span class="text-[10px] font-num text-[#848E9C]">USD • Real-Time</span>
+        </div>
+        <div class="relative h-[200px] sm:h-[220px]">
+          <canvas id="portfolioBarChart"></canvas>
+          <div id="pfEmptyBar" class="absolute inset-0 flex flex-col items-center justify-center text-center text-xs text-txtmut pointer-events-none">
+            <i data-lucide="bar-chart-2" class="h-7 w-7 mb-1.5 opacity-40"></i>
+            <span>أضف أصلاً لمقارنة تكلفة الشراء بالقيمة الحيّة</span>
+          </div>
         </div>
       </div>
 
@@ -4976,6 +5059,173 @@
       setInterval(fetchRealSparklines, 180000);
       // Re-render once right after helper attaches so initial paint includes sparklines immediately
       if (typeof renderOverview === 'function') setTimeout(() => renderOverview(), 50);
+    })();
+
+  
+    // === v70 REAL-DATA PORTFOLIO ANALYTICS ENGINE ===
+    (function initV70LivePortfolio() {
+      let pfBarChartInst = null;
+
+      window.renderPortfolioBarChart = function renderPortfolioBarChart() {
+        const canvas = document.getElementById('portfolioBarChart');
+        const emptyEl = document.getElementById('pfEmptyBar');
+        if (!canvas || typeof Chart === 'undefined' || typeof computePortfolioSummary !== 'function') return;
+
+        const { items } = computePortfolioSummary();
+        if (!items || !items.length) {
+          if (pfBarChartInst) { pfBarChartInst.destroy(); pfBarChartInst = null; }
+          emptyEl?.classList.remove('hidden');
+          return;
+        }
+        emptyEl?.classList.add('hidden');
+
+        const labels = items.map(it => it.asset?.id || it.symbol || '?');
+        const costs = items.map(it => Number(it.cost || 0));
+        const liveVals = items.map(it => Number(it.value || 0));
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        const tickCol = isLight ? '#475569' : '#94A3B8';
+        const gridCol = isLight ? 'rgba(15,23,42,0.06)' : 'rgba(148,163,184,0.08)';
+
+        if (pfBarChartInst) {
+          pfBarChartInst.data.labels = labels;
+          pfBarChartInst.data.datasets[0].data = costs;
+          pfBarChartInst.data.datasets[1].data = liveVals;
+          pfBarChartInst.update('none');
+          return;
+        }
+
+        pfBarChartInst = new Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'التكلفة ($)',
+                data: costs,
+                backgroundColor: 'rgba(148, 163, 184, 0.45)',
+                borderRadius: 6,
+                barPercentage: 0.72
+              },
+              {
+                label: 'القيمة الحية ($)',
+                data: liveVals,
+                backgroundColor: '#3B9EFF',
+                borderRadius: 6,
+                barPercentage: 0.72
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: true,
+                position: 'top',
+                labels: { color: tickCol, font: { size: 11, weight: 'bold' }, boxWidth: 10, boxHeight: 10 }
+              }
+            },
+            scales: {
+              x: { ticks: { color: tickCol, font: { size: 10.5 } }, grid: { display: false } },
+              y: { ticks: { color: tickCol, font: { size: 10 } }, grid: { color: gridCol } }
+            }
+          }
+        });
+      };
+
+      const stampSync = () => {
+        const el = document.getElementById('pfLastSyncBadge');
+        if (el) el.textContent = `تحديث ${new Date().toTimeString().slice(0, 8)}`;
+      };
+
+      document.getElementById('pfLiveSyncBtn')?.addEventListener('click', async () => {
+        const btn = document.getElementById('pfLiveSyncBtn');
+        if (btn) btn.disabled = true;
+        try {
+          if (typeof fetchAllLive === 'function') await fetchAllLive();
+          if (typeof renderPortfolio === 'function') renderPortfolio();
+          window.renderPortfolioBarChart();
+          stampSync();
+          if (typeof toast === 'function') toast('تم تحديث أسعار المحفظة الحيّة', 'ok');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      });
+
+      // Keep portfolio KPIs, Donut, Allocation Bar & Cost-vs-Value Bar Chart live every 4s while visible
+      setInterval(() => {
+        const pfTab = document.getElementById('tab-portfolio');
+        if (!pfTab || pfTab.classList.contains('hidden')) return;
+        if (typeof renderPortfolio === 'function') renderPortfolio();
+        window.renderPortfolioBarChart();
+        stampSync();
+      }, 4000);
+
+      // Initial sync
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => { window.renderPortfolioBarChart(); stampSync(); }, 600);
+    })();
+
+  
+    // === v71 INSTITUTIONAL PORTFOLIO PRO METRICS ===
+    (function initV71PfPro() {
+      window.renderPortfolioProMetrics = function renderPortfolioProMetrics() {
+        if (typeof computePortfolioSummary !== 'function') return;
+        const { items, totalVal, totalCost, netPct } = computePortfolioSummary();
+        const bestA = document.getElementById('pfBestAsset');
+        const bestP = document.getElementById('pfBestPct');
+        const worstA = document.getElementById('pfWorstAsset');
+        const worstP = document.getElementById('pfWorstPct');
+        const divS = document.getElementById('pfDivScore');
+        const divL = document.getElementById('pfDivLabel');
+        const roiEl = document.getElementById('pfWeightedRoi');
+
+        if (!items || !items.length || totalVal <= 0) {
+          if (bestA) bestA.textContent = '—';
+          if (bestP) bestP.textContent = 'لا توجد أصول';
+          if (worstA) worstA.textContent = '—';
+          if (worstP) worstP.textContent = 'لا توجد أصول';
+          if (divS) divS.textContent = '—';
+          if (divL) divL.textContent = 'أضف أصولاً';
+          if (roiEl) { roiEl.textContent = '0.00%'; roiEl.className = 'font-num text-sm font-bold text-txtmut'; }
+          return;
+        }
+
+        // Real ROI% per holding
+        const ranked = items.map(it => {
+          const cost = Number(it.cost || 0);
+          const val = Number(it.value || 0);
+          const pct = cost > 0 ? ((val - cost) / cost) * 100 : 0;
+          return { id: it.asset?.id || it.symbol || '?', val, pct };
+        }).sort((a, b) => b.pct - a.pct);
+
+        const best = ranked[0];
+        const worst = ranked[ranked.length - 1];
+        if (bestA) bestA.textContent = best.id;
+        if (bestP) bestP.textContent = `${best.pct >= 0 ? '+' : ''}${best.pct.toFixed(2)}%`;
+        if (worstA) worstA.textContent = worst.id;
+        if (worstP) worstP.textContent = `${worst.pct >= 0 ? '+' : ''}${worst.pct.toFixed(2)}%`;
+
+        // Real HHI Diversification Score (0 to 100, higher = more diversified)
+        const hhi = ranked.reduce((s, r) => s + Math.pow(r.val / totalVal, 2), 0);
+        const divScore = Math.max(0, Math.min(100, Math.round((1 - hhi) * 100)));
+        if (divS) divS.textContent = `${divScore}/100`;
+        if (divL) divL.textContent = divScore >= 65 ? 'تنوع ممتاز' : divScore >= 35 ? 'تنوع جيد' : ranked.length === 1 ? 'أصل واحد' : 'تركّز عالٍ';
+
+        // Weighted ROI
+        const roi = Number.isFinite(netPct) ? netPct : (totalCost > 0 ? ((totalVal - totalCost) / totalCost) * 100 : 0);
+        if (roiEl) {
+          roiEl.textContent = `${roi >= 0 ? '+' : ''}${roi.toFixed(2)}%`;
+          roiEl.className = `font-num text-sm font-bold ${roi >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]'}`;
+        }
+      };
+
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => window.renderPortfolioProMetrics(), 650);
+      setInterval(() => {
+        const pfTab = document.getElementById('tab-portfolio');
+        if (pfTab && !pfTab.classList.contains('hidden')) window.renderPortfolioProMetrics();
+      }, 4000);
     })();
 
   </script>
