@@ -1751,7 +1751,7 @@
                 <h2 class="text-sm font-extrabold text-txtmain">منصة EXCORA للتداول</h2>
                 <span class="rounded-full bg-amber-500/15 border border-amber-400/35 px-2 py-0.5 text-[9.5px] font-bold text-amber-400">حساب تجريبي</span>
               </div>
-              <div class="text-[10px] text-txtmut">تنفيذ محاكاة بأسعار السوق الفعلية · هامش ورافعة حتى 100x</div>
+              <div class="text-[10px] text-txtmut">حساب تجريبي بأسعار السوق الفعلية · أو اربطه بخادمك المستقل</div>
             </div>
           </div>
           <div class="flex items-center gap-1.5">
@@ -3367,7 +3367,7 @@
       if (source !== 'live') {
         lwChartPulseTimer = setInterval(() => {
           if (state.tab !== 'charts' || lwActiveAssetId !== asset.id || !lwLastBar) return;
-          const pctStep = (Math.random() - 0.495) * 0.0014;
+          return; // v85: zero fake/random candle movement allowed
           const dec = lwLastBar.close < 10 ? 4 : 2;
           const next = parseFloat((lwLastBar.close * (1 + pctStep)).toFixed(dec));
           if (next > 0) updateActiveChartBar(next);
@@ -3898,7 +3898,7 @@
       if (tag) {
         tag.innerHTML = source === 'live'
           ? `<span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400 live-pulse"></span>${state.lang === 'ar' ? 'شموع سوق حية • متحركة' : 'Live Market Candles'}</span>`
-          : `<span class="inline-flex items-center gap-1.5 text-amber-400 font-semibold"><span class="h-1.5 w-1.5 rounded-full bg-amber-400 live-pulse"></span>${state.lang === 'ar' ? 'سلسلة مرجعية (محاكاة حركة)' : 'Reference (Live Preview)'}</span>`;
+          : `<span class="inline-flex items-center gap-1.5 text-amber-400 font-semibold"><span class="h-1.5 w-1.5 rounded-full bg-amber-400 live-pulse"></span>${state.lang === 'ar' ? 'بيانات حقيقية · TradingView' : 'Real Data · TradingView'}</span>`;
       }
 
       const isLight = state.theme === 'light';
