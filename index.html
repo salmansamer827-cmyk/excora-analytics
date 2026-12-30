@@ -1596,6 +1596,109 @@
       color: #0369A1;
     }
 
+  
+    /* === v101 TOP TIMEFRAMES BAR + LEFT INDICATORS/TREND RAIL === */
+    #exTvTopTfBar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      background: #131722;
+      border-top: 1px solid #2A2E39;
+      border-bottom: 1px solid #2A2E39;
+      overflow-x: auto;
+      scrollbar-width: none;
+      direction: ltr;
+      flex-wrap: nowrap;
+    }
+    #exTvTopTfBar::-webkit-scrollbar { display: none; }
+    html.light #exTvTopTfBar {
+      background: #FFFFFF;
+      border-color: #E0E3EB;
+    }
+    .ex-toptf-btn {
+      flex-shrink: 0;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #9AA0A6;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all .14s ease;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ex-toptf-btn:hover {
+      color: #EAECEF;
+      background: rgba(42,46,57,0.6);
+    }
+    .ex-toptf-btn.is-active {
+      color: #FFFFFF;
+      background: #2962FF;
+      border-color: #4C7EFF;
+    }
+    html.light .ex-toptf-btn { color: #64748B; }
+    html.light .ex-toptf-btn:hover { color: #0F172A; background: #F1F5F9; }
+    html.light .ex-toptf-btn.is-active { color: #FFFFFF; background: #2962FF; }
+
+    /* Make left rail cleanly scrollable to fit Drawing + Trendlines + Indicators + Zoom */
+    #exTvSideRail {
+      width: 42px !important;
+      flex: 0 0 42px !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      scrollbar-width: none;
+      padding: 6px 0 10px !important;
+    }
+    #exTvSideRail::-webkit-scrollbar { display: none; }
+    .ex-rail-ind-btn {
+      width: 32px;
+      height: 24px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: #9AA0A6;
+      background: rgba(42,46,57,0.38);
+      border: 1px solid rgba(148,163,184,0.12);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all .14s ease;
+    }
+    .ex-rail-ind-btn:hover {
+      color: #FFFFFF;
+      border-color: rgba(41,98,255,0.55);
+      background: rgba(41,98,255,0.22);
+    }
+    .ex-rail-ind-btn.is-active {
+      color: #38BDF8;
+      border-color: #38BDF8;
+      background: rgba(14,165,233,0.22);
+    }
+    html.light .ex-rail-ind-btn {
+      background: #F1F5F9;
+      color: #475569;
+      border-color: rgba(15,23,42,0.1);
+    }
+    html.light .ex-rail-ind-btn.is-active {
+      background: #E0F2FE;
+      color: #0284C7;
+      border-color: #0284C7;
+    }
+    .ex-rail-mini-lbl {
+      font-size: 7.5px;
+      font-weight: 800;
+      color: #64748B;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -2005,6 +2108,23 @@
         </div>
 
         <!-- 5. Pure Edge-to-Edge Binance Flat Chart Canvas -->
+        <div id="exTvTopTfBar" dir="ltr" aria-label="الفريمات الزمنية">
+          <button type="button" data-toptf="1m" class="ex-toptf-btn font-num">1m</button>
+          <button type="button" data-toptf="3m" class="ex-toptf-btn font-num">3m</button>
+          <button type="button" data-toptf="5m" class="ex-toptf-btn font-num">5m</button>
+          <button type="button" data-toptf="15m" class="ex-toptf-btn font-num">15m</button>
+          <button type="button" data-toptf="30m" class="ex-toptf-btn font-num">30m</button>
+          <button type="button" data-toptf="1h" class="ex-toptf-btn font-num">1h</button>
+          <button type="button" data-toptf="2h" class="ex-toptf-btn font-num">2h</button>
+          <button type="button" data-toptf="4h" class="ex-toptf-btn font-num">4h</button>
+          <button type="button" data-toptf="6h" class="ex-toptf-btn font-num">6h</button>
+          <button type="button" data-toptf="8h" class="ex-toptf-btn font-num">8h</button>
+          <button type="button" data-toptf="12h" class="ex-toptf-btn font-num">12h</button>
+          <button type="button" data-toptf="1d" class="ex-toptf-btn font-num">1d</button>
+          <button type="button" data-toptf="3d" class="ex-toptf-btn font-num">3d</button>
+          <button type="button" data-toptf="1w" class="ex-toptf-btn font-num">1w</button>
+          <button type="button" data-toptf="1M" class="ex-toptf-btn font-num">1M</button>
+        </div>
         <div id="exChartCanvasWrap" class="relative w-full h-[560px] sm:h-[660px] overflow-hidden bg-[#131722] transition-all duration-300">
           <div dir="ltr" class="flex w-full h-full">
             <aside id="exTvSideRail" aria-label="أدوات الرسم">
@@ -2037,6 +2157,17 @@
               <button type="button" id="railClearBtn" class="ex-rail-btn" title="مسح جميع الرسومات والفيبوناتشي">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F23645" stroke-width="1.8"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
               </button>
+            <div class="rail-sep"></div>
+              <span class="ex-rail-mini-lbl">IND</span>
+              <button type="button" id="railFxBtn" class="ex-rail-ind-btn" title="جميع المؤشرات (fx)">fx</button>
+              <button type="button" data-rail-qind="showEma9" class="ex-rail-ind-btn" title="EMA 9">E9</button>
+              <button type="button" data-rail-qind="showEma21" class="ex-rail-ind-btn" title="EMA 21">E21</button>
+              <button type="button" data-rail-qind="showSma50" class="ex-rail-ind-btn" title="SMA 50">S50</button>
+              <button type="button" data-rail-qind="showBB" class="ex-rail-ind-btn" title="Bollinger Bands">BB</button>
+              <button type="button" data-rail-qind="showVol" class="ex-rail-ind-btn" title="Volume">VOL</button>
+              <button type="button" data-rail-qind="showTrendline" class="ex-rail-ind-btn" title="خط ترند تلقائي">TR</button>
+              <button type="button" data-rail-qind="showSR" class="ex-rail-ind-btn" title="دعم ومقاومة">S/R</button>
+              <button type="button" data-rail-qind="showHL" class="ex-rail-ind-btn" title="أعلى/أدنى">H/L</button>
             </aside>
             <div class="relative flex-1 min-w-0 h-full">
               <div id="exNativeHudBadge" class="font-num">
@@ -9435,6 +9566,85 @@
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV100);
     else initV100();
+  })();
+  </script>
+
+
+  <script id="exV101TopTfAndLeftRailScript">
+  (function () {
+    function syncTopTf() {
+      const activeSrc = Array.from(document.querySelectorAll('[data-tf]')).find(b =>
+        b.classList.contains('is-active') ||
+        b.classList.contains('active') ||
+        b.classList.contains('bn-tf-active') ||
+        b.className.includes('bg-[#2B3139]') ||
+        b.className.includes('text-[#F0B90B]') ||
+        b.getAttribute('aria-pressed') === 'true'
+      );
+      const tfVal = activeSrc ? activeSrc.getAttribute('data-tf') : '1h';
+      document.querySelectorAll('[data-toptf]').forEach(btn => {
+        const on = btn.getAttribute('data-toptf') === tfVal;
+        btn.classList.toggle('is-active', on);
+      });
+    }
+
+    function syncRailInds() {
+      document.querySelectorAll('[data-rail-qind]').forEach(btn => {
+        const key = btn.getAttribute('data-rail-qind');
+        const src = document.querySelector(`[data-qind="${key}"]`);
+        if (!src) return;
+        const on = src.classList.contains('is-active') ||
+                   src.classList.contains('active') ||
+                   src.classList.contains('bn-ind-active') ||
+                   src.getAttribute('aria-pressed') === 'true';
+        btn.classList.toggle('is-active', on);
+      });
+    }
+
+    function initV101() {
+      // Top Timeframes bar proxies to real [data-tf] buttons
+      document.querySelectorAll('[data-toptf]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tf = btn.getAttribute('data-toptf');
+          const src = document.querySelector(`[data-tf="${tf}"]`);
+          if (src) src.click();
+          document.querySelectorAll('[data-toptf]').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          setTimeout(syncTopTf, 120);
+        });
+      });
+
+      // Left Rail fx button opens full indicators drawer
+      const railFx = document.getElementById('railFxBtn');
+      if (railFx) {
+        railFx.addEventListener('click', () => {
+          const fx = document.getElementById('openIndicatorsBtn');
+          if (fx) fx.click();
+        });
+      }
+
+      // Left Rail indicator buttons proxy to real [data-qind] buttons
+      document.querySelectorAll('[data-rail-qind]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-rail-qind');
+          const src = document.querySelector(`[data-qind="${key}"]`);
+          if (src) src.click();
+          setTimeout(syncRailInds, 80);
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest && (e.target.closest('[data-tf]') || e.target.closest('[data-qind]'))) {
+          setTimeout(() => { syncTopTf(); syncRailInds(); }, 100);
+        }
+      });
+
+      setTimeout(() => { syncTopTf(); syncRailInds(); }, 450);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV101);
+    else initV101();
   })();
   </script>
 
