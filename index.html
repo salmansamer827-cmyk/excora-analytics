@@ -947,6 +947,72 @@
       padding: 4px 8px !important;
       white-space: nowrap !important;
     }
+
+    /* === v83 EXACT BINANCE MOBILE #181A20 FLAT PRO CHART === */
+    #exBinanceChartTerminal {
+      border-radius: 14px !important;
+      background: #181A20 !important;
+      border: 1px solid #2B3139 !important;
+      box-shadow: none !important;
+    }
+    html.light #exBinanceChartTerminal {
+      background: #FFFFFF !important;
+      border: 1px solid #EAECEF !important;
+      box-shadow: none !important;
+    }
+    #exBinanceChartTerminal .bn-tf-active {
+      color: #EAECEF !important;
+      font-weight: 800 !important;
+      position: relative;
+      background: transparent !important;
+    }
+    #exBinanceChartTerminal .bn-tf-active::after {
+      content: '';
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 0;
+      height: 2.5px;
+      border-radius: 2px;
+      background: #F0B90B;
+    }
+    html.light #exBinanceChartTerminal .bn-tf-active {
+      color: #1E2329 !important;
+    }
+    #exBinanceChartTerminal .bn-ind-on,
+    #exBinanceChartTerminal .bn-flat-ind.active,
+    #exBinanceChartTerminal .bn-flat-ind.is-on {
+      color: #F0B90B !important;
+      font-weight: 800 !important;
+    }
+    #exBinanceChartTerminal #chartTypeCandleBtn.bg-exblue,
+    #exBinanceChartTerminal #chartTypeAreaBtn.bg-exblue,
+    #exBinanceChartTerminal #chartTypeLineBtn.bg-exblue {
+      background: #2B3139 !important;
+      color: #F0B90B !important;
+    }
+    #exBinanceChartTerminal #exChartCanvasWrap {
+      background: #181A20 !important;
+    }
+    html.light #exBinanceChartTerminal #exChartCanvasWrap {
+      background: #FFFFFF !important;
+    }
+    #exBinanceChartTerminal #chQuickBuyBtn {
+      background: #0ECB81 !important;
+      color: #FFFFFF !important;
+      border-radius: 8px !important;
+      box-shadow: none !important;
+    }
+    #exBinanceChartTerminal #chQuickSellBtn {
+      background: #F6465D !important;
+      color: #FFFFFF !important;
+      border-radius: 8px !important;
+      box-shadow: none !important;
+    }
+    #exBinanceChartTerminal .bn-watermark {
+      color: #EAECEF !important;
+      opacity: 0.035 !important;
+    }
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1309,6 +1375,7 @@
             <button id="fitChartBtn" type="button" class="h-6 w-6 rounded-md bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center text-[#848E9C] hover:text-[#EAECEF] shrink-0" title="ملاءمة العرض" aria-label="Fit chart">
               <i data-lucide="scan" class="h-3.5 w-3.5"></i>
             </button>
+            <button id="chDrawToggleBtn" type="button" class="h-6 px-2 rounded-md bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-400 font-bold text-[9.5px] leading-none flex items-center gap-1 whitespace-nowrap" title="أدوات الرسم التفاعلية">✎ أدوات</button>
             <button id="snapChartBtn" type="button" class="h-6 w-6 rounded-md bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center text-[#848E9C] hover:text-[#EAECEF] shrink-0" title="حفظ صورة للشارت" aria-label="Screenshot chart">
               <i data-lucide="camera" class="h-3.5 w-3.5"></i>
             </button>
@@ -1321,10 +1388,26 @@
           <span id="exChartAxisCountdown" class="shrink-0 font-num font-semibold text-sky-400 text-[10px] ps-2">--:--</span>
         </div>
 
+        <!-- 4b. Pro Drawing Toolbar (v82, collapsible) -->
+        <div id="chDrawBar" class="hidden flex items-center justify-between gap-1.5 px-3 py-1.5 bg-[#121826]/95 border-b border-sky-400/20 overflow-x-auto no-scrollbar text-[10.5px]">
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-ch-tool="none" class="ch-tool-btn rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-400 px-2.5 py-1 font-bold transition">تحريك</button>
+            <button type="button" data-ch-tool="hline" class="ch-tool-btn rounded-lg bg-white/[0.05] border border-white/10 text-[#EAECEF] px-2.5 py-1 font-bold hover:border-amber-400/40 transition">─ خط أفقي</button>
+            <button type="button" data-ch-tool="zone" class="ch-tool-btn rounded-lg bg-white/[0.05] border border-white/10 text-[#EAECEF] px-2.5 py-1 font-bold hover:border-emerald-400/40 transition">▤ نطاق</button>
+            <button type="button" data-ch-tool="trend" class="ch-tool-btn rounded-lg bg-white/[0.05] border border-white/10 text-[#EAECEF] px-2.5 py-1 font-bold hover:border-sky-400/40 transition">╱ اتجاه</button>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="chDrawHint" class="text-[9.5px] text-[#848E9C] hidden sm:inline">اضغط على الشارت للرسم</span>
+            <span id="chDrawCount" class="font-num text-[9.5px] text-amber-400 font-bold">0</span>
+            <button id="chClearDrawsBtn" type="button" class="rounded-lg bg-[#F6465D]/15 hover:bg-[#F6465D]/25 border border-[#F6465D]/30 text-[#F6465D] px-2 py-1 text-[10px] font-bold transition">مسح</button>
+          </div>
+        </div>
+
         <!-- 5. Pure Edge-to-Edge Binance Flat Chart Canvas -->
         <div id="exChartCanvasWrap" class="relative w-full h-[400px] sm:h-[490px] overflow-hidden bg-[#181A20] transition-all duration-300">
           <div id="excoraChartContainer" class="w-full h-full"></div>
           <div class="bn-watermark font-brand">EXCORA</div>
+          <div id="chDeltaPill" class="hidden absolute top-2.5 left-2.5 z-10 pointer-events-none rounded-lg bg-[#141B29]/90 border border-white/15 px-2.5 py-1 font-num text-[10px] font-bold backdrop-blur-md shadow-lg"></div>
           <!-- Binance-style floating bottom-start expand button -->
           <button id="chJumpLatestBtn" type="button" class="absolute bottom-8 left-11 z-10 h-7 px-2 rounded-lg bg-[#1E2532]/90 hover:bg-[#293244] border border-white/15 text-[10px] font-bold text-sky-400 backdrop-blur-sm transition" title="الانتقال إلى آخر شمعة">⇥ الآن</button>
           <button id="expandChartBtn" type="button" class="absolute bottom-8 left-2.5 z-10 h-7 w-7 rounded-lg bg-[#1E2532]/90 hover:bg-[#293244] border border-white/15 flex items-center justify-center text-[#EAECEF] backdrop-blur-sm transition" title="توسيع الشارت" aria-label="Expand chart">
@@ -1355,7 +1438,29 @@
           <div class="ex-perf-cell">
             <span class="text-[9.5px] text-[#848E9C]">7 شموع</span>
             <span id="exPerf7" class="font-num font-bold text-[#EAECEF] mt-0.5 tabular-nums">—</span>
+          
+        <!-- 7. One-Tap Chart-to-Broker Quick Order Bar (v82) -->
+        <div class="px-3 py-2 border-t border-white/[0.07] bg-black/25 space-y-1.5">
+          <div class="flex items-center justify-between gap-2 text-[9.5px] font-num">
+            <span class="text-[#0ECB81] font-bold">زخم الصعود <b id="chBullPct">—</b></span>
+            <span class="text-[#848E9C] font-sans">تنفيذ سريع عبر EXCORA Broker</span>
+            <span class="text-[#F6465D] font-bold">هبوط <b id="chBearPct">—</b></span>
           </div>
+          <div class="h-1 w-full rounded-full bg-[#F6465D]/35 overflow-hidden">
+            <div id="chMomentumBar" class="h-full bg-[#0ECB81] transition-all duration-500" style="width:50%"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button id="chQuickSellBtn" type="button" class="rounded-xl bg-gradient-to-r from-[#F6465D] to-[#cf2c43] hover:opacity-95 py-2 px-3 flex items-center justify-between text-white font-bold text-xs shadow-md transition active:scale-[0.98]">
+              <span>بيع · Short</span>
+              <span id="chQuickBidVal" class="font-num text-[10.5px] opacity-90 tabular-nums">—</span>
+            </button>
+            <button id="chQuickBuyBtn" type="button" class="rounded-xl bg-gradient-to-r from-[#0ECB81] to-[#0aa568] hover:opacity-95 py-2 px-3 flex items-center justify-between text-[#04140d] font-extrabold text-xs shadow-md transition active:scale-[0.98]">
+              <span>شراء · Long</span>
+              <span id="chQuickAskVal" class="font-num text-[10.5px] opacity-90 tabular-nums">—</span>
+            </button>
+          </div>
+        </div>
+</div>
           <div class="ex-perf-cell">
             <span class="text-[9.5px] text-[#848E9C]">30 شمعة</span>
             <span id="exPerf30" class="font-num font-bold text-[#EAECEF] mt-0.5 tabular-nums">—</span>
@@ -3800,16 +3905,16 @@
         width: host.clientWidth || 320,
         height: host.clientHeight || 380,
         layout: {
-          background: { type: 'solid', color: 'transparent' },
-          textColor: isLight ? '#475569' : '#848E9C',
+          background: { type: 'solid', color: isLight ? '#FFFFFF' : '#181A20' },
+          textColor: isLight ? '#707A8A' : '#848E9C',
           fontFamily: 'Inter, IBM Plex Sans Arabic, sans-serif',
-          fontSize: 11
+          fontSize: 10.5
         },
         grid: {
-          vertLines: { color: isLight ? 'rgba(15,23,42,0.05)' : '#2B3139' },
-          horzLines: { color: isLight ? 'rgba(15,23,42,0.05)' : '#2B3139' }
+          vertLines: { color: isLight ? 'rgba(234,236,239,0.8)' : 'rgba(43,49,57,0.52)' },
+          horzLines: { color: isLight ? 'rgba(234,236,239,0.8)' : 'rgba(43,49,57,0.52)' }
         },
-        rightPriceScale: { borderColor: isLight ? 'rgba(15,23,42,0.08)' : 'rgba(148,163,184,0.10)', scaleMargins: { top: 0.14, bottom: 0.22 } },
+        rightPriceScale: { borderColor: isLight ? '#EAECEF' : '#2B3139', scaleMargins: { top: 0.14, bottom: 0.22 } },
         timeScale: { borderColor: isLight ? 'rgba(15,23,42,0.12)' : 'rgba(148,163,184,0.14)', timeVisible: true, secondsVisible: false },
         crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
         attributionLogo: false
@@ -3827,7 +3932,7 @@
           lineWidth: 2,
           priceFormat: pf
         });
-        lwMainSeries.setData(candles.map(c => ({ time: c.time, value: c.close })));
+        window.__exLastCandles = candles; lwMainSeries.setData(candles.map(c => ({ time: c.time, value: c.close })));
       } else if (state.chartType === 'line') {
         lwMainSeries = lwChart.addLineSeries({
           color: '#38BDF8',
@@ -6915,6 +7020,217 @@
         }, 4000);
       }
       if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+
+  <script>
+    // === v82 EXCORA PRO CHART DRAWINGS, DELTA % & QUICK BROKER EXECUTION ===
+    (function initV82ProChart() {
+      const DRAW_KEY = 'excora_chart_drawings_v82';
+      let drawTool = 'none';
+      let trendFirstPt = null;
+      let activePriceLines = [];
+      let activeTrendSeries = [];
+      let hookChartRef = null;
+      let lastDrawnAsset = null;
+
+      const $ = id => document.getElementById(id);
+
+      const loadAllDraws = () => {
+        try { return JSON.parse(localStorage.getItem(DRAW_KEY) || '{}') || {}; } catch { return {}; }
+      };
+      const saveAllDraws = (obj) => {
+        try { localStorage.setItem(DRAW_KEY, JSON.stringify(obj)); } catch {}
+      };
+      const getAssetDraws = () => {
+        const all = loadAllDraws();
+        const id = state?.assetId || 'BTC';
+        return Array.isArray(all[id]) ? all[id] : [];
+      };
+      const setAssetDraws = (arr) => {
+        const all = loadAllDraws();
+        all[state?.assetId || 'BTC'] = arr;
+        saveAllDraws(all);
+        if ($('chDrawCount')) $('chDrawCount').textContent = arr.length;
+      };
+
+      const clearRenderedDraws = () => {
+        activePriceLines.forEach(pl => { try { lwMainSeries?.removePriceLine(pl); } catch {} });
+        activePriceLines = [];
+        activeTrendSeries.forEach(s => { try { lwChart?.removeSeries(s); } catch {} });
+        activeTrendSeries = [];
+      };
+
+      const renderDraws = () => {
+        if (!lwChart || !lwMainSeries) return;
+        clearRenderedDraws();
+        const arr = getAssetDraws();
+        if ($('chDrawCount')) $('chDrawCount').textContent = arr.length;
+        arr.forEach(d => {
+          if (d.type === 'hline' && Number.isFinite(d.price)) {
+            const pl = lwMainSeries.createPriceLine({
+              price: d.price,
+              color: '#F59E0B',
+              lineWidth: 1,
+              lineStyle: 2,
+              axisLabelVisible: true,
+              title: 'مستوى'
+            });
+            activePriceLines.push(pl);
+          } else if (d.type === 'zone' && Number.isFinite(d.price)) {
+            const half = d.price * 0.004;
+            [d.price - half, d.price + half].forEach(p => {
+              const pl = lwMainSeries.createPriceLine({
+                price: p,
+                color: '#10B981',
+                lineWidth: 1,
+                lineStyle: 1,
+                axisLabelVisible: false,
+                title: ''
+              });
+              activePriceLines.push(pl);
+            });
+          } else if (d.type === 'trend' && d.p1 && d.p2) {
+            try {
+              const pts = [d.p1, d.p2].sort((a, b) => a.time - b.time);
+              if (pts[0].time === pts[1].time) return;
+              const ls = lwChart.addLineSeries({
+                color: '#51AAFA',
+                lineWidth: 2,
+                lineStyle: 0,
+                priceLineVisible: false,
+                lastValueVisible: false,
+                crosshairMarkerVisible: false
+              });
+              ls.setData([{ time: pts[0].time, value: pts[0].price }, { time: pts[1].time, value: pts[1].price }]);
+              activeTrendSeries.push(ls);
+            } catch {}
+          }
+        });
+      };
+
+      const attachChartHooks = () => {
+        if (!lwChart || !lwMainSeries || lwChart === hookChartRef) return;
+        hookChartRef = lwChart;
+        lastDrawnAsset = state?.assetId;
+
+        lwChart.subscribeClick((param) => {
+          if (drawTool === 'none' || !param || !param.point || !lwMainSeries) return;
+          const price = lwMainSeries.coordinateToPrice(param.point.y);
+          if (!Number.isFinite(price) || price <= 0) return;
+
+          if (drawTool === 'hline' || drawTool === 'zone') {
+            const arr = getAssetDraws();
+            arr.push({ type: drawTool, price });
+            setAssetDraws(arr);
+            renderDraws();
+            if (typeof toast === 'function') toast(drawTool === 'hline' ? 'تم رسم خط أفقي' : 'تم رسم نطاق دعم/مقاومة', 'ok');
+          } else if (drawTool === 'trend' && param.time) {
+            if (!trendFirstPt) {
+              trendFirstPt = { time: param.time, price };
+              if ($('chDrawHint')) $('chDrawHint').textContent = 'اختر النقطة الثانية لإنهاء الخط';
+            } else {
+              const arr = getAssetDraws();
+              arr.push({ type: 'trend', p1: trendFirstPt, p2: { time: param.time, price } });
+              trendFirstPt = null;
+              setAssetDraws(arr);
+              renderDraws();
+              if ($('chDrawHint')) $('chDrawHint').textContent = 'اضغط على الشارت للرسم';
+              if (typeof toast === 'function') toast('تم رسم خط الاتجاه', 'ok');
+            }
+          }
+        });
+
+        lwChart.subscribeCrosshairMove((param) => {
+          const pill = $('chDeltaPill');
+          if (!pill || !param || !param.point || !lwMainSeries || !lwLastBar) {
+            if (pill) pill.classList.add('hidden');
+            return;
+          }
+          const hp = lwMainSeries.coordinateToPrice(param.point.y);
+          const cur = Number(lwLastBar.close);
+          if (!Number.isFinite(hp) || !Number.isFinite(cur) || cur <= 0) {
+            pill.classList.add('hidden');
+            return;
+          }
+          const pct = ((hp - cur) / cur) * 100;
+          const pos = pct >= 0;
+          pill.className = `absolute top-2.5 left-2.5 z-10 pointer-events-none rounded-lg bg-[#141B29]/90 border px-2.5 py-1 font-num text-[10px] font-bold backdrop-blur-md shadow-lg ${pos ? 'border-[#0ECB81]/40 text-[#0ECB81]' : 'border-[#F6465D]/40 text-[#F6465D]'}`;
+          pill.textContent = `${pos ? '+' : ''}${pct.toFixed(2)}% (${hp < 10 ? hp.toFixed(4) : hp.toFixed(2)})`;
+        });
+
+        setTimeout(renderDraws, 120);
+      };
+
+      const syncQuickExecBar = () => {
+        const a = (Array.isArray(ASSETS) && ASSETS.find(x => x.id === state?.assetId)) || null;
+        if (a && a.price != null) {
+          const p = Number(a.price);
+          const half = p * 0.0001;
+          const fmt = v => v < 10 ? v.toFixed(4) : v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          if ($('chQuickBidVal')) $('chQuickBidVal').textContent = fmt(p - half);
+          if ($('chQuickAskVal')) $('chQuickAskVal').textContent = fmt(p + half);
+        }
+        // Compute real bullish vs bearish ratio from loaded candles if available
+        if (Array.isArray(window.__exLastCandles) && window.__exLastCandles.length) {
+          const cs = window.__exLastCandles.slice(-40);
+          const bulls = cs.filter(c => c.close >= c.open).length;
+          const bp = Math.round((bulls / cs.length) * 100);
+          if ($('chBullPct')) $('chBullPct').textContent = bp + '%';
+          if ($('chBearPct')) $('chBearPct').textContent = (100 - bp) + '%';
+          if ($('chMomentumBar')) $('chMomentumBar').style.width = bp + '%';
+        }
+      };
+
+      const jumpToBroker = (side) => {
+        if (typeof switchTab === 'function') switchTab('journal');
+        setTimeout(() => {
+          const picker = $('trdAssetPicker');
+          if (picker && state?.assetId) {
+            picker.value = state.assetId;
+            picker.dispatchEvent(new Event('change'));
+          }
+          if (side === 'Long') $('trdBuyTabBtn')?.click();
+          else $('trdSellTabBtn')?.click();
+          $('trdFillPriceBtn')?.click();
+        }, 120);
+      };
+
+      // Wire Drawing Toolbar
+      $('chDrawToggleBtn')?.addEventListener('click', () => {
+        $('chDrawBar')?.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.ch-tool-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          drawTool = btn.dataset.chTool;
+          trendFirstPt = null;
+          document.querySelectorAll('.ch-tool-btn').forEach(b => {
+            b.className = b === btn
+              ? 'ch-tool-btn rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-400 px-2.5 py-1 font-bold transition'
+              : 'ch-tool-btn rounded-lg bg-white/[0.05] border border-white/10 text-[#EAECEF] px-2.5 py-1 font-bold transition';
+          });
+          if ($('chDrawHint')) {
+            $('chDrawHint').textContent = drawTool === 'none' ? 'وضع التحريك' : drawTool === 'trend' ? 'اختر النقطة الأولى للخط' : 'اضغط على الشارت للرسم';
+          }
+        });
+      });
+      $('chClearDrawsBtn')?.addEventListener('click', () => {
+        setAssetDraws([]);
+        clearRenderedDraws();
+        if (typeof toast === 'function') toast('تم مسح جميع رسومات هذا الأصل', 'ok');
+      });
+      $('chQuickBuyBtn')?.addEventListener('click', () => jumpToBroker('Long'));
+      $('chQuickSellBtn')?.addEventListener('click', () => jumpToBroker('Short'));
+
+      setInterval(() => {
+        attachChartHooks();
+        if (lastDrawnAsset !== state?.assetId && lwChart && lwMainSeries) {
+          lastDrawnAsset = state?.assetId;
+          renderDraws();
+        }
+        const ct = $('tab-charts');
+        if (ct && !ct.classList.contains('hidden')) syncQuickExecBar();
+      }, 900);
     })();
   </script>
 </body>
