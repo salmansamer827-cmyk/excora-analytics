@@ -1389,6 +1389,132 @@
       color: #FFFFFF !important;
     }
 
+  
+    /* === v99 TRADINGVIEW-POWER NATIVE PRO === */
+    #exTvProBar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 10px;
+      background: #131722;
+      border-bottom: 1px solid rgba(42,46,57,0.85);
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    html.light #exTvProBar {
+      background: #F8FAFC;
+      border-bottom-color: rgba(15,23,42,0.10);
+    }
+    .ex-tvp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #D1D4DC;
+      background: rgba(42,46,57,0.55);
+      border: 1px solid rgba(148,163,184,0.16);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .ex-tvp-btn:hover {
+      background: rgba(41,98,255,0.22);
+      border-color: rgba(41,98,255,0.55);
+      color: #FFFFFF;
+    }
+    html.light .ex-tvp-btn {
+      background: #FFFFFF;
+      color: #1E293B;
+      border-color: rgba(15,23,42,0.14);
+    }
+    #exTvLiveClockPill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #26A69A;
+      background: rgba(8,153,129,0.14);
+      border: 1px solid rgba(8,153,129,0.32);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    body.ex-tv-fullscreen {
+      overflow: hidden !important;
+    }
+    body.ex-tv-fullscreen header,
+    body.ex-tv-fullscreen nav.dock-nav,
+    body.ex-tv-fullscreen #exScrollTopBtn,
+    body.ex-tv-fullscreen #exSessionsBar,
+    body.ex-tv-fullscreen #exLiveTickerTape,
+    body.ex-tv-fullscreen #exMarketsExplorer,
+    body.ex-tv-fullscreen #exOrderBookCard {
+      display: none !important;
+    }
+    body.ex-tv-fullscreen #exBinanceChartTerminal {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 9500 !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      background: #131722 !important;
+      overflow-y: auto !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+    }
+    body.ex-tv-fullscreen #exChartCanvasWrap,
+    body.ex-tv-fullscreen #chartContainer,
+    body.ex-tv-fullscreen #tvChartContainer {
+      min-height: calc(100dvh - 205px) !important;
+    }
+    /* Quick Symbol Search Modal */
+    #exTvSymModal {
+      position: fixed;
+      inset: 0;
+      z-index: 9800;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 60px 14px 20px;
+      background: rgba(6,10,18,0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    #exTvSymModal.is-open { display: flex; }
+    .ex-sym-dialog {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 18px;
+      background: #131722;
+      border: 1px solid rgba(148,163,184,0.22);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+      overflow: hidden;
+    }
+    html.light .ex-sym-dialog {
+      background: #FFFFFF;
+      border-color: rgba(15,23,42,0.14);
+    }
+    .ex-sym-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(148,163,184,0.08);
+      color: #E2E8F0;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background .12s ease;
+    }
+    .ex-sym-item:hover { background: rgba(41,98,255,0.16); }
+    html.light .ex-sym-item { color: #0F172A; }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1684,6 +1810,24 @@
               <i data-lucide="star" class="h-4 w-4"></i>
             </button>
           </div>
+        </div>
+
+        <!-- v99 TradingView-Power Pro Action Bar -->
+        <div id="exTvProBar" dir="rtl">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <button id="exTvSymSearchBtn" type="button" class="ex-tvp-btn" title="بحث سريع عن رمز (Ctrl+K)">
+              <span>🔍</span><span>بحث رمز</span>
+            </button>
+            <button id="exTvSnapBtn" type="button" class="ex-tvp-btn" title="حفظ لقطة PNG للشارت">
+              <span>📸</span><span>لقطة PNG</span>
+            </button>
+            <button id="exTvFsBtn" type="button" class="ex-tvp-btn" title="ملء الشاشة بالكامل">
+              <span>⛶</span><span id="exTvFsLbl">ملء الشاشة</span>
+            </button>
+          </div>
+          <span id="exTvLiveClockPill" title="الوقت المتبقي لإغلاق الشمعة الحالية">
+            <span>⏱</span><span id="exTvCountdown">--:--</span>
+          </span>
         </div>
 
         <!-- 2. Exact Binance 2-Column Price + 4-Row Stats Split -->
@@ -8867,6 +9011,226 @@
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV98);
     else initV98();
+  })();
+  </script>
+
+
+  <!-- v99 TradingView-Style Symbol Quick Search Modal -->
+  <div id="exTvSymModal" role="dialog" aria-modal="true" aria-label="بحث عن رمز">
+    <div class="ex-sym-dialog">
+      <div class="flex items-center gap-2 p-3 border-b border-white/[0.08]">
+        <span class="text-sky-400">🔍</span>
+        <input id="exTvSymInput" type="text" placeholder="ابحث عن عملة، ذهب، سهم، مؤشر أو فوركس..." class="flex-1 bg-transparent text-xs font-bold text-txtmain outline-none" autocomplete="off" />
+        <button id="exTvSymClose" type="button" class="text-xs font-bold text-txtmut hover:text-txtmain px-2 py-1">✕</button>
+      </div>
+      <div id="exTvSymList" class="max-h-[55vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+
+  <script id="exV99TvProScript">
+  (function () {
+    const TF_SECONDS = {
+      '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800,
+      '1h': 3600, '2h': 7200, '4h': 14400, '6h': 21600, '8h': 28800,
+      '12h': 43200, '1d': 86400, '3d': 259200, '1w': 604800, '1M': 2592000
+    };
+    const CATALOG = [
+      { key: 'BTC', name: 'Bitcoin / USDT', cat: 'Crypto' },
+      { key: 'ETH', name: 'Ethereum / USDT', cat: 'Crypto' },
+      { key: 'SOL', name: 'Solana / USDT', cat: 'Crypto' },
+      { key: 'BNB', name: 'BNB / USDT', cat: 'Crypto' },
+      { key: 'XRP', name: 'Ripple / USDT', cat: 'Crypto' },
+      { key: 'XAU', name: 'Gold Spot (XAU/USD)', cat: 'Commodities' },
+      { key: 'XAG', name: 'Silver (XAG/USD)', cat: 'Commodities' },
+      { key: 'OIL', name: 'Crude Oil WTI', cat: 'Commodities' },
+      { key: 'EURUSD', name: 'EUR / USD', cat: 'Forex' },
+      { key: 'GBPUSD', name: 'GBP / USD', cat: 'Forex' },
+      { key: 'USDJPY', name: 'USD / JPY', cat: 'Forex' },
+      { key: 'SPX', name: 'S&P 500 Index', cat: 'Indices' },
+      { key: 'NDX', name: 'Nasdaq 100', cat: 'Indices' },
+      { key: 'AAPL', name: 'Apple Inc.', cat: 'Stocks' },
+      { key: 'NVDA', name: 'Nvidia Corp.', cat: 'Stocks' },
+      { key: 'TSLA', name: 'Tesla Inc.', cat: 'Stocks' }
+    ];
+
+    function toast(msg) {
+      let t = document.getElementById('exV95Toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'exV95Toast';
+        t.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(15,23,42,0.96);color:#F8FAFC;border:1px solid rgba(56,189,248,0.45);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,0.4);pointer-events:none;opacity:0;transition:opacity .2s ease;max-width:92vw;text-align:center;';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.opacity = '1';
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => { t.style.opacity = '0'; }, 2800);
+    }
+
+    function getActiveTf() {
+      const act = document.querySelector('[data-tf].is-active, [data-tf].active, [data-tf].bn-tf-active');
+      if (act) return act.getAttribute('data-tf') || '1h';
+      const byBg = Array.from(document.querySelectorAll('[data-tf]')).find(b =>
+        b.className.includes('bg-[#2B3139]') || b.className.includes('bg-exblue') || b.className.includes('text-[#F0B90B]')
+      );
+      return byBg ? (byBg.getAttribute('data-tf') || '1h') : '1h';
+    }
+
+    function tickCountdown() {
+      const el = document.getElementById('exTvCountdown');
+      if (!el) return;
+      const tf = getActiveTf();
+      const period = TF_SECONDS[tf] || 3600;
+      const nowSec = Math.floor(Date.now() / 1000);
+      const rem = period - (nowSec % period);
+      const h = Math.floor(rem / 3600);
+      const m = Math.floor((rem % 3600) / 60);
+      const s = rem % 60;
+      const pad = n => String(n).padStart(2, '0');
+      el.textContent = h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+    }
+
+    function exportSnapshotPng() {
+      const wrap = document.getElementById('exChartCanvasWrap') || document.getElementById('exBinanceChartTerminal');
+      if (!wrap) return;
+      const canvases = Array.from(wrap.querySelectorAll('canvas')).filter(c => c.width > 120 && c.height > 80);
+      if (!canvases.length) { toast('افتح الشارت أولاً لالتقاط صورة'); return; }
+      try {
+        const box = wrap.getBoundingClientRect();
+        const out = document.createElement('canvas');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        out.width = Math.max(600, Math.round(box.width * dpr));
+        out.height = Math.max(360, Math.round(box.height * dpr));
+        const ctx = out.getContext('2d');
+        ctx.fillStyle = document.documentElement.classList.contains('light') ? '#FFFFFF' : '#131722';
+        ctx.fillRect(0, 0, out.width, out.height);
+        canvases.forEach(c => {
+          const r = c.getBoundingClientRect();
+          ctx.drawImage(
+            c,
+            Math.round((r.left - box.left) * dpr),
+            Math.round((r.top - box.top) * dpr),
+            Math.round(r.width * dpr),
+            Math.round(r.height * dpr)
+          );
+        });
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.font = `bold ${Math.round(13 * dpr)}px system-ui, sans-serif`;
+        const symLbl = (document.getElementById('exChartSymLabel') || {}).textContent || 'EXCORA';
+        ctx.fillText(`EXCORA•  ${symLbl}  ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`, 14 * dpr, 24 * dpr);
+        const link = document.createElement('a');
+        link.download = `EXCORA_${symLbl.replace(/[^A-Z0-9]/gi, '_')}.png`;
+        link.href = out.toDataURL('image/png');
+        link.click();
+        toast('تم حفظ لقطة الشارت PNG ✓');
+      } catch (e) {
+        toast('تعذّر حفظ الصورة في هذا المتصفح');
+      }
+    }
+
+    function toggleFullscreen() {
+      const on = document.body.classList.toggle('ex-tv-fullscreen');
+      const lbl = document.getElementById('exTvFsLbl');
+      if (lbl) lbl.textContent = on ? 'خروج' : 'ملء الشاشة';
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 80);
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 260);
+    }
+
+    function getSymOptions() {
+      const sel = document.getElementById('assetSelect');
+      if (sel && sel.options.length > 0) {
+        return Array.from(sel.options).map(o => ({
+          val: o.value,
+          key: o.value.toUpperCase(),
+          name: o.textContent.trim(),
+          cat: (CATALOG.find(c => o.value.toUpperCase().includes(c.key)) || {}).cat || 'Market'
+        }));
+      }
+      return CATALOG.map(c => ({ val: c.key, key: c.key, name: c.name, cat: c.cat }));
+    }
+
+    function renderSymList(q) {
+      const list = document.getElementById('exTvSymList');
+      if (!list) return;
+      const needle = (q || '').trim().toLowerCase();
+      const items = getSymOptions().filter(it =>
+        !needle || it.key.toLowerCase().includes(needle) || it.name.toLowerCase().includes(needle) || it.cat.toLowerCase().includes(needle)
+      );
+      if (!items.length) {
+        list.innerHTML = '<div class="text-xs text-txtmut text-center py-6">لا توجد نتائج مطابقة</div>';
+        return;
+      }
+      list.innerHTML = items.map(it => `
+        <button type="button" data-pick-sym="${it.val}" class="ex-sym-item">
+          <div class="text-right">
+            <div class="font-extrabold">${it.name}</div>
+            <div class="text-[10px] text-txtmut font-num">${it.key}</div>
+          </div>
+          <span class="rounded-full px-2 py-0.5 text-[9.5px] font-bold bg-sky-500/15 text-sky-400 border border-sky-400/25">${it.cat}</span>
+        </button>
+      `).join('');
+      list.querySelectorAll('[data-pick-sym]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-pick-sym');
+          const sel = document.getElementById('assetSelect');
+          if (sel) {
+            sel.value = val;
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          closeSymModal();
+          const chartsBtn = document.querySelector('.bnav-btn[data-tab="charts"]');
+          if (chartsBtn && !document.body.classList.contains('ex-prochart-mode')) chartsBtn.click();
+          toast(`تم تحميل شارت ${val}`);
+        });
+      });
+    }
+
+    function openSymModal() {
+      const m = document.getElementById('exTvSymModal');
+      const inp = document.getElementById('exTvSymInput');
+      if (!m) return;
+      m.classList.add('is-open');
+      renderSymList('');
+      setTimeout(() => { if (inp) { inp.value = ''; inp.focus(); } }, 60);
+    }
+
+    function closeSymModal() {
+      const m = document.getElementById('exTvSymModal');
+      if (m) m.classList.remove('is-open');
+    }
+
+    function initV99() {
+      const sBtn = document.getElementById('exTvSymSearchBtn');
+      const snapBtn = document.getElementById('exTvSnapBtn');
+      const fsBtn = document.getElementById('exTvFsBtn');
+      const modal = document.getElementById('exTvSymModal');
+      const closeBtn = document.getElementById('exTvSymClose');
+      const inp = document.getElementById('exTvSymInput');
+
+      if (sBtn) sBtn.addEventListener('click', openSymModal);
+      if (snapBtn) snapBtn.addEventListener('click', exportSnapshotPng);
+      if (fsBtn) fsBtn.addEventListener('click', toggleFullscreen);
+      if (closeBtn) closeBtn.addEventListener('click', closeSymModal);
+      if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeSymModal(); });
+      if (inp) inp.addEventListener('input', () => renderSymList(inp.value));
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openSymModal();
+        } else if (e.key === 'Escape') {
+          closeSymModal();
+          if (document.body.classList.contains('ex-tv-fullscreen')) toggleFullscreen();
+        }
+      });
+
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV99);
+    else initV99();
   })();
   </script>
 
