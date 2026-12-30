@@ -1169,7 +1169,135 @@
     html {
       scroll-behavior: smooth;
     }
-</style>
+
+    /* === v95 ANALYSIS-ONLY EDITION === */
+    #tab-journal > .brk-glass,
+    #brkExecPanel,
+    #brkDeskExecTab,
+    #brkDeskLogTab,
+    #brkPaneOpen,
+    #brkPanePending,
+    #brkPaneHistory,
+    #brkSrvDrawer,
+    #brkFundDrawer,
+    #chQuickSellBtn,
+    #chQuickBuyBtn {
+      display: none !important;
+    }
+    #exAnalysisOnlyHub .ex-an-card {
+      background: linear-gradient(155deg, rgba(17,24,39,0.92), rgba(11,15,25,0.95));
+      border: 1px solid rgba(148,163,184,0.16);
+      border-radius: 22px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    html.light #exAnalysisOnlyHub .ex-an-card {
+      background: linear-gradient(155deg, rgba(255,255,255,0.96), rgba(241,245,249,0.96));
+      border-color: rgba(15,23,42,0.10);
+    }
+    .ex-mtf-pill {
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+      border: 1px solid rgba(148,163,184,0.15);
+      background: rgba(15,23,42,0.45);
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    html.light .ex-mtf-pill {
+      background: rgba(241,245,249,0.9);
+      border-color: rgba(15,23,42,0.08);
+    }
+    .ex-an-input {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(148,163,184,0.22);
+      background: rgba(15,23,42,0.55);
+      color: #F1F5F9;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    .ex-an-input:focus {
+      border-color: #38BDF8;
+    }
+    html.light .ex-an-input {
+      background: #FFFFFF;
+      color: #0F172A;
+      border-color: rgba(15,23,42,0.16);
+    }
+    #exChartAnalysisStrip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    #exChartAnalysisStrip button {
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform .12s ease, opacity .15s ease;
+    }
+    #exChartAnalysisStrip button:active {
+      transform: scale(0.97);
+    }
+
+  
+    /* === v96 ANALYTICS-FIRST & PARTNER-READY === */
+    .ex-pin-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid rgba(56,189,248,0.28);
+      background: rgba(14,165,233,0.12);
+      color: #38BDF8;
+      cursor: pointer;
+      transition: transform .12s ease, background .15s ease;
+    }
+    .ex-pin-chip:active { transform: scale(0.96); }
+    .ex-pin-chip.is-active {
+      background: #0EA5E9;
+      color: #FFFFFF;
+      border-color: #38BDF8;
+    }
+    .ex-phase-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,0.14);
+      background: rgba(15,23,42,0.38);
+    }
+    html.light .ex-phase-row {
+      background: rgba(241,245,249,0.85);
+      border-color: rgba(15,23,42,0.08);
+    }
+    .ex-legal-strip {
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 10.5px;
+      line-height: 1.6;
+      color: #94A3B8;
+      background: rgba(15,23,42,0.45);
+      border: 1px solid rgba(148,163,184,0.16);
+    }
+    html.light .ex-legal-strip {
+      background: rgba(248,250,252,0.95);
+      color: #475569;
+      border-color: rgba(15,23,42,0.10);
+    }
+
+  </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -1655,6 +1783,16 @@
               <span id="chQuickAskVal" class="font-num text-[10.5px] opacity-90 tabular-nums">—</span>
             </button>
           </div>
+          <div id="exChartAnalysisStrip">
+            <button id="exGoAnalyzeBtn" type="button" style="background:linear-gradient(135deg,#0EA5E9,#2563EB);color:#FFFFFF;border:1px solid rgba(56,189,248,0.35);">
+              <span>📊</span>
+              <span>تحليل فني شامل</span>
+            </button>
+            <button id="exQuickAlertBtn" type="button" style="background:rgba(245,158,11,0.14);color:#FBBF24;border:1px solid rgba(245,158,11,0.35);">
+              <span>🔔</span>
+              <span>+ تنبيه سعر</span>
+            </button>
+          </div>
         </div>
 </div>
           <div class="ex-perf-cell">
@@ -1931,6 +2069,235 @@
 
     <!-- PORTFOLIO / JOURNAL TAB -->
     <section id="tab-journal" class="tab-panel hidden fade-in space-y-3.5">
+      <!-- v95 PURE ANALYSIS HUB -->
+      <div id="exAnalysisOnlyHub" class="space-y-3.5">
+        <!-- Header & Asset Selector -->
+        <div class="ex-an-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-sky-500/15 border border-sky-400/35 text-sky-400 text-base">📊</span>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="text-sm font-extrabold text-txtmain">مركز التحليل الفني EXCORA</h2>
+                  <span class="rounded-full bg-sky-500/15 border border-sky-400/30 px-2 py-0.5 text-[9.5px] font-bold text-sky-400">للتحليل فقط</span>
+                </div>
+                <p class="text-[10.5px] text-txtmut">قراءة الاتجاه والزخم ومستويات الدعم والمقاومة وتنبيهات السعر</p>
+              </div>
+            </div>
+            <select id="exAnAssetSel" class="ex-an-input !w-auto min-w-[130px] font-bold">
+              <option value="BTC">Bitcoin (BTC)</option>
+              <option value="ETH">Ethereum (ETH)</option>
+              <option value="SOL">Solana (SOL)</option>
+              <option value="XRP">Ripple (XRP)</option>
+              <option value="BNB">BNB</option>
+              <option value="XAU">Gold (XAU)</option>
+              <option value="XAG">Silver (XAG)</option>
+              <option value="OIL">Oil (WTI)</option>
+              <option value="EURUSD">EUR/USD</option>
+              <option value="GBPUSD">GBP/USD</option>
+              <option value="USDJPY">USD/JPY</option>
+              <option value="SPX">S&amp;P 500</option>
+              <option value="NDX">Nasdaq 100</option>
+              <option value="AAPL">Apple (AAPL)</option>
+              <option value="NVDA">Nvidia (NVDA)</option>
+              <option value="TSLA">Tesla (TSLA)</option>
+            </select>
+          </div>
+
+          <!-- v96 Pinned Watchlist Bar -->
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div id="exWatchPinsBar" class="flex items-center gap-1.5 flex-wrap"></div>
+            <button id="exTogglePinBtn" type="button" class="text-[10.5px] font-bold px-2.5 py-1 rounded-full border border-amber-400/35 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 transition">☆ تثبيت الأصل</button>
+          </div>
+          <!-- Technical Summary KPIs -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="ex-mtf-pill">
+              <div class="text-[10px] text-txtmut">السعر الحالي</div>
+              <div id="exAnPrice" class="text-sm font-extrabold text-txtmain font-num tabular-nums mt-0.5">—</div>
+            </div>
+            <div class="ex-mtf-pill">
+              <div class="text-[10px] text-txtmut">الاتجاه العام</div>
+              <div id="exAnTrend" class="text-xs font-extrabold mt-1 text-emerald-400">محايد</div>
+            </div>
+            <div class="ex-mtf-pill">
+              <div class="text-[10px] text-txtmut">مؤشر RSI (14)</div>
+              <div id="exAnRsi" class="text-sm font-extrabold font-num tabular-nums mt-0.5 text-sky-400">—</div>
+            </div>
+            <div class="ex-mtf-pill">
+              <div class="text-[10px] text-txtmut">الزخم (Bull/Bear)</div>
+              <div id="exAnMom" class="text-xs font-extrabold font-num tabular-nums mt-1 text-amber-400">—</div>
+            </div>
+          </div>
+
+          <!-- Multi-Timeframe Signal Strip -->
+          <div>
+            <div class="text-[10.5px] font-bold text-txtmut mb-1.5">قراءة الإطارات الزمنية</div>
+            <div class="grid grid-cols-4 gap-2">
+              <div class="ex-mtf-pill">
+                <div class="text-[10px] text-txtmut font-bold">15m</div>
+                <div id="exMtf15" class="text-[11px] font-extrabold mt-0.5">—</div>
+              </div>
+              <div class="ex-mtf-pill">
+                <div class="text-[10px] text-txtmut font-bold">1H</div>
+                <div id="exMtf1h" class="text-[11px] font-extrabold mt-0.5">—</div>
+              </div>
+              <div class="ex-mtf-pill">
+                <div class="text-[10px] text-txtmut font-bold">4H</div>
+                <div id="exMtf4h" class="text-[11px] font-extrabold mt-0.5">—</div>
+              </div>
+              <div class="ex-mtf-pill">
+                <div class="text-[10px] text-txtmut font-bold">1D</div>
+                <div id="exMtf1d" class="text-[11px] font-extrabold mt-0.5">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Support / Resistance Levels -->
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <div class="rounded-xl px-3 py-2 bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-between">
+              <span class="text-[10.5px] font-bold text-emerald-400">دعم تقديري (S1)</span>
+              <span id="exAnSupport" class="text-xs font-extrabold text-emerald-300 font-num tabular-nums">—</span>
+            </div>
+            <div class="rounded-xl px-3 py-2 bg-rose-500/10 border border-rose-400/25 flex items-center justify-between">
+              <span class="text-[10.5px] font-bold text-rose-400">مقاومة تقديرية (R1)</span>
+              <span id="exAnResist" class="text-xs font-extrabold text-rose-300 font-num tabular-nums">—</span>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button id="exAnOpenChartBtn" type="button" class="text-[11px] font-bold text-sky-400 hover:text-sky-300 transition">عرض على الشارت ←</button>
+          </div>
+        </div>
+
+        <!-- Risk/Reward & Levels Calculator (Purely Analytical) -->
+        <div class="ex-an-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-txtmain">حاسبة الأهداف والمخاطرة (R:R)</h3>
+            <span class="text-[9.5px] text-txtmut font-semibold">أداة تخطيط وتحليل فقط</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <label class="space-y-1">
+              <span class="text-[10px] text-txtmut">سعر الدخول المقترح</span>
+              <input id="rrEntry" type="number" step="any" class="ex-an-input" placeholder="مثال: 65000" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-[10px] text-txtmut">مستوى الوقف (SL)</span>
+              <input id="rrSl" type="number" step="any" class="ex-an-input" placeholder="مثال: 63500" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-[10px] text-txtmut">الهدف الفني (TP)</span>
+              <input id="rrTp" type="number" step="any" class="ex-an-input" placeholder="مثال: 68500" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-[10px] text-txtmut">رأس المال المرجعي ($)</span>
+              <input id="rrCap" type="number" step="any" class="ex-an-input" value="1000" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-[10px] text-txtmut">نسبة المخاطرة (%)</span>
+              <input id="rrRiskPct" type="number" step="0.1" class="ex-an-input" value="1" />
+            </label>
+            <div class="flex items-end">
+              <button id="rrUseLiveBtn" type="button" class="w-full rounded-xl py-2 px-2.5 text-[11px] font-bold bg-sky-500/15 border border-sky-400/35 text-sky-400 hover:bg-sky-500/25 transition">تعبئة السعر الحالي</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+            <div class="ex-mtf-pill">
+              <div class="text-[9.5px] text-txtmut">نسبة العائد/المخاطرة</div>
+              <div id="rrRatioOut" class="text-sm font-extrabold text-sky-400 font-num tabular-nums mt-0.5">—</div>
+            </div>
+            <div class="ex-mtf-pill">
+              <div class="text-[9.5px] text-txtmut">المخاطرة ($)</div>
+              <div id="rrRiskUsdOut" class="text-xs font-extrabold text-rose-400 font-num tabular-nums mt-1">—</div>
+            </div>
+            <div class="ex-mtf-pill">
+              <div class="text-[9.5px] text-txtmut">العائد المحتمل ($)</div>
+              <div id="rrRewardUsdOut" class="text-xs font-extrabold text-emerald-400 font-num tabular-nums mt-1">—</div>
+            </div>
+            <div class="ex-mtf-pill">
+              <div class="text-[9.5px] text-txtmut">الكمية التقديرية</div>
+              <div id="rrUnitsOut" class="text-xs font-extrabold text-txtmain font-num tabular-nums mt-1">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart Price Alerts Manager -->
+        <div id="exPriceAlertsCard" class="ex-an-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-txtmain">تنبيهات السعر الذكية</h3>
+            <span id="exAlertCountBadge" class="rounded-full bg-amber-500/15 border border-amber-400/30 px-2 py-0.5 text-[9.5px] font-bold text-amber-400">0 تنبيه</span>
+          </div>
+          <div class="grid grid-cols-12 gap-2 items-end">
+            <div class="col-span-4">
+              <label class="text-[10px] text-txtmut block mb-1">الأصل</label>
+              <select id="alAsset" class="ex-an-input font-bold">
+                <option value="BTC">BTC</option><option value="ETH">ETH</option><option value="SOL">SOL</option>
+                <option value="XRP">XRP</option><option value="BNB">BNB</option><option value="XAU">XAU</option>
+                <option value="XAG">XAG</option><option value="OIL">OIL</option><option value="EURUSD">EUR/USD</option>
+                <option value="GBPUSD">GBP/USD</option><option value="SPX">SPX</option><option value="NDX">NDX</option>
+                <option value="AAPL">AAPL</option><option value="NVDA">NVDA</option><option value="TSLA">TSLA</option>
+              </select>
+            </div>
+            <div class="col-span-3">
+              <label class="text-[10px] text-txtmut block mb-1">الشرط</label>
+              <select id="alCond" class="ex-an-input font-bold">
+                <option value="above">فوق</option>
+                <option value="below">تحت</option>
+              </select>
+            </div>
+            <div class="col-span-5">
+              <label class="text-[10px] text-txtmut block mb-1">السعر المستهدف</label>
+              <input id="alPrice" type="number" step="any" class="ex-an-input" placeholder="أدخل السعر" />
+            </div>
+          </div>
+          <button id="alAddBtn" type="button" class="w-full rounded-xl py-2.5 text-xs font-extrabold bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 hover:opacity-95 transition active:scale-[0.99]">+ إضافة تنبيه سعر</button>
+          <div id="exAlertsList" class="space-y-1.5 max-h-44 overflow-y-auto"></div>
+        </div>
+
+        <!-- v96 Broker Partnership & Regulatory Roadmap -->
+        <div id="exPartnerReadyCard" class="ex-an-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h3 class="text-xs font-extrabold text-txtmain">خارطة إطلاق الشراكة مع بروكر مرخّص</h3>
+              <p class="text-[10px] text-txtmut mt-0.5">نموذج النمو التدريجي: تقنية تحليلية أولاً ← شراكة مرخّصة ← ترخيص مستقل</p>
+            </div>
+            <span class="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 text-[9.5px] font-bold text-emerald-400">المرحلة 1 نشطة</span>
+          </div>
+          <div class="space-y-2">
+            <div class="ex-phase-row border-emerald-400/25">
+              <span class="text-sm leading-none mt-0.5">🟢</span>
+              <div class="text-[11px]">
+                <div class="font-extrabold text-txtmain">1. EXCORA Analytics (الوضع الحالي)</div>
+                <div class="text-txtmut mt-0.5">منصة تحليل فني، شارت EXCORA المباشر، قراءة إطارات زمنية، حاسبة R:R، وتنبيهات سعرية ذكية.</div>
+              </div>
+            </div>
+            <div class="ex-phase-row">
+              <span class="text-sm leading-none mt-0.5">🔵</span>
+              <div class="text-[11px]">
+                <div class="font-extrabold text-txtmain">2. شراكة IB / API / White-Label (المرحلة القادمة)</div>
+                <div class="text-txtmut mt-0.5">الربط مع وسيط مرخّص رسمياً لتنفيذ الأوامر الحقيقية وتفعيل KYC/AML عبر بنية API جاهزة.</div>
+              </div>
+            </div>
+            <div class="ex-phase-row">
+              <span class="text-sm leading-none mt-0.5">⚪</span>
+              <div class="text-[11px]">
+                <div class="font-extrabold text-txtmain">3. ترخيص وساطة مستقل (مستقبلي)</div>
+                <div class="text-txtmut mt-0.5">بعد إثبات قاعدة المستخدمين والإيرادات وتوفير رأس المال التنظيمي وبوابات الدفع المعتمدة.</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
+            <span class="text-[10px] text-txtmut">جاهزية الربط التقني: <strong class="text-sky-400">EXCORA Broker Core v1</strong></span>
+            <button id="exCopyPitchBtn" type="button" class="rounded-xl px-3 py-1.5 text-[10.5px] font-bold bg-sky-500/15 border border-sky-400/35 text-sky-400 hover:bg-sky-500/25 transition">نسخ ملخص الشراكة للوسطاء</button>
+          </div>
+        </div>
+
+        <!-- v96 Legal / Regulatory Disclaimer -->
+        <div id="exLegalDisclaimer" class="ex-legal-strip">
+          <strong class="text-txtmain">إفصاح تنظيمي:</strong>
+          EXCORA Analytics هي منصة تقنية لتحليل الأسواق والمؤشرات فقط. التطبيق ليس وسيطاً مالياً مرخّصاً، ولا يستقبل إيداعات أو ينفّذ صفقات بأموال حقيقية، كما أن البيانات والتحليلات لأغراض تعليمية وبحثية ولا تُعدّ نصيحة استثمارية.
+        </div>
+      </div>
+
+
       <!-- 1. Global Broker Account Bar -->
       <div class="brk-glass rounded-3xl p-3.5 space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -2580,8 +2947,8 @@
         <span data-i18n="bnav_charts">الأسواق</span>
       </button>
       <button data-tab="journal" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-1 text-[10px] font-semibold text-txtmut">
-        <i data-lucide="candlestick-chart" class="h-[18px] w-[18px]"></i>
-        <span data-i18n="bnav_trade">التداول</span>
+        <i data-lucide="activity" class="h-[18px] w-[18px]"></i>
+        <span data-i18n="bnav_trade">التحليل</span>
       </button>
       <button data-tab="portfolio" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-0.5 text-[9.5px] sm:text-[10px] font-semibold text-txtmut leading-tight text-center">
         <i data-lucide="briefcase" class="h-[18px] w-[18px]"></i>
@@ -2595,7 +2962,7 @@
     const I18N = {
       ar: {
         seg_platform: 'المنصة', seg_portfolio: 'المحفظة',
-        bnav_home: 'الرئيسية', bnav_charts: 'الأسواق', bnav_port: 'المحفظة الاستثمارية', quick_port_lbl: 'المحفظة', add_to_port: 'إضافة إلى المحفظة', pf_total_val: 'إجمالي القيمة', pf_total_cost: 'إجمالي التكلفة', pf_unreal_pnl: 'الربح / الخسارة', pf_holdings_cnt: 'الأصول المملوكة', pf_add_title: 'إضافة أصل للمحفظة', pf_use_price: 'السعر الحالي', pf_asset_lbl: 'الأصل', pf_qty_lbl: 'الكمية', pf_buy_lbl: 'سعر الشراء ($)', pf_date_lbl: 'تاريخ الشراء', pf_submit: 'إضافة للمحفظة', pf_alloc_title: 'توزيع المحفظة', pf_empty_alloc: 'أضف أصلاً لعرض رسم التوزيع', pf_holdings_title: 'مراكز المحفظة', pf_note_local: 'محفوظة محلياً على جهازك', pf_col_qty: 'الكمية', pf_col_avg: 'متوسط الشراء', pf_col_val: 'القيمة', pf_col_pnl: 'الربح/الخسارة', bnav_trade: 'التداول', bnav_journal: 'التداول', bnav_ideas: 'التقويم',
+        bnav_home: 'الرئيسية', bnav_charts: 'الأسواق', bnav_port: 'المحفظة الاستثمارية', quick_port_lbl: 'المحفظة', add_to_port: 'إضافة إلى المحفظة', pf_total_val: 'إجمالي القيمة', pf_total_cost: 'إجمالي التكلفة', pf_unreal_pnl: 'الربح / الخسارة', pf_holdings_cnt: 'الأصول المملوكة', pf_add_title: 'إضافة أصل للمحفظة', pf_use_price: 'السعر الحالي', pf_asset_lbl: 'الأصل', pf_qty_lbl: 'الكمية', pf_buy_lbl: 'سعر الشراء ($)', pf_date_lbl: 'تاريخ الشراء', pf_submit: 'إضافة للمحفظة', pf_alloc_title: 'توزيع المحفظة', pf_empty_alloc: 'أضف أصلاً لعرض رسم التوزيع', pf_holdings_title: 'مراكز المحفظة', pf_note_local: 'محفوظة محلياً على جهازك', pf_col_qty: 'الكمية', pf_col_avg: 'متوسط الشراء', pf_col_val: 'القيمة', pf_col_pnl: 'الربح/الخسارة', bnav_trade: 'التحليل', bnav_journal: 'التحليل', bnav_ideas: 'التقويم',
         search_ph: 'ابحث عن BTC, ذهب, SPX...', est_balance: 'القيمة التقديرية (USD)', journal_pnl_lbl: 'أداء الدفتر', log_trade_cta: 'صفقة جديدة',
         bento_top: 'الأعلى صعوداً', bento_loser: 'الأكثر تراجعاً', quick_calc_lbl: 'حاسبة المخاطر', sort_default: 'الكل', sort_chg: 'التغيّر', bento_sessions: 'الجلسات العالمية', bento_journal: 'أداء الصفقات', bento_pf: 'عامل الربح', bento_watch: 'مراقبة سريعة',
         cat_discover: 'اكتشف', cat_fav: 'المتابَعات', cat_crypto: 'كريبتو', cat_indices: 'مؤشرات', cat_commodities: 'ذهب وسلع', cat_stocks: 'الأسهم', cat_forex: 'فوركس',
@@ -2626,7 +2993,7 @@
       },
       en: {
         seg_platform: 'Platform', seg_portfolio: 'Portfolio',
-        bnav_home: 'Home', bnav_charts: 'Markets', bnav_port: 'Portfolio', quick_port_lbl: 'Portfolio', add_to_port: 'Add to Portfolio', pf_total_val: 'Total Value', pf_total_cost: 'Total Cost', pf_unreal_pnl: 'Unrealized PnL', pf_holdings_cnt: 'Holdings', pf_add_title: 'Add Holding', pf_use_price: 'Live Price', pf_asset_lbl: 'Asset', pf_qty_lbl: 'Quantity', pf_buy_lbl: 'Buy Price ($)', pf_date_lbl: 'Purchase Date', pf_submit: 'Add to Portfolio', pf_alloc_title: 'Allocation', pf_empty_alloc: 'Add a holding to view allocation', pf_holdings_title: 'Your Holdings', pf_note_local: 'Saved locally on device', pf_col_qty: 'Qty', pf_col_avg: 'Avg Buy', pf_col_val: 'Value', pf_col_pnl: 'PnL', bnav_trade: 'Trading', bnav_journal: 'Trading', bnav_ideas: 'Calendar',
+        bnav_home: 'Home', bnav_charts: 'Markets', bnav_port: 'Portfolio', quick_port_lbl: 'Portfolio', add_to_port: 'Add to Portfolio', pf_total_val: 'Total Value', pf_total_cost: 'Total Cost', pf_unreal_pnl: 'Unrealized PnL', pf_holdings_cnt: 'Holdings', pf_add_title: 'Add Holding', pf_use_price: 'Live Price', pf_asset_lbl: 'Asset', pf_qty_lbl: 'Quantity', pf_buy_lbl: 'Buy Price ($)', pf_date_lbl: 'Purchase Date', pf_submit: 'Add to Portfolio', pf_alloc_title: 'Allocation', pf_empty_alloc: 'Add a holding to view allocation', pf_holdings_title: 'Your Holdings', pf_note_local: 'Saved locally on device', pf_col_qty: 'Qty', pf_col_avg: 'Avg Buy', pf_col_val: 'Value', pf_col_pnl: 'PnL', bnav_trade: 'Analysis', bnav_journal: 'Analysis', bnav_ideas: 'Calendar',
         search_ph: 'Search BTC, Gold, SPX...', est_balance: 'Est. Value (USD)', journal_pnl_lbl: 'Journal PnL', log_trade_cta: 'Log Trade',
         bento_top: 'Top Gainer', bento_loser: 'Top Mover ↓', quick_calc_lbl: 'Risk Calc', sort_default: 'All', sort_chg: '24h %', bento_sessions: 'Sessions', bento_journal: 'Performance', bento_pf: 'Profit Factor', bento_watch: 'Quick Watch',
         cat_discover: 'Discover', cat_fav: 'Favorites', cat_crypto: 'Crypto', cat_indices: 'Indices', cat_commodities: 'Commodities', cat_stocks: 'Stocks', cat_forex: 'Forex',
@@ -7727,5 +8094,408 @@
       }, 2000);
     })();
   </script>
+
+  <script id="exV95AnalysisScript">
+  (function () {
+    const ALERTS_KEY = 'excora_alerts_v95';
+    const SYM_MAP = {
+      BTC: 'BTCUSDT', ETH: 'ETHUSDT', SOL: 'SOLUSDT', XRP: 'XRPUSDT', BNB: 'BNBUSDT', XAU: 'PAXGUSDT'
+    };
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(880, ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(1174.66, ctx.currentTime + 0.12);
+        g.gain.setValueAtTime(0.08, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.36);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      let t = document.getElementById('exV95Toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'exV95Toast';
+        t.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(15,23,42,0.96);color:#F8FAFC;border:1px solid rgba(56,189,248,0.45);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,0.4);pointer-events:none;opacity:0;transition:opacity .2s ease;max-width:92vw;text-align:center;';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.opacity = '1';
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => { t.style.opacity = '0'; }, 3200);
+    }
+
+    function getLivePrice(sym) {
+      // Try global prices map if exposed
+      if (window.marketPrices && window.marketPrices[sym] > 0) return Number(window.marketPrices[sym]);
+      if (window.__exPrices && window.__exPrices[sym] > 0) return Number(window.__exPrices[sym]);
+      // Try reading from chart price if matching active asset
+      const chEl = document.getElementById('chartAssetPrice');
+      const nameEl = document.getElementById('chartAssetName') || document.getElementById('chartSymbolTitle');
+      if (chEl) {
+        const raw = parseFloat((chEl.textContent || '').replace(/[^0-9.\-]/g, ''));
+        if (raw > 0 && (!nameEl || (nameEl.textContent || '').toUpperCase().includes(sym))) return raw;
+      }
+      return 0;
+    }
+
+    function fmtNum(v) {
+      if (!isFinite(v) || v <= 0) return '—';
+      if (v >= 1000) return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (v >= 1) return v.toFixed(4).replace(/\.?0+$/, '');
+      return v.toFixed(5);
+    }
+
+    function calcRsi(closes, period = 14) {
+      if (!closes || closes.length < period + 2) return null;
+      let gains = 0, losses = 0;
+      for (let i = closes.length - period; i < closes.length; i++) {
+        const d = closes[i] - closes[i - 1];
+        if (d >= 0) gains += d; else losses -= d;
+      }
+      const avgG = gains / period, avgL = losses / period;
+      if (avgL === 0) return 100;
+      return 100 - (100 / (1 + (avgG / avgL)));
+    }
+
+    function biasLabel(pct) {
+      if (pct >= 0.25) return { txt: 'صاعد', cls: 'text-emerald-400' };
+      if (pct <= -0.25) return { txt: 'هابط', cls: 'text-rose-400' };
+      return { txt: 'عرضي', cls: 'text-amber-400' };
+    }
+
+    async function refreshAnalysisHub() {
+      const sel = document.getElementById('exAnAssetSel');
+      if (!sel) return;
+      const sym = sel.value || 'BTC';
+      const pEl = document.getElementById('exAnPrice');
+      const tEl = document.getElementById('exAnTrend');
+      const rEl = document.getElementById('exAnRsi');
+      const mEl = document.getElementById('exAnMom');
+      const sEl = document.getElementById('exAnSupport');
+      const resEl = document.getElementById('exAnResist');
+
+      const pair = SYM_MAP[sym];
+      if (pair) {
+        try {
+          const resp = await fetch(`https://api.binance.com/api/v3/klines?symbol=${pair}&interval=1h&limit=60`);
+          if (resp.ok) {
+            const rows = await resp.json();
+            const closes = rows.map(r => parseFloat(r[4]));
+            const highs = rows.slice(-24).map(r => parseFloat(r[2]));
+            const lows = rows.slice(-24).map(r => parseFloat(r[3]));
+            const last = closes[closes.length - 1];
+            const rsi = calcRsi(closes, 14);
+            const sup = Math.min(...lows);
+            const res = Math.max(...highs);
+            const bullCnt = rows.slice(-20).filter(r => parseFloat(r[4]) >= parseFloat(r[1])).length;
+            const bullPct = Math.round((bullCnt / 20) * 100);
+            const p15 = ((last - closes[closes.length - 2]) / closes[closes.length - 2]) * 100;
+            const p1h = ((last - closes[closes.length - 4]) / closes[closes.length - 4]) * 100;
+            const p4h = ((last - closes[closes.length - 12]) / closes[closes.length - 12]) * 100;
+            const p1d = ((last - closes[Math.max(0, closes.length - 24)]) / closes[Math.max(0, closes.length - 24)]) * 100;
+
+            window.__exPrices = window.__exPrices || {};
+            window.__exPrices[sym] = last;
+
+            if (pEl) pEl.textContent = '$' + fmtNum(last);
+            if (rEl) {
+              rEl.textContent = rsi !== null ? rsi.toFixed(1) : '—';
+              rEl.className = 'text-sm font-extrabold font-num tabular-nums mt-0.5 ' + (rsi >= 70 ? 'text-rose-400' : rsi <= 30 ? 'text-emerald-400' : 'text-sky-400');
+            }
+            if (mEl) mEl.textContent = `${bullPct}% / ${100 - bullPct}%`;
+            if (sEl) sEl.textContent = '$' + fmtNum(sup);
+            if (resEl) resEl.textContent = '$' + fmtNum(res);
+
+            const bMain = biasLabel(p4h);
+            if (tEl) { tEl.textContent = bMain.txt; tEl.className = 'text-xs font-extrabold mt-1 ' + bMain.cls; }
+            [['exMtf15', p15], ['exMtf1h', p1h], ['exMtf4h', p4h], ['exMtf1d', p1d]].forEach(([id, pct]) => {
+              const el = document.getElementById(id);
+              if (!el) return;
+              const b = biasLabel(pct);
+              el.textContent = `${b.txt} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)`;
+              el.className = 'text-[10.5px] font-extrabold font-num tabular-nums mt-0.5 ' + b.cls;
+            });
+            return;
+          }
+        } catch (e) {}
+      }
+
+      // Fallback to local price if non-Binance asset or offline
+      const lp = getLivePrice(sym);
+      if (pEl) pEl.textContent = lp > 0 ? '$' + fmtNum(lp) : 'افتح الشارت للتحديث';
+      if (sEl) sEl.textContent = lp > 0 ? '$' + fmtNum(lp * 0.985) : '—';
+      if (resEl) resEl.textContent = lp > 0 ? '$' + fmtNum(lp * 1.015) : '—';
+      if (rEl) rEl.textContent = '—';
+      if (mEl) mEl.textContent = '—';
+      if (tEl) { tEl.textContent = 'مرجعي'; tEl.className = 'text-xs font-extrabold mt-1 text-sky-400'; }
+      ['exMtf15', 'exMtf1h', 'exMtf4h', 'exMtf1d'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = 'محايد'; el.className = 'text-[10.5px] font-extrabold mt-0.5 text-txtmut'; }
+      });
+    }
+
+    // R:R Calculator
+    function calcRR() {
+      const entry = parseFloat((document.getElementById('rrEntry') || {}).value);
+      const sl = parseFloat((document.getElementById('rrSl') || {}).value);
+      const tp = parseFloat((document.getElementById('rrTp') || {}).value);
+      const cap = parseFloat((document.getElementById('rrCap') || {}).value) || 0;
+      const riskPct = parseFloat((document.getElementById('rrRiskPct') || {}).value) || 0;
+
+      const rOut = document.getElementById('rrRatioOut');
+      const riskOut = document.getElementById('rrRiskUsdOut');
+      const rewOut = document.getElementById('rrRewardUsdOut');
+      const uOut = document.getElementById('rrUnitsOut');
+
+      const riskDist = Math.abs(entry - sl);
+      const rewardDist = Math.abs(tp - entry);
+      if (!(entry > 0 && sl > 0 && tp > 0 && riskDist > 0)) {
+        if (rOut) rOut.textContent = '—';
+        if (riskOut) riskOut.textContent = '—';
+        if (rewOut) rewOut.textContent = '—';
+        if (uOut) uOut.textContent = '—';
+        return;
+      }
+      const rr = rewardDist / riskDist;
+      const riskUsd = cap * (riskPct / 100);
+      const rewardUsd = riskUsd * rr;
+      const units = riskUsd / riskDist;
+      if (rOut) {
+        rOut.textContent = `1 : ${rr.toFixed(2)}`;
+        rOut.className = 'text-sm font-extrabold font-num tabular-nums mt-0.5 ' + (rr >= 2 ? 'text-emerald-400' : rr >= 1 ? 'text-sky-400' : 'text-rose-400');
+      }
+      if (riskOut) riskOut.textContent = `$${riskUsd.toFixed(2)}`;
+      if (rewOut) rewOut.textContent = `$${rewardUsd.toFixed(2)}`;
+      if (uOut) uOut.textContent = units >= 1 ? units.toFixed(3) : units.toFixed(5);
+    }
+
+    // Alerts
+    function loadAlerts() {
+      try { return JSON.parse(localStorage.getItem(ALERTS_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function saveAlerts(list) {
+      try { localStorage.setItem(ALERTS_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+    function renderAlerts() {
+      const box = document.getElementById('exAlertsList');
+      const badge = document.getElementById('exAlertCountBadge');
+      const list = loadAlerts();
+      if (badge) badge.textContent = `${list.length} تنبيه`;
+      if (!box) return;
+      if (!list.length) {
+        box.innerHTML = '<div class="text-[11px] text-txtmut text-center py-2">لا توجد تنبيهات سعرية حالياً</div>';
+        return;
+      }
+      box.innerHTML = list.map((a, idx) => `
+        <div class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 border ${a.triggered ? 'border-emerald-400/40 bg-emerald-500/10' : 'border-slate-500/20 bg-slate-900/40'}">
+          <div class="text-[11px] font-bold text-txtmain">
+            <span>${a.asset}</span>
+            <span class="text-txtmut mx-1">${a.cond === 'above' ? 'فوق' : 'تحت'}</span>
+            <span class="font-num tabular-nums text-amber-400">$${fmtNum(a.price)}</span>
+            ${a.triggered ? '<span class="mr-1.5 text-[9.5px] text-emerald-400">✓ تم</span>' : ''}
+          </div>
+          <button data-del-al="${idx}" type="button" class="text-[11px] text-rose-400 hover:text-rose-300 font-bold px-1.5">حذف</button>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-del-al]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = parseInt(btn.getAttribute('data-del-al'), 10);
+          const cur = loadAlerts();
+          cur.splice(i, 1);
+          saveAlerts(cur);
+          renderAlerts();
+        });
+      });
+    }
+
+    async function checkAlerts() {
+      const list = loadAlerts();
+      const pending = list.filter(a => !a.triggered);
+      if (!pending.length) return;
+      let changed = false;
+      for (const a of pending) {
+        let p = getLivePrice(a.asset);
+        if (p <= 0 && SYM_MAP[a.asset]) {
+          try {
+            const r = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${SYM_MAP[a.asset]}`);
+            if (r.ok) { const j = await r.json(); p = parseFloat(j.price); }
+          } catch (e) {}
+        }
+        if (p > 0) {
+          if ((a.cond === 'above' && p >= a.price) || (a.cond === 'below' && p <= a.price)) {
+            a.triggered = true;
+            changed = true;
+            playChime();
+            showToast(`🔔 تنبيه EXCORA: ${a.asset} وصل إلى $${fmtNum(p)}`);
+          }
+        }
+      }
+      if (changed) { saveAlerts(list); renderAlerts(); }
+    }
+
+    function goTab(tabName) {
+      const btn = document.querySelector(`.bnav-btn[data-tab="${tabName}"]`);
+      if (btn) btn.click();
+    }
+
+    function initV95() {
+      const sel = document.getElementById('exAnAssetSel');
+      if (sel) sel.addEventListener('change', refreshAnalysisHub);
+
+      const openCh = document.getElementById('exAnOpenChartBtn');
+      if (openCh) openCh.addEventListener('click', () => goTab('charts'));
+
+      const goAn = document.getElementById('exGoAnalyzeBtn');
+      if (goAn) goAn.addEventListener('click', () => { goTab('journal'); refreshAnalysisHub(); });
+
+      const qAl = document.getElementById('exQuickAlertBtn');
+      if (qAl) qAl.addEventListener('click', () => {
+        goTab('journal');
+        setTimeout(() => {
+          const card = document.getElementById('exPriceAlertsCard');
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
+      });
+
+      ['rrEntry', 'rrSl', 'rrTp', 'rrCap', 'rrRiskPct'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', calcRR);
+      });
+
+      const useLive = document.getElementById('rrUseLiveBtn');
+      if (useLive) useLive.addEventListener('click', () => {
+        const sym = (document.getElementById('exAnAssetSel') || {}).value || 'BTC';
+        const p = getLivePrice(sym);
+        if (p > 0) {
+          const e = document.getElementById('rrEntry');
+          const s = document.getElementById('rrSl');
+          const t = document.getElementById('rrTp');
+          if (e) e.value = p;
+          if (s && !s.value) s.value = (p * 0.985).toFixed(p >= 100 ? 2 : 4);
+          if (t && !t.value) t.value = (p * 1.03).toFixed(p >= 100 ? 2 : 4);
+          calcRR();
+        } else {
+          showToast('جارٍ جلب السعر الحي… حاول بعد ثانية');
+          refreshAnalysisHub();
+        }
+      });
+
+      const alAdd = document.getElementById('alAddBtn');
+      if (alAdd) alAdd.addEventListener('click', () => {
+        const asset = (document.getElementById('alAsset') || {}).value || 'BTC';
+        const cond = (document.getElementById('alCond') || {}).value || 'above';
+        const price = parseFloat((document.getElementById('alPrice') || {}).value);
+        if (!(price > 0)) { showToast('أدخل سعراً مستهدفاً صحيحاً'); return; }
+        const list = loadAlerts();
+        list.unshift({ asset, cond, price, triggered: false, ts: Date.now() });
+        saveAlerts(list);
+        document.getElementById('alPrice').value = '';
+        renderAlerts();
+        showToast(`تم حفظ تنبيه ${asset} ${cond === 'above' ? 'فوق' : 'تحت'} $${fmtNum(price)}`);
+      });
+
+      renderAlerts();
+      refreshAnalysisHub();
+      setInterval(checkAlerts, 25000);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV95);
+    else initV95();
+  })();
+  </script>
+
+
+  <script id="exV96PartnerScript">
+  (function () {
+    const WATCH_KEY = 'excora_watch_v96';
+    function loadWatch() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(WATCH_KEY) || '["BTC","ETH","XAU"]');
+        return Array.isArray(arr) && arr.length ? arr : ['BTC', 'ETH', 'XAU'];
+      } catch (e) { return ['BTC', 'ETH', 'XAU']; }
+    }
+    function saveWatch(arr) {
+      try { localStorage.setItem(WATCH_KEY, JSON.stringify(arr)); } catch (e) {}
+    }
+    function toast(msg) {
+      let t = document.getElementById('exV95Toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'exV95Toast';
+        t.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(15,23,42,0.96);color:#F8FAFC;border:1px solid rgba(56,189,248,0.45);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,0.4);pointer-events:none;opacity:0;transition:opacity .2s ease;max-width:92vw;text-align:center;';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.opacity = '1';
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => { t.style.opacity = '0'; }, 2800);
+    }
+    function renderWatch() {
+      const bar = document.getElementById('exWatchPinsBar');
+      const sel = document.getElementById('exAnAssetSel');
+      const pinBtn = document.getElementById('exTogglePinBtn');
+      if (!bar || !sel) return;
+      const cur = sel.value || 'BTC';
+      const list = loadWatch();
+      bar.innerHTML = list.map(sym => `<button type="button" data-wpin="${sym}" class="ex-pin-chip ${sym === cur ? 'is-active' : ''}">${sym}</button>`).join('');
+      bar.querySelectorAll('[data-wpin]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sel.value = btn.getAttribute('data-wpin');
+          sel.dispatchEvent(new Event('change'));
+          renderWatch();
+        });
+      });
+      if (pinBtn) {
+        const pinned = list.includes(cur);
+        pinBtn.textContent = pinned ? '★ مثبّت (إزالة)' : '☆ تثبيت الأصل';
+      }
+    }
+    function initV96() {
+      const sel = document.getElementById('exAnAssetSel');
+      const pinBtn = document.getElementById('exTogglePinBtn');
+      const copyBtn = document.getElementById('exCopyPitchBtn');
+      if (sel) sel.addEventListener('change', renderWatch);
+      if (pinBtn && sel) {
+        pinBtn.addEventListener('click', () => {
+          const cur = sel.value || 'BTC';
+          let list = loadWatch();
+          if (list.includes(cur)) {
+            list = list.filter(x => x !== cur);
+            toast(`تمت إزالة ${cur} من المفضلة`);
+          } else {
+            list.push(cur);
+            toast(`تم تثبيت ${cur} في المفضلة`);
+          }
+          saveWatch(list);
+          renderWatch();
+        });
+      }
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const summary =
+            'EXCORA Analytics — Market Analysis & Signals Platform (PWA)\n' +
+            'Stage 1: Live multi-asset charting, MTF signals, R:R planner & price alerts.\n' +
+            'Stage 2 Goal: Seeking a regulated broker partner for IB / API / White-Label integration.\n' +
+            'Live Demo: https://salmansamer827-cmyk.github.io/excora-analytics/';
+          try {
+            await navigator.clipboard.writeText(summary);
+            toast('تم نسخ ملخص الشراكة للوسطاء ✓');
+          } catch (e) {
+            toast('تعذّر النسخ التلقائي');
+          }
+        });
+      }
+      renderWatch();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV96);
+    else initV96();
+  })();
+  </script>
+
 </body>
 </html>

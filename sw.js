@@ -1,4 +1,4 @@
-const CACHE_NAME = 'excora-analytics-v94';
+const CACHE_NAME = 'excora-v96';
 const ASSETS = [
   './',
   './index.html',
