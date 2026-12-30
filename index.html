@@ -1297,6 +1297,53 @@
       border-color: rgba(15,23,42,0.10);
     }
 
+  
+    /* === v97 SIGNAL SCREENER & ANALYSIS SNAPSHOT === */
+    .ex-scr-filter {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid rgba(148,163,184,0.22);
+      background: rgba(15,23,42,0.45);
+      color: #94A3B8;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .ex-scr-filter.is-active {
+      background: #0EA5E9;
+      color: #FFFFFF;
+      border-color: #38BDF8;
+    }
+    html.light .ex-scr-filter {
+      background: rgba(241,245,249,0.9);
+      color: #475569;
+      border-color: rgba(15,23,42,0.12);
+    }
+    html.light .ex-scr-filter.is-active {
+      background: #0284C7;
+      color: #FFFFFF;
+      border-color: #0284C7;
+    }
+    .ex-scr-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.85fr 0.95fr;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(148,163,184,0.12);
+      background: rgba(15,23,42,0.36);
+      cursor: pointer;
+      transition: border-color .15s ease, transform .12s ease;
+    }
+    .ex-scr-row:hover { border-color: rgba(56,189,248,0.4); }
+    .ex-scr-row:active { transform: scale(0.99); }
+    html.light .ex-scr-row {
+      background: rgba(248,250,252,0.92);
+      border-color: rgba(15,23,42,0.08);
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -2163,8 +2210,34 @@
               <span id="exAnResist" class="text-xs font-extrabold text-rose-300 font-num tabular-nums">—</span>
             </div>
           </div>
-          <div class="flex justify-end">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <button id="exCopySnapBtn" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/12 border border-emerald-400/30 text-emerald-400 hover:bg-emerald-500/20 transition">نسخ تقرير التحليل</button>
             <button id="exAnOpenChartBtn" type="button" class="text-[11px] font-bold text-sky-400 hover:text-sky-300 transition">عرض على الشارت ←</button>
+          </div>
+        </div>
+
+        <!-- v97 Live Signal Screener -->
+        <div id="exMiniScreenerCard" class="ex-an-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h3 class="text-xs font-extrabold text-txtmain">ماسح إشارات السوق السريع</h3>
+              <p id="exScrUpdated" class="text-[9.5px] text-txtmut mt-0.5">اضغط على أي أصل لتحميل تحليله الكامل أعلاه</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-scr-filter="all" class="ex-scr-filter is-active">الكل</button>
+              <button type="button" data-scr-filter="bull" class="ex-scr-filter">صاعد</button>
+              <button type="button" data-scr-filter="bear" class="ex-scr-filter">هابط</button>
+              <button id="exScrRefreshBtn" type="button" class="ex-scr-filter" title="تحديث">↻</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-[1.15fr_1fr_0.85fr_0.95fr] px-2 text-[9.5px] font-bold text-txtmut">
+            <span>الأصل</span>
+            <span>السعر</span>
+            <span>24س</span>
+            <span class="text-left">الإشارة</span>
+          </div>
+          <div id="exScrRows" class="space-y-1.5">
+            <div class="text-[11px] text-txtmut text-center py-3">جارٍ قراءة الإشارات...</div>
           </div>
         </div>
 
@@ -8494,6 +8567,162 @@
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV96);
     else initV96();
+  })();
+  </script>
+
+
+  <script id="exV97ScreenerScript">
+  (function () {
+    const ITEMS = [
+      { sym: 'BTC', pair: 'BTCUSDT', label: 'Bitcoin' },
+      { sym: 'ETH', pair: 'ETHUSDT', label: 'Ethereum' },
+      { sym: 'SOL', pair: 'SOLUSDT', label: 'Solana' },
+      { sym: 'BNB', pair: 'BNBUSDT', label: 'BNB' },
+      { sym: 'XRP', pair: 'XRPUSDT', label: 'Ripple' },
+      { sym: 'XAU', pair: 'PAXGUSDT', label: 'Gold' }
+    ];
+    let lastData = [];
+    let activeFilter = 'all';
+
+    function toast(msg) {
+      let t = document.getElementById('exV95Toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'exV95Toast';
+        t.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(15,23,42,0.96);color:#F8FAFC;border:1px solid rgba(56,189,248,0.45);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,0.4);pointer-events:none;opacity:0;transition:opacity .2s ease;max-width:92vw;text-align:center;';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.opacity = '1';
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => { t.style.opacity = '0'; }, 2800);
+    }
+
+    function fmtP(v) {
+      if (!isFinite(v) || v <= 0) return '—';
+      if (v >= 1000) return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (v >= 1) return v.toFixed(3);
+      return v.toFixed(4);
+    }
+
+    function sigInfo(pct, rangePos) {
+      if (pct >= 2.5 || (pct >= 1.2 && rangePos >= 0.7)) return { txt: 'قوي صاعد', key: 'bull', cls: 'text-emerald-400 bg-emerald-500/15 border-emerald-400/30' };
+      if (pct >= 0.4) return { txt: 'صاعد', key: 'bull', cls: 'text-emerald-300 bg-emerald-500/10 border-emerald-400/20' };
+      if (pct <= -2.5 || (pct <= -1.2 && rangePos <= 0.3)) return { txt: 'قوي هابط', key: 'bear', cls: 'text-rose-400 bg-rose-500/15 border-rose-400/30' };
+      if (pct <= -0.4) return { txt: 'هابط', key: 'bear', cls: 'text-rose-300 bg-rose-500/10 border-rose-400/20' };
+      return { txt: 'محايد', key: 'flat', cls: 'text-amber-400 bg-amber-500/12 border-amber-400/25' };
+    }
+
+    function renderRows() {
+      const box = document.getElementById('exScrRows');
+      if (!box) return;
+      const filtered = lastData.filter(d => activeFilter === 'all' || d.sig.key === activeFilter);
+      if (!filtered.length) {
+        box.innerHTML = '<div class="text-[11px] text-txtmut text-center py-3">لا توجد أصول مطابقة لهذا الفلتر حالياً</div>';
+        return;
+      }
+      box.innerHTML = filtered.map(d => `
+        <button type="button" data-scr-sym="${d.sym}" class="ex-scr-row w-full text-right">
+          <div class="flex flex-col leading-tight">
+            <span class="text-[11.5px] font-extrabold text-txtmain">${d.sym}</span>
+            <span class="text-[9.5px] text-txtmut">${d.label}</span>
+          </div>
+          <span class="text-[11px] font-bold font-num tabular-nums text-txtmain">$${fmtP(d.price)}</span>
+          <span class="text-[10.5px] font-extrabold font-num tabular-nums ${d.pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${d.pct >= 0 ? '+' : ''}${d.pct.toFixed(2)}%</span>
+          <span class="justify-self-end rounded-full border px-2 py-0.5 text-[9.5px] font-extrabold whitespace-nowrap ${d.sig.cls}">${d.sig.txt}</span>
+        </button>
+      `).join('');
+      box.querySelectorAll('[data-scr-sym]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sym = btn.getAttribute('data-scr-sym');
+          const sel = document.getElementById('exAnAssetSel');
+          if (sel) {
+            sel.value = sym;
+            sel.dispatchEvent(new Event('change'));
+            sel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      });
+    }
+
+    async function fetchScreener() {
+      const upd = document.getElementById('exScrUpdated');
+      const symsJson = encodeURIComponent(JSON.stringify(ITEMS.map(i => i.pair)));
+      try {
+        const resp = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=${symsJson}`);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const rows = await resp.json();
+        const byPair = {};
+        rows.forEach(r => { byPair[r.symbol] = r; });
+        window.__exPrices = window.__exPrices || {};
+        lastData = ITEMS.map(it => {
+          const r = byPair[it.pair];
+          const price = r ? parseFloat(r.lastPrice) : 0;
+          const high = r ? parseFloat(r.highPrice) : 0;
+          const low = r ? parseFloat(r.lowPrice) : 0;
+          const pct = r ? parseFloat(r.priceChangePercent) : 0;
+          const rangePos = (high > low) ? (price - low) / (high - low) : 0.5;
+          if (price > 0) window.__exPrices[it.sym] = price;
+          return { ...it, price, pct, sig: sigInfo(pct, rangePos) };
+        });
+        renderRows();
+        if (upd) {
+          const now = new Date();
+          upd.textContent = `آخر تحديث: ${now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} · اضغط على أي أصل لتحليله`;
+        }
+      } catch (e) {
+        if (upd) upd.textContent = 'تعذّر تحديث الماسح مؤقتاً — أعد المحاولة';
+      }
+    }
+
+    function initV97() {
+      document.querySelectorAll('[data-scr-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-scr-filter') || 'all';
+          document.querySelectorAll('[data-scr-filter]').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          renderRows();
+        });
+      });
+
+      const refBtn = document.getElementById('exScrRefreshBtn');
+      if (refBtn) refBtn.addEventListener('click', fetchScreener);
+
+      const snapBtn = document.getElementById('exCopySnapBtn');
+      if (snapBtn) snapBtn.addEventListener('click', async () => {
+        const sym = (document.getElementById('exAnAssetSel') || {}).value || 'BTC';
+        const price = (document.getElementById('exAnPrice') || {}).textContent || '—';
+        const trend = (document.getElementById('exAnTrend') || {}).textContent || '—';
+        const rsi = (document.getElementById('exAnRsi') || {}).textContent || '—';
+        const mom = (document.getElementById('exAnMom') || {}).textContent || '—';
+        const sup = (document.getElementById('exAnSupport') || {}).textContent || '—';
+        const res = (document.getElementById('exAnResist') || {}).textContent || '—';
+        const m15 = (document.getElementById('exMtf15') || {}).textContent || '—';
+        const m1h = (document.getElementById('exMtf1h') || {}).textContent || '—';
+        const m4h = (document.getElementById('exMtf4h') || {}).textContent || '—';
+        const m1d = (document.getElementById('exMtf1d') || {}).textContent || '—';
+        const txt = [
+          `📊 تقرير تحليل EXCORA — ${sym}`,
+          `السعر الحالي: ${price}`,
+          `الاتجاه العام: ${trend} | RSI(14): ${rsi} | الزخم: ${mom}`,
+          `الدعم (S1): ${sup} | المقاومة (R1): ${res}`,
+          `الإطارات: 15m ${m15} | 1H ${m1h} | 4H ${m4h} | 1D ${m1d}`,
+          `ملاحظة: لأغراض التحليل فقط وليست نصيحة استثمارية.`
+        ].join('\n');
+        try {
+          await navigator.clipboard.writeText(txt);
+          toast('تم نسخ تقرير التحليل ✓');
+        } catch (e) {
+          toast('تعذّر النسخ التلقائي');
+        }
+      });
+
+      fetchScreener();
+      setInterval(fetchScreener, 60000);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV97);
+    else initV97();
   })();
   </script>
 
