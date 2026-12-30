@@ -1515,6 +1515,87 @@
     .ex-sym-item:hover { background: rgba(41,98,255,0.16); }
     html.light .ex-sym-item { color: #0F172A; }
 
+  
+    /* === v100 ORGANIZED ANALYSIS TOOLS DOCK === */
+    #exOrganizedChartDock {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 11px;
+      background: #131722;
+      border-top: 1px solid rgba(42,46,57,0.85);
+      border-bottom: 1px solid rgba(42,46,57,0.65);
+    }
+    html.light #exOrganizedChartDock {
+      background: #F8FAFC;
+      border-color: rgba(15,23,42,0.10);
+    }
+    .ex-dock-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ex-dock-row::-webkit-scrollbar { display: none; }
+    .ex-dock-lbl {
+      flex-shrink: 0;
+      min-width: 68px;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #848E9C;
+      letter-spacing: 0.01em;
+    }
+    html.light .ex-dock-lbl { color: #64748B; }
+    .ex-dock-chip {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #D1D4DC;
+      background: rgba(42,46,57,0.58);
+      border: 1px solid rgba(148,163,184,0.14);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all .14s ease;
+    }
+    .ex-dock-chip:hover {
+      border-color: rgba(56,189,248,0.45);
+      color: #FFFFFF;
+    }
+    .ex-dock-chip:active { transform: scale(0.96); }
+    .ex-dock-chip.is-on {
+      background: rgba(14,165,233,0.22);
+      border-color: #38BDF8;
+      color: #38BDF8;
+    }
+    .ex-dock-chip.is-accent {
+      background: rgba(8,153,129,0.16);
+      border-color: rgba(8,153,129,0.38);
+      color: #26A69A;
+    }
+    .ex-dock-chip.is-danger {
+      background: rgba(242,54,69,0.12);
+      border-color: rgba(242,54,69,0.32);
+      color: #F23645;
+    }
+    html.light .ex-dock-chip {
+      background: #FFFFFF;
+      color: #1E293B;
+      border-color: rgba(15,23,42,0.12);
+    }
+    html.light .ex-dock-chip.is-on {
+      background: #E0F2FE;
+      border-color: #0284C7;
+      color: #0369A1;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -2020,6 +2101,38 @@
               <span>شراء · Long</span>
               <span id="chQuickAskVal" class="font-num text-[10.5px] opacity-90 tabular-nums">—</span>
             </button>
+          </div>
+          <div id="exOrganizedChartDock" dir="rtl">
+            <!-- Row 1: المؤشرات -->
+            <div class="ex-dock-row">
+              <span class="ex-dock-lbl">المؤشرات</span>
+              <button type="button" data-proxy-qind="showEma9" class="ex-dock-chip font-num">EMA9</button>
+              <button type="button" data-proxy-qind="showEma21" class="ex-dock-chip font-num">EMA21</button>
+              <button type="button" data-proxy-qind="showSma50" class="ex-dock-chip font-num">SMA50</button>
+              <button type="button" data-proxy-qind="showBB" class="ex-dock-chip font-num">BOLL</button>
+              <button type="button" data-proxy-qind="showVol" class="ex-dock-chip font-num">VOL</button>
+              <button type="button" id="exDockAllFxBtn" class="ex-dock-chip is-accent">fx الكل</button>
+            </div>
+            <!-- Row 2: الترند والمستويات -->
+            <div class="ex-dock-row">
+              <span class="ex-dock-lbl">الترند والرسم</span>
+              <button type="button" data-proxy-rail="trend" class="ex-dock-chip">╱ خط ترند</button>
+              <button type="button" data-proxy-rail="hline" class="ex-dock-chip">― خط أفقي</button>
+              <button type="button" data-proxy-rail="zone" class="ex-dock-chip">▭ دعم/مقاومة</button>
+              <button type="button" id="exDockFibBtn" class="ex-dock-chip">≡ فيبوناتشي</button>
+              <button type="button" data-proxy-qind="showTrendline" class="ex-dock-chip">ترند تلقائي</button>
+              <button type="button" data-proxy-qind="showSR" class="ex-dock-chip">S/R</button>
+              <button type="button" data-proxy-qind="showHL" class="ex-dock-chip">H/L</button>
+              <button type="button" id="exDockMagnetBtn" class="ex-dock-chip">🧲 مغناطيس</button>
+            </div>
+            <!-- Row 3: التكبير والتصغير -->
+            <div class="ex-dock-row">
+              <span class="ex-dock-lbl">التحكم بالعرض</span>
+              <button type="button" id="exDockZoomOutBtn" class="ex-dock-chip">− تصغير</button>
+              <button type="button" id="exDockZoomInBtn" class="ex-dock-chip">＋ تكبير</button>
+              <button type="button" id="exDockResetViewBtn" class="ex-dock-chip is-accent">⌖ إعادة الضبط</button>
+              <button type="button" id="exDockClearBtn" class="ex-dock-chip is-danger">🗑 مسح الرسم</button>
+            </div>
           </div>
           <div id="exChartAnalysisStrip">
             <button id="exGoAnalyzeBtn" type="button" style="background:linear-gradient(135deg,#0EA5E9,#2563EB);color:#FFFFFF;border:1px solid rgba(56,189,248,0.35);">
@@ -9231,6 +9344,97 @@
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV99);
     else initV99();
+  })();
+  </script>
+
+
+  <script id="exV100OrganizedToolsScript">
+  (function () {
+    function syncActiveStates() {
+      // Sync indicator active states
+      document.querySelectorAll('[data-proxy-qind]').forEach(btn => {
+        const key = btn.getAttribute('data-proxy-qind');
+        const src = document.querySelector(`[data-qind="${key}"]`);
+        if (!src) return;
+        const on = src.classList.contains('is-active') || src.classList.contains('active') || src.classList.contains('bn-ind-active') || src.getAttribute('aria-pressed') === 'true';
+        btn.classList.toggle('is-on', on);
+      });
+      // Sync rail tool active states
+      document.querySelectorAll('[data-proxy-rail]').forEach(btn => {
+        const tool = btn.getAttribute('data-proxy-rail');
+        const src = document.querySelector(`[data-rail-tool="${tool}"]`);
+        if (!src) return;
+        btn.classList.toggle('is-on', src.classList.contains('is-active') || src.classList.contains('active'));
+      });
+      // Sync magnet
+      const magSrc = document.getElementById('railMagnetBtn');
+      const magBtn = document.getElementById('exDockMagnetBtn');
+      if (magSrc && magBtn) magBtn.classList.toggle('is-on', magSrc.classList.contains('is-active') || magSrc.classList.contains('active'));
+      // Sync fib
+      const fibSrc = document.getElementById('railFibBtn');
+      const fibBtn = document.getElementById('exDockFibBtn');
+      if (fibSrc && fibBtn) fibBtn.classList.toggle('is-on', fibSrc.classList.contains('is-active') || fibSrc.classList.contains('active'));
+    }
+
+    function proxyClick(srcEl) {
+      if (srcEl) {
+        srcEl.click();
+        setTimeout(syncActiveStates, 60);
+      }
+    }
+
+    function initV100() {
+      document.querySelectorAll('[data-proxy-qind]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-proxy-qind');
+          proxyClick(document.querySelector(`[data-qind="${key}"]`));
+        });
+      });
+
+      document.querySelectorAll('[data-proxy-rail]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tool = btn.getAttribute('data-proxy-rail');
+          proxyClick(document.querySelector(`[data-rail-tool="${tool}"]`));
+        });
+      });
+
+      const pairs = [
+        ['exDockAllFxBtn', 'openIndicatorsBtn'],
+        ['exDockFibBtn', 'railFibBtn'],
+        ['exDockMagnetBtn', 'railMagnetBtn'],
+        ['exDockZoomInBtn', 'railZoomInBtn'],
+        ['exDockZoomOutBtn', 'railZoomOutBtn'],
+        ['exDockClearBtn', 'railClearBtn']
+      ];
+      pairs.forEach(([dockId, srcId]) => {
+        const b = document.getElementById(dockId);
+        if (b) b.addEventListener('click', () => proxyClick(document.getElementById(srcId)));
+      });
+
+      // Reset view button fits lightweight-charts content cleanly
+      const resetBtn = document.getElementById('exDockResetViewBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          const chartObj = window.exChart || window.tvChart || window.chart || window.__exChart;
+          if (chartObj && typeof chartObj.timeScale === 'function') {
+            try { chartObj.timeScale().fitContent(); } catch (e) {}
+          }
+          // Also double-click price/time axis fallback + resize
+          window.dispatchEvent(new Event('resize'));
+        });
+      }
+
+      // Periodically keep chips in sync with side rail / original buttons
+      setTimeout(syncActiveStates, 400);
+      document.addEventListener('click', (e) => {
+        if (e.target.closest && (e.target.closest('[data-qind]') || e.target.closest('[data-rail-tool]') || e.target.closest('#exTvSideRail'))) {
+          setTimeout(syncActiveStates, 80);
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV100);
+    else initV100();
   })();
   </script>
 
