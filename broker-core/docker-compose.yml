@@ -1,0 +1,29 @@
+version: "3.9"
+services:
+  broker-core:
+    build: .
+    container_name: excora-broker-core
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: excora-broker-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: excora_broker
+      POSTGRES_USER: excora
+      POSTGRES_PASSWORD: strongpassword
+    volumes:
+      - excora_pgdata:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+
+volumes:
+  excora_pgdata:

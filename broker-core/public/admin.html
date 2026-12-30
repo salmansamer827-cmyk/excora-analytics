@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXCORA — لوحة إدارة البروكر والمخاطر</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body {
+      margin: 0; padding: 20px; min-height: 100vh; color: #f1f5f9;
+      background: radial-gradient(circle at top right, #12233d 0%, #090d16 55%, #06080f 100%);
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 16px; }
+    .glass {
+      background: linear-gradient(145deg, rgba(19, 27, 42, 0.88), rgba(11, 16, 28, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 20px; padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .hdr { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: 0.14em; }
+    .brand span { color: #51AAFA; }
+    .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .kpi { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; }
+    .kpi .lbl { font-size: 12px; color: #94a3b8; }
+    .kpi .val { font-size: 22px; font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    input, button {
+      border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); padding: 10px 14px; font-size: 13px;
+    }
+    input { background: rgba(6, 10, 18, 0.8); color: #f8fafc; }
+    button { background: #51AAFA; color: #051120; font-weight: 700; cursor: pointer; border: none; }
+    button.danger { background: #F6465D; color: #fff; }
+    button.ok { background: #0ECB81; color: #04140d; }
+    button.ghost { background: rgba(255,255,255,0.08); color: #f1f5f9; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.07); text-align: start; }
+    th { color: #94a3b8; font-weight: 600; font-size: 12px; }
+    .hidden { display: none !important; }
+    .pos { color: #0ECB81; } .neg { color: #F6465D; }
+    .scroll { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="glass hdr">
+      <div>
+        <div class="brand">EXCORA<span>•</span></div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">لوحة إدارة البروكر والمخاطر والسيولة</div>
+      </div>
+      <button id="logoutBtn" class="ghost hidden">تسجيل الخروج</button>
+    </div>
+
+    <div id="loginCard" class="glass" style="max-width:420px;margin:40px auto;width:100%;">
+      <h2 style="margin:0 0 14px;font-size:16px;">دخول الإدارة</h2>
+      <form id="loginForm" style="display:grid;gap:10px;">
+        <input id="email" type="email" placeholder="admin@excora.local" required />
+        <input id="password" type="password" placeholder="كلمة المرور" required />
+        <button type="submit">تسجيل الدخول</button>
+        <div id="loginErr" class="neg" style="font-size:12px;"></div>
+      </form>
+    </div>
+
+    <div id="dash" class="hidden" style="display:grid;gap:16px;">
+      <div class="grid4">
+        <div class="kpi"><div class="lbl">المستخدمون</div><div id="kUsers" class="val">0</div></div>
+        <div class="kpi"><div class="lbl">إجمالي أرصدة العملاء</div><div id="kBalances" class="val">$0.00</div></div>
+        <div class="kpi"><div class="lbl">الهامش المحجوز</div><div id="kMargin" class="val" style="color:#fbbf24;">$0.00</div></div>
+        <div class="kpi"><div class="lbl">طلبات إيداع/سحب معلقة</div><div id="kPending" class="val" style="color:#51AAFA;">0</div></div>
+      </div>
+
+      <div class="glass scroll">
+        <h3 style="margin:0 0 10px;font-size:15px;">صافي التعرض للمخاطر (Platform Exposure)</h3>
+        <table>
+          <thead><tr><th>الأصل</th><th>شراء (Long)</th><th>بيع (Short)</th><th>الصافي</th><th>ربح/خسارة عائمة</th></tr></thead>
+          <tbody id="expBody"></tbody>
+        </table>
+      </div>
+
+      <div class="glass scroll">
+        <h3 style="margin:0 0 10px;font-size:15px;">طلبات الإيداع والسحب المعلقة</h3>
+        <table>
+          <thead><tr><th>النوع</th><th>المبلغ</th><th>الطريقة</th><th>المرجع</th><th>إجراء</th></tr></thead>
+          <tbody id="fundBody"></tbody>
+        </table>
+      </div>
+
+      <div class="glass scroll">
+        <h3 style="margin:0 0 10px;font-size:15px;">إدارة الأدوات المالية (السبريد والرافعة والعمولة)</h3>
+        <table>
+          <thead><tr><th>الأصل</th><th>السعر</th><th>سبريد (bps)</th><th>عمولة (bps)</th><th>أقصى رافعة</th><th>حفظ</th></tr></thead>
+          <tbody id="instBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let token = localStorage.getItem('excora_admin_token') || '';
+    const $ = id => document.getElementById(id);
+    const fmt = n => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        ...opts,
+        headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(opts.headers || {}) }
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || data.error || 'Request failed');
+      return data;
+    }
+
+    async function loadDash() {
+      try {
+        const d = await api('/api/admin/overview');
+        $('loginCard').classList.add('hidden');
+        $('dash').classList.remove('hidden');
+        $('logoutBtn').classList.remove('hidden');
+        $('kUsers').textContent = d.totalUsers;
+        $('kBalances').textContent = fmt(d.totalUserBalances);
+        $('kMargin').textContent = fmt(d.totalLockedMargin);
+        $('kPending').textContent = d.pendingFunding;
+
+        $('expBody').innerHTML = d.exposure.length ? d.exposure.map(x => `
+          <tr>
+            <td><b>${x.symbol}</b></td>
+            <td class="pos">${fmt(x.longNotional)}</td>
+            <td class="neg">${fmt(x.shortNotional)}</td>
+            <td>${fmt(x.netNotional)}</td>
+            <td class="${x.unrealizedPnl >= 0 ? 'pos' : 'neg'}">${fmt(x.unrealizedPnl)}</td>
+          </tr>`).join('') : '<tr><td colspan="5" style="color:#94a3b8;">لا توجد مراكز مفتوحة حالياً</td></tr>';
+
+        $('fundBody').innerHTML = d.pendingRequests.length ? d.pendingRequests.map(r => `
+          <tr>
+            <td>${r.reqType === 'DEPOSIT' ? 'إيداع' : 'سحب'}</td>
+            <td><b>${fmt(r.amount)}</b></td>
+            <td>${r.method}</td>
+            <td>${r.reference || '—'}</td>
+            <td>
+              <button class="ok" onclick="review('${r.id}','APPROVE')">موافقة</button>
+              <button class="danger" onclick="review('${r.id}','REJECT')">رفض</button>
+            </td>
+          </tr>`).join('') : '<tr><td colspan="5" style="color:#94a3b8;">لا توجد طلبات معلقة</td></tr>';
+
+        $('instBody').innerHTML = d.instruments.map(i => `
+          <tr>
+            <td><b>${i.symbol}</b></td>
+            <td>${Number(i.lastPrice).toFixed(i.lastPrice < 10 ? 4 : 2)}</td>
+            <td><input id="sp_${i.symbol}" type="number" step="0.1" value="${i.spreadBps}" style="width:80px;" /></td>
+            <td><input id="cm_${i.symbol}" type="number" step="0.1" value="${i.commissionBps}" style="width:80px;" /></td>
+            <td><input id="lv_${i.symbol}" type="number" min="1" max="100" value="${i.maxLeverage}" style="width:75px;" /></td>
+            <td><button onclick="saveInst('${i.symbol}')">حفظ</button></td>
+          </tr>`).join('');
+      } catch (e) {
+        token = '';
+        localStorage.removeItem('excora_admin_token');
+        $('dash').classList.add('hidden');
+        $('loginCard').classList.remove('hidden');
+      }
+    }
+
+    async function review(id, decision) {
+      await api(`/api/admin/funding/${id}/review`, { method: 'POST', body: JSON.stringify({ decision }) });
+      loadDash();
+    }
+
+    async function saveInst(symbol) {
+      await api(`/api/admin/instruments/${encodeURIComponent(symbol)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({
+          spreadBps: parseFloat(document.getElementById('sp_' + symbol).value),
+          commissionBps: parseFloat(document.getElementById('cm_' + symbol).value),
+          maxLeverage: parseInt(document.getElementById('lv_' + symbol).value, 10)
+        })
+      });
+      loadDash();
+    }
+
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('loginErr').textContent = '';
+      try {
+        const d = await api('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email: $('email').value, password: $('password').value })
+        });
+        if (d.user.role !== 'admin') throw new Error('الحساب ليس حساب إدارة');
+        token = d.token;
+        localStorage.setItem('excora_admin_token', token);
+        loadDash();
+      } catch (err) {
+        $('loginErr').textContent = err.message;
+      }
+    });
+
+    $('logoutBtn').addEventListener('click', () => {
+      token = '';
+      localStorage.removeItem('excora_admin_token');
+      location.reload();
+    });
+
+    if (token) loadDash();
+  </script>
+</body>
+</html>
