@@ -1344,6 +1344,51 @@
       border-color: rgba(15,23,42,0.08);
     }
 
+  
+    /* === v98 DEDICATED PRO CHART TAB MODE === */
+    #quickTradeChartBtn {
+      display: none !important;
+    }
+    body.ex-prochart-mode #exSessionsBar,
+    body.ex-prochart-mode #exLiveTickerTape,
+    body.ex-prochart-mode #exMarketsExplorer,
+    body.ex-prochart-mode #exOrderBookCard {
+      display: none !important;
+    }
+    body.ex-prochart-mode #exBinanceChartTerminal {
+      margin-top: 0 !important;
+      margin-bottom: 12px !important;
+      border-radius: 18px !important;
+    }
+    body.ex-prochart-mode #exChartCanvasWrap,
+    body.ex-prochart-mode #chartContainer,
+    body.ex-prochart-mode #tvChartContainer {
+      min-height: 410px !important;
+    }
+    @media (min-width: 768px) {
+      body.ex-prochart-mode #exChartCanvasWrap,
+      body.ex-prochart-mode #chartContainer,
+      body.ex-prochart-mode #tvChartContainer {
+        min-height: 520px !important;
+      }
+    }
+    body.ex-prochart-mode #exTvSideRail {
+      display: flex !important;
+    }
+    .ex-qind-extra {
+      background: rgba(56,189,248,0.12) !important;
+      color: #38BDF8 !important;
+      border: 1px solid rgba(56,189,248,0.28) !important;
+      border-radius: 6px !important;
+      padding: 2px 7px !important;
+      margin-inline-start: 2px;
+      font-weight: 800 !important;
+    }
+    .ex-qind-extra.is-on {
+      background: #0EA5E9 !important;
+      color: #FFFFFF !important;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1797,6 +1842,8 @@
             <button type="button" data-qind="showTrendline" class="bn-flat-ind font-num">TREND</button>
             <button type="button" data-qind="showSR" class="bn-flat-ind font-num">S/R</button>
             <button type="button" data-qind="showHL" class="bn-flat-ind font-num">H/L</button>
+            <button type="button" id="exQuickFibIndBtn" class="bn-flat-ind font-num ex-qind-extra" title="Auto-Fibonacci">FIB</button>
+            <button type="button" id="exQuickAllIndBtn" class="bn-flat-ind font-num ex-qind-extra" title="تفعيل المؤشرات وخطوط الترند">ALL</button>
           </div>
           <button id="openIndicatorsBtn" type="button" dir="ltr" class="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] px-2.5 py-1 ms-1.5 text-[10.5px] font-bold text-[#EAECEF] transition">
             <span class="font-num italic text-sky-400 text-xs leading-none">fx</span>
@@ -1833,7 +1880,7 @@
           <div id="exChartAnalysisStrip">
             <button id="exGoAnalyzeBtn" type="button" style="background:linear-gradient(135deg,#0EA5E9,#2563EB);color:#FFFFFF;border:1px solid rgba(56,189,248,0.35);">
               <span>📊</span>
-              <span>تحليل فني شامل</span>
+              <span>الأدوات والمؤشرات</span>
             </button>
             <button id="exQuickAlertBtn" type="button" style="background:rgba(245,158,11,0.14);color:#FBBF24;border:1px solid rgba(245,158,11,0.35);">
               <span>🔔</span>
@@ -3020,8 +3067,8 @@
         <span data-i18n="bnav_charts">الأسواق</span>
       </button>
       <button data-tab="journal" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-1 text-[10px] font-semibold text-txtmut">
-        <i data-lucide="activity" class="h-[18px] w-[18px]"></i>
-        <span data-i18n="bnav_trade">التحليل</span>
+        <i data-lucide="candlestick-chart" class="h-[18px] w-[18px]"></i>
+        <span data-i18n="bnav_trade">الشارت</span>
       </button>
       <button data-tab="portfolio" class="bnav-btn flex flex-col items-center justify-center gap-0.5 py-2 px-0.5 text-[9.5px] sm:text-[10px] font-semibold text-txtmut leading-tight text-center">
         <i data-lucide="briefcase" class="h-[18px] w-[18px]"></i>
@@ -3035,7 +3082,7 @@
     const I18N = {
       ar: {
         seg_platform: 'المنصة', seg_portfolio: 'المحفظة',
-        bnav_home: 'الرئيسية', bnav_charts: 'الأسواق', bnav_port: 'المحفظة الاستثمارية', quick_port_lbl: 'المحفظة', add_to_port: 'إضافة إلى المحفظة', pf_total_val: 'إجمالي القيمة', pf_total_cost: 'إجمالي التكلفة', pf_unreal_pnl: 'الربح / الخسارة', pf_holdings_cnt: 'الأصول المملوكة', pf_add_title: 'إضافة أصل للمحفظة', pf_use_price: 'السعر الحالي', pf_asset_lbl: 'الأصل', pf_qty_lbl: 'الكمية', pf_buy_lbl: 'سعر الشراء ($)', pf_date_lbl: 'تاريخ الشراء', pf_submit: 'إضافة للمحفظة', pf_alloc_title: 'توزيع المحفظة', pf_empty_alloc: 'أضف أصلاً لعرض رسم التوزيع', pf_holdings_title: 'مراكز المحفظة', pf_note_local: 'محفوظة محلياً على جهازك', pf_col_qty: 'الكمية', pf_col_avg: 'متوسط الشراء', pf_col_val: 'القيمة', pf_col_pnl: 'الربح/الخسارة', bnav_trade: 'التحليل', bnav_journal: 'التحليل', bnav_ideas: 'التقويم',
+        bnav_home: 'الرئيسية', bnav_charts: 'الأسواق', bnav_port: 'المحفظة الاستثمارية', quick_port_lbl: 'المحفظة', add_to_port: 'إضافة إلى المحفظة', pf_total_val: 'إجمالي القيمة', pf_total_cost: 'إجمالي التكلفة', pf_unreal_pnl: 'الربح / الخسارة', pf_holdings_cnt: 'الأصول المملوكة', pf_add_title: 'إضافة أصل للمحفظة', pf_use_price: 'السعر الحالي', pf_asset_lbl: 'الأصل', pf_qty_lbl: 'الكمية', pf_buy_lbl: 'سعر الشراء ($)', pf_date_lbl: 'تاريخ الشراء', pf_submit: 'إضافة للمحفظة', pf_alloc_title: 'توزيع المحفظة', pf_empty_alloc: 'أضف أصلاً لعرض رسم التوزيع', pf_holdings_title: 'مراكز المحفظة', pf_note_local: 'محفوظة محلياً على جهازك', pf_col_qty: 'الكمية', pf_col_avg: 'متوسط الشراء', pf_col_val: 'القيمة', pf_col_pnl: 'الربح/الخسارة', bnav_trade: 'الشارت', bnav_journal: 'الشارت', bnav_ideas: 'التقويم',
         search_ph: 'ابحث عن BTC, ذهب, SPX...', est_balance: 'القيمة التقديرية (USD)', journal_pnl_lbl: 'أداء الدفتر', log_trade_cta: 'صفقة جديدة',
         bento_top: 'الأعلى صعوداً', bento_loser: 'الأكثر تراجعاً', quick_calc_lbl: 'حاسبة المخاطر', sort_default: 'الكل', sort_chg: 'التغيّر', bento_sessions: 'الجلسات العالمية', bento_journal: 'أداء الصفقات', bento_pf: 'عامل الربح', bento_watch: 'مراقبة سريعة',
         cat_discover: 'اكتشف', cat_fav: 'المتابَعات', cat_crypto: 'كريبتو', cat_indices: 'مؤشرات', cat_commodities: 'ذهب وسلع', cat_stocks: 'الأسهم', cat_forex: 'فوركس',
@@ -3066,7 +3113,7 @@
       },
       en: {
         seg_platform: 'Platform', seg_portfolio: 'Portfolio',
-        bnav_home: 'Home', bnav_charts: 'Markets', bnav_port: 'Portfolio', quick_port_lbl: 'Portfolio', add_to_port: 'Add to Portfolio', pf_total_val: 'Total Value', pf_total_cost: 'Total Cost', pf_unreal_pnl: 'Unrealized PnL', pf_holdings_cnt: 'Holdings', pf_add_title: 'Add Holding', pf_use_price: 'Live Price', pf_asset_lbl: 'Asset', pf_qty_lbl: 'Quantity', pf_buy_lbl: 'Buy Price ($)', pf_date_lbl: 'Purchase Date', pf_submit: 'Add to Portfolio', pf_alloc_title: 'Allocation', pf_empty_alloc: 'Add a holding to view allocation', pf_holdings_title: 'Your Holdings', pf_note_local: 'Saved locally on device', pf_col_qty: 'Qty', pf_col_avg: 'Avg Buy', pf_col_val: 'Value', pf_col_pnl: 'PnL', bnav_trade: 'Analysis', bnav_journal: 'Analysis', bnav_ideas: 'Calendar',
+        bnav_home: 'Home', bnav_charts: 'Markets', bnav_port: 'Portfolio', quick_port_lbl: 'Portfolio', add_to_port: 'Add to Portfolio', pf_total_val: 'Total Value', pf_total_cost: 'Total Cost', pf_unreal_pnl: 'Unrealized PnL', pf_holdings_cnt: 'Holdings', pf_add_title: 'Add Holding', pf_use_price: 'Live Price', pf_asset_lbl: 'Asset', pf_qty_lbl: 'Quantity', pf_buy_lbl: 'Buy Price ($)', pf_date_lbl: 'Purchase Date', pf_submit: 'Add to Portfolio', pf_alloc_title: 'Allocation', pf_empty_alloc: 'Add a holding to view allocation', pf_holdings_title: 'Your Holdings', pf_note_local: 'Saved locally on device', pf_col_qty: 'Qty', pf_col_avg: 'Avg Buy', pf_col_val: 'Value', pf_col_pnl: 'PnL', bnav_trade: 'Chart', bnav_journal: 'Chart', bnav_ideas: 'Calendar',
         search_ph: 'Search BTC, Gold, SPX...', est_balance: 'Est. Value (USD)', journal_pnl_lbl: 'Journal PnL', log_trade_cta: 'Log Trade',
         bento_top: 'Top Gainer', bento_loser: 'Top Mover ↓', quick_calc_lbl: 'Risk Calc', sort_default: 'All', sort_chg: '24h %', bento_sessions: 'Sessions', bento_journal: 'Performance', bento_pf: 'Profit Factor', bento_watch: 'Quick Watch',
         cat_discover: 'Discover', cat_fav: 'Favorites', cat_crypto: 'Crypto', cat_indices: 'Indices', cat_commodities: 'Commodities', cat_stocks: 'Stocks', cat_forex: 'Forex',
@@ -8723,6 +8770,103 @@
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV97);
     else initV97();
+  })();
+  </script>
+
+
+  <script id="exV98ProChartTabScript">
+  (function () {
+    function setActiveDock(which) {
+      document.querySelectorAll('.bnav-btn').forEach(b => {
+        b.classList.remove('bnav-active');
+        const t = b.getAttribute('data-tab');
+        if (t === which) b.classList.add('bnav-active');
+      });
+    }
+
+    function openProChartMode() {
+      const chartsBtn = document.querySelector('.bnav-btn[data-tab="charts"]');
+      if (chartsBtn) chartsBtn.click();
+      document.body.classList.add('ex-prochart-mode');
+      setActiveDock('journal');
+      // Force chart resize so lightweight-charts fills full pro height
+      setTimeout(() => {
+        window.dispatchEvent(new Event('resize'));
+        const term = document.getElementById('exBinanceChartTerminal');
+        if (term) window.scrollTo({ top: Math.max(0, term.offsetTop - 12), behavior: 'smooth' });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 90);
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 280);
+    }
+
+    function initV98() {
+      // Intercept 3rd bottom dock button (الشارت) in capture phase
+      const thirdBtn = document.querySelector('.bnav-btn[data-tab="journal"]');
+      if (thirdBtn) {
+        thirdBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          openProChartMode();
+        }, true);
+      }
+
+      // Clicking any other dock tab exits pro chart mode cleanly
+      document.querySelectorAll('.bnav-btn').forEach(btn => {
+        const tab = btn.getAttribute('data-tab');
+        if (tab && tab !== 'journal') {
+          btn.addEventListener('click', function () {
+            document.body.classList.remove('ex-prochart-mode');
+            setTimeout(() => window.dispatchEvent(new Event('resize')), 120);
+          });
+        }
+      });
+
+      // Quick FIB button proxies to #railFibBtn
+      const fibBtn = document.getElementById('exQuickFibIndBtn');
+      if (fibBtn) {
+        fibBtn.addEventListener('click', () => {
+          const railFib = document.getElementById('railFibBtn');
+          if (railFib) {
+            railFib.click();
+            fibBtn.classList.toggle('is-on');
+          }
+        });
+      }
+
+      // Quick ALL indicators + trendlines toggle
+      const allBtn = document.getElementById('exQuickAllIndBtn');
+      if (allBtn) {
+        let allOn = false;
+        allBtn.addEventListener('click', () => {
+          allOn = !allOn;
+          allBtn.classList.toggle('is-on', allOn);
+          const targets = ['showEma9', 'showEma21', 'showSma50', 'showVol', 'showTrendline', 'showSR'];
+          targets.forEach(k => {
+            const b = document.querySelector(`[data-qind="${k}"]`);
+            if (!b) return;
+            const isActive = b.classList.contains('is-active') || b.classList.contains('active') || b.getAttribute('aria-pressed') === 'true';
+            if (allOn && !isActive) b.click();
+            else if (!allOn && isActive) b.click();
+          });
+          setTimeout(() => window.dispatchEvent(new Event('resize')), 80);
+        });
+      }
+
+      // Re-wire "الأدوات والمؤشرات" button under chart to open full indicators drawer (#openIndicatorsBtn)
+      const goAn = document.getElementById('exGoAnalyzeBtn');
+      if (goAn) {
+        const clone = goAn.cloneNode(true);
+        goAn.parentNode.replaceChild(clone, goAn);
+        clone.addEventListener('click', () => {
+          const fx = document.getElementById('openIndicatorsBtn');
+          if (fx) fx.click();
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV98);
+    else initV98();
   })();
   </script>
 
