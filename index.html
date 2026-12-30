@@ -2246,6 +2246,25 @@
             <div class="relative flex-1 min-h-[210px]">
               <canvas id="equityChart"></canvas>
             </div>
+            <!-- v94 Real Trading Performance Analytics Strip -->
+            <div class="grid grid-cols-4 gap-1.5 pt-2 border-t border-white/[0.07] text-center font-num text-[10.5px]">
+              <div class="rounded-xl bg-white/[0.03] border border-white/[0.06] py-2 px-1">
+                <div class="text-[9px] text-txtmut font-sans">أفضل صفقة</div>
+                <div id="jStatBest" class="font-extrabold text-[#089981] mt-0.5">$0.00</div>
+              </div>
+              <div class="rounded-xl bg-white/[0.03] border border-white/[0.06] py-2 px-1">
+                <div class="text-[9px] text-txtmut font-sans">أسوأ صفقة</div>
+                <div id="jStatWorst" class="font-extrabold text-[#F23645] mt-0.5">$0.00</div>
+              </div>
+              <div class="rounded-xl bg-white/[0.03] border border-white/[0.06] py-2 px-1">
+                <div class="text-[9px] text-txtmut font-sans">المتوسط</div>
+                <div id="jStatAvg" class="font-extrabold text-sky-400 mt-0.5">$0.00</div>
+              </div>
+              <div class="rounded-xl bg-white/[0.03] border border-white/[0.06] py-2 px-1">
+                <div class="text-[9px] text-txtmut font-sans">السلسلة</div>
+                <div id="jStatStreak" class="font-extrabold text-amber-400 mt-0.5">—</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -7640,6 +7659,72 @@
       window.addEventListener('offline', () => {
         if (typeof toast === 'function') toast('انقطع الاتصال بالإنترنت — يعمل بالبيانات المحفوظة', 'err');
       });
+    })();
+  </script>
+
+  <script>
+    // === v94 TRADING PERFORMANCE ANALYTICS & ONE-TAP LIVE PRICE COPY ===
+    (function initV94Analytics() {
+      const $ = id => document.getElementById(id);
+      const fmtS = (v) => {
+        const n = Number(v || 0);
+        const sign = n > 0 ? '+' : n < 0 ? '-' : '';
+        return `${sign}$${Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      };
+
+      const updateAnalytics = () => {
+        const j = Array.isArray(state?.journal) ? state.journal : [];
+        if (!j.length) {
+          if ($('jStatBest')) $('jStatBest').textContent = '$0.00';
+          if ($('jStatWorst')) $('jStatWorst').textContent = '$0.00';
+          if ($('jStatAvg')) $('jStatAvg').textContent = '$0.00';
+          if ($('jStatStreak')) $('jStatStreak').textContent = '—';
+          return;
+        }
+        const pnls = j.map(x => Number(x.pnl) || 0);
+        const best = Math.max(...pnls);
+        const worst = Math.min(...pnls);
+        const avg = pnls.reduce((a, b) => a + b, 0) / pnls.length;
+        // Compute current win/loss streak from most recent trade (index 0)
+        const firstWin = pnls[0] >= 0;
+        let streak = 0;
+        for (const p of pnls) {
+          if ((p >= 0) === firstWin) streak++;
+          else break;
+        }
+        if ($('jStatBest')) $('jStatBest').textContent = fmtS(best);
+        if ($('jStatWorst')) $('jStatWorst').textContent = fmtS(worst);
+        if ($('jStatAvg')) {
+          $('jStatAvg').textContent = fmtS(avg);
+          $('jStatAvg').className = `font-extrabold mt-0.5 ${avg > 0 ? 'text-[#089981]' : avg < 0 ? 'text-[#F23645]' : 'text-sky-400'}`;
+        }
+        if ($('jStatStreak')) {
+          $('jStatStreak').textContent = `${streak} ${firstWin ? 'فوز' : 'خسارة'}`;
+          $('jStatStreak').className = `font-extrabold mt-0.5 ${firstWin ? 'text-[#089981]' : 'text-[#F23645]'}`;
+        }
+      };
+
+      // One-tap copy live price on click
+      ['chartAssetPrice', 'trdLivePrice'].forEach(id => {
+        const el = $(id);
+        if (!el) return;
+        el.style.cursor = 'pointer';
+        el.title = 'اضغط لنسخ السعر الحالي';
+        el.addEventListener('click', async () => {
+          const txt = (el.textContent || '').trim();
+          if (!txt || txt === '--' || txt === '—') return;
+          try {
+            await navigator.clipboard.writeText(txt);
+            if (typeof toast === 'function') toast(`تم نسخ السعر: ${txt}`, 'ok');
+          } catch {}
+        });
+      });
+
+      setTimeout(updateAnalytics, 500);
+      setInterval(() => {
+        const jt = $('tab-journal');
+        if (jt && !jt.classList.contains('hidden')) updateAnalytics();
+      }, 2000);
     })();
   </script>
 </body>
