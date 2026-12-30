@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://s3-symbol-logo.tradingview.com https:; connect-src 'self' https://api.binance.com wss://stream.binance.com:9443 https://open.er-api.com https://api.gold-api.com https://api.alternative.me; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://s3-symbol-logo.tradingview.com https:; connect-src 'self' https://api.binance.com wss://stream.binance.com:9443 https://open.er-api.com https://api.gold-api.com https://api.alternative.me http://localhost:4000 ws://localhost:4000 https: wss:; object-src 'none'; base-uri 'self';" />
   <link rel="manifest" href="manifest.json?v=49" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/excora-bluebg-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/excora-bluebg-180.png" />
@@ -826,7 +826,76 @@
       border-color: rgba(15, 23, 42, 0.08);
     }
 
-  </style>
+  
+    /* === v79 GLOBAL BROKER TERMINAL STYLES === */
+    .brk-glass {
+      background: linear-gradient(145deg, rgba(19, 27, 42, 0.86), rgba(11, 16, 28, 0.90));
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    html.light .brk-glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(244, 247, 252, 0.92));
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .brk-buy-active {
+      background: linear-gradient(135deg, #0ECB81, #0aa568);
+      color: #05130d !important;
+      box-shadow: 0 6px 20px rgba(14, 203, 129, 0.32);
+    }
+    .brk-sell-active {
+      background: linear-gradient(135deg, #F6465D, #cf2c43);
+      color: #ffffff !important;
+      box-shadow: 0 6px 20px rgba(246, 70, 93, 0.32);
+    }
+    .brk-side-idle {
+      background: transparent;
+      color: var(--txtmut, #94a3b8);
+    }
+    .brk-mode-active {
+      background: rgba(81, 170, 250, 0.18);
+      color: #51AAFA;
+      border: 1px solid rgba(81, 170, 250, 0.4);
+    }
+    .brk-mode-idle {
+      background: transparent;
+      color: var(--txtmut, #94a3b8);
+      border: 1px solid transparent;
+    }
+    .brk-lev-active {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.45) !important;
+    }
+    .brk-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      outline: none;
+    }
+    html.light .brk-range {
+      background: rgba(15,23,42,0.12);
+    }
+    .brk-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #51AAFA;
+      box-shadow: 0 0 10px rgba(81,170,250,0.6);
+      cursor: pointer;
+    }
+    .brk-tab-active {
+      background: rgba(81, 170, 250, 0.18);
+      color: #51AAFA;
+      border-color: rgba(81, 170, 250, 0.4);
+    }
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -1507,15 +1576,133 @@
 
     <!-- PORTFOLIO / JOURNAL TAB -->
     <section id="tab-journal" class="tab-panel hidden fade-in space-y-3.5">
-      <!-- 1. Pro Trading Pair Bar (Header) -->
-      <div class="trd-glass-card rounded-3xl p-3.5 flex items-center justify-between gap-2.5 flex-wrap">
+      <!-- 1. Global Broker Account Bar -->
+      <div class="brk-glass rounded-3xl p-3.5 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-xl bg-sky-500/15 border border-sky-400/35 text-sky-400">
+              <i data-lucide="globe-2" class="h-4 w-4"></i>
+            </span>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <h2 class="text-sm font-extrabold text-txtmain">منصة EXCORA للتداول</h2>
+                <span class="rounded-full bg-amber-500/15 border border-amber-400/35 px-2 py-0.5 text-[9.5px] font-bold text-amber-400">حساب تجريبي</span>
+              </div>
+              <div class="text-[10px] text-txtmut">تنفيذ محاكاة بأسعار السوق الفعلية · هامش ورافعة حتى 100x</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="brkSrvToggleBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 px-2.5 py-1.5 text-[10.5px] font-bold text-sky-400 transition">
+              <span id="brkSrvDot" class="h-2 w-2 rounded-full bg-amber-400"></span>
+              <span id="brkSrvBtnLbl">ربط الخادم</span>
+            </button>
+            <button id="brkToggleFundBtn" type="button" class="inline-flex items-center gap-1 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 px-2.5 py-1.5 text-[10.5px] font-bold text-txtmain transition">
+            <i data-lucide="wallet" class="h-3.5 w-3.5 text-sky-400"></i>
+            <span>إدارة الرصيد</span>
+          </button>
+        </div>
+
+        <!-- v80 Independent Broker Server Bridge Drawer (hidden by default) -->
+        <div id="brkSrvDrawer" class="hidden rounded-2xl bg-black/30 border border-sky-400/25 p-3 space-y-2.5 text-[11px]">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="server" class="h-3.5 w-3.5 text-sky-400"></i>
+              <span class="font-extrabold text-txtmain">الخادم المستقل (EXCORA Broker Core)</span>
+            </div>
+            <span id="brkSrvStatusText" class="rounded-full bg-amber-500/15 border border-amber-400/30 px-2 py-0.5 text-[9.5px] font-bold text-amber-400">غير متصل · وضع محاكاة محلي</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <input id="brkSrvUrlInput" type="url" dir="ltr" placeholder="http://localhost:4000" class="font-num flex-1 min-w-[200px] rounded-xl border border-white/15 bg-bgmain/80 px-3 py-1.5 text-[11px] text-txtmain focus:border-sky-400 focus:outline-none" />
+            <button id="brkSrvPingBtn" type="button" class="rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-3 py-1.5 text-[10.5px] font-bold text-txtmain transition">فحص الاتصال</button>
+          </div>
+
+          <!-- Auth Tabs (shown when logged out) -->
+          <div id="brkSrvAuthBox" class="space-y-2 pt-1 border-t border-white/10">
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-black/25 border border-white/10 text-[10.5px]">
+              <button id="brkSrvLoginTab" type="button" class="rounded-lg py-1 font-extrabold brk-mode-active">تسجيل الدخول</button>
+              <button id="brkSrvRegTab" type="button" class="rounded-lg py-1 font-bold brk-mode-idle">حساب جديد</button>
+            </div>
+            <div class="grid gap-1.5 sm:grid-cols-2">
+              <input id="brkSrvEmail" type="email" dir="ltr" placeholder="email@example.com" class="rounded-xl border border-white/15 bg-bgmain/80 px-3 py-1.5 text-[11px] text-txtmain focus:border-sky-400 focus:outline-none" />
+              <input id="brkSrvPass" type="password" placeholder="كلمة المرور (8 أحرف+)" class="rounded-xl border border-white/15 bg-bgmain/80 px-3 py-1.5 text-[11px] text-txtmain focus:border-sky-400 focus:outline-none" />
+            </div>
+            <input id="brkSrvName" type="text" placeholder="الاسم الكامل (للحساب الجديد)" class="hidden w-full rounded-xl border border-white/15 bg-bgmain/80 px-3 py-1.5 text-[11px] text-txtmain focus:border-sky-400 focus:outline-none" />
+            <button id="brkSrvSubmitAuthBtn" type="button" class="w-full rounded-xl bg-sky-500 hover:bg-sky-400 py-2 text-[11.5px] font-extrabold text-white transition">دخول إلى البروكر المستقل</button>
+          </div>
+
+          <!-- Logged-in Account & Funding Request Box -->
+          <div id="brkSrvSessionBox" class="hidden space-y-2 pt-1 border-t border-white/10">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="text-[11px]">
+                <span class="text-txtmut">الحساب:</span>
+                <b id="brkSrvUserEmail" class="text-txtmain font-num">—</b>
+                <span id="brkSrvKycBadge" class="ms-1.5 rounded-full bg-white/10 px-2 py-0.5 text-[9.5px] font-bold text-amber-400">KYC: —</span>
+              </div>
+              <button id="brkSrvLogoutBtn" type="button" class="rounded-lg bg-[#F6465D]/15 border border-[#F6465D]/30 px-2.5 py-1 text-[10px] font-bold text-[#F6465D] hover:bg-[#F6465D]/25 transition">فصل / خروج</button>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <select id="brkFundType" class="rounded-xl border border-white/15 bg-bgmain/80 px-2 py-1.5 text-[10.5px] font-bold text-txtmain">
+                <option value="DEPOSIT">طلب إيداع</option>
+                <option value="WITHDRAWAL">طلب سحب</option>
+              </select>
+              <input id="brkFundAmt" type="number" min="1" step="any" placeholder="المبلغ $" class="font-num rounded-xl border border-white/15 bg-bgmain/80 px-2.5 py-1.5 text-[10.5px] font-bold text-txtmain" />
+              <button id="brkFundSendBtn" type="button" class="rounded-xl bg-[#0ECB81] text-[#04140d] py-1.5 text-[10.5px] font-extrabold hover:opacity-90 transition">إرسال للإدارة</button>
+            </div>
+            <div class="text-[10px] text-txtmut">يظهر الطلب فوراً في لوحة الإدارة (<span dir="ltr" class="font-num">/admin/admin.html</span>) للموافقة أو الرفض.</div>
+          </div>
+        </div>
+
+        <!-- Inline Demo Balance Manager (hidden by default) -->
+        <div id="brkFundDrawer" class="hidden rounded-2xl bg-black/25 border border-white/10 p-3 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-txtmut font-semibold">تعيين رصيد تجريبي:</span>
+            <button type="button" data-brk-preset="1000" class="rounded-lg bg-white/5 hover:bg-sky-500/20 border border-white/10 px-2 py-1 font-num font-bold text-txtmain transition">$1K</button>
+            <button type="button" data-brk-preset="10000" class="rounded-lg bg-white/5 hover:bg-sky-500/20 border border-white/10 px-2 py-1 font-num font-bold text-txtmain transition">$10K</button>
+            <button type="button" data-brk-preset="50000" class="rounded-lg bg-white/5 hover:bg-sky-500/20 border border-white/10 px-2 py-1 font-num font-bold text-txtmain transition">$50K</button>
+            <button type="button" data-brk-preset="100000" class="rounded-lg bg-white/5 hover:bg-sky-500/20 border border-white/10 px-2 py-1 font-num font-bold text-txtmain transition">$100K</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <input id="brkCustomBalInput" type="number" step="100" min="100" placeholder="مبلغ مخصص" class="font-num w-28 rounded-lg border border-white/15 bg-bgmain/75 px-2.5 py-1 text-[11px] font-bold text-txtmain focus:border-sky-400 focus:outline-none" />
+            <button id="brkApplyBalBtn" type="button" class="rounded-lg bg-sky-500 px-2.5 py-1 text-[10.5px] font-bold text-white hover:bg-sky-400 transition">تطبيق</button>
+            <button id="brkResetAcctBtn" type="button" class="rounded-lg bg-[#F6465D]/15 border border-[#F6465D]/30 px-2.5 py-1 text-[10.5px] font-bold text-[#F6465D] hover:bg-[#F6465D]/25 transition">تصفير المراكز</button>
+          </div>
+        </div>
+
+        <!-- 4 Live Broker Account Metrics -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] px-3 py-2">
+            <div class="text-[10px] text-txtmut">الرصيد (Balance)</div>
+            <div id="brkBalanceVal" class="font-num text-sm sm:text-base font-extrabold text-txtmain tabular-nums mt-0.5">$10,000.00</div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] px-3 py-2">
+            <div class="text-[10px] text-txtmut">الملكية (Equity)</div>
+            <div id="brkEquityVal" class="font-num text-sm sm:text-base font-extrabold text-sky-400 tabular-nums mt-0.5">$10,000.00</div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] px-3 py-2">
+            <div class="text-[10px] text-txtmut">الهامش المحجوز</div>
+            <div id="brkUsedMarginVal" class="font-num text-sm sm:text-base font-extrabold text-amber-400 tabular-nums mt-0.5">$0.00</div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] px-3 py-2">
+            <div class="text-[10px] text-txtmut flex items-center justify-between gap-1">
+              <span>الهامش المتاح</span>
+              <span id="brkMarginLevelVal" class="font-num text-[9.5px] font-bold text-[#0ECB81]">—</span>
+            </div>
+            <div id="brkFreeMarginVal" class="font-num text-sm sm:text-base font-extrabold text-[#0ECB81] tabular-nums mt-0.5">$10,000.00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Instrument Quote Bar -->
+      <div class="brk-glass rounded-3xl p-3.5 flex items-center justify-between gap-2.5 flex-wrap">
         <div class="flex items-center gap-2.5 min-w-0">
           <div id="trdAssetLogo" class="shrink-0"></div>
           <div class="min-w-0">
-            <select id="trdAssetPicker" class="bg-transparent text-sm sm:text-base font-extrabold text-txtmain focus:outline-none truncate max-w-[180px]"></select>
-            <div class="flex items-center gap-2 font-num text-[11px] mt-0.5">
+            <select id="trdAssetPicker" class="bg-transparent text-sm sm:text-base font-extrabold text-txtmain focus:outline-none truncate max-w-[190px]"></select>
+            <div class="flex items-center gap-2 font-num text-[11px] mt-0.5 flex-wrap">
               <span id="trdLivePrice" class="font-bold text-txtmain tabular-nums">—</span>
               <span id="trdLiveChg" class="font-bold text-[#0ECB81] tabular-nums">—</span>
+              <span id="brkSpreadBadge" class="rounded-md bg-white/5 border border-white/10 px-1.5 py-0.5 text-[9.5px] text-txtmut">سبريد: —</span>
             </div>
           </div>
         </div>
@@ -1525,53 +1712,123 @@
         </button>
       </div>
 
-      <!-- 2. Split Pro Execution Ticket + Equity Curve -->
+      <!-- 3. Split Broker Execution Desk + Performance / Equity Curve -->
       <div class="grid gap-3.5 lg:grid-cols-12">
-        <!-- Execution Ticket -->
-        <div class="lg:col-span-5 trd-glass-card rounded-3xl p-4 space-y-3.5">
-          <!-- Buy / Sell Toggle -->
+        <!-- Left: Broker Order Terminal -->
+        <div class="lg:col-span-5 brk-glass rounded-3xl p-4 space-y-3">
+          <!-- Mode Switch: Execute Order vs Quick Journal Log -->
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-black/25 border border-white/10 text-[11px]">
+            <button id="brkDeskExecTab" type="button" class="rounded-xl py-1.5 font-extrabold brk-mode-active transition">تنفيذ أمر</button>
+            <button id="brkDeskLogTab" type="button" class="rounded-xl py-1.5 font-bold brk-mode-idle transition">توثيق سريع</button>
+          </div>
+
+          <!-- Buy / Sell Split with live Bid / Ask -->
           <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/25 border border-white/10">
-            <button id="trdBuyTabBtn" type="button" class="rounded-xl py-2 text-xs font-extrabold trd-side-buy transition">شراء</button>
-            <button id="trdSellTabBtn" type="button" class="rounded-xl py-2 text-xs font-extrabold trd-side-idle transition">بيع</button>
+            <button id="trdBuyTabBtn" type="button" class="rounded-xl py-2 px-2 transition brk-buy-active flex flex-col items-center justify-center leading-tight">
+              <span class="text-xs font-extrabold">شراء · Long</span>
+              <span id="brkAskBtnPrice" class="font-num text-[10px] opacity-90 tabular-nums mt-0.5">—</span>
+            </button>
+            <button id="trdSellTabBtn" type="button" class="rounded-xl py-2 px-2 transition brk-side-idle flex flex-col items-center justify-center leading-tight">
+              <span class="text-xs font-extrabold">بيع · Short</span>
+              <span id="brkBidBtnPrice" class="font-num text-[10px] opacity-90 tabular-nums mt-0.5">—</span>
+            </button>
           </div>
 
-          <!-- Order Type Pills -->
-          <div class="flex items-center justify-between gap-2 text-[11px]">
-            <div class="flex items-center gap-1">
-              <button type="button" data-trd-type="Market" class="trd-type-btn rounded-lg px-2.5 py-1 font-bold bg-sky-500/20 text-sky-400 border border-sky-400/35">سوق</button>
-              <button type="button" data-trd-type="Limit" class="trd-type-btn rounded-lg px-2.5 py-1 font-semibold text-txtmut border border-transparent hover:text-txtmain">معلّق</button>
+          <!-- PANEL A: Live Broker Order Execution -->
+          <div id="brkExecPanel" class="space-y-3 text-xs">
+            <!-- Order Type + Margin Mode -->
+            <div class="flex items-center justify-between gap-2 text-[11px] flex-wrap">
+              <div class="flex items-center gap-1">
+                <button type="button" data-brk-otype="Market" class="brk-otype-btn rounded-lg px-2.5 py-1 font-bold bg-sky-500/20 text-sky-400 border border-sky-400/35">سوق</button>
+                <button type="button" data-brk-otype="Limit" class="brk-otype-btn rounded-lg px-2.5 py-1 font-semibold text-txtmut border border-transparent hover:text-txtmain">معلّق</button>
+                <button type="button" data-brk-otype="Stop" class="brk-otype-btn rounded-lg px-2.5 py-1 font-semibold text-txtmut border border-transparent hover:text-txtmain">توقف</button>
+              </div>
+              <div class="flex items-center gap-1">
+                <button id="brkMarginModeBtn" type="button" class="rounded-lg bg-white/5 border border-white/10 px-2 py-1 text-[10px] font-bold text-amber-400 hover:bg-white/10 transition">معزول</button>
+                <span id="brkLevBadge" class="rounded-lg bg-amber-500/15 border border-amber-400/35 px-2 py-1 font-num text-[10px] font-extrabold text-amber-400">10x</span>
+              </div>
             </div>
-            <button id="trdFillPriceBtn" type="button" class="text-[10.5px] font-bold text-sky-400 hover:underline">السعر الحالي</button>
+
+            <!-- Leverage Presets + Slider -->
+            <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-2.5 space-y-2">
+              <div class="grid grid-cols-6 gap-1 font-num text-[10px]">
+                <button type="button" data-brk-lev="1" class="brk-lev-btn rounded-md border border-white/10 py-1 font-bold text-txtmut hover:text-txtmain transition">1x</button>
+                <button type="button" data-brk-lev="5" class="brk-lev-btn rounded-md border border-white/10 py-1 font-bold text-txtmut hover:text-txtmain transition">5x</button>
+                <button type="button" data-brk-lev="10" class="brk-lev-btn brk-lev-active rounded-md border border-white/10 py-1 font-bold transition">10x</button>
+                <button type="button" data-brk-lev="25" class="brk-lev-btn rounded-md border border-white/10 py-1 font-bold text-txtmut hover:text-txtmain transition">25x</button>
+                <button type="button" data-brk-lev="50" class="brk-lev-btn rounded-md border border-white/10 py-1 font-bold text-txtmut hover:text-txtmain transition">50x</button>
+                <button type="button" data-brk-lev="100" class="brk-lev-btn rounded-md border border-white/10 py-1 font-bold text-txtmut hover:text-txtmain transition">100x</button>
+              </div>
+              <input id="brkLevSlider" type="range" min="1" max="100" value="10" class="brk-range w-full" />
+            </div>
+
+            <!-- Margin Allocation / Order Size -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[10.5px]">
+                <label class="text-txtmut font-bold">الهامش المستخدم ($)</label>
+                <span class="font-num text-txtmut">المتاح: <b id="brkAvailInline" class="text-txtmain">$10,000.00</b></span>
+              </div>
+              <input id="brkMarginInput" type="number" step="any" min="1" value="500" placeholder="500" class="font-num w-full rounded-xl border border-line/70 bg-bgmain/75 px-3 py-2 text-xs font-extrabold text-txtmain focus:border-sky-400 focus:outline-none" />
+              <div class="grid grid-cols-4 gap-1.5 font-num text-[10px]">
+                <button type="button" data-brk-pct="0.10" class="rounded-lg bg-white/5 border border-white/10 py-1 font-bold text-txtmut hover:text-sky-400 hover:border-sky-400/40 transition">10%</button>
+                <button type="button" data-brk-pct="0.25" class="rounded-lg bg-white/5 border border-white/10 py-1 font-bold text-txtmut hover:text-sky-400 hover:border-sky-400/40 transition">25%</button>
+                <button type="button" data-brk-pct="0.50" class="rounded-lg bg-white/5 border border-white/10 py-1 font-bold text-txtmut hover:text-sky-400 hover:border-sky-400/40 transition">50%</button>
+                <button type="button" data-brk-pct="0.90" class="rounded-lg bg-white/5 border border-white/10 py-1 font-bold text-txtmut hover:text-sky-400 hover:border-sky-400/40 transition">90%</button>
+              </div>
+            </div>
+
+            <!-- Entry / SL / TP Inputs -->
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="text-txtmut font-bold">مستويات الأمر (Entry / SL / TP)</span>
+                <button id="trdFillPriceBtn" type="button" class="font-bold text-sky-400 hover:underline">تعبئة تلقائية</button>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="space-y-1">
+                  <label class="text-[9.5px] text-sky-400 font-bold">الدخول</label>
+                  <input id="trdEntryInput" type="number" step="any" placeholder="السوق" class="font-num w-full rounded-xl border border-line/70 bg-bgmain/75 px-2.5 py-2 text-[11.5px] font-bold text-txtmain focus:border-sky-400 focus:outline-none" />
+                </div>
+                <div class="space-y-1">
+                  <label class="text-[9.5px] text-[#F6465D] font-bold">وقف (SL)</label>
+                  <input id="trdSlInput" type="number" step="any" placeholder="اختياري" class="font-num w-full rounded-xl border border-line/70 bg-bgmain/75 px-2.5 py-2 text-[11.5px] font-bold text-txtmain focus:border-[#F6465D] focus:outline-none" />
+                </div>
+                <div class="space-y-1">
+                  <label class="text-[9.5px] text-[#0ECB81] font-bold">هدف (TP)</label>
+                  <input id="trdTpInput" type="number" step="any" placeholder="اختياري" class="font-num w-full rounded-xl border border-line/70 bg-bgmain/75 px-2.5 py-2 text-[11.5px] font-bold text-txtmain focus:border-[#0ECB81] focus:outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Risk & Order Summary Strip -->
+            <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-2.5 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[10.5px]">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-txtmut">قيمة الصفقة:</span>
+                <span id="brkNotionalVal" class="font-num font-bold text-txtmain">$5,000.00</span>
+              </div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-txtmut">التصفية (Liq):</span>
+                <span id="brkLiqVal" class="font-num font-bold text-[#F6465D]">—</span>
+              </div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-txtmut">نسبة R:R:</span>
+                <span id="trdRrBadge" class="font-num font-bold text-amber-400">—</span>
+              </div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-txtmut">مخاطرة SL:</span>
+                <span id="brkEstRiskVal" class="font-num font-bold text-txtmain">—</span>
+              </div>
+            </div>
+
+            <button id="brkExecuteBtn" type="button" class="w-full rounded-2xl py-2.5 text-sm font-extrabold brk-buy-active transition active:scale-[0.99]">
+              تنفيذ أمر شراء فوري
+            </button>
           </div>
 
-          <!-- Actual journalForm (keeps ALL original IDs intact for seamless compatibility!) -->
-          <form id="journalForm" class="space-y-3 text-xs">
+          <!-- PANEL B: Legacy Quick Journal Log (keeps ALL original IDs intact!) -->
+          <form id="journalForm" class="hidden space-y-3 text-xs">
             <input id="jAsset" type="hidden" value="BTC/USDT" />
             <input id="jSide" type="hidden" value="Long" />
 
-            <!-- Entry / SL / TP Pro Inputs -->
-            <div class="grid grid-cols-3 gap-2">
-              <div class="space-y-1">
-                <label class="text-[10px] text-sky-400 font-bold">الدخول</label>
-                <input id="trdEntryInput" type="number" step="any" placeholder="0.00" class="font-num w-full rounded-xl border border-line/70 bg-bgmain/75 px-2.5 py-2 text-xs font-bold text-txtmain focus:border-sky-400 focus:outline-none" />
-              </div>
-              <div class="space-y-1">
-                <label class="text-[10px] text-[#F6465D] font-bold">وقف (SL)</label>
-                <input id="trdSlInput" type="number" step="any" placeholder="0.00" class="font-num w-full rounded-xl border border-line/70 bg-bgmain/75 px-2.5 py-2 text-xs font-bold text-txtmain focus:border-[#F6465D] focus:outline-none" />
-              </div>
-              <div class="space-y-1">
-                <label class="text-[10px] text-[#0ECB81] font-bold">هدف (TP)</label>
-                <input id="trdTpInput" type="number" step="any" placeholder="0.00" class="font-num w-full rounded-xl border border-line/70 bg-bgmain/75 px-2.5 py-2 text-xs font-bold text-txtmain focus:border-[#0ECB81] focus:outline-none" />
-              </div>
-            </div>
-
-            <!-- Live R:R Preview Strip -->
-            <div class="flex items-center justify-between rounded-xl bg-white/5 border border-white/10 px-3 py-1.5 text-[10.5px] font-num">
-              <span class="text-txtmut font-sans">نسبة العائد إلى المخاطرة (R:R)</span>
-              <span id="trdRrBadge" class="font-bold text-amber-400">—</span>
-            </div>
-
-            <!-- Result PnL + Date -->
             <div class="grid grid-cols-2 gap-2">
               <div class="space-y-1">
                 <label class="text-[10px] text-txtmut font-bold">الربح / الخسارة ($)</label>
@@ -1583,7 +1840,6 @@
               </div>
             </div>
 
-            <!-- Symmetric 4-col Quick PnL Presets (v78) -->
             <div class="grid grid-cols-4 gap-1.5 text-[10.5px] font-num">
               <button type="button" data-pnl-q="50" class="rounded-lg bg-[#0ECB81]/12 border border-[#0ECB81]/25 py-1.5 font-bold text-[#0ECB81] hover:bg-[#0ECB81]/22 transition">+50</button>
               <button type="button" data-pnl-q="100" class="rounded-lg bg-[#0ECB81]/12 border border-[#0ECB81]/25 py-1.5 font-bold text-[#0ECB81] hover:bg-[#0ECB81]/22 transition">+100</button>
@@ -1593,37 +1849,35 @@
 
             <input id="jNote" type="text" placeholder="ملاحظة مختصرة عن سبب الدخول..." class="w-full rounded-xl border border-line/70 bg-bgmain/75 px-3 py-2 text-xs text-txtmain placeholder-txtmut focus:border-sky-400 focus:outline-none" />
 
-            <button id="trdSubmitBtn" type="submit" class="w-full rounded-2xl py-2.5 text-sm font-extrabold trd-side-buy transition active:scale-[0.99]">
-              تنفيذ وتوثيق صفقة شراء
+            <button id="trdSubmitBtn" type="submit" class="w-full rounded-2xl py-2.5 text-sm font-extrabold brk-buy-active transition active:scale-[0.99]">
+              توثيق صفقة شراء
             </button>
           </form>
         </div>
 
-        <!-- Performance Stats + Live Equity Curve -->
+        <!-- Right: Performance Stats + Live Equity Curve -->
         <div class="lg:col-span-7 space-y-3.5 flex flex-col">
-          <!-- 4 Sleek Glass KPI Tiles -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div class="trd-glass-card rounded-2xl p-3 text-center">
+            <div class="brk-glass rounded-2xl p-3 text-center">
               <div class="text-[10px] text-txtmut">الصفقات</div>
               <div id="jTotal" class="font-num text-lg font-extrabold text-txtmain mt-0.5">0</div>
             </div>
-            <div class="trd-glass-card rounded-2xl p-3 text-center">
+            <div class="brk-glass rounded-2xl p-3 text-center">
               <div class="text-[10px] text-txtmut">نسبة الفوز</div>
               <div id="jWinRate" class="font-num text-lg font-extrabold text-sky-400 mt-0.5">0%</div>
             </div>
-            <div class="trd-glass-card rounded-2xl p-3 text-center">
+            <div class="brk-glass rounded-2xl p-3 text-center">
               <div class="text-[10px] text-txtmut">صافي الربح</div>
               <div id="jNetPnl" class="font-num text-lg font-extrabold text-[#0ECB81] mt-0.5">$0.00</div>
             </div>
-            <div class="trd-glass-card rounded-2xl p-3 text-center">
+            <div class="brk-glass rounded-2xl p-3 text-center">
               <div class="text-[10px] text-txtmut">معامل الربح</div>
               <div id="jProfitFactor" class="font-num text-lg font-extrabold text-amber-400 mt-0.5">—</div>
             </div>
           </div>
           <span id="jBest" class="hidden">$0.00</span>
 
-          <!-- Equity Curve Glass Card -->
-          <div class="trd-glass-card rounded-3xl p-4 flex-1 flex flex-col space-y-2.5">
+          <div class="brk-glass rounded-3xl p-4 flex-1 flex flex-col space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <i data-lucide="line-chart" class="h-4 w-4 text-sky-400"></i>
@@ -1634,29 +1888,51 @@
                 <span>CSV</span>
               </button>
             </div>
-            <div class="relative flex-1 min-h-[190px]">
+            <div class="relative flex-1 min-h-[210px]">
               <canvas id="equityChart"></canvas>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 3. Clean Trade Execution Ledger -->
-      <div class="trd-glass-card rounded-3xl overflow-hidden">
+      <!-- 4. Broker Blotter: Open Positions | Pending Orders | Trade History -->
+      <div class="brk-glass rounded-3xl overflow-hidden">
         <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2 flex-wrap">
-          <div class="flex items-center gap-2">
-            <i data-lucide="scroll-text" class="h-4 w-4 text-sky-400"></i>
-            <h3 class="text-sm font-bold text-txtmain">سجل الصفقات</h3>
+          <div class="flex items-center gap-1.5 text-[11px]">
+            <button type="button" data-brk-btab="open" class="brk-btab-btn brk-tab-active rounded-xl border border-white/10 px-3 py-1.5 font-extrabold transition">
+              المفتوحة <span id="brkOpenCount" class="font-num ms-1 opacity-90">0</span>
+            </button>
+            <button type="button" data-brk-btab="pending" class="brk-btab-btn rounded-xl border border-transparent px-3 py-1.5 font-bold text-txtmut hover:text-txtmain transition">
+              المعلّقة <span id="brkPendingCount" class="font-num ms-1 opacity-90">0</span>
+            </button>
+            <button type="button" data-brk-btab="history" class="brk-btab-btn rounded-xl border border-transparent px-3 py-1.5 font-bold text-txtmut hover:text-txtmain transition">
+              السجل
+            </button>
           </div>
-          <div class="inline-flex items-center gap-1 rounded-xl bg-white/5 border border-white/10 p-1 text-[10px]">
-            <button id="backupJsonBtn" type="button" class="rounded-lg px-2 py-1 font-bold text-txtmut hover:text-txtmain hover:bg-white/10 transition">JSON</button>
-            <label class="cursor-pointer rounded-lg px-2 py-1 font-bold text-txtmut hover:text-txtmain hover:bg-white/10 transition">
-              استعادة
-              <input id="restoreJsonInput" type="file" accept="application/json" class="hidden" />
-            </label>
+          <div class="flex items-center gap-1.5">
+            <button id="brkCloseAllBtn" type="button" class="hidden rounded-xl bg-[#F6465D]/15 hover:bg-[#F6465D]/25 border border-[#F6465D]/35 px-2.5 py-1 text-[10px] font-bold text-[#F6465D] transition">إغلاق الكل</button>
+            <div class="inline-flex items-center gap-1 rounded-xl bg-white/5 border border-white/10 p-1 text-[10px]">
+              <button id="backupJsonBtn" type="button" class="rounded-lg px-2 py-1 font-bold text-txtmut hover:text-txtmain hover:bg-white/10 transition">JSON</button>
+              <label class="cursor-pointer rounded-lg px-2 py-1 font-bold text-txtmut hover:text-txtmain hover:bg-white/10 transition">
+                استعادة
+                <input id="restoreJsonInput" type="file" accept="application/json" class="hidden" />
+              </label>
+            </div>
           </div>
         </div>
-        <div class="overflow-x-auto custom-scroll">
+
+        <!-- Open Positions View -->
+        <div id="brkPaneOpen" class="p-3 space-y-2">
+          <div id="brkOpenList" class="space-y-2"></div>
+        </div>
+
+        <!-- Pending Orders View -->
+        <div id="brkPanePending" class="hidden p-3 space-y-2">
+          <div id="brkPendingList" class="space-y-2"></div>
+        </div>
+
+        <!-- Closed Trade History View (keeps #journalBody intact) -->
+        <div id="brkPaneHistory" class="hidden overflow-x-auto custom-scroll">
           <table class="w-full text-xs sm:text-sm">
             <thead class="text-[11px] text-txtmut border-b border-white/10">
               <tr>
@@ -5529,22 +5805,150 @@
     })();
 
   
-    // === v77 PRO TRADING EXECUTION DESK RUNTIME ===
-    (function initV77TradingDesk() {
+    // === v79 GLOBAL BROKER TERMINAL RUNTIME (PAPER / DEMO EXECUTION ENGINE) ===
+    (function initV79GlobalBroker() {
+      const STORE_KEY = 'excora_broker_v79';
+      let brk = { startBalance: 10000, positions: [], pending: [] };
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Number.isFinite(Number(parsed.startBalance))) {
+            brk.startBalance = Number(parsed.startBalance);
+            brk.positions = Array.isArray(parsed.positions) ? parsed.positions : [];
+            brk.pending = Array.isArray(parsed.pending) ? parsed.pending : [];
+          }
+        }
+      } catch (e) {}
+
+      const saveBrk = () => {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(brk)); } catch (e) {}
+      };
+
       let side = 'Long';
-      const picker = document.getElementById('trdAssetPicker');
-      const logoHost = document.getElementById('trdAssetLogo');
-      const priceEl = document.getElementById('trdLivePrice');
-      const chgEl = document.getElementById('trdLiveChg');
-      const jAsset = document.getElementById('jAsset');
-      const jSide = document.getElementById('jSide');
-      const eInp = document.getElementById('trdEntryInput');
-      const sInp = document.getElementById('trdSlInput');
-      const tInp = document.getElementById('trdTpInput');
-      const rrEl = document.getElementById('trdRrBadge');
-      const buyBtn = document.getElementById('trdBuyTabBtn');
-      const sellBtn = document.getElementById('trdSellTabBtn');
-      const subBtn = document.getElementById('trdSubmitBtn');
+      let otype = 'Market';
+      let marginMode = 'Isolated';
+      let leverage = 10;
+      let deskMode = 'exec';
+      let activeBlotter = 'open';
+
+      const $ = id => document.getElementById(id);
+      const picker = $('trdAssetPicker');
+      const logoHost = $('trdAssetLogo');
+      const priceEl = $('trdLivePrice');
+      const chgEl = $('trdLiveChg');
+      const spreadEl = $('brkSpreadBadge');
+      const askPriceEl = $('brkAskBtnPrice');
+      const bidPriceEl = $('brkBidBtnPrice');
+      const jAsset = $('jAsset');
+      const jSide = $('jSide');
+      const eInp = $('trdEntryInput');
+      const sInp = $('trdSlInput');
+      const tInp = $('trdTpInput');
+      const mInp = $('brkMarginInput');
+      const rrEl = $('trdRrBadge');
+      const buyBtn = $('trdBuyTabBtn');
+      const sellBtn = $('trdSellTabBtn');
+      const execBtn = $('brkExecuteBtn');
+      const subBtn = $('trdSubmitBtn');
+      const levSlider = $('brkLevSlider');
+      const levBadge = $('brkLevBadge');
+
+      const getAsset = (id) => (Array.isArray(ASSETS) ? (ASSETS.find(x => x.id === id) || ASSETS[0]) : null);
+      const fmtDec = (p) => {
+        const n = Number(p);
+        if (!Number.isFinite(n)) return '—';
+        if (n < 10) return n.toFixed(4);
+        if (n < 1000) return n.toFixed(2);
+        return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      };
+      const estSpreadBps = (a) => {
+        if (!a) return 2;
+        if (a.category === 'forex') return 1.2;
+        if (a.category === 'commodities') return 2.5;
+        if (a.category === 'indices') return 1.8;
+        if (a.category === 'stocks') return 2.2;
+        return 1.5;
+      };
+      const getBidAsk = (a) => {
+        if (!a || a.price == null) return { bid: null, ask: null, spread: null };
+        const p = Number(a.price);
+        const half = p * (estSpreadBps(a) / 20000);
+        return { bid: p - half, ask: p + half, spread: half * 2 };
+      };
+
+      const realizedPnL = () => (Array.isArray(state.journal) ? state.journal.reduce((s, x) => s + (Number(x.pnl) || 0), 0) : 0);
+      const posPnl = (pos) => {
+        const a = getAsset(pos.assetId);
+        const cur = (a && a.price != null) ? Number(a.price) : Number(pos.entry);
+        const diff = pos.side === 'Long' ? (cur - pos.entry) : (pos.entry - cur);
+        const pnl = pos.entry > 0 ? (diff / pos.entry) * pos.notional : 0;
+        const roi = pos.margin > 0 ? (pnl / pos.margin) * 100 : 0;
+        return { cur, pnl, roi };
+      };
+
+      const getAccountMetrics = () => {
+        const balance = brk.startBalance + realizedPnL();
+        let floating = 0, usedMargin = 0;
+        brk.positions.forEach(p => {
+          floating += posPnl(p).pnl;
+          usedMargin += Number(p.margin) || 0;
+        });
+        const equity = balance + floating;
+        const freeMargin = Math.max(0, equity - usedMargin);
+        const marginLevel = usedMargin > 0 ? (equity / usedMargin) * 100 : null;
+        return { balance, floating, usedMargin, equity, freeMargin, marginLevel };
+      };
+
+      const calcLiqPrice = (entry, lev, s) => {
+        if (!Number.isFinite(entry) || entry <= 0 || lev <= 1) return null;
+        const buf = (1 / lev) * 0.9;
+        return s === 'Long' ? entry * (1 - buf) : entry * (1 + buf);
+      };
+
+      const syncSummary = () => {
+        const a = getAsset(picker?.value || state.assetId);
+        const m = getAccountMetrics();
+        if ($('brkBalanceVal')) $('brkBalanceVal').textContent = fmtUsd(m.balance);
+        if ($('brkEquityVal')) {
+          $('brkEquityVal').textContent = fmtUsd(m.equity);
+          $('brkEquityVal').className = `font-num text-sm sm:text-base font-extrabold tabular-nums mt-0.5 ${m.floating > 0 ? 'text-[#0ECB81]' : m.floating < 0 ? 'text-[#F6465D]' : 'text-sky-400'}`;
+        }
+        if ($('brkUsedMarginVal')) $('brkUsedMarginVal').textContent = fmtUsd(m.usedMargin);
+        if ($('brkFreeMarginVal')) $('brkFreeMarginVal').textContent = fmtUsd(m.freeMargin);
+        if ($('brkAvailInline')) $('brkAvailInline').textContent = fmtUsd(m.freeMargin);
+        if ($('brkMarginLevelVal')) {
+          $('brkMarginLevelVal').textContent = m.marginLevel != null ? `${m.marginLevel.toFixed(0)}%` : '—';
+          $('brkMarginLevelVal').className = `font-num text-[9.5px] font-bold ${m.marginLevel == null ? 'text-txtmut' : m.marginLevel < 150 ? 'text-[#F6465D]' : 'text-[#0ECB81]'}`;
+        }
+
+        const margin = parseFloat(mInp?.value) || 0;
+        const notional = margin * leverage;
+        if ($('brkNotionalVal')) $('brkNotionalVal').textContent = fmtUsd(notional);
+
+        const refEntry = parseFloat(eInp?.value) || (a?.price != null ? Number(a.price) : NaN);
+        const liq = calcLiqPrice(refEntry, leverage, side);
+        if ($('brkLiqVal')) $('brkLiqVal').textContent = liq != null ? fmtDec(liq) : '—';
+
+        const s = parseFloat(sInp?.value), t = parseFloat(tInp?.value);
+        if (Number.isFinite(refEntry) && Number.isFinite(s) && Number.isFinite(t) && Math.abs(refEntry - s) > 0) {
+          const rr = Math.abs(t - refEntry) / Math.abs(refEntry - s);
+          if (rrEl) {
+            rrEl.textContent = `1 : ${rr.toFixed(2)}`;
+            rrEl.className = `font-num font-bold ${rr >= 2 ? 'text-[#0ECB81]' : rr >= 1 ? 'text-amber-400' : 'text-[#F6465D]'}`;
+          }
+        } else if (rrEl) {
+          rrEl.textContent = '—';
+          rrEl.className = 'font-num font-bold text-amber-400';
+        }
+
+        if (Number.isFinite(refEntry) && refEntry > 0 && Number.isFinite(s) && notional > 0) {
+          const estRisk = (Math.abs(refEntry - s) / refEntry) * notional;
+          if ($('brkEstRiskVal')) $('brkEstRiskVal').textContent = `-${fmtUsd(estRisk)}`;
+        } else if ($('brkEstRiskVal')) {
+          $('brkEstRiskVal').textContent = '—';
+        }
+      };
 
       const syncPicker = () => {
         if (!picker || !Array.isArray(ASSETS)) return;
@@ -5552,7 +5956,7 @@
           picker.innerHTML = ASSETS.map(a => `<option value="${a.id}">${a.symbol} — ${typeof assetName === 'function' ? assetName(a) : a.id}</option>`).join('');
           picker.value = state.assetId || 'BTC';
         }
-        const a = ASSETS.find(x => x.id === picker.value) || ASSETS[0];
+        const a = getAsset(picker.value);
         if (!a) return;
         if (jAsset) jAsset.value = a.symbol;
         if (logoHost && typeof assetLogoSvg === 'function') logoHost.innerHTML = assetLogoSvg(a, 38);
@@ -5562,18 +5966,162 @@
           chgEl.textContent = `${c >= 0 ? '+' : ''}${c.toFixed(2)}%`;
           chgEl.className = `font-bold tabular-nums ${c >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]'}`;
         }
+        const ba = getBidAsk(a);
+        if (askPriceEl) askPriceEl.textContent = ba.ask != null ? fmtDec(ba.ask) : '—';
+        if (bidPriceEl) bidPriceEl.textContent = ba.bid != null ? fmtDec(ba.bid) : '—';
+        if (spreadEl) spreadEl.textContent = ba.spread != null ? `سبريد: ${fmtDec(ba.spread)}` : 'سبريد: —';
       };
 
-      const calcRR = () => {
-        const e = parseFloat(eInp?.value), s = parseFloat(sInp?.value), t = parseFloat(tInp?.value);
-        if (!Number.isFinite(e) || !Number.isFinite(s) || !Number.isFinite(t) || Math.abs(e - s) === 0) {
-          if (rrEl) rrEl.textContent = '—';
-          return;
+      const closePosition = (posId, reasonNote) => {
+        const idx = brk.positions.findIndex(p => p.id === posId);
+        if (idx === -1) return;
+        const pos = brk.positions[idx];
+        const { cur, pnl } = posPnl(pos);
+        brk.positions.splice(idx, 1);
+        saveBrk();
+        state.journal.unshift({
+          asset: pos.symbol,
+          side: pos.side,
+          pnl: Number(pnl.toFixed(2)),
+          date: new Date().toISOString().slice(0, 10),
+          note: `${reasonNote || 'إغلاق'} · ${pos.leverage}x ${pos.marginMode === 'Cross' ? 'متقاطع' : 'معزول'} · دخول ${fmtDec(pos.entry)} → خروج ${fmtDec(cur)}`
+        });
+        saveStore('excora_journal', state.journal);
+        if (typeof renderJournal === 'function') renderJournal();
+        if (typeof updateBentoCards === 'function') updateBentoCards();
+        renderBlotter();
+        syncSummary();
+        if (typeof toast === 'function') toast(`تم إغلاق ${pos.symbol} (${pnl >= 0 ? '+' : ''}${fmtUsd(pnl)})`, pnl >= 0 ? 'ok' : 'err');
+      };
+
+      const checkTriggers = () => {
+        let changed = false;
+        // Pending orders trigger
+        for (let i = brk.pending.length - 1; i >= 0; i--) {
+          const o = brk.pending[i];
+          const a = getAsset(o.assetId);
+          if (!a || a.price == null) continue;
+          const p = Number(a.price);
+          const trigger =
+            (o.otype === 'Limit' && o.side === 'Long' && p <= o.entry) ||
+            (o.otype === 'Limit' && o.side === 'Short' && p >= o.entry) ||
+            (o.otype === 'Stop' && o.side === 'Long' && p >= o.entry) ||
+            (o.otype === 'Stop' && o.side === 'Short' && p <= o.entry);
+          if (trigger) {
+            brk.pending.splice(i, 1);
+            brk.positions.unshift({
+              id: 'p_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+              assetId: o.assetId, symbol: o.symbol, side: o.side,
+              margin: o.margin, leverage: o.leverage, notional: o.notional,
+              marginMode: o.marginMode, entry: p, sl: o.sl, tp: o.tp,
+              openedAt: new Date().toISOString()
+            });
+            changed = true;
+            if (typeof toast === 'function') toast(`تم تفعيل أمر ${o.otype} على ${o.symbol}`, 'ok');
+          }
         }
-        const rr = Math.abs(t - e) / Math.abs(e - s);
-        if (rrEl) {
-          rrEl.textContent = `1 : ${rr.toFixed(2)}`;
-          rrEl.className = `font-bold ${rr >= 2 ? 'text-[#0ECB81]' : rr >= 1 ? 'text-amber-400' : 'text-[#F6465D]'}`;
+        if (changed) { saveBrk(); renderBlotter(); }
+
+        // SL / TP / Liquidation auto-close
+        const toClose = [];
+        brk.positions.forEach(pos => {
+          const a = getAsset(pos.assetId);
+          if (!a || a.price == null) return;
+          const p = Number(a.price);
+          const liq = calcLiqPrice(pos.entry, pos.leverage, pos.side);
+          if (pos.sl != null && ((pos.side === 'Long' && p <= pos.sl) || (pos.side === 'Short' && p >= pos.sl))) {
+            toClose.push({ id: pos.id, reason: 'وقف خسارة SL' });
+          } else if (pos.tp != null && ((pos.side === 'Long' && p >= pos.tp) || (pos.side === 'Short' && p <= pos.tp))) {
+            toClose.push({ id: pos.id, reason: 'جني أرباح TP' });
+          } else if (liq != null && ((pos.side === 'Long' && p <= liq) || (pos.side === 'Short' && p >= liq))) {
+            toClose.push({ id: pos.id, reason: 'تصفية تلقائية Liq' });
+          }
+        });
+        toClose.forEach(x => closePosition(x.id, x.reason));
+      };
+
+      const renderBlotter = () => {
+        if ($('brkOpenCount')) $('brkOpenCount').textContent = brk.positions.length;
+        if ($('brkPendingCount')) $('brkPendingCount').textContent = brk.pending.length;
+        if ($('brkCloseAllBtn')) $('brkCloseAllBtn').classList.toggle('hidden', brk.positions.length < 2 || activeBlotter !== 'open');
+
+        const openList = $('brkOpenList');
+        if (openList) {
+          if (!brk.positions.length) {
+            openList.innerHTML = `<div class="py-6 text-center text-xs text-txtmut">لا توجد صفقات مفتوحة حالياً · نفّذ أمراً من التذكرة بالأعلى</div>`;
+          } else {
+            openList.innerHTML = brk.positions.map(pos => {
+              const { cur, pnl, roi } = posPnl(pos);
+              const isBuy = pos.side === 'Long';
+              const liq = calcLiqPrice(pos.entry, pos.leverage, pos.side);
+              const pnlCls = pnl >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]';
+              return `
+                <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-3 flex items-center justify-between gap-3 flex-wrap">
+                  <div class="min-w-0 space-y-1">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="rounded-md px-1.5 py-0.5 text-[10px] font-extrabold ${isBuy ? 'bg-[#0ECB81]/15 text-[#0ECB81]' : 'bg-[#F6465D]/15 text-[#F6465D]'}">${isBuy ? 'شراء' : 'بيع'}</span>
+                      <span class="font-num text-xs font-extrabold text-txtmain">${pos.symbol}</span>
+                      <span class="rounded-md bg-amber-500/15 border border-amber-400/30 px-1.5 py-0.5 font-num text-[9.5px] font-bold text-amber-400">${pos.leverage}x · ${pos.marginMode === 'Cross' ? 'متقاطع' : 'معزول'}</span>
+                    </div>
+                    <div class="font-num text-[10.5px] text-txtmut flex items-center gap-2.5 flex-wrap">
+                      <span>دخول <b class="text-txtmain">${fmtDec(pos.entry)}</b></span>
+                      <span>الآن <b class="text-sky-400">${fmtDec(cur)}</b></span>
+                      <span>هامش <b class="text-txtmain">${fmtUsd(pos.margin)}</b></span>
+                      ${liq != null ? `<span>Liq <b class="text-[#F6465D]">${fmtDec(liq)}</b></span>` : ''}
+                      ${pos.sl != null ? `<span>SL <b class="text-[#F6465D]">${fmtDec(pos.sl)}</b></span>` : ''}
+                      ${pos.tp != null ? `<span>TP <b class="text-[#0ECB81]">${fmtDec(pos.tp)}</b></span>` : ''}
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="text-end font-num">
+                      <div class="text-sm font-extrabold tabular-nums ${pnlCls}">${pnl >= 0 ? '+' : ''}${fmtUsd(pnl)}</div>
+                      <div class="text-[10px] font-bold tabular-nums ${pnlCls}">${roi >= 0 ? '+' : ''}${roi.toFixed(2)}% ROI</div>
+                    </div>
+                    <button type="button" data-brk-close="${pos.id}" class="rounded-xl bg-white/10 hover:bg-[#F6465D] hover:text-white border border-white/15 px-3 py-1.5 text-[11px] font-bold text-txtmain transition">إغلاق</button>
+                  </div>
+                </div>`;
+            }).join('');
+            openList.querySelectorAll('[data-brk-close]').forEach(btn => {
+              btn.addEventListener('click', () => closePosition(btn.dataset.brkClose, 'إغلاق يدوي'));
+            });
+          }
+        }
+
+        const pndList = $('brkPendingList');
+        if (pndList) {
+          if (!brk.pending.length) {
+            pndList.innerHTML = `<div class="py-6 text-center text-xs text-txtmut">لا توجد أوامر معلّقة</div>`;
+          } else {
+            pndList.innerHTML = brk.pending.map(o => {
+              const isBuy = o.side === 'Long';
+              return `
+                <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-3 flex items-center justify-between gap-3 flex-wrap">
+                  <div class="space-y-1">
+                    <div class="flex items-center gap-1.5">
+                      <span class="rounded-md bg-sky-500/15 text-sky-400 px-1.5 py-0.5 text-[9.5px] font-bold">${o.otype === 'Limit' ? 'معلّق Limit' : 'توقف Stop'}</span>
+                      <span class="rounded-md px-1.5 py-0.5 text-[10px] font-extrabold ${isBuy ? 'bg-[#0ECB81]/15 text-[#0ECB81]' : 'bg-[#F6465D]/15 text-[#F6465D]'}">${isBuy ? 'شراء' : 'بيع'}</span>
+                      <span class="font-num text-xs font-extrabold text-txtmain">${o.symbol}</span>
+                      <span class="font-num text-[10px] text-amber-400 font-bold">${o.leverage}x</span>
+                    </div>
+                    <div class="font-num text-[10.5px] text-txtmut flex items-center gap-2.5 flex-wrap">
+                      <span>سعر التفعيل <b class="text-sky-400">${fmtDec(o.entry)}</b></span>
+                      <span>هامش <b class="text-txtmain">${fmtUsd(o.margin)}</b></span>
+                      ${o.sl != null ? `<span>SL <b class="text-[#F6465D]">${fmtDec(o.sl)}</b></span>` : ''}
+                      ${o.tp != null ? `<span>TP <b class="text-[#0ECB81]">${fmtDec(o.tp)}</b></span>` : ''}
+                    </div>
+                  </div>
+                  <button type="button" data-brk-cancel="${o.id}" class="rounded-xl bg-[#F6465D]/15 hover:bg-[#F6465D] hover:text-white border border-[#F6465D]/30 px-3 py-1.5 text-[11px] font-bold text-[#F6465D] transition">إلغاء</button>
+                </div>`;
+            }).join('');
+            pndList.querySelectorAll('[data-brk-cancel]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                brk.pending = brk.pending.filter(x => x.id !== btn.dataset.brkCancel);
+                saveBrk();
+                renderBlotter();
+                if (typeof toast === 'function') toast('تم إلغاء الأمر المعلّق', 'ok');
+              });
+            });
+          }
         }
       };
 
@@ -5581,62 +6129,226 @@
         side = next;
         if (jSide) jSide.value = next;
         const isBuy = next === 'Long';
-        if (buyBtn) buyBtn.className = `rounded-xl py-2 text-xs font-extrabold transition ${isBuy ? 'trd-side-buy' : 'trd-side-idle'}`;
-        if (sellBtn) sellBtn.className = `rounded-xl py-2 text-xs font-extrabold transition ${!isBuy ? 'trd-side-sell' : 'trd-side-idle'}`;
-        if (subBtn) {
-          subBtn.textContent = isBuy ? 'تنفيذ وتوثيق صفقة شراء' : 'تنفيذ وتوثيق صفقة بيع';
-          subBtn.className = `w-full rounded-2xl py-2.5 text-sm font-extrabold transition active:scale-[0.99] ${isBuy ? 'trd-side-buy' : 'trd-side-sell'}`;
+        if (buyBtn) buyBtn.className = `rounded-xl py-2 px-2 transition flex flex-col items-center justify-center leading-tight ${isBuy ? 'brk-buy-active' : 'brk-side-idle'}`;
+        if (sellBtn) sellBtn.className = `rounded-xl py-2 px-2 transition flex flex-col items-center justify-center leading-tight ${!isBuy ? 'brk-sell-active' : 'brk-side-idle'}`;
+        const label = otype === 'Market' ? (isBuy ? 'تنفيذ أمر شراء فوري' : 'تنفيذ أمر بيع فوري') : (isBuy ? `وضع أمر شراء (${otype === 'Limit' ? 'معلّق' : 'توقف'})` : `وضع أمر بيع (${otype === 'Limit' ? 'معلّق' : 'توقف'})`);
+        if (execBtn) {
+          execBtn.textContent = label;
+          execBtn.className = `w-full rounded-2xl py-2.5 text-sm font-extrabold transition active:scale-[0.99] ${isBuy ? 'brk-buy-active' : 'brk-sell-active'}`;
         }
+        if (subBtn) {
+          subBtn.textContent = isBuy ? 'توثيق صفقة شراء' : 'توثيق صفقة بيع';
+          subBtn.className = `w-full rounded-2xl py-2.5 text-sm font-extrabold transition active:scale-[0.99] ${isBuy ? 'brk-buy-active' : 'brk-sell-active'}`;
+        }
+        syncSummary();
       };
 
+      const setLeverage = (v) => {
+        leverage = Math.max(1, Math.min(100, parseInt(v, 10) || 1));
+        if (levSlider) levSlider.value = leverage;
+        if (levBadge) levBadge.textContent = `${leverage}x`;
+        document.querySelectorAll('.brk-lev-btn').forEach(b => {
+          b.classList.toggle('brk-lev-active', parseInt(b.dataset.brkLev, 10) === leverage);
+        });
+        syncSummary();
+      };
+
+      // Wire controls
       buyBtn?.addEventListener('click', () => setSide('Long'));
       sellBtn?.addEventListener('click', () => setSide('Short'));
+
+      $('brkDeskExecTab')?.addEventListener('click', () => {
+        deskMode = 'exec';
+        $('brkDeskExecTab').className = 'rounded-xl py-1.5 font-extrabold brk-mode-active transition';
+        $('brkDeskLogTab').className = 'rounded-xl py-1.5 font-bold brk-mode-idle transition';
+        $('brkExecPanel')?.classList.remove('hidden');
+        $('journalForm')?.classList.add('hidden');
+      });
+      $('brkDeskLogTab')?.addEventListener('click', () => {
+        deskMode = 'log';
+        $('brkDeskLogTab').className = 'rounded-xl py-1.5 font-extrabold brk-mode-active transition';
+        $('brkDeskExecTab').className = 'rounded-xl py-1.5 font-bold brk-mode-idle transition';
+        $('journalForm')?.classList.remove('hidden');
+        $('brkExecPanel')?.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.brk-otype-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          otype = b.dataset.brkOtype;
+          document.querySelectorAll('.brk-otype-btn').forEach(x => {
+            x.className = x === b
+              ? 'brk-otype-btn rounded-lg px-2.5 py-1 font-bold bg-sky-500/20 text-sky-400 border border-sky-400/35'
+              : 'brk-otype-btn rounded-lg px-2.5 py-1 font-semibold text-txtmut border border-transparent hover:text-txtmain';
+          });
+          setSide(side);
+        });
+      });
+
+      $('brkMarginModeBtn')?.addEventListener('click', () => {
+        marginMode = marginMode === 'Isolated' ? 'Cross' : 'Isolated';
+        $('brkMarginModeBtn').textContent = marginMode === 'Isolated' ? 'معزول' : 'متقاطع';
+      });
+
+      document.querySelectorAll('.brk-lev-btn').forEach(b => b.addEventListener('click', () => setLeverage(b.dataset.brkLev)));
+      levSlider?.addEventListener('input', () => setLeverage(levSlider.value));
+
+      document.querySelectorAll('[data-brk-pct]').forEach(b => {
+        b.addEventListener('click', () => {
+          const m = getAccountMetrics();
+          const val = Math.max(0, m.freeMargin * parseFloat(b.dataset.brkPct));
+          if (mInp) mInp.value = val.toFixed(2);
+          syncSummary();
+        });
+      });
+
       picker?.addEventListener('change', () => {
         syncPicker();
-        const a = ASSETS.find(x => x.id === picker.value);
-        if (a && a.price != null && eInp) {
-          const dec = a.price < 10 ? 4 : 2;
-          eInp.value = Number(a.price).toFixed(dec);
-          calcRR();
-        }
+        if (eInp) eInp.value = '';
+        if (sInp) sInp.value = '';
+        if (tInp) tInp.value = '';
+        syncSummary();
       });
-      document.getElementById('trdFillPriceBtn')?.addEventListener('click', () => {
-        const a = ASSETS.find(x => x.id === (picker?.value || state.assetId));
+
+      $('trdFillPriceBtn')?.addEventListener('click', () => {
+        const a = getAsset(picker?.value || state.assetId);
         if (!a || a.price == null || !eInp) return;
-        const dec = a.price < 10 ? 4 : 2;
-        eInp.value = Number(a.price).toFixed(dec);
-        if (sInp && !sInp.value) sInp.value = (Number(a.price) * (side === 'Long' ? 0.985 : 1.015)).toFixed(dec);
-        if (tInp && !tInp.value) tInp.value = (Number(a.price) * (side === 'Long' ? 1.030 : 0.970)).toFixed(dec);
-        calcRR();
+        const p = Number(a.price);
+        const dec = p < 10 ? 4 : 2;
+        eInp.value = p.toFixed(dec);
+        if (sInp) sInp.value = (p * (side === 'Long' ? 0.985 : 1.015)).toFixed(dec);
+        if (tInp) tInp.value = (p * (side === 'Long' ? 1.030 : 0.970)).toFixed(dec);
+        syncSummary();
       });
-      document.getElementById('trdOpenChartBtn')?.addEventListener('click', () => {
+
+      $('trdOpenChartBtn')?.addEventListener('click', () => {
         if (picker?.value) state.assetId = picker.value;
         if (typeof switchTab === 'function') switchTab('charts');
         if (typeof renderChartTab === 'function') renderChartTab();
       });
-      document.querySelectorAll('.trd-type-btn').forEach(b => {
-        b.addEventListener('click', () => {
-          document.querySelectorAll('.trd-type-btn').forEach(x => {
-            x.className = x === b
-              ? 'trd-type-btn rounded-lg px-2.5 py-1 font-bold bg-sky-500/20 text-sky-400 border border-sky-400/35'
-              : 'trd-type-btn rounded-lg px-2.5 py-1 font-semibold text-txtmut border border-transparent hover:text-txtmain';
+
+      execBtn?.addEventListener('click', () => {
+        const a = getAsset(picker?.value || state.assetId);
+        if (!a || a.price == null) {
+          if (typeof toast === 'function') toast('السعر غير متاح حالياً لهذا الأصل', 'err');
+          return;
+        }
+        const m = getAccountMetrics();
+        const margin = parseFloat(mInp?.value) || 0;
+        if (margin < 1) {
+          if (typeof toast === 'function') toast('أدخل هامشاً صحيحاً (1$ على الأقل)', 'err');
+          return;
+        }
+        if (margin > m.freeMargin + 0.01) {
+          if (typeof toast === 'function') toast('الهامش المتاح غير كافٍ لهذه الصفقة', 'err');
+          return;
+        }
+        const sl = parseFloat(sInp?.value);
+        const tp = parseFloat(tInp?.value);
+        const customEntry = parseFloat(eInp?.value);
+        const ba = getBidAsk(a);
+        const fillPrice = Number.isFinite(customEntry) && customEntry > 0 ? customEntry : (side === 'Long' ? (ba.ask || Number(a.price)) : (ba.bid || Number(a.price)));
+
+        if (otype === 'Market') {
+          brk.positions.unshift({
+            id: 'p_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+            assetId: a.id, symbol: a.symbol, side,
+            margin: Number(margin.toFixed(2)), leverage,
+            notional: Number((margin * leverage).toFixed(2)),
+            marginMode, entry: side === 'Long' ? (ba.ask || Number(a.price)) : (ba.bid || Number(a.price)),
+            sl: Number.isFinite(sl) && sl > 0 ? sl : null,
+            tp: Number.isFinite(tp) && tp > 0 ? tp : null,
+            openedAt: new Date().toISOString()
           });
+          if (typeof toast === 'function') toast(`تم فتح ${side === 'Long' ? 'شراء' : 'بيع'} ${a.symbol} (${leverage}x)`, 'ok');
+        } else {
+          if (!Number.isFinite(customEntry) || customEntry <= 0) {
+            if (typeof toast === 'function') toast('أدخل سعر الدخول للأمر المعلّق', 'err');
+            return;
+          }
+          brk.pending.unshift({
+            id: 'o_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+            assetId: a.id, symbol: a.symbol, side, otype,
+            margin: Number(margin.toFixed(2)), leverage,
+            notional: Number((margin * leverage).toFixed(2)),
+            marginMode, entry: fillPrice,
+            sl: Number.isFinite(sl) && sl > 0 ? sl : null,
+            tp: Number.isFinite(tp) && tp > 0 ? tp : null,
+            createdAt: new Date().toISOString()
+          });
+          if (typeof toast === 'function') toast(`تم وضع أمر ${otype === 'Limit' ? 'معلّق' : 'توقف'} على ${a.symbol}`, 'ok');
+        }
+        saveBrk();
+        activeBlotter = otype === 'Market' ? 'open' : 'pending';
+        syncBlotterTabs();
+        renderBlotter();
+        syncSummary();
+      });
+
+      const syncBlotterTabs = () => {
+        document.querySelectorAll('.brk-btab-btn').forEach(b => {
+          const active = b.dataset.brkBtab === activeBlotter;
+          b.className = `brk-btab-btn rounded-xl border px-3 py-1.5 transition ${active ? 'brk-tab-active font-extrabold' : 'border-transparent font-bold text-txtmut hover:text-txtmain'}`;
+        });
+        $('brkPaneOpen')?.classList.toggle('hidden', activeBlotter !== 'open');
+        $('brkPanePending')?.classList.toggle('hidden', activeBlotter !== 'pending');
+        $('brkPaneHistory')?.classList.toggle('hidden', activeBlotter !== 'history');
+        if ($('brkCloseAllBtn')) $('brkCloseAllBtn').classList.toggle('hidden', brk.positions.length < 2 || activeBlotter !== 'open');
+      };
+
+      document.querySelectorAll('.brk-btab-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          activeBlotter = b.dataset.brkBtab;
+          syncBlotterTabs();
         });
       });
+
+      $('brkCloseAllBtn')?.addEventListener('click', () => {
+        const ids = brk.positions.map(p => p.id);
+        ids.forEach(id => closePosition(id, 'إغلاق جماعي'));
+      });
+
+      // Balance Manager drawer
+      $('brkToggleFundBtn')?.addEventListener('click', () => $('brkFundDrawer')?.classList.toggle('hidden'));
+      document.querySelectorAll('[data-brk-preset]').forEach(b => {
+        b.addEventListener('click', () => {
+          brk.startBalance = parseFloat(b.dataset.brkPreset);
+          saveBrk(); syncSummary();
+          if (typeof toast === 'function') toast(`تم تحديث الرصيد التجريبي إلى ${fmtUsd(brk.startBalance)}`, 'ok');
+        });
+      });
+      $('brkApplyBalBtn')?.addEventListener('click', () => {
+        const v = parseFloat($('brkCustomBalInput')?.value);
+        if (!Number.isFinite(v) || v < 100) return;
+        brk.startBalance = v;
+        saveBrk(); syncSummary();
+        if (typeof toast === 'function') toast(`تم تحديث الرصيد التجريبي إلى ${fmtUsd(v)}`, 'ok');
+      });
+      $('brkResetAcctBtn')?.addEventListener('click', () => {
+        brk.positions = []; brk.pending = [];
+        saveBrk(); renderBlotter(); syncSummary();
+        if (typeof toast === 'function') toast('تم إغلاق جميع المراكز والأوامر المعلّقة', 'ok');
+      });
+
       document.querySelectorAll('[data-pnl-q]').forEach(b => {
         b.addEventListener('click', () => {
-          const jp = document.getElementById('jPnl');
+          const jp = $('jPnl');
           if (jp) jp.value = b.dataset.pnlQ;
         });
       });
-      [eInp, sInp, tInp].forEach(el => el?.addEventListener('input', calcRR));
+
+      [eInp, sInp, tInp, mInp].forEach(el => el?.addEventListener('input', syncSummary));
 
       if (window.lucide) lucide.createIcons();
-      setTimeout(syncPicker, 400);
+      setTimeout(() => { syncPicker(); renderBlotter(); syncSummary(); syncBlotterTabs(); }, 450);
       setInterval(() => {
-        const jt = document.getElementById('tab-journal');
-        if (jt && !jt.classList.contains('hidden')) syncPicker();
-      }, 3000);
+        const jt = $('tab-journal');
+        checkTriggers();
+        if (jt && !jt.classList.contains('hidden')) {
+          syncPicker();
+          renderBlotter();
+          syncSummary();
+        }
+      }, 1500);
     })();
 
   </script>
@@ -5839,5 +6551,315 @@
 
 
   
-  </body>
+  
+  <script>
+    // === v80 EXCORA INDEPENDENT BROKER CORE BRIDGE ===
+    (function initV80BrokerBridge() {
+      const URL_KEY = 'excora_broker_api_url';
+      const TOK_KEY = 'excora_broker_jwt';
+      let apiUrl = (localStorage.getItem(URL_KEY) || 'http://localhost:4000').replace(/\/+$/, '');
+      let token = localStorage.getItem(TOK_KEY) || '';
+      let authMode = 'login';
+      let ws = null;
+      let serverSide = 'Long';
+      let serverOtype = 'Market';
+      let serverMarginMode = 'Isolated';
+      let serverOpen = [];
+      let serverPending = [];
+      let serverHistory = [];
+      let serverAccount = null;
+
+      const $ = id => document.getElementById(id);
+      const urlInp = $('brkSrvUrlInput');
+      if (urlInp) urlInp.value = apiUrl;
+
+      const setStatus = (connected, text) => {
+        const dot = $('brkSrvDot');
+        const st = $('brkSrvStatusText');
+        const lbl = $('brkSrvBtnLbl');
+        if (dot) dot.className = `h-2 w-2 rounded-full ${connected ? 'bg-[#0ECB81] shadow-[0_0_8px_#0ECB81]' : 'bg-amber-400'}`;
+        if (lbl) lbl.textContent = connected ? 'متصل بالخادم' : 'ربط الخادم';
+        if (st) {
+          st.textContent = text;
+          st.className = `rounded-full px-2 py-0.5 text-[9.5px] font-bold border ${connected ? 'bg-[#0ECB81]/15 border-[#0ECB81]/35 text-[#0ECB81]' : 'bg-amber-500/15 border-amber-400/30 text-amber-400'}`;
+        }
+      };
+
+      const api = async (path, opts = {}) => {
+        const res = await fetch(`${apiUrl}${path}`, {
+          ...opts,
+          headers: {
+            'Content-Type': 'application/json',
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            ...(opts.headers || {})
+          }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || data.error || `HTTP ${res.status}`);
+        return data;
+      };
+
+      const fmtUsdS = n => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const fmtDecS = p => {
+        const n = Number(p);
+        if (!Number.isFinite(n)) return '—';
+        return n < 10 ? n.toFixed(4) : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      };
+
+      const renderServerState = () => {
+        if (!token || !serverAccount) return;
+        if ($('brkBalanceVal')) $('brkBalanceVal').textContent = fmtUsdS(serverAccount.balance);
+        if ($('brkEquityVal')) $('brkEquityVal').textContent = fmtUsdS(serverAccount.equity);
+        if ($('brkUsedMarginVal')) $('brkUsedMarginVal').textContent = fmtUsdS(serverAccount.lockedMargin);
+        if ($('brkFreeMarginVal')) $('brkFreeMarginVal').textContent = fmtUsdS(serverAccount.freeMargin);
+        if ($('brkAvailInline')) $('brkAvailInline').textContent = fmtUsdS(serverAccount.freeMargin);
+        if ($('brkMarginLevelVal')) $('brkMarginLevelVal').textContent = serverAccount.marginLevel != null ? `${Number(serverAccount.marginLevel).toFixed(0)}%` : '—';
+
+        if ($('brkOpenCount')) $('brkOpenCount').textContent = serverOpen.length;
+        if ($('brkPendingCount')) $('brkPendingCount').textContent = serverPending.length;
+
+        const openList = $('brkOpenList');
+        if (openList) {
+          openList.innerHTML = serverOpen.length ? serverOpen.map(p => {
+            const isBuy = p.side === 'Long';
+            const cls = Number(p.pnl) >= 0 ? 'text-[#0ECB81]' : 'text-[#F6465D]';
+            return `
+              <div class="rounded-2xl bg-[#0ECB81]/[0.04] border border-sky-400/25 p-3 flex items-center justify-between gap-3 flex-wrap">
+                <div class="min-w-0 space-y-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="rounded-md bg-sky-500/20 text-sky-400 px-1.5 py-0.5 text-[9px] font-bold">خادم</span>
+                    <span class="rounded-md px-1.5 py-0.5 text-[10px] font-extrabold ${isBuy ? 'bg-[#0ECB81]/15 text-[#0ECB81]' : 'bg-[#F6465D]/15 text-[#F6465D]'}">${isBuy ? 'شراء' : 'بيع'}</span>
+                    <span class="font-num text-xs font-extrabold text-txtmain">${p.symbol}</span>
+                    <span class="rounded-md bg-amber-500/15 border border-amber-400/30 px-1.5 py-0.5 font-num text-[9.5px] font-bold text-amber-400">${p.leverage}x · ${p.marginMode === 'Cross' ? 'متقاطع' : 'معزول'}</span>
+                  </div>
+                  <div class="font-num text-[10.5px] text-txtmut flex items-center gap-2.5 flex-wrap">
+                    <span>دخول <b class="text-txtmain">${fmtDecS(p.entryPrice)}</b></span>
+                    <span>الآن <b class="text-sky-400">${fmtDecS(p.mark)}</b></span>
+                    <span>هامش <b class="text-txtmain">${fmtUsdS(p.margin)}</b></span>
+                    ${p.liqPrice != null ? `<span>Liq <b class="text-[#F6465D]">${fmtDecS(p.liqPrice)}</b></span>` : ''}
+                    ${p.sl != null ? `<span>SL <b class="text-[#F6465D]">${fmtDecS(p.sl)}</b></span>` : ''}
+                    ${p.tp != null ? `<span>TP <b class="text-[#0ECB81]">${fmtDecS(p.tp)}</b></span>` : ''}
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="text-end font-num">
+                    <div class="text-sm font-extrabold tabular-nums ${cls}">${Number(p.pnl) >= 0 ? '+' : ''}${fmtUsdS(p.pnl)}</div>
+                    <div class="text-[10px] font-bold tabular-nums ${cls}">${Number(p.roi) >= 0 ? '+' : ''}${Number(p.roi).toFixed(2)}% ROI</div>
+                  </div>
+                  <button type="button" data-srv-close="${p.id}" class="rounded-xl bg-white/10 hover:bg-[#F6465D] hover:text-white border border-white/15 px-3 py-1.5 text-[11px] font-bold text-txtmain transition">إغلاق</button>
+                </div>
+              </div>`;
+          }).join('') : `<div class="py-6 text-center text-xs text-txtmut">لا توجد صفقات مفتوحة على الخادم المستقل</div>`;
+
+          openList.querySelectorAll('[data-srv-close]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              try {
+                await api(`/api/positions/${btn.dataset.srvClose}/close`, { method: 'POST' });
+                if (typeof toast === 'function') toast('تم إغلاق الصفقة على الخادم بنجاح', 'ok');
+                await refreshServer();
+              } catch (e) {
+                if (typeof toast === 'function') toast(e.message, 'err');
+              }
+            });
+          });
+        }
+
+        const pndList = $('brkPendingList');
+        if (pndList) {
+          pndList.innerHTML = serverPending.length ? serverPending.map(o => `
+            <div class="rounded-2xl bg-sky-500/[0.04] border border-sky-400/20 p-3 flex items-center justify-between gap-3 flex-wrap">
+              <div class="space-y-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="rounded-md bg-sky-500/20 text-sky-400 px-1.5 py-0.5 text-[9.5px] font-bold">${o.orderType}</span>
+                  <span class="font-num text-xs font-extrabold text-txtmain">${o.symbol}</span>
+                  <span class="font-num text-[10px] text-amber-400 font-bold">${o.leverage}x</span>
+                </div>
+                <div class="font-num text-[10.5px] text-txtmut">سعر التفعيل <b class="text-sky-400">${fmtDecS(o.triggerPrice)}</b> · هامش <b class="text-txtmain">${fmtUsdS(o.margin)}</b></div>
+              </div>
+              <button type="button" data-srv-cancel="${o.id}" class="rounded-xl bg-[#F6465D]/15 hover:bg-[#F6465D] hover:text-white border border-[#F6465D]/30 px-3 py-1.5 text-[11px] font-bold text-[#F6465D] transition">إلغاء</button>
+            </div>`).join('') : `<div class="py-6 text-center text-xs text-txtmut">لا توجد أوامر معلّقة على الخادم</div>`;
+
+          pndList.querySelectorAll('[data-srv-cancel]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              try {
+                await api(`/api/orders/${btn.dataset.srvCancel}`, { method: 'DELETE' });
+                if (typeof toast === 'function') toast('تم إلغاء الأمر على الخادم', 'ok');
+                await refreshServer();
+              } catch (e) {
+                if (typeof toast === 'function') toast(e.message, 'err');
+              }
+            });
+          });
+        }
+      };
+
+      const refreshServer = async () => {
+        if (!token) return;
+        try {
+          const [acc, pos, ord] = await Promise.all([
+            api('/api/account'),
+            api('/api/positions'),
+            api('/api/orders')
+          ]);
+          serverAccount = acc.account;
+          serverOpen = pos.open || [];
+          serverHistory = pos.history || [];
+          serverPending = (ord.orders || []).filter(x => x.status === 'PENDING');
+          $('brkSrvAuthBox')?.classList.add('hidden');
+          $('brkSrvSessionBox')?.classList.remove('hidden');
+          if ($('brkSrvUserEmail')) $('brkSrvUserEmail').textContent = acc.user.email;
+          if ($('brkSrvKycBadge')) $('brkSrvKycBadge').textContent = `KYC: ${acc.user.kycStatus}`;
+          setStatus(true, 'متصل بالخادم المستقل (تنفيذ فعلي على الخادم)');
+          renderServerState();
+        } catch (e) {
+          setStatus(false, 'تعذر الاتصال بالخادم — وضع محاكاة محلي');
+        }
+      };
+
+      const connectWs = () => {
+        if (!token) return;
+        try { if (ws) ws.close(); } catch {}
+        const wsUrl = apiUrl.replace(/^http/, 'ws') + '/ws';
+        try {
+          ws = new WebSocket(wsUrl);
+          ws.onopen = () => ws.send(JSON.stringify({ type: 'AUTH', token }));
+          ws.onmessage = (ev) => {
+            try {
+              const m = JSON.parse(ev.data);
+              if (m.type === 'AUTH_OK' || m.type === 'ACCOUNT_UPDATE') {
+                if (m.account) { serverAccount = m.account; renderServerState(); }
+              }
+              if (m.type === 'ORDER_FILLED' || m.type === 'POSITION_CLOSED' || m.type === 'POSITION_LIQUIDATED') {
+                refreshServer();
+              }
+            } catch {}
+          };
+        } catch {}
+      };
+
+      // Capture execute clicks when logged in to the independent server!
+      $('brkExecuteBtn')?.addEventListener('click', async (e) => {
+        if (!token || !serverAccount) return; // fall through to local simulator
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        const picker = $('trdAssetPicker');
+        const symbol = (picker?.selectedOptions?.[0]?.textContent || '').split('—')[0].trim() || $('jAsset')?.value || 'BTC/USDT';
+        const margin = parseFloat($('brkMarginInput')?.value) || 0;
+        const leverage = parseInt($('brkLevSlider')?.value || '10', 10);
+        const triggerPrice = parseFloat($('trdEntryInput')?.value);
+        const sl = parseFloat($('trdSlInput')?.value);
+        const tp = parseFloat($('trdTpInput')?.value);
+        try {
+          await api('/api/orders', {
+            method: 'POST',
+            body: JSON.stringify({
+              symbol, side: serverSide, orderType: serverOtype, marginMode: serverMarginMode,
+              margin, leverage,
+              triggerPrice: Number.isFinite(triggerPrice) ? triggerPrice : undefined,
+              sl: Number.isFinite(sl) && sl > 0 ? sl : undefined,
+              tp: Number.isFinite(tp) && tp > 0 ? tp : undefined
+            })
+          });
+          if (typeof toast === 'function') toast(`تم تنفيذ أمر ${serverSide === 'Long' ? 'شراء' : 'بيع'} على الخادم المستقل`, 'ok');
+          await refreshServer();
+        } catch (err) {
+          if (typeof toast === 'function') toast(err.message, 'err');
+        }
+      }, true);
+
+      // Track side/orderType/marginMode choices for server calls
+      $('trdBuyTabBtn')?.addEventListener('click', () => { serverSide = 'Long'; });
+      $('trdSellTabBtn')?.addEventListener('click', () => { serverSide = 'Short'; });
+      $('brkMarginModeBtn')?.addEventListener('click', () => { serverMarginMode = serverMarginMode === 'Isolated' ? 'Cross' : 'Isolated'; });
+      document.querySelectorAll('.brk-otype-btn').forEach(b => b.addEventListener('click', () => { serverOtype = b.dataset.brkOtype; }));
+
+      // UI wiring
+      $('brkSrvToggleBtn')?.addEventListener('click', () => $('brkSrvDrawer')?.classList.toggle('hidden'));
+      $('brkSrvLoginTab')?.addEventListener('click', () => {
+        authMode = 'login';
+        $('brkSrvLoginTab').className = 'rounded-lg py-1 font-extrabold brk-mode-active';
+        $('brkSrvRegTab').className = 'rounded-lg py-1 font-bold brk-mode-idle';
+        $('brkSrvName')?.classList.add('hidden');
+        $('brkSrvSubmitAuthBtn').textContent = 'دخول إلى البروكر المستقل';
+      });
+      $('brkSrvRegTab')?.addEventListener('click', () => {
+        authMode = 'register';
+        $('brkSrvRegTab').className = 'rounded-lg py-1 font-extrabold brk-mode-active';
+        $('brkSrvLoginTab').className = 'rounded-lg py-1 font-bold brk-mode-idle';
+        $('brkSrvName')?.classList.remove('hidden');
+        $('brkSrvSubmitAuthBtn').textContent = 'إنشاء حساب مستقل جديد';
+      });
+
+      $('brkSrvPingBtn')?.addEventListener('click', async () => {
+        apiUrl = ($('brkSrvUrlInput')?.value || 'http://localhost:4000').trim().replace(/\/+$/, '');
+        localStorage.setItem(URL_KEY, apiUrl);
+        try {
+          const h = await api('/health');
+          if (typeof toast === 'function') toast(`تم الاتصال بالخادم (${h.instruments} أدوات)`, 'ok');
+          setStatus(Boolean(token && serverAccount), token ? 'الخادم متاح — متصل بحسابك' : 'الخادم متاح — سجّل الدخول للبدء');
+        } catch (e) {
+          setStatus(false, 'لا يمكن الوصول للخادم على هذا الرابط');
+          if (typeof toast === 'function') toast('تأكد من تشغيل الخادم على الرابط المدخل', 'err');
+        }
+      });
+
+      $('brkSrvSubmitAuthBtn')?.addEventListener('click', async () => {
+        apiUrl = ($('brkSrvUrlInput')?.value || 'http://localhost:4000').trim().replace(/\/+$/, '');
+        localStorage.setItem(URL_KEY, apiUrl);
+        const email = $('brkSrvEmail')?.value?.trim();
+        const password = $('brkSrvPass')?.value || '';
+        const fullName = $('brkSrvName')?.value?.trim() || '';
+        try {
+          const path = authMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+          const d = await api(path, { method: 'POST', body: JSON.stringify({ email, password, fullName }) });
+          token = d.token;
+          localStorage.setItem(TOK_KEY, token);
+          if (typeof toast === 'function') toast('تم ربط الحساب بالخادم المستقل بنجاح', 'ok');
+          await refreshServer();
+          connectWs();
+        } catch (e) {
+          if (typeof toast === 'function') toast(e.message, 'err');
+        }
+      });
+
+      $('brkSrvLogoutBtn')?.addEventListener('click', () => {
+        token = ''; serverAccount = null; serverOpen = []; serverPending = [];
+        localStorage.removeItem(TOK_KEY);
+        try { if (ws) ws.close(); } catch {}
+        $('brkSrvSessionBox')?.classList.add('hidden');
+        $('brkSrvAuthBox')?.classList.remove('hidden');
+        setStatus(false, 'غير متصل · وضع محاكاة محلي');
+        if (typeof toast === 'function') toast('تم فصل الحساب والعودة للمحاكاة المحلية', 'ok');
+      });
+
+      $('brkFundSendBtn')?.addEventListener('click', async () => {
+        const reqType = $('brkFundType')?.value || 'DEPOSIT';
+        const amount = parseFloat($('brkFundAmt')?.value);
+        if (!Number.isFinite(amount) || amount <= 0) {
+          if (typeof toast === 'function') toast('أدخل مبلغاً صحيحاً', 'err');
+          return;
+        }
+        try {
+          await api('/api/funding/request', {
+            method: 'POST',
+            body: JSON.stringify({ reqType, amount, method: 'EXCORA App' })
+          });
+          $('brkFundAmt').value = '';
+          if (typeof toast === 'function') toast('تم إرسال الطلب إلى لوحة الإدارة للمراجعة', 'ok');
+        } catch (e) {
+          if (typeof toast === 'function') toast(e.message, 'err');
+        }
+      });
+
+      if (token) {
+        setTimeout(() => { refreshServer(); connectWs(); }, 600);
+        setInterval(() => {
+          const jt = $('tab-journal');
+          if (token && jt && !jt.classList.contains('hidden')) refreshServer();
+        }, 4000);
+      }
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+</body>
 </html>
