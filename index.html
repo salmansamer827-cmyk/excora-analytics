@@ -1013,6 +1013,87 @@
       color: #EAECEF !important;
       opacity: 0.035 !important;
     }
+
+    /* === v88 EXCORA TRADINGVIEW-QUALITY NATIVE CHART === */
+    #exBinanceChartTerminal {
+      background: #131722 !important;
+      border: 1px solid #2A2E39 !important;
+      border-radius: 12px !important;
+    }
+    html.light #exBinanceChartTerminal {
+      background: #FFFFFF !important;
+      border: 1px solid #E0E3EB !important;
+    }
+    #exTvSideRail {
+      width: 40px;
+      flex: 0 0 40px;
+      background: #131722;
+      border-right: 1px solid #2A2E39;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 0;
+      gap: 4px;
+      z-index: 15;
+    }
+    html.light #exTvSideRail {
+      background: #FFFFFF;
+      border-right: 1px solid #E0E3EB;
+    }
+    .ex-rail-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #B2B5BE;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ex-rail-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+    .ex-rail-btn.is-active {
+      background: rgba(41, 98, 255, 0.22);
+      border-color: rgba(41, 98, 255, 0.55);
+      color: #51AAFA;
+    }
+    html.light .ex-rail-btn { color: #5D606B; }
+    html.light .ex-rail-btn:hover { background: rgba(15,23,42,0.06); color: #131722; }
+    #exTvSideRail .rail-sep {
+      width: 22px;
+      height: 1px;
+      background: #2A2E39;
+      margin: 2px 0;
+    }
+    html.light #exTvSideRail .rail-sep { background: #E0E3EB; }
+    #exNativeHudBadge {
+      position: absolute;
+      top: 10px;
+      left: 50px;
+      z-index: 12;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ex-hud-sym {
+      font-size: 12px;
+      font-weight: 800;
+      color: #D1D4DC;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.65);
+    }
+    html.light .ex-hud-sym { color: #131722; text-shadow: none; }
+    .ex-hud-price {
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.65);
+    }
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1407,8 +1488,48 @@
         </div>
 
         <!-- 5. Pure Edge-to-Edge Binance Flat Chart Canvas -->
-        <div id="exChartCanvasWrap" class="relative w-full h-[400px] sm:h-[490px] overflow-hidden bg-[#181A20] transition-all duration-300">
-          <div id="excoraChartContainer" class="w-full h-full"></div>
+        <div id="exChartCanvasWrap" class="relative w-full h-[560px] sm:h-[660px] overflow-hidden bg-[#131722] transition-all duration-300">
+          <div dir="ltr" class="flex w-full h-full">
+            <aside id="exTvSideRail" aria-label="أدوات الرسم">
+              <button type="button" data-rail-tool="none" class="ex-rail-btn is-active" title="مؤشر / تحريك">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
+              </button>
+              <button type="button" data-rail-tool="trend" class="ex-rail-btn" title="خط اتجاه (نقطتين)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M6.5 17.5L17.5 6.5"/></svg>
+              </button>
+              <button type="button" data-rail-tool="hline" class="ex-rail-btn" title="خط أفقي">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12h18" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+              </button>
+              <button type="button" data-rail-tool="zone" class="ex-rail-btn" title="نطاق دعم / مقاومة">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2" fill="currentColor" fill-opacity="0.18"/></svg>
+              </button>
+              <button type="button" id="railFibBtn" class="ex-rail-btn" title="فيبوناتشي تلقائي (0.236–0.786)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18M3 10h18M3 15h18M3 19h18"/></svg>
+              </button>
+              <div class="rail-sep"></div>
+              <button type="button" id="railMagnetBtn" class="ex-rail-btn" title="مغناطيس على الشموع">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 4v7a6 6 0 0 0 12 0V4"/><path d="M4 4h4M16 4h4"/></svg>
+              </button>
+              <button type="button" id="railZoomInBtn" class="ex-rail-btn" title="تكبير +">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+              </button>
+              <button type="button" id="railZoomOutBtn" class="ex-rail-btn" title="تصغير −">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></svg>
+              </button>
+              <div class="rail-sep"></div>
+              <button type="button" id="railClearBtn" class="ex-rail-btn" title="مسح جميع الرسومات والفيبوناتشي">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F23645" stroke-width="1.8"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+              </button>
+            </aside>
+            <div class="relative flex-1 min-w-0 h-full">
+              <div id="exNativeHudBadge" class="font-num">
+                <div class="ex-hud-sym"><span id="hudSymText">BTC/USDT</span> · <span id="hudTfText">4H</span></div>
+                <div id="hudPriceText" class="ex-hud-price text-[#089981]">—</div>
+                <div class="text-[9.5px] text-[#787B86]">Vol · Real</div>
+              </div>
+              <div id="excoraChartContainer" class="w-full h-full"></div>
+            </div>
+          </div>
           <div id="exTvRealWrap" class="hidden absolute inset-0 z-20 bg-[#181A20]"></div>
           <div class="bn-watermark font-brand">EXCORA</div>
           <div id="chDeltaPill" class="hidden absolute top-2.5 left-2.5 z-10 pointer-events-none rounded-lg bg-[#141B29]/90 border border-white/15 px-2.5 py-1 font-num text-[10px] font-bold backdrop-blur-md shadow-lg"></div>
@@ -3915,8 +4036,8 @@
           fontSize: 10.5
         },
         grid: {
-          vertLines: { color: isLight ? 'rgba(234,236,239,0.8)' : 'rgba(43,49,57,0.52)' },
-          horzLines: { color: isLight ? 'rgba(234,236,239,0.8)' : 'rgba(43,49,57,0.52)' }
+          vertLines: { color: isLight ? 'rgba(234,236,239,0.85)' : 'rgba(42,46,57,0.55)' },
+          horzLines: { color: isLight ? 'rgba(234,236,239,0.85)' : 'rgba(42,46,57,0.55)' }
         },
         rightPriceScale: { borderColor: isLight ? '#EAECEF' : '#2B3139', scaleMargins: { top: 0.14, bottom: 0.22 } },
         timeScale: { borderColor: isLight ? 'rgba(15,23,42,0.12)' : 'rgba(148,163,184,0.14)', timeVisible: true, secondsVisible: false },
@@ -3946,12 +4067,12 @@
         lwMainSeries.setData(candles.map(c => ({ time: c.time, value: c.close })));
       } else {
         lwMainSeries = lwChart.addCandlestickSeries({
-          upColor: '#0ECB81',
-          downColor: '#F6465D',
-          borderUpColor: '#0ECB81',
-          borderDownColor: '#F6465D',
-          wickUpColor: '#34D399',
-          wickDownColor: '#FB7185',
+          upColor: '#089981',
+          downColor: '#F23645',
+          borderUpColor: '#089981',
+          borderDownColor: '#F23645',
+          wickUpColor: '#089981',
+          wickDownColor: '#F23645',
           priceFormat: pf
         });
         lwMainSeries.setData(candles);
@@ -7241,7 +7362,7 @@
   <script>
     // === v84 REAL-TIME BINANCE KLINE STREAM + REAL TRADINGVIEW ENGINE FOR ALL 18 ASSETS ===
     (function initV84RealCharts() {
-      let forcedEngine = null; // null = auto (EXCORA for Binance-live pairs, TradingView for stocks/indices/forex/commodities)
+      let forcedEngine = 'excora'; // v88: EXCORA native chart upgraded to TradingView Pro quality
       let klineWs = null;
       let activeWsKey = '';
       let tvMountedKey = '';
@@ -7348,13 +7469,22 @@
             theme,
             style: state?.chartType === 'area' ? '3' : state?.chartType === 'line' ? '2' : '1',
             locale: state?.lang === 'en' ? 'en' : 'ar',
-            backgroundColor: theme === 'light' ? '#FFFFFF' : '#181A20',
-            gridColor: theme === 'light' ? '#EAECEF' : 'rgba(43,49,57,0.52)',
-            toolbar_bg: theme === 'light' ? '#FFFFFF' : '#181A20',
+            backgroundColor: theme === 'light' ? '#FFFFFF' : '#131722',
+            gridColor: theme === 'light' ? '#EAECEF' : 'rgba(42,46,57,0.6)',
+            toolbar_bg: theme === 'light' ? '#FFFFFF' : '#131722',
+            hide_top_toolbar: false,
             hide_side_toolbar: false,
-            allow_symbol_change: false,
+            withdateranges: true,
+            allow_symbol_change: true,
+            details: false,
+            hotlist: false,
+            calendar: false,
+            show_popup_button: true,
+            popup_width: '1000',
+            popup_height: '650',
             enable_publishing: false,
             save_image: true,
+            studies: ['Volume@tv-basicstudies'],
             container_id: 'exTvInnerHost'
           });
         } catch {
@@ -7373,11 +7503,23 @@
         const useTv = shouldUseTv(asset);
         updateEngBtns(useTv);
         const tvWrap = $('exTvRealWrap');
+        const ohlcRow = document.querySelector('#exBinanceChartTerminal .bn-ohlc-bar');
+        const indRow = document.querySelector('#exBinanceChartTerminal #openIndicatorsBtn')?.parentElement;
+        const priceBlock = document.querySelector('#exBinanceChartTerminal #chartAssetPrice')?.closest('.flex.items-center.justify-between');
+        const tfBlock = document.querySelector('#exBinanceChartTerminal [data-tf="4h"]')?.parentElement;
         if (useTv) {
           stopKlineWs();
+          if (ohlcRow) ohlcRow.classList.add('hidden');
+          if (indRow) indRow.classList.add('hidden');
+          if (priceBlock) priceBlock.classList.add('hidden');
+          if (tfBlock) tfBlock.classList.add('hidden');
           mountTradingView(asset);
         } else {
           if (tvWrap) tvWrap.classList.add('hidden');
+          if (ohlcRow) ohlcRow.classList.remove('hidden');
+          if (indRow) indRow.classList.remove('hidden');
+          if (priceBlock) priceBlock.classList.remove('hidden');
+          if (tfBlock) tfBlock.classList.remove('hidden');
           ensureKlineWs(asset);
         }
       };
@@ -7395,13 +7537,98 @@
 
       // Reset auto mode when switching asset so stocks/forex/indices always get real TradingView candles automatically
       $('assetSelect')?.addEventListener('change', () => {
-        forcedEngine = null;
         tvMountedKey = '';
         setTimeout(syncRealChartEngine, 180);
       });
 
       setInterval(syncRealChartEngine, 1200);
       setTimeout(syncRealChartEngine, 500);
+    })();
+  </script>
+
+  <script>
+    // === v88 TRADINGVIEW-QUALITY SIDE RAIL, AUTO-FIBONACCI & LIVE HUD ===
+    (function initV88SideRail() {
+      const $ = id => document.getElementById(id);
+      let fibLines = [];
+      let fibOn = false;
+
+      const clearFib = () => {
+        fibLines.forEach(pl => { try { lwMainSeries?.removePriceLine(pl); } catch {} });
+        fibLines = [];
+        fibOn = false;
+        $('railFibBtn')?.classList.remove('is-active');
+      };
+
+      const toggleAutoFib = () => {
+        if (fibOn) { clearFib(); if (typeof toast === 'function') toast('تم إخفاء مستويات فيبوناتشي', 'ok'); return; }
+        if (!lwMainSeries || !Array.isArray(window.__exLastCandles) || window.__exLastCandles.length < 10) return;
+        const cs = window.__exLastCandles.slice(-80);
+        const hi = Math.max(...cs.map(c => Number(c.high)));
+        const lo = Math.min(...cs.map(c => Number(c.low)));
+        if (!Number.isFinite(hi) || !Number.isFinite(lo) || hi <= lo) return;
+        const diff = hi - lo;
+        const levels = [
+          { r: 0, c: '#787B86' },
+          { r: 0.236, c: '#F23645' },
+          { r: 0.382, c: '#F59E0B' },
+          { r: 0.5, c: '#089981' },
+          { r: 0.618, c: '#2962FF' },
+          { r: 0.786, c: '#9C27B0' },
+          { r: 1, c: '#787B86' }
+        ];
+        levels.forEach(lv => {
+          const price = hi - diff * lv.r;
+          const pl = lwMainSeries.createPriceLine({
+            price,
+            color: lv.c,
+            lineWidth: lv.r === 0.618 || lv.r === 0.5 ? 2 : 1,
+            lineStyle: 2,
+            axisLabelVisible: true,
+            title: `Fib ${lv.r}`
+          });
+          fibLines.push(pl);
+        });
+        fibOn = true;
+        $('railFibBtn')?.classList.add('is-active');
+        if (typeof toast === 'function') toast('تم رسم مستويات فيبوناتشي تلقائياً', 'ok');
+      };
+
+      // Sync side rail tool selection with v82 drawing engine buttons
+      document.querySelectorAll('[data-rail-tool]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.railTool;
+          document.querySelectorAll('[data-rail-tool]').forEach(x => x.classList.toggle('is-active', x === btn));
+          document.querySelector(`.ch-tool-btn[data-ch-tool="${t}"]`)?.click();
+        });
+      });
+      $('railFibBtn')?.addEventListener('click', toggleAutoFib);
+      $('railMagnetBtn')?.addEventListener('click', () => {
+        $('chMagnetBtn')?.click();
+        $('railMagnetBtn')?.classList.toggle('is-active');
+      });
+      $('railZoomInBtn')?.addEventListener('click', () => $('chZoomInBtn')?.click());
+      $('railZoomOutBtn')?.addEventListener('click', () => $('chZoomOutBtn')?.click());
+      $('railClearBtn')?.addEventListener('click', () => {
+        clearFib();
+        $('chClearDrawsBtn')?.click();
+      });
+
+      // Live TradingView-style HUD update
+      setInterval(() => {
+        const a = (Array.isArray(ASSETS) && ASSETS.find(x => x.id === state?.assetId)) || null;
+        if (!a) return;
+        if ($('hudSymText')) $('hudSymText').textContent = a.symbol || a.id;
+        if ($('hudTfText')) $('hudTfText').textContent = (state?.timeframe || '4h').toUpperCase();
+        const hp = $('hudPriceText');
+        if (hp && a.price != null) {
+          const p = Number(a.price);
+          const chg = Number((a.change ?? a.change24h) || 0);
+          const dec = p < 10 ? 4 : 2;
+          hp.textContent = `${p.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec })} (${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%)`;
+          hp.className = `ex-hud-price ${chg >= 0 ? 'text-[#089981]' : 'text-[#F23645]'}`;
+        }
+      }, 800);
     })();
   </script>
 </body>
