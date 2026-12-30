@@ -1132,6 +1132,43 @@
       background: #F59E0B;
       box-shadow: 0 0 6px rgba(245, 158, 11, 0.7);
     }
+
+    /* === v93 PRO SYSTEM POLISH: SCROLL-TOP, SAFE-AREA & THEME CHROME === */
+    #exScrollTopBtn {
+      position: fixed;
+      bottom: 92px;
+      right: 16px;
+      z-index: 38;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(19, 27, 42, 0.88);
+      border: 1px solid rgba(81, 170, 250, 0.35);
+      color: #51AAFA;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    html.light #exScrollTopBtn {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(15, 23, 42, 0.14);
+      color: #0284c7;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+    }
+    #exScrollTopBtn.is-show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    html {
+      scroll-behavior: smooth;
+    }
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -2508,59 +2545,7 @@
   
   
     <!-- EXCORA FACEBOOK-STYLE COMMUNITY FEED TAB (v46) -->
-    <section id="tab-community" class="tab-panel hidden fade-in space-y-4">
-      <div class="ex-card rounded-3xl p-4 sm:p-5 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="h-10 w-10 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center shrink-0">
-              <i data-lucide="users" class="h-5 w-5 text-sky-400"></i>
-            </div>
-            <div class="min-w-0">
-              <h2 class="text-base sm:text-lg font-bold text-txtmain">مجتمع EXCORA</h2>
-              <p class="text-[11px] text-txtmut">انشر أفكارك وتحليلاتك وتفاعل مع المنشورات بالتعليقات والإعجاب</p>
-            </div>
-          </div>
-          <button id="commBackHomeBtn" type="button" class="btn-soft-action rounded-xl px-3 py-1.5 text-xs font-bold text-txtmain inline-flex items-center gap-1.5">
-            <i data-lucide="arrow-right" class="h-3.5 w-3.5 text-sky-400"></i>
-            <span>الرئيسية</span>
-          </button>
-        </div>
-
-        <!-- Post Composer -->
-        <div class="rounded-2xl ex-card-soft border border-line/70 p-3.5 space-y-3">
-          <div class="flex items-start gap-2.5">
-            <div id="commComposerAvatar" class="h-9 w-9 rounded-full bg-exblue text-white keep-white font-bold text-sm flex items-center justify-center shrink-0">E</div>
-            <textarea id="commPostInput" rows="3" placeholder="بم تفكّر في السوق اليوم؟ شارك تحليلاً أو فكرة تداول..." class="w-full rounded-xl border border-line bg-bgmain/70 p-2.5 text-xs sm:text-sm text-txtmain placeholder-txtmut focus:border-sky-400 focus:outline-none resize-none"></textarea>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <select id="commAssetSelect" class="rounded-xl border border-line bg-bgmain/80 px-2.5 py-1.5 text-[11px] font-bold text-txtmain focus:border-sky-400 focus:outline-none"></select>
-              <select id="commMoodSelect" class="rounded-xl border border-line bg-bgmain/80 px-2.5 py-1.5 text-[11px] font-bold text-txtmain focus:border-sky-400 focus:outline-none">
-                <option value="neutral">محايد •</option>
-                <option value="bull">صاعد ↗</option>
-                <option value="bear">هابط ↘</option>
-              </select>
-            </div>
-            <button id="commPublishBtn" type="button" class="btn-primary-cta rounded-xl px-5 py-2 text-xs font-bold text-white keep-white inline-flex items-center gap-1.5 transition">
-              <i data-lucide="send" class="h-3.5 w-3.5"></i>
-              <span>نشر</span>
-            </button>
-          </div>
-          <p class="text-[10.5px] text-txtmut">ملاحظة: المنشورات والتعليقات محفوظة محلياً في متصفحك (للمزامنة العامة بين كل المستخدمين يلزم ربط قاعدة بيانات مثل Firebase لاحقاً).</p>
-        </div>
-
-        <!-- Feed Filters -->
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <button type="button" data-cfilter="all" class="comm-filter-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold bg-exblue text-white keep-white transition">الكل</button>
-          <button type="button" data-cfilter="bull" class="comm-filter-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold pill-track text-txtmut hover:text-txtmain transition">↗ صاعد</button>
-          <button type="button" data-cfilter="bear" class="comm-filter-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold pill-track text-txtmut hover:text-txtmain transition">↘ هابط</button>
-          <button type="button" data-cfilter="saved" class="comm-filter-btn shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold pill-track text-txtmut hover:text-txtmain transition">🔖 المحفوظة</button>
-        </div>
-      </div>
-
-      <!-- Posts Feed -->
-      <div id="commFeedList" class="space-y-3"></div>
-    </section>
+    
 
   </main>
 
@@ -7607,6 +7592,53 @@
       // Double-tap chart HUD price to jump straight to quick buy/sell bar
       document.getElementById('exNativeHudBadge')?.addEventListener('dblclick', () => {
         document.getElementById('chQuickBuyBtn')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    })();
+  </script>
+
+  <button id="exScrollTopBtn" type="button" aria-label="العودة للأعلى" title="العودة للأعلى">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+  <script>
+    // === v93 SMART AUTO-RECONNECT, THEME-COLOR SYNC, SCROLL-TOP & NETWORK AWARENESS ===
+    (function initV93ProPolish() {
+      const btn = document.getElementById('exScrollTopBtn');
+      const onScroll = () => {
+        if (!btn) return;
+        btn.classList.toggle('is-show', (window.scrollY || document.documentElement.scrollTop || 0) > 360);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      btn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Keep Android/Chrome status bar color matched seamlessly with dark/light mode
+      const syncThemeColor = () => {
+        let meta = document.querySelector('meta[name="theme-color"]');
+        if (!meta) {
+          meta = document.createElement('meta');
+          meta.setAttribute('name', 'theme-color');
+          document.head.appendChild(meta);
+        }
+        const isLight = document.documentElement.classList.contains('light');
+        meta.setAttribute('content', isLight ? '#F4F7FC' : '#0B0F19');
+      };
+      syncThemeColor();
+      document.getElementById('themeBtn')?.addEventListener('click', () => setTimeout(syncThemeColor, 40));
+
+      // Wake-up & reconnect live prices automatically after unlocking phone or switching Wi-Fi <-> 4G
+      const wakeRefresh = () => {
+        if (document.visibilityState === 'visible') {
+          try { if (typeof fetchLivePrices === 'function') fetchLivePrices(); } catch {}
+          try { if (typeof renderMarkets === 'function') renderMarkets(); } catch {}
+          try { if (typeof renderPortfolio === 'function') renderPortfolio(); } catch {}
+        }
+      };
+      document.addEventListener('visibilitychange', wakeRefresh);
+      window.addEventListener('online', () => {
+        wakeRefresh();
+        if (typeof toast === 'function') toast('عاد الاتصال بالإنترنت — تم تحديث الأسعار', 'ok');
+      });
+      window.addEventListener('offline', () => {
+        if (typeof toast === 'function') toast('انقطع الاتصال بالإنترنت — يعمل بالبيانات المحفوظة', 'err');
       });
     })();
   </script>
