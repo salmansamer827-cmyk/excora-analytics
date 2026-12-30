@@ -1094,6 +1094,44 @@
       font-variant-numeric: tabular-nums;
       text-shadow: 0 1px 4px rgba(0,0,0,0.65);
     }
+
+    /* === v90 NATIVE APP POLISH & 120FPS PERFORMANCE === */
+    .font-num, [id$="Price"], [id$="Val"], [id$="Pnl"], [id$="Rate"], [id$="Count"] {
+      font-variant-numeric: tabular-nums !important;
+    }
+    .tab-panel {
+      will-change: opacity, transform;
+      animation: exTabEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes exTabEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    #exFloatingDock, .ex-dock, nav[class*="fixed bottom"] {
+      backdrop-filter: blur(22px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ex-chime-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .ex-chime-dot.is-live {
+      background: #089981;
+      box-shadow: 0 0 8px rgba(8, 153, 129, 0.85);
+    }
+    .ex-chime-dot.is-idle {
+      background: #F59E0B;
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.7);
+    }
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -7497,6 +7535,79 @@
           hp.className = `ex-hud-price ${chg >= 0 ? 'text-[#089981]' : 'text-[#F23645]'}`;
         }
       }, 800);
+    })();
+  </script>
+
+  <script>
+    // === v90 NATIVE APP EXPERIENCE: SOFT AUDIO CHIMES, HAPTICS & LIVE HEALTH ===
+    (function initV90AppPolish() {
+      const SOUND_KEY = 'excora_sound_enabled';
+      let audioCtx = null;
+
+      window.excoraPlayChime = (type = 'ok') => {
+        try {
+          if (localStorage.getItem(SOUND_KEY) === '0') return;
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          const now = audioCtx.currentTime;
+          if (type === 'err') {
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.14);
+          } else {
+            osc.frequency.setValueAtTime(660, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+          }
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.2);
+          if (navigator.vibrate) navigator.vibrate(type === 'err' ? [20, 30, 20] : 14);
+        } catch {}
+      };
+
+      // Subtle haptic feedback on bottom dock tab switches
+      document.querySelectorAll('.nav-btn, [data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          try { if (navigator.vibrate) navigator.vibrate(8); } catch {}
+        });
+      });
+
+      // Hook toast() lightly to play a crisp soft chime on important notifications
+      if (typeof window.toast === 'function' && !window.__exToastWrapped) {
+        window.__exToastWrapped = true;
+        const origToast = window.toast;
+        window.toast = function (msg, kind) {
+          if (kind === 'ok' || kind === 'err') window.excoraPlayChime(kind);
+          return origToast.apply(this, arguments);
+        };
+      }
+
+      // Add a tiny non-intrusive live status dot inside the bell button tooltip / brand dot
+      const brandDot = document.querySelector('header .text-exblue, header [class*="51AAFA"]');
+      setInterval(() => {
+        const hasLivePrice = Array.isArray(ASSETS) && ASSETS.some(a => a.binance && a.price != null);
+        if (brandDot) {
+          brandDot.title = hasLivePrice ? 'متصل ببيانات السوق الفعلية' : 'جاري إعادة الاتصال...';
+        }
+      }, 3000);
+
+      // Auto-center active timeframe button on mobile whenever user taps a timeframe
+      document.querySelectorAll('.tf-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          try { btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch {}
+        });
+      });
+
+      // Double-tap chart HUD price to jump straight to quick buy/sell bar
+      document.getElementById('exNativeHudBadge')?.addEventListener('dblclick', () => {
+        document.getElementById('chQuickBuyBtn')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
     })();
   </script>
 </body>
