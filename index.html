@@ -1444,9 +1444,6 @@
             <button id="chartTypeCandleBtn" type="button" class="rounded-md px-2 py-0.5 text-[10px] font-bold bg-exblue text-white keep-white whitespace-nowrap" data-i18n="type_candle">شموع</button>
             <button id="chartTypeAreaBtn" type="button" class="rounded-md px-2 py-0.5 text-[10px] text-[#848E9C] hover:text-[#EAECEF] whitespace-nowrap" data-i18n="type_area">مساحة</button>
             <button id="chartTypeLineBtn" type="button" class="rounded-md px-2 py-0.5 text-[10px] text-[#848E9C] hover:text-[#EAECEF] whitespace-nowrap">خط</button>
-            <span class="mx-1 h-3.5 w-px bg-white/10"></span>
-            <button id="chEngExcoraBtn" type="button" class="rounded-md px-2 py-0.5 text-[10px] font-bold bg-[#2B3139] text-[#F0B90B] whitespace-nowrap" title="شارت EXCORA (شموع Binance حقيقية)">EXCORA</button>
-            <button id="chEngTvBtn" type="button" class="rounded-md px-2 py-0.5 text-[10px] font-bold text-[#848E9C] hover:text-[#EAECEF] whitespace-nowrap" title="شارت TradingView الحقيقي لجميع الأسواق">TradingView</button>
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <button id="chZoomInBtn" type="button" class="h-6 w-6 rounded-md bg-white/[0.06] hover:bg-white/[0.12] text-[#EAECEF] font-bold text-xs leading-none flex items-center justify-center" title="تكبير الشارت (+)">+</button>
@@ -1530,7 +1527,6 @@
               <div id="excoraChartContainer" class="w-full h-full"></div>
             </div>
           </div>
-          <div id="exTvRealWrap" class="hidden absolute inset-0 z-20 bg-[#181A20]"></div>
           <div class="bn-watermark font-brand">EXCORA</div>
           <div id="chDeltaPill" class="hidden absolute top-2.5 left-2.5 z-10 pointer-events-none rounded-lg bg-[#141B29]/90 border border-white/15 px-2.5 py-1 font-num text-[10px] font-bold backdrop-blur-md shadow-lg"></div>
           <!-- Binance-style floating bottom-start expand button -->
@@ -7360,51 +7356,13 @@
   </script>
 
   <script>
-    // === v84 REAL-TIME BINANCE KLINE STREAM + REAL TRADINGVIEW ENGINE FOR ALL 18 ASSETS ===
-    (function initV84RealCharts() {
-      let forcedEngine = 'excora'; // v88: EXCORA native chart upgraded to TradingView Pro quality
+    // === v89 PURE EXCORA REAL-TIME BINANCE KLINE STREAM (ZERO TRADINGVIEW WIDGET) ===
+    (function initV89ExcoraKlineWs() {
       let klineWs = null;
       let activeWsKey = '';
-      let tvMountedKey = '';
-      let tvScriptPromise = null;
 
       const $ = id => document.getElementById(id);
-
-      const loadTvScript = () => {
-        if (window.TradingView && window.TradingView.widget) return Promise.resolve();
-        if (tvScriptPromise) return tvScriptPromise;
-        tvScriptPromise = new Promise((resolve, reject) => {
-          const s = document.createElement('script');
-          s.src = 'https://s3.tradingview.com/tv.js';
-          s.async = true;
-          s.onload = () => resolve();
-          s.onerror = () => reject(new Error('TradingView script failed'));
-          document.head.appendChild(s);
-        });
-        return tvScriptPromise;
-      };
-
-      const tfToTv = (tf) => ({
-        '1m': '1', '3m': '3', '5m': '5', '15m': '15', '30m': '30',
-        '1h': '60', '2h': '120', '4h': '240', '6h': '360', '8h': '480',
-        '12h': '720', '1d': 'D', '3d': '3D', '1w': 'W', '1M': 'M'
-      }[tf] || '240');
-
       const getCurrentAsset = () => (Array.isArray(ASSETS) ? (ASSETS.find(x => x.id === state?.assetId) || ASSETS[0]) : null);
-
-      const shouldUseTv = (asset) => {
-        if (forcedEngine === 'tv') return true;
-        if (forcedEngine === 'excora') return false;
-        // Auto mode: 100% REAL candles! Use EXCORA Binance-direct for live Binance pairs, TradingView for stocks/indices/forex/oil/silver
-        return !asset || !asset.binance;
-      };
-
-      const updateEngBtns = (useTv) => {
-        const bEx = $('chEngExcoraBtn');
-        const bTv = $('chEngTvBtn');
-        if (bEx) bEx.className = `rounded-md px-2 py-0.5 text-[10px] font-bold whitespace-nowrap ${!useTv ? 'bg-[#2B3139] text-[#F0B90B]' : 'text-[#848E9C] hover:text-[#EAECEF]'}`;
-        if (bTv) bTv.className = `rounded-md px-2 py-0.5 text-[10px] font-bold whitespace-nowrap ${useTv ? 'bg-[#2B3139] text-[#F0B90B]' : 'text-[#848E9C] hover:text-[#EAECEF]'}`;
-      };
 
       const stopKlineWs = () => {
         if (klineWs) { try { klineWs.close(); } catch {} klineWs = null; }
@@ -7439,7 +7397,7 @@
                 lwVolSeries.update({
                   time: bar.time,
                   value: parseFloat(k.v),
-                  color: bar.close >= bar.open ? 'rgba(14,203,129,0.28)' : 'rgba(246,70,93,0.28)'
+                  color: bar.close >= bar.open ? 'rgba(8,153,129,0.34)' : 'rgba(242,54,69,0.34)'
                 });
               }
               lwLastBar = bar;
@@ -7448,101 +7406,11 @@
         } catch {}
       };
 
-      const mountTradingView = async (asset) => {
-        const wrap = $('exTvRealWrap');
-        if (!wrap || !asset || !asset.tv) return;
-        const tf = state?.timeframe || '4h';
-        const theme = state?.theme === 'light' ? 'light' : 'dark';
-        const key = `${asset.tv}_${tf}_${theme}`;
-        wrap.classList.remove('hidden');
-        if (key === tvMountedKey && wrap.children.length) return;
-        tvMountedKey = key;
-        wrap.innerHTML = `<div id="exTvInnerHost" style="width:100%;height:100%;"></div>`;
-        try {
-          await loadTvScript();
-          if (tvMountedKey !== key) return;
-          new window.TradingView.widget({
-            autosize: true,
-            symbol: asset.tv,
-            interval: tfToTv(tf),
-            timezone: 'Etc/UTC',
-            theme,
-            style: state?.chartType === 'area' ? '3' : state?.chartType === 'line' ? '2' : '1',
-            locale: state?.lang === 'en' ? 'en' : 'ar',
-            backgroundColor: theme === 'light' ? '#FFFFFF' : '#131722',
-            gridColor: theme === 'light' ? '#EAECEF' : 'rgba(42,46,57,0.6)',
-            toolbar_bg: theme === 'light' ? '#FFFFFF' : '#131722',
-            hide_top_toolbar: false,
-            hide_side_toolbar: false,
-            withdateranges: true,
-            allow_symbol_change: true,
-            details: false,
-            hotlist: false,
-            calendar: false,
-            show_popup_button: true,
-            popup_width: '1000',
-            popup_height: '650',
-            enable_publishing: false,
-            save_image: true,
-            studies: ['Volume@tv-basicstudies'],
-            container_id: 'exTvInnerHost'
-          });
-        } catch {
-          wrap.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-[#848E9C] p-4 text-center">تعذر تحميل TradingView — تأكد من الاتصال بالإنترنت</div>`;
-        }
-      };
-
-      const syncRealChartEngine = () => {
+      setInterval(() => {
         const tab = $('tab-charts');
-        if (!tab || tab.classList.contains('hidden')) {
-          stopKlineWs();
-          return;
-        }
-        const asset = getCurrentAsset();
-        if (!asset) return;
-        const useTv = shouldUseTv(asset);
-        updateEngBtns(useTv);
-        const tvWrap = $('exTvRealWrap');
-        const ohlcRow = document.querySelector('#exBinanceChartTerminal .bn-ohlc-bar');
-        const indRow = document.querySelector('#exBinanceChartTerminal #openIndicatorsBtn')?.parentElement;
-        const priceBlock = document.querySelector('#exBinanceChartTerminal #chartAssetPrice')?.closest('.flex.items-center.justify-between');
-        const tfBlock = document.querySelector('#exBinanceChartTerminal [data-tf="4h"]')?.parentElement;
-        if (useTv) {
-          stopKlineWs();
-          if (ohlcRow) ohlcRow.classList.add('hidden');
-          if (indRow) indRow.classList.add('hidden');
-          if (priceBlock) priceBlock.classList.add('hidden');
-          if (tfBlock) tfBlock.classList.add('hidden');
-          mountTradingView(asset);
-        } else {
-          if (tvWrap) tvWrap.classList.add('hidden');
-          if (ohlcRow) ohlcRow.classList.remove('hidden');
-          if (indRow) indRow.classList.remove('hidden');
-          if (priceBlock) priceBlock.classList.remove('hidden');
-          if (tfBlock) tfBlock.classList.remove('hidden');
-          ensureKlineWs(asset);
-        }
-      };
-
-      $('chEngExcoraBtn')?.addEventListener('click', () => {
-        forcedEngine = 'excora';
-        syncRealChartEngine();
-        if (typeof renderChartTab === 'function') renderChartTab();
-      });
-      $('chEngTvBtn')?.addEventListener('click', () => {
-        forcedEngine = 'tv';
-        tvMountedKey = '';
-        syncRealChartEngine();
-      });
-
-      // Reset auto mode when switching asset so stocks/forex/indices always get real TradingView candles automatically
-      $('assetSelect')?.addEventListener('change', () => {
-        tvMountedKey = '';
-        setTimeout(syncRealChartEngine, 180);
-      });
-
-      setInterval(syncRealChartEngine, 1200);
-      setTimeout(syncRealChartEngine, 500);
+        if (!tab || tab.classList.contains('hidden')) { stopKlineWs(); return; }
+        ensureKlineWs(getCurrentAsset());
+      }, 1200);
     })();
   </script>
 
