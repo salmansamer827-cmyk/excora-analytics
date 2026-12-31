@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.excora.broker",
+        "sha256_cert_fingerprints": ["4B:03:CC:0A:AD:1C:73:64:55:39:3F:78:49:EF:90:A3:36:AF:AD:E0:10:08:C7:27:DA:A3:30:5B:09:A7:0F:0B"]
+      }
+    }]
