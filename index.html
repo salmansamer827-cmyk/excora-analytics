@@ -1699,6 +1699,24 @@
       flex-shrink: 0;
     }
 
+  
+    /* === v102 CLEAN SINGLE TIMEFRAME BAR & TIGHTER CHART === */
+    #exOldTfStrip {
+      display: none !important;
+    }
+    #exTvTopTfBar {
+      padding: 7px 10px !important;
+      gap: 5px !important;
+    }
+    #exChartCanvasWrap {
+      height: 590px !important;
+    }
+    @media (min-width: 640px) {
+      #exChartCanvasWrap {
+        height: 690px !important;
+      }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -2042,8 +2060,8 @@
           </div>
         </div>
 
-        <!-- 3. Clean Full-Width Scrollable Timeframe Strip (v81) -->
-        <div dir="ltr" class="flex items-center overflow-x-auto no-scrollbar gap-0.5 px-2.5 border-y border-white/[0.07] bg-black/15">
+        <!-- 3. Clean Full-Width Scrollable Timeframe Strip (v81 - hidden in v102, proxied by #exTvTopTfBar) -->
+        <div id="exOldTfStrip" dir="ltr" class="flex items-center overflow-x-auto no-scrollbar gap-0.5 px-2.5 border-y border-white/[0.07] bg-black/15">
           <button data-tf="1m" title="فريم دقيقة واحدة" class="tf-btn bn-flat-tf font-num">1m</button>
           <button data-tf="3m" title="فريم 3 دقائق" class="tf-btn bn-flat-tf font-num">3m</button>
           <button data-tf="5m" title="فريم 5 دقائق" class="tf-btn bn-flat-tf font-num">5m</button>
