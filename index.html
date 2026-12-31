@@ -1717,6 +1717,46 @@
       }
     }
 
+  
+    /* === v103 CHART CANVAS PRESETS === */
+    body.ex-chart-oled #exBinanceChartTerminal,
+    body.ex-chart-oled #exChartCanvasWrap,
+    body.ex-chart-oled #exTvTopTfBar,
+    body.ex-chart-oled #exTvProBar,
+    body.ex-chart-oled #exTvSideRail,
+    body.ex-chart-oled #exOrganizedChartDock {
+      background: #000000 !important;
+      border-color: rgba(255,255,255,0.08) !important;
+    }
+    body.ex-chart-slate #exBinanceChartTerminal,
+    body.ex-chart-slate #exChartCanvasWrap,
+    body.ex-chart-slate #exTvTopTfBar,
+    body.ex-chart-slate #exTvProBar,
+    body.ex-chart-slate #exTvSideRail,
+    body.ex-chart-slate #exOrganizedChartDock {
+      background: #0F172A !important;
+      border-color: rgba(148,163,184,0.14) !important;
+    }
+    #exTvPresetBtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #D1D4DC;
+      background: rgba(42,46,57,0.55);
+      border: 1px solid rgba(148,163,184,0.16);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    html.light #exTvPresetBtn {
+      background: #FFFFFF;
+      color: #1E293B;
+      border-color: rgba(15,23,42,0.14);
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -2023,6 +2063,8 @@
             <button id="exTvSnapBtn" type="button" class="ex-tvp-btn" title="حفظ لقطة PNG للشارت">
               <span>📸</span><span>لقطة PNG</span>
             </button>
+            <button id="exTvPresetBtn" type="button" title="تبديل خلفية الشارت (TV / OLED / Slate)"><span>🎨</span><span id="exTvPresetLbl">TV</span></button>
+            <button id="exTvQuickResetBtn" type="button" class="ex-tvp-btn" title="إعادة ضبط الشارت (R)"><span>⌖</span><span>ضبط</span></button>
             <button id="exTvFsBtn" type="button" class="ex-tvp-btn" title="ملء الشاشة بالكامل">
               <span>⛶</span><span id="exTvFsLbl">ملء الشاشة</span>
             </button>
@@ -9663,6 +9705,91 @@
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV101);
     else initV101();
+  })();
+  </script>
+
+
+  <script id="exV103ChartProPresetsScript">
+  (function () {
+    const KEY = 'excora_chart_preset_v103';
+    const PRESETS = [
+      { id: 'tv', lbl: 'TV', cls: '', name: 'TradingView Classic (#131722)' },
+      { id: 'oled', lbl: 'OLED', cls: 'ex-chart-oled', name: 'OLED Black (#000000)' },
+      { id: 'slate', lbl: 'Slate', cls: 'ex-chart-slate', name: 'Midnight Slate (#0F172A)' }
+    ];
+
+    function toast(msg) {
+      let t = document.getElementById('exV95Toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'exV95Toast';
+        t.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9999;background:rgba(15,23,42,0.96);color:#F8FAFC;border:1px solid rgba(56,189,248,0.45);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,0.4);pointer-events:none;opacity:0;transition:opacity .2s ease;max-width:92vw;text-align:center;';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.opacity = '1';
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => { t.style.opacity = '0'; }, 2200);
+    }
+
+    function applyPreset(id, notify) {
+      const p = PRESETS.find(x => x.id === id) || PRESETS[0];
+      document.body.classList.remove('ex-chart-oled', 'ex-chart-slate');
+      if (p.cls) document.body.classList.add(p.cls);
+      const lbl = document.getElementById('exTvPresetLbl');
+      if (lbl) lbl.textContent = p.lbl;
+      try { localStorage.setItem(KEY, p.id); } catch (e) {}
+      if (notify) toast('خلفية الشارت: ' + p.name);
+    }
+
+    function triggerReset() {
+      const dockReset = document.getElementById('exDockResetViewBtn');
+      if (dockReset) dockReset.click();
+      else {
+        const c = window.exChart || window.tvChart || window.chart || window.__exChart;
+        if (c && typeof c.timeScale === 'function') {
+          try { c.timeScale().fitContent(); } catch (e) {}
+        }
+        window.dispatchEvent(new Event('resize'));
+      }
+      toast('تمت إعادة ضبط عرض الشارت ⌖');
+    }
+
+    function initV103() {
+      let cur = 'tv';
+      try { cur = localStorage.getItem(KEY) || 'tv'; } catch (e) {}
+      applyPreset(cur, false);
+
+      const pBtn = document.getElementById('exTvPresetBtn');
+      if (pBtn) {
+        pBtn.addEventListener('click', () => {
+          let active = 'tv';
+          try { active = localStorage.getItem(KEY) || 'tv'; } catch (e) {}
+          const idx = PRESETS.findIndex(x => x.id === active);
+          const next = PRESETS[(idx + 1) % PRESETS.length];
+          applyPreset(next.id, true);
+        });
+      }
+
+      const rBtn = document.getElementById('exTvQuickResetBtn');
+      if (rBtn) rBtn.addEventListener('click', triggerReset);
+
+      // Keyboard shortcuts when not typing in an input
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.ctrlKey || e.metaKey || e.altKey) return;
+        const k = e.key.toLowerCase();
+        if (k === 'r') {
+          triggerReset();
+        } else if (k === 'f') {
+          const fs = document.getElementById('exTvFsBtn');
+          if (fs) fs.click();
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV103);
+    else initV103();
   })();
   </script>
 
