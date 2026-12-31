@@ -1757,6 +1757,74 @@
       border-color: rgba(15,23,42,0.14);
     }
 
+  
+    /* === v104 HIGH-PRECISION INSTITUTIONAL POLISH === */
+    #exBinanceChartTerminal {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-feature-settings: "tnum" 1, "lnum" 1;
+      border: 1px solid rgba(148,163,184,0.14);
+      box-shadow: 0 18px 46px rgba(0,0,0,0.42);
+    }
+    html.light #exBinanceChartTerminal {
+      border-color: rgba(15,23,42,0.12);
+      box-shadow: 0 12px 32px rgba(15,23,42,0.08);
+    }
+    #exTvPrecisionBar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 10px;
+      background: rgba(11,15,25,0.92);
+      border-top: 1px solid rgba(42,46,57,0.65);
+      border-bottom: 1px solid rgba(42,46,57,0.65);
+      font-size: 9.8px;
+      font-weight: 700;
+      color: #94A3B8;
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    #exTvPrecisionBar::-webkit-scrollbar { display: none; }
+    html.light #exTvPrecisionBar {
+      background: #F1F5F9;
+      color: #475569;
+      border-color: rgba(15,23,42,0.09);
+    }
+    .ex-prec-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .ex-prec-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #089981;
+      box-shadow: 0 0 8px rgba(8,153,129,0.75);
+      animation: exPulseDot 2.2s ease-in-out infinite;
+    }
+    .ex-prec-dot.is-offline {
+      background: #F59E0B;
+      box-shadow: 0 0 8px rgba(245,158,11,0.65);
+      animation: none;
+    }
+    @keyframes exPulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+    /* Crisp button focus rings & active press feedback */
+    #exTvProBar button:focus-visible,
+    #exTvTopTfBar button:focus-visible,
+    #exTvSideRail button:focus-visible,
+    #exOrganizedChartDock button:focus-visible {
+      outline: 2px solid rgba(56,189,248,0.65);
+      outline-offset: 1px;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -2168,6 +2236,24 @@
         </div>
 
         <!-- 5. Pure Edge-to-Edge Binance Flat Chart Canvas -->
+        <div id="exTvPrecisionBar" dir="rtl" aria-label="حالة دقة البيانات">
+          <div class="ex-prec-chip">
+            <span id="exPrecDot" class="ex-prec-dot"></span>
+            <span id="exPrecFeed">تغذية حية</span>
+          </div>
+          <div class="ex-prec-chip">
+            <span>التذبذب:</span>
+            <span id="exPrecVol" class="text-sky-400 font-num">—</span>
+          </div>
+          <div class="ex-prec-chip">
+            <span>الدقة:</span>
+            <span id="exPrecDigits" class="text-txtmain font-num">2dp</span>
+          </div>
+          <div class="ex-prec-chip">
+            <span>الساعة:</span>
+            <span id="exPrecUtc" class="text-txtmain font-num">--:--:--</span>
+          </div>
+        </div>
         <div id="exTvTopTfBar" dir="ltr" aria-label="الفريمات الزمنية">
           <button type="button" data-toptf="1m" class="ex-toptf-btn font-num">1m</button>
           <button type="button" data-toptf="3m" class="ex-toptf-btn font-num">3m</button>
@@ -9790,6 +9876,68 @@
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV103);
     else initV103();
+  })();
+  </script>
+
+
+  <script id="exV104PrecisionTelemetryScript">
+  (function () {
+    function updatePrecisionBar() {
+      const dot = document.getElementById('exPrecDot');
+      const feed = document.getElementById('exPrecFeed');
+      const volEl = document.getElementById('exPrecVol');
+      const digEl = document.getElementById('exPrecDigits');
+      const utcEl = document.getElementById('exPrecUtc');
+
+      if (utcEl) {
+        const now = new Date();
+        utcEl.textContent = now.toLocaleTimeString('en-GB', { hour12: false, timeZone: 'UTC' }) + ' UTC';
+      }
+
+      const online = navigator.onLine;
+      if (dot) dot.classList.toggle('is-offline', !online);
+      if (feed) {
+        const tag = (document.getElementById('exChartDataTag') || {}).textContent || '';
+        if (!online) feed.textContent = 'غير متصل';
+        else if (tag && tag !== '—') feed.textContent = tag.slice(0, 18);
+        else feed.textContent = 'بث مباشر • Binance';
+      }
+
+      // Compute exact decimal precision & live range volatility from current chart price
+      const pEl = document.getElementById('chartAssetPrice');
+      const hEl = document.getElementById('chartHigh24h') || document.getElementById('statHigh');
+      const lEl = document.getElementById('chartLow24h') || document.getElementById('statLow');
+      if (pEl) {
+        const rawTxt = (pEl.textContent || '').trim();
+        const m = rawTxt.match(/\.(\d+)/);
+        if (digEl && m) digEl.textContent = `${m[1].length}dp`;
+        const pVal = parseFloat(rawTxt.replace(/[^0-9.\-]/g, ''));
+        const hVal = hEl ? parseFloat((hEl.textContent || '').replace(/[^0-9.\-]/g, '')) : 0;
+        const lVal = lEl ? parseFloat((lEl.textContent || '').replace(/[^0-9.\-]/g, '')) : 0;
+        if (volEl) {
+          if (pVal > 0 && hVal > lVal && lVal > 0) {
+            const pct = ((hVal - lVal) / lVal) * 100;
+            volEl.textContent = `${pct.toFixed(2)}%`;
+            volEl.className = 'font-num ' + (pct >= 6 ? 'text-rose-400' : pct >= 2.5 ? 'text-amber-400' : 'text-emerald-400');
+          } else {
+            volEl.textContent = '—';
+          }
+        }
+      }
+    }
+
+    function initV104() {
+      updatePrecisionBar();
+      setInterval(updatePrecisionBar, 1000);
+      window.addEventListener('online', updatePrecisionBar);
+      window.addEventListener('offline', updatePrecisionBar);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) updatePrecisionBar();
+      });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV104);
+    else initV104();
   })();
   </script>
 
